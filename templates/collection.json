@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "cm-main-unavailable",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,179 @@
+{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
+{% render 'cm-section-padding', section: section %}
+
+{%- liquid
+  if section.settings.testimonials != blank
+    assign testimonials = section.settings.testimonials
+  else
+    assign testimonials = metaobjects.testimonial.values
+  endif
+-%}
+
+<div
+  class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="cm-section__header cm-section__header--center">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="grid grid--1-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop" role="list">
+      {%- for testimonial in testimonials limit: section.settings.limit -%}
+        {%- assign logo = testimonial.logo.value -%}
+        {%- assign rating = testimonial.rating.value -%}
+        <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <figure class="cm-testimonial">
+            {%- if logo != blank -%}
+              <div class="cm-testimonial__logo">
+                {{ logo | image_url: height: 96 | image_tag: height: 32, loading: 'lazy', alt: testimonial.client.value }}
+              </div>
+            {%- endif -%}
+            {%- if rating != blank -%}
+              <p class="cm-testimonial__rating" aria-label="Rated {{ rating }} out of 5">
+                <span aria-hidden="true">
+                  {%- for i in (1..5) -%}{% if i <= rating %}★{% else %}☆{% endif %}{%- endfor -%}
+                </span>
+              </p>
+            {%- endif -%}
+            <blockquote class="cm-testimonial__quote">
+              {{ testimonial.quote.value | escape | newline_to_br }}
+            </blockquote>
+            <figcaption class="cm-testimonial__author">
+              <strong>{{ testimonial.author_name.value | default: testimonial.client.value | escape }}</strong>
+              {%- if testimonial.author_role != blank or testimonial.author_name != blank -%}
+                {{ testimonial.author_role.value | escape }}
+                {%- if testimonial.author_role != blank and testimonial.author_name != blank %}, {% endif -%}
+                {%- if testimonial.author_name != blank -%}{{ testimonial.client.value | escape }}{%- endif -%}
+              {%- endif -%}
+              {%- if testimonial.source_url != blank -%}
+                <br>
+                <a href="{{ testimonial.source_url.value }}" class="link" target="_blank" rel="noopener">
+                  {{- section.settings.source_label | escape -}}
+                  <span class="visually-hidden">({{ 'accessibility.link_messages.new_window' | t }})</span>
+                </a>
+              {%- endif -%}
+            </figcaption>
+          </figure>
+        </li>
+      {%- else -%}
+        <li>Add entries under Content &gt; Metaobjects &gt; Testimonial to fill this section.</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "What our clients say",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "default": "h1",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "testimonials",
+      "metaobject_type": "testimonial",
+      "limit": 50,
+      "label": "Testimonials",
+      "info": "Pick and order testimonials. Leave empty to show all."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum testimonials"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "text",
+      "id": "source_label",
+      "default": "Read on the Shopify Partner Directory",
+      "label": "Source link label"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "default": "reviews",
+      "label": "Anchor ID",
+      "info": "Links to /pages/about#reviews land here."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

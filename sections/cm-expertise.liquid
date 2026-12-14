@@ -1,0 +1,145 @@
+{%- comment -%} Port of the home page expertise section (services accordion). {%- endcomment -%}
+{%- assign add_icon = 'cm-icon-add.svg' | asset_url -%}
+<div class="cm-page--home-page">
+  <section class="expertise-section bg-lightGrey">
+    <div class="custom-container">
+      <div class="flex items-start justify-between flex-wrap-979 gap-2 gap-sm-4">
+        <div class="common-item w-50">
+          <div class="small-title font-500 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title pb-0 pb-sm-4"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+          {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn hide-979' %}
+        </div>
+        <div class="common-item w-50">
+          <div class="custom-accordion accordion" data-cm-accordion>
+            {%- for block in section.blocks -%}
+              {%- assign is_open = false -%}
+              {%- if forloop.index == section.settings.open_item -%}{%- assign is_open = true -%}{%- endif -%}
+              <div class="accordion-item" {{ block.shopify_attributes }}>
+                <h3 class="accordion-header" id="ExpertiseHeading-{{ block.id }}">
+                  <button
+                    class="accordion-button{% unless is_open %} collapsed{% endunless %}"
+                    type="button"
+                    data-cm-collapse
+                    aria-expanded="{{ is_open }}"
+                    aria-controls="ExpertiseCollapse-{{ block.id }}"
+                  >
+                    <div class="accordion-icon">
+                      {%- if block.settings.icon != blank or block.settings.icon_asset != blank -%}
+                        {% render 'cm-image', image: block.settings.icon, asset: block.settings.icon_asset, width: 96 %}
+                      {%- endif -%}
+                    </div>
+                    <span class="accordion-title">{{ block.settings.title | escape }}</span>
+                    <div class="accordion-toggle-icon"><img src="{{ add_icon }}" alt="" width="24" height="24"></div>
+                  </button>
+                </h3>
+                <div
+                  id="ExpertiseCollapse-{{ block.id }}"
+                  class="accordion-collapse collapse{% if is_open %} show{% endif %}"
+                  role="region"
+                  aria-labelledby="ExpertiseHeading-{{ block.id }}"
+                >
+                  <div class="accordion-body">
+                    {{ block.settings.content }}
+                    {%- if block.settings.link != blank -%}
+                      <p><a href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a></p>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+          {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn d-none-desktop d-979 pt-28' %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Expertise accordion",
+  "class": "cm-scope",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "our expertise"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything your Shopify store needs, under one roof."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore All Services"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "open_item",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 2,
+      "label": "Item open by default",
+      "info": "0 keeps all closed."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Icon theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Service"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Expertise accordion"
+    }
+  ]
+}
+{% endschema %}

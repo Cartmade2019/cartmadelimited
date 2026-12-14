@@ -1,0 +1,14 @@
+{% doc %}
+  Renders one FAQ metaobject entry as a disclosure. The entry handle is used as the
+  element id so old WordPress FAQ URLs can redirect to /pages/faq#{handle}.
+
+  @param {object} faq - A metaobject entry of type faq.
+  @param {boolean} [open] - Render the answer expanded. Defaults to false.
+
+  @example
+  {% render 'cm-faq-item', faq: faq %}
+{% enddoc %}
+<details class="cm-faq__item" id="{{ faq.system.handle }}"{% if open %} open{% endif %}>
+  <summary>{{ faq.question.value | escape }}</summary>
+  <div class="cm-faq__answer rte">{{ faq.answer | metafield_tag }}</div>
+</details>

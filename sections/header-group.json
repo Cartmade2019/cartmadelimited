@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "cm-header",
+      "settings": {
+        "logo_width": 196,
+        "menu": "main-menu",
+        "mega_text": "Ready to tell us about your project?",
+        "mega_label": "Get in touch",
+        "mega_link": "/pages/contact-us",
+        "cta_label": "Request Free Audit",
+        "cta_link": "/pages/contact-us"
+      }
+    }
+  },
+  "order": ["header"]
+}

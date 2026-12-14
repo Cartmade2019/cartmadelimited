@@ -1,0 +1,94 @@
+{%- comment -%} Port of the home page portfolio masonry. Projects come from Content > Metaobjects > Project. {%- endcomment -%}
+{%- liquid
+  if section.settings.projects != blank
+    assign projects = section.settings.projects
+  else
+    assign projects = metaobjects.project.values
+  endif
+  assign circle = 'cm-icon-arrowCircle.svg' | asset_url
+  assign count = 0
+-%}
+<div class="cm-page--home-page">
+  <section class="portfolio-section bg-lightGrey">
+    <div class="custom-container pt-110">
+      <div class="flex items-end justify-between flex-wrap-979">
+        <div class="common-item w-50 pb-2-979">
+          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title"><h2 class="font-400">{{ section.settings.heading | escape | newline_to_br }}</h2></div>
+        </div>
+        <div class="common-item w-50">
+          <div class="text-container">
+            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-masonry pt-110">
+        <div class="masonry-grid masonry-ready">
+          {%- for project in projects -%}
+            {%- if section.settings.projects == blank and section.settings.featured_only and project.featured.value != true -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- assign count = count | plus: 1 -%}
+            {%- if count > section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- liquid
+              assign names = ''
+              for term in project.category.value
+                assign names = names | append: term.name.value | append: ' | '
+              endfor
+              assign names = names | remove_last: ' | '
+              assign image = project.hero_image.value
+            -%}
+            <div class="masonry-grid-item single-item{% if count == 9 %} hide-on-desktop{% endif %}">
+              <div class="inner-item">
+                <a href="{{ project.system.url | default: '#' }}">
+                  <div class="image-item">
+                    <div class="masonry-image">
+                      {%- if image != blank -%}
+                        {{
+                          image
+                          | image_url: width: 1200
+                          | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200', sizes: '(min-width: 1600px) 25vw, (min-width: 980px) 33vw, (min-width: 768px) 50vw, 100vw', alt: project.title.value
+                        }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </div>
+                    <div class="icon-item"><img src="{{ circle }}" alt="" width="48" height="48"></div>
+                  </div>
+                  <div class="text-container">
+                    <div class="small-title text-18 font-400"><p>{{ project.title.value | escape }}</p></div>
+                    <div class="title-item"><h6>{{ names | escape }}</h6></div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if count == 0 -%}
+          <p>Add entries under Content &gt; Metaobjects &gt; Project to fill this section.</p>
+        {%- endif -%}
+      </div>
+      <div class="button-item flex justify-center pt-5">
+        {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn' %}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Portfolio masonry",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title", "default": "portfolio" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Stores we've built.\nResults we've delivered." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A selection of stores we've designed, built, and launched for brands across industries and markets." },
+    { "type": "metaobject_list", "id": "projects", "metaobject_type": "project", "limit": 50, "label": "Projects", "info": "Pick and order projects. Leave empty to use all (or featured) projects." },
+    { "type": "checkbox", "id": "featured_only", "default": false, "label": "Only featured projects", "info": "Applies when no projects are picked." },
+    { "type": "range", "id": "limit", "min": 3, "max": 24, "step": 1, "default": 9, "label": "Maximum projects", "info": "The 9th project is hidden on large screens, as on the WordPress site." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View All Portfolio" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Portfolio masonry" }]
+}
+{% endschema %}

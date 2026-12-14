@@ -1,0 +1,137 @@
+{%- comment -%} Port of the home page clients section (two opposite logo marquees). {%- endcomment -%}
+{%- liquid
+  assign top_logos = section.blocks | where: 'type', 'logo_top'
+  assign bottom_logos = section.blocks | where: 'type', 'logo_bottom'
+-%}
+<div class="cm-page--home-page">
+  <section class="clients-section black-gradient-bg">
+    <div class="custom-container mw-1465">
+      <div class="flex items-end justify-between flex-wrap-979 pt-110">
+        <div class="common-item w-60 pb-2-979">
+          <div class="small-title text-white font-300 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title text-white"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+        </div>
+        <div class="common-item w-40">
+          <div class="text-container">
+            <div class="text-item text-white"><p>{{ section.settings.text | escape }}</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="clients-marquee-wrapper">
+      {%- for row in (1..2) -%}
+        {%- liquid
+          if row == 1
+            assign logos = top_logos
+          else
+            assign logos = bottom_logos
+          endif
+        -%}
+        {%- if logos.size > 0 -%}
+          <div class="clients-marquee{% if row == 2 %} opposite{% endif %}">
+            <div class="clients-inner">
+              {%- for pass in (1..2) -%}
+                {%- for block in logos -%}
+                  <div class="clients-item"{% if pass == 2 %} aria-hidden="true"{% else %} {{ block.shopify_attributes }}{% endif %}>
+                    <div class="clients-item-wrapper">
+                      {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                        {%- liquid
+                          assign alt = block.settings.image.alt | default: block.settings.name
+                          if pass == 2
+                            assign alt = ''
+                          endif
+                        -%}
+                        {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 400, alt: alt %}
+                      {%- else -%}
+                        <span class="text-white">{{ block.settings.name | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endfor -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Clients marquee",
+  "class": "cm-scope",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "featured Clients"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by ambitious brands worldwide."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo_top",
+      "name": "Logo (top row)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand name"
+        }
+      ]
+    },
+    {
+      "type": "logo_bottom",
+      "name": "Logo (bottom row)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clients marquee"
+    }
+  ]
+}
+{% endschema %}

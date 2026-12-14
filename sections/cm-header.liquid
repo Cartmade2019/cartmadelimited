@@ -1,0 +1,192 @@
+{%- comment -%}
+  Port of the WordPress navbar (template-parts/site-navbar.php + Custom_Mega_Menu_Walker).
+  Menu items come from the Shopify menu picked below; second-level links render in the
+  mega menu, and "View all ..." links are not counted in the badge.
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+-%}
+<div class="cm-header">
+  <nav class="navbar" aria-label="Main">
+    <div class="logo-item">
+      <a href="{{ routes.root_url }}" class="logo">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 600
+            | image_tag: class: 'cartmade-logo', alt: shop.name, loading: 'eager', width: section.settings.logo_width
+          }}
+        {%- else -%}
+          <img src="{{ 'cm-logo-header.png' | asset_url }}" alt="{{ shop.name | escape }}" class="cartmade-logo" width="176" height="35">
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- if menu != blank -%}
+      <div class="menu-primary-menu-container">
+        <ul class="menu">
+          {%- for link in menu.links -%}
+            {%- liquid
+              assign count = 0
+              for child in link.links
+                assign child_title = child.title | downcase | strip
+                unless child_title contains 'view all'
+                  assign count = count | plus: 1
+                endunless
+              endfor
+            -%}
+            <li class="menu-item{% if link.links.size > 0 %} menu-item-has-children{% endif %}{% if link.active or link.child_active %} current-menu-item{% endif %}">
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                {{- link.title | escape -}}
+                {%- if count > 0 -%}<span class="menu-badge">{{ count }}</span>{%- endif -%}
+              </a>
+              {%- if link.links.size > 0 -%}
+                <div class="sub-menu">
+                  <div class="mega-inner">
+                    <ul class="mega-list-columns">
+                      {%- for child in link.links -%}
+                        <li class="menu-item">
+                          <a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                    <hr class="mega-separator">
+                    <div class="mega-bottom-cta flex items-center justify-between">
+                      <p class="text-22 font-400 text-white">{{ section.settings.mega_text | escape }}</p>
+                      <div class="common-button">
+                        <a href="{{ section.settings.mega_link | default: '/pages/contact-us' }}">
+                          {{- section.settings.mega_label | escape }}
+                          <img src="{{ arrow }}" alt="" width="15" height="15">
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link, class: 'free-audit-btn' %}
+
+    <div
+      class="burger-nav"
+      role="button"
+      tabindex="0"
+      aria-label="Open menu"
+      aria-controls="MobileNav-{{ section.id }}"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-navigation-wrapper" id="MobileNav-{{ section.id }}">
+    <div class="flex justify-end">
+      <div class="close-icon" role="button" tabindex="0" aria-label="Close menu">
+        <img src="{{ 'cm-icon-cross.svg' | asset_url }}" alt="" width="24" height="24">
+      </div>
+    </div>
+    {%- if menu != blank -%}
+      <div class="menu-primary-menu-container">
+        <ul class="menu">
+          {%- for link in menu.links -%}
+            <li class="menu-item{% if link.links.size > 0 %} menu-item-has-children{% endif %}">
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              {%- if link.links.size > 0 -%}
+                <ul class="sub-menu">
+                  {%- for child in link.links -%}
+                    <li class="menu-item{% if child.links.size > 0 %} menu-item-has-children{% endif %}">
+                      <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                      {%- if child.links.size > 0 -%}
+                        <ul class="sub-menu">
+                          {%- for grandchild in child.links -%}
+                            <li class="menu-item"><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link, class: 'free-audit-btn' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cartmade header",
+  "class": "cm-scope cm-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Defaults to the white Cartmade logo."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "default": 196,
+      "label": "Logo width"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu",
+      "info": "Second-level links show in the mega menu."
+    },
+    {
+      "type": "header",
+      "content": "Mega menu footer"
+    },
+    {
+      "type": "text",
+      "id": "mega_text",
+      "default": "Ready to tell us about your project?",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "mega_label",
+      "default": "Get in touch",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "mega_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "default": "Request Free Audit",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ]
+}
+{% endschema %}

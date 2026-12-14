@@ -1,0 +1,183 @@
+{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
+{% render 'cm-section-padding', section: section %}
+
+{%- liquid
+  if section.settings.members != blank
+    assign members = section.settings.members
+  else
+    assign members = metaobjects.team_member.values
+  endif
+  assign shown = 0
+-%}
+
+<div
+  class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="cm-section__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul
+      class="grid grid--2-col-tablet-down grid--3-col-tablet grid--{{ section.settings.columns_desktop }}-col-desktop"
+      role="list"
+    >
+      {%- for member in members -%}
+        {%- if section.settings.members == blank and section.settings.level != 'all' and member.level.value != section.settings.level -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign photo = member.photo.value -%}
+        <li class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="cm-card">
+            <div class="cm-card__media cm-team__photo">
+              {%- if photo != blank -%}
+                {{
+                  photo
+                  | image_url: width: 700
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '330, 500, 700',
+                    sizes: '(min-width: 990px) 25vw, 50vw',
+                    alt: member.name.value
+                }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="cm-card__body">
+              <h3 class="cm-card__title h5">{{ member.name.value | escape }}</h3>
+              {%- if member.role != blank -%}
+                <p class="cm-card__meta">{{ member.role.value | escape }}</p>
+              {%- endif -%}
+              {%- if member.linkedin != blank -%}
+                <p class="cm-team__links">
+                  <a href="{{ member.linkedin.value }}" class="link" target="_blank" rel="noopener">
+                    <span class="svg-wrapper">{{- 'icon-linkedin.svg' | inline_asset_content -}}</span>
+                    <span class="visually-hidden">{{ member.name.value | escape }} on LinkedIn ({{ 'accessibility.link_messages.new_window' | t }})</span>
+                  </a>
+                </p>
+              {%- endif -%}
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if shown == 0 -%}
+      <p>Add entries under Content &gt; Metaobjects &gt; Team member to fill this section.</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Team grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Meet the team",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "default": "h1",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "members",
+      "metaobject_type": "team_member",
+      "limit": 50,
+      "label": "Team members",
+      "info": "Pick and order people. Leave empty to show everyone."
+    },
+    {
+      "type": "select",
+      "id": "level",
+      "default": "all",
+      "label": "Level",
+      "info": "Applies when no team members are picked above.",
+      "options": [
+        { "value": "all", "label": "Everyone" },
+        { "value": "high-level", "label": "Leadership (high-level)" },
+        { "value": "general-employee", "label": "Team (general-employee)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "default": "team",
+      "label": "Anchor ID",
+      "info": "Links to /pages/about#team land here."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Team grid"
+    }
+  ]
+}
+{% endschema %}

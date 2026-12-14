@@ -1,0 +1,198 @@
+{%- comment -%} Port of the WordPress footer.php. {%- endcomment -%}
+<footer id="footer-wrapper" class="footer">
+  <div class="custom-container">
+    <div class="flex flex-wrap items-end justify-between">
+      <div class="footer-content flex-1 align-self-start">
+        <div class="flex items-start">
+          <div class="footer-left">
+            {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link %}
+            <div class="footer-description text-16 text-white pt-32">
+              <p>{{ section.settings.intro | escape }}</p>
+              {%- if section.settings.email != blank -%}
+                <span>
+                  {{ section.settings.email_prefix | escape }}
+                  <a class="text-white" href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a>
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-content flex-2">
+        <div class="flex gap-2">
+          {%- for block in section.blocks -%}
+            <div class="office-section text-white" {{ block.shopify_attributes }}>
+              <div class="small-title text-white pb-4">
+                <p>{{ block.settings.title | escape }}</p>
+              </div>
+              <div class="office-info text-16">
+                <div class="name-item font-500">
+                  <p>{{ block.settings.company | escape }}</p>
+                </div>
+                <ul>
+                  <li>
+                    <span>{{ block.settings.address_1 | escape }}</span>
+                    <br>
+                    <span>{{ block.settings.address_2 | escape }}</span>
+                  </li>
+                  {%- if block.settings.phone != blank -%}
+                    <li>
+                      <a href="tel:{{ block.settings.phone | remove: ' ' | remove: '(' | remove: ')' }}">
+                        <p>{{ block.settings.phone | escape }}</p>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.email != blank -%}
+                    <li>
+                      <p><a href="mailto:{{ block.settings.email }}">{{ block.settings.email | escape }}</a></p>
+                    </li>
+                  {%- endif -%}
+                </ul>
+                <div class="reg-vat name-item font-500">
+                  <p>{{ block.settings.company_reg | escape }}</p>
+                  <p>{{ block.settings.vat_reg | escape }}</p>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="footer-content flex-2">
+        <div class="nav-section">
+          {%- if section.settings.menu != blank -%}
+            <ul class="nav-links">
+              {%- for link in section.settings.menu.links -%}
+                <li class="menu-item"><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="flex items-center justify-between">
+        <div class="logo">
+          <div class="logo-item">
+            <a href="{{ routes.root_url }}">
+              {%- if section.settings.logo != blank -%}
+                {{ section.settings.logo | image_url: width: 800 | image_tag: alt: shop.name, loading: 'lazy' }}
+              {%- else -%}
+                <img src="{{ 'cm-logoFull.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="171" height="36" loading="lazy">
+              {%- endif -%}
+            </a>
+          </div>
+          <div class="copyright-row flex flex-wrap items-end">
+            <span class="inline-block copyright-text">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</span>
+            {%- if section.settings.legal_menu != blank -%}
+              <ul class="footer-links">
+                {%- for link in section.settings.legal_menu.links -%}
+                  <li class="menu-item"><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="social-links">
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook</a>
+          {%- endif -%}
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>
+          {%- endif -%}
+          {%- if settings.social_twitter_link != blank -%}
+            <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener">X</a>
+          {%- endif -%}
+          {%- if settings.social_linkedin_link != blank -%}
+            <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">LinkedIn</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Cartmade footer",
+  "class": "cm-scope",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "cta_label",
+      "default": "View all projects",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "default": "Ready to start your next project?",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "email_prefix",
+      "default": "Let's talk",
+      "label": "Email prefix"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "default": "info@cartmade.com",
+      "label": "Email"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "footer",
+      "label": "Menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Defaults to the full Cartmade logo."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "default": "Cartmade Limited. All Rights Reserved.",
+      "label": "Copyright text"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu"
+    },
+    {
+      "type": "paragraph",
+      "content": "Social links come from Theme settings > Social media."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "office",
+      "name": "Office",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "London Office" },
+        { "type": "text", "id": "company", "label": "Company name" },
+        { "type": "text", "id": "address_1", "label": "Address line 1" },
+        { "type": "text", "id": "address_2", "label": "Address line 2" },
+        { "type": "text", "id": "phone", "label": "Phone" },
+        { "type": "text", "id": "email", "label": "Email" },
+        { "type": "text", "id": "company_reg", "label": "Company registration" },
+        { "type": "text", "id": "vat_reg", "label": "VAT registration" }
+      ]
+    }
+  ]
+}
+{% endschema %}

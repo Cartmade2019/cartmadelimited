@@ -1,0 +1,249 @@
+{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
+{% render 'cm-section-padding', section: section %}
+{%- if section.settings.show_filter -%}
+  <script src="{{ 'cm-filter.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- liquid
+  if section.settings.projects != blank
+    assign projects = section.settings.projects
+  else
+    assign projects = metaobjects.project.values
+  endif
+
+  assign filter_pairs = ''
+  assign shown = 0
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="cm-section__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <cm-filter>
+      {%- capture cards -%}
+        {%- for project in projects -%}
+          {%- if section.settings.projects == blank and section.settings.featured_only and project.featured.value != true -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- if shown >= section.settings.limit -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+
+          {%- liquid
+            assign tags = ''
+            if section.settings.filter_by == 'industry'
+              assign term = project.industry.value
+              if term != blank
+                assign tags = term.system.handle
+                assign filter_pairs = filter_pairs | append: term.system.handle | append: '::' | append: term.name.value | append: '||'
+              endif
+            else
+              for term in project.category.value
+                assign tags = tags | append: ' ' | append: term.system.handle
+                assign filter_pairs = filter_pairs | append: term.system.handle | append: '::' | append: term.name.value | append: '||'
+              endfor
+            endif
+            assign lazy = true
+            if forloop.index <= 3 and section.index == 1
+              assign lazy = false
+            endif
+          -%}
+          <li
+            class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            data-filter-item
+            data-filter-tags="{{ tags | strip | escape }}"
+          >
+            {% render 'cm-project-card', project: project, image_ratio: section.settings.image_ratio, lazy_load: lazy %}
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- assign filters = filter_pairs | split: '||' | uniq -%}
+      {%- if section.settings.show_filter and filters.size > 1 -%}
+        <div data-filter-controls hidden>
+          <ul class="cm-filters" role="list" aria-label="Filter projects">
+            <li>
+              <button type="button" class="cm-filters__button" data-filter-value="all" aria-pressed="true">All</button>
+            </li>
+            {%- for pair in filters -%}
+              {%- assign parts = pair | split: '::' -%}
+              <li>
+                <button type="button" class="cm-filters__button" data-filter-value="{{ parts[0] | escape }}" aria-pressed="false">
+                  {{- parts[1] | escape -}}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <p class="visually-hidden" role="status" data-filter-status></p>
+        </div>
+      {%- endif -%}
+
+      {%- if shown > 0 -%}
+        <ul
+          class="grid grid--1-col-tablet-down grid--2-col-tablet grid--{{ section.settings.columns_desktop }}-col-desktop"
+          role="list"
+        >
+          {{ cards }}
+        </ul>
+      {%- else -%}
+        <p>Add entries under Content &gt; Metaobjects &gt; Project to fill this section.</p>
+      {%- endif -%}
+    </cm-filter>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="center" style="margin-top: 4rem;">
+        <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Portfolio grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Our work",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "default": "h1",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "projects",
+      "metaobject_type": "project",
+      "limit": 50,
+      "label": "Projects",
+      "info": "Pick and order projects. Leave empty to show all projects."
+    },
+    {
+      "type": "checkbox",
+      "id": "featured_only",
+      "default": false,
+      "label": "Only show featured projects",
+      "info": "Applies when no projects are picked above."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 3,
+      "max": 50,
+      "step": 1,
+      "default": 50,
+      "label": "Maximum projects"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "default": "4 / 3",
+      "label": "Image ratio",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 3", "label": "Landscape" },
+        { "value": "16 / 9", "label": "Wide" },
+        { "value": "3 / 4", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter",
+      "default": true,
+      "label": "Show filter"
+    },
+    {
+      "type": "select",
+      "id": "filter_by",
+      "default": "category",
+      "label": "Filter by",
+      "options": [
+        { "value": "category", "label": "Category" },
+        { "value": "industry", "label": "Industry" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Portfolio grid"
+    }
+  ]
+}
+{% endschema %}

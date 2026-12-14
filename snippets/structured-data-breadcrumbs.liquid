@@ -1,0 +1,45 @@
+{% doc %}
+  Outputs BreadcrumbList JSON-LD for pages, blogs, articles and metaobject web pages,
+  replacing the breadcrumbs schema Yoast generated on WordPress.
+
+  @example
+  {% render 'structured-data-breadcrumbs' %}
+{% enddoc %}
+{%- liquid
+  assign crumbs = ''
+  assign sep = '|||'
+  assign home = request.origin | append: routes.root_url | remove_last: '/'
+  case request.page_type
+    when 'page'
+      assign crumbs = page.title | append: sep | append: page.url
+    when 'blog'
+      assign crumbs = blog.title | append: sep | append: blog.url
+    when 'article'
+      assign crumbs = blog.title | append: sep | append: blog.url | append: sep | append: article.title | append: sep | append: article.url
+    when 'metaobject'
+      assign type_handle = metaobject.system.type
+      if type_handle == 'project'
+        assign crumbs = 'Work' | append: sep | append: '/pages/portfolio-collection' | append: sep
+      endif
+      assign title = metaobject.title.value | default: metaobject.system.handle
+      assign crumbs = crumbs | append: title | append: sep | append: metaobject.system.url
+  endcase
+  assign parts = crumbs | split: sep
+-%}
+{%- if parts.size > 1 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ shop.name | json }}, "item": {{ home | append: '/' | json }} }
+        {%- for part in parts -%}
+          {%- if forloop.index0 == 0 or forloop.index0 == 2 -%}
+            {%- assign url_index = forloop.index -%}
+            ,{ "@type": "ListItem", "position": {{ forloop.index0 | divided_by: 2 | plus: 2 }}, "name": {{ part | json }}, "item": {{ home | append: parts[url_index] | json }} }
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}

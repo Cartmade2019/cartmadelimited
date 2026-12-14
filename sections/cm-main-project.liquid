@@ -1,0 +1,168 @@
+{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
+{% render 'cm-section-padding', section: section %}
+
+{%- liquid
+  assign project = metaobject
+  assign hero_image = project.hero_image.value
+  assign industry = project.industry.value
+-%}
+
+<article class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    <header class="cm-project__hero">
+      <div>
+        {%- if section.settings.back_label != blank -%}
+          <p class="cm-eyebrow">
+            <a href="{{ section.settings.back_link | default: '/pages/portfolio-collection' }}" class="link">
+              {{- section.settings.back_label | escape -}}
+            </a>
+          </p>
+        {%- endif -%}
+        <h1 class="h0">{{ project.title.value | escape }}</h1>
+        {%- if project.summary != blank -%}
+          <div class="rte cm-page-hero__text">{{ project.summary | metafield_tag }}</div>
+        {%- endif -%}
+
+        <dl class="cm-project__facts">
+          {%- if project.client != blank -%}
+            <div>
+              <dt>Client</dt>
+              <dd>{{ project.client.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if industry != blank -%}
+            <div>
+              <dt>Industry</dt>
+              <dd>{{ industry.name.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if project.category.value != blank -%}
+            <div>
+              <dt>Services</dt>
+              <dd>
+                {%- for term in project.category.value -%}
+                  {{ term.name.value | escape }}{% unless forloop.last %}, {% endunless %}
+                {%- endfor -%}
+              </dd>
+            </div>
+          {%- endif -%}
+          {%- if project.site_url != blank -%}
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href="{{ project.site_url.value }}" class="link" target="_blank" rel="noopener">
+                  {{- project.site_url.value | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first -}}
+                  <span class="visually-hidden">({{ 'accessibility.link_messages.new_window' | t }})</span>
+                </a>
+              </dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      </div>
+
+      {%- if hero_image != blank -%}
+        <div class="cm-project__image">
+          {{
+            hero_image
+            | image_url: width: 2400
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '750, 1100, 1500, 2000, 2400',
+              sizes: '(min-width: 1600px) 1500px, 100vw',
+              alt: project.title.value
+          }}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- if project.body != blank -%}
+      <div class="cm-project__body rte page-width--narrow">
+        {{ project.body.value }}
+      </div>
+    {%- endif -%}
+
+    {%- if project.results != blank -%}
+      <section class="cm-project__body rte page-width--narrow" aria-labelledby="ProjectResults-{{ section.id }}">
+        <h2 id="ProjectResults-{{ section.id }}">{{ section.settings.results_heading | escape }}</h2>
+        {{ project.results | metafield_tag }}
+      </section>
+    {%- endif -%}
+
+    {%- if project.gallery.value != blank -%}
+      <ul class="cm-project__gallery grid grid--1-col-tablet-down grid--2-col-desktop" role="list">
+        {%- for image in project.gallery.value -%}
+          <li class="grid__item">
+            {{
+              image
+              | image_url: width: 1600
+              | image_tag:
+                loading: 'lazy',
+                widths: '600, 900, 1200, 1600',
+                sizes: '(min-width: 990px) 50vw, 100vw',
+                alt: image.alt
+            }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Project",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "back_label",
+      "default": "← All work",
+      "label": "Back link label"
+    },
+    {
+      "type": "url",
+      "id": "back_link",
+      "label": "Back link",
+      "info": "Defaults to /pages/portfolio-collection."
+    },
+    {
+      "type": "text",
+      "id": "results_heading",
+      "default": "Results",
+      "label": "Results heading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60
+    }
+  ]
+}
+{% endschema %}

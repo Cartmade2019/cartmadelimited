@@ -1,0 +1,138 @@
+/*
+ * Hand-written companions to the generated cm-wp.css: they replace the Swiper,
+ * Masonry and Bootstrap modal JavaScript the WordPress theme used. Values are px
+ * because cm sections reproduce the WordPress 24px-root design.
+ */
+
+/* Sliders (Swiper replacement): scroll-snap track, slide widths match Swiper breakpoints */
+.cm-scope [data-cm-slider] {
+  position: relative;
+}
+
+.cm-scope [data-cm-slider] .swiper-wrapper {
+  display: flex;
+  gap: var(--cm-slide-gap, 10px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cm-scope [data-cm-slider] .swiper-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.cm-scope [data-cm-slider] .swiper-slide {
+  flex: 0 0 calc((100% - (var(--cm-per-view) - 1) * var(--cm-slide-gap, 10px)) / var(--cm-per-view));
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* five-swiper: 1.5 / 2 / 3 / 4 / 5 per view */
+.cm-scope .five-swiper { --cm-per-view: 1.5; --cm-slide-gap: 10px; }
+@media (min-width: 375px) { .cm-scope .five-swiper { --cm-per-view: 2; --cm-slide-gap: 15px; } }
+@media (min-width: 768px) { .cm-scope .five-swiper { --cm-per-view: 3; --cm-slide-gap: 20px; } }
+@media (min-width: 1024px) { .cm-scope .five-swiper { --cm-per-view: 4; } }
+@media (min-width: 1399px) { .cm-scope .five-swiper { --cm-per-view: 5; } }
+
+/* mySwiper (testimonials): 1.4 / 2 / 3 / 4 / 5 per view */
+.cm-scope .mySwiper { --cm-per-view: 1.4; --cm-slide-gap: 14px; }
+@media (min-width: 768px) { .cm-scope .mySwiper { --cm-per-view: 2; --cm-slide-gap: 20px; } }
+@media (min-width: 1024px) { .cm-scope .mySwiper { --cm-per-view: 3; --cm-slide-gap: 25px; } }
+@media (min-width: 1399px) { .cm-scope .mySwiper { --cm-per-view: 4; } }
+@media (min-width: 1599px) { .cm-scope .mySwiper { --cm-per-view: 5; --cm-slide-gap: 30px; } }
+
+/* Masonry replacement: CSS columns, same breakpoints as the WP masonry widths */
+.cm-scope .masonry-grid {
+  opacity: 1;
+  transform: none;
+  column-count: 4;
+  column-gap: 0;
+}
+
+.cm-scope .masonry-grid .masonry-grid-item {
+  float: none;
+  width: 100%;
+  display: inline-block;
+  break-inside: avoid;
+}
+
+@media (max-width: 1600px) { .cm-scope .masonry-grid { column-count: 3; } }
+@media (max-width: 979px) { .cm-scope .masonry-grid { column-count: 2; } }
+@media (max-width: 767px) { .cm-scope .masonry-grid { column-count: 1; } }
+
+/* Video dialog (Bootstrap modal replacement) */
+.cm-scope .cm-video-dialog {
+  width: min(960px, calc(100% - 40px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #000;
+  overflow: hidden;
+}
+
+.cm-scope .cm-video-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.cm-scope .cm-video-dialog video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cm-scope .cm-video-dialog .cm-video-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Native buttons styled as WP links inside .common-button */
+.cm-scope .common-button button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Keyboard focus, which the WP theme did not style */
+.cm-scope a:focus-visible,
+.cm-scope button:focus-visible,
+.cm-scope [role='button']:focus-visible {
+  outline: 2px solid #4585e0;
+  outline-offset: 3px;
+}
+
+/*
+ * Neutralise Dawn base.css rules that the WP theme never had.
+ * :where() keeps these at element specificity, so any WP class rule still wins.
+ */
+.cm-scope {
+  height: auto;
+  letter-spacing: normal;
+}
+
+:is(h1, h2, h3, h4, h5, h6):where(.cm-scope *) {
+  letter-spacing: normal;
+  word-break: normal;
+}
+
+:is(.h0, .h1, .h2, .h3, .h4, .h5):where(.cm-scope *) {
+  letter-spacing: normal;
+  word-break: normal;
+}
+
+/* Dawn hides empty divs; WP uses them for overlays and image wrappers */
+div:empty:where(.cm-scope *) {
+  display: block;
+}

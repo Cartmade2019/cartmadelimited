@@ -1,0 +1,213 @@
+{%- comment -%}
+  Port of the home page testimonials slider (testimonials-section) with the "Hear from our client" video.
+  Testimonials come from Content > Metaobjects > Testimonial.
+{%- endcomment -%}
+{%- liquid
+  if section.settings.testimonials != blank
+    assign testimonials = section.settings.testimonials
+  else
+    assign testimonials = metaobjects.testimonial.values
+  endif
+  assign star = 'cm-icon-star.svg' | asset_url
+  assign play = 'cm-icon-play.svg' | asset_url
+  assign cross = 'cm-icon-cross.svg' | asset_url
+  if section.settings.client_image != blank
+    assign client_image = section.settings.client_image | image_url: width: 96
+  else
+    assign client_image = 'cm-client-1.webp' | asset_url
+  endif
+  assign has_video = false
+  if section.settings.video != blank or section.settings.video_url != blank
+    assign has_video = true
+  endif
+  assign dialog_id = 'TestimonialVideo-' | append: section.id
+  assign video_src = section.settings.video_url
+  if video_src != blank
+    unless video_src contains '/'
+      assign video_src = video_src | asset_url
+    endunless
+  endif
+-%}
+{%- capture video_button -%}
+  <div class="common-button black-btn no-invert small-padding">
+    <button type="button" data-cm-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">
+      <div class="client-circle-image"><img src="{{ client_image }}" alt="" width="48" height="48"></div>
+      {{ section.settings.video_label | escape }}
+      <img src="{{ play }}" class="play-btn-image" alt="" width="24" height="24">
+    </button>
+  </div>
+{%- endcapture -%}
+<div class="cm-page--home-page">
+  <section class="testimonials-section" id="testimonials-section">
+    <div class="custom-container">
+      <div class="flex items-center justify-between flex-wrap-979">
+        <div class="common-item w-60 pb-2-979">
+          <div class="small-title font-500 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title"><h2 class="font-400">{{ section.settings.heading | escape | newline_to_br }}</h2></div>
+          {%- if has_video -%}<div class="pt-4 hide-979">{{ video_button }}</div>{%- endif -%}
+        </div>
+        <div class="common-item w-40">
+          <div class="text-container">
+            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
+          </div>
+          {%- if has_video -%}<div class="pt-4 d-none-desktop d-979">{{ video_button }}</div>{%- endif -%}
+        </div>
+      </div>
+    </div>
+    <div class="common-image-slider">
+      <div class="swiper mySwiper" data-cm-slider{% if section.settings.autoplay %} data-cm-autoplay="4000"{% endif %}>
+        <div class="swiper-wrapper">
+          {%- for testimonial in testimonials limit: section.settings.limit -%}
+            {%- liquid
+              assign rating = testimonial.rating.value | default: 5
+              assign photo = testimonial.photo.value | default: testimonial.logo.value
+              assign link = testimonial.source_url.value | default: section.settings.link
+            -%}
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <a href="{{ link | default: '#' }}">
+                  <div class="inner-item">
+                    <div class="flex items-center justify-between pb-3">
+                      <div class="rating-item" role="img" aria-label="Rated {{ rating }} out of 5">
+                        <div class="flex items-center gap-1">
+                          {%- for i in (1..5) -%}
+                            <div class="star-item {% if i <= rating %}is-filled{% else %}is-empty{% endif %}">
+                              <img width="20" height="20" src="{{ star }}" alt="" class="star-img">
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="client-detail">
+                      <div class="flex items-center">
+                        <div class="client-image pr-20">
+                          {%- if photo != blank -%}
+                            {{ photo | image_url: width: 150, height: 150, crop: 'center' | image_tag: class: 'client-img', loading: 'lazy', alt: testimonial.author_name.value }}
+                          {%- endif -%}
+                        </div>
+                        <div class="client-info text-16 font-500">
+                          <div class="client-company"><p>{{ testimonial.client.value | escape }}</p></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="client-message-item text-18 font-500 py-3">
+                      <p>{{ testimonial.quote.value | strip_html | escape }}</p>
+                    </div>
+                    <div class="date-item grey-light-text text-16 font-500 flex justify-between flex-wrap gap-1">
+                      <p>{%- if testimonial.date.value != blank -%}{{ testimonial.date.value | date: '%B %-d, %Y' }}{%- endif -%}</p>
+                      {%- if testimonial.author_name.value != blank -%}
+                        <div class="client-name"><p>{{ testimonial.author_name.value | escape }}</p></div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- if has_video -%}
+    <dialog class="cm-video-dialog" id="{{ dialog_id }}" aria-label="{{ section.settings.video_label | escape }}">
+      <button type="button" class="cm-video-dialog__close" data-cm-dialog-close aria-label="Close">
+        <img src="{{ cross }}" alt="" width="16" height="16">
+      </button>
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: controls: true, playsinline: true, loop: true, preload: 'none' }}
+      {%- else -%}
+        <video controls playsinline loop preload="none">
+          <source src="{{ video_src }}" type="video/mp4">
+        </video>
+      {%- endif -%}
+    </dialog>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Testimonial slider",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "testimonials"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Each new line starts a new line in the heading.",
+      "default": "Trusted by brands.\nProven by reviews."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Real reviews from real clients, verified and published on the Shopify Partners Directory."
+    },
+    {
+      "type": "metaobject_list",
+      "id": "testimonials",
+      "metaobject_type": "testimonial",
+      "limit": 50,
+      "label": "Testimonials",
+      "info": "Leave empty to show all testimonials."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 3,
+      "max": 50,
+      "step": 1,
+      "default": 20,
+      "label": "Maximum testimonials"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Card link",
+      "info": "Used when a testimonial has no source URL, e.g. the partner reviews page."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "default": true,
+      "label": "Autoplay"
+    },
+    {
+      "type": "header",
+      "content": "Client video"
+    },
+    {
+      "type": "text",
+      "id": "video_label",
+      "label": "Button label",
+      "default": "Hear from our client"
+    },
+    {
+      "type": "image_picker",
+      "id": "client_image",
+      "label": "Button photo"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL or theme file (MP4)",
+      "info": "MP4 URL, or the name of an MP4 file in the theme assets. Used when no video is uploaded."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial slider"
+    }
+  ]
+}
+{% endschema %}

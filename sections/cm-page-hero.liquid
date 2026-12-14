@@ -1,0 +1,155 @@
+{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
+{% render 'cm-section-padding', section: section %}
+
+{%- liquid
+  assign mf = page.metafields.custom
+  assign title = mf.hero_title.value | default: section.settings.heading | default: page.title
+  assign text = mf.hero_text.value | default: section.settings.text
+  assign image = mf.hero_image.value | default: section.settings.image
+  assign cta_label = mf.cta_label.value | default: section.settings.button_label
+  assign cta_url = mf.cta_url.value | default: section.settings.button_link
+  assign intro = mf.intro
+-%}
+
+<div class="cm-page-hero cm-page-hero--{{ section.settings.alignment }} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="cm-page-hero__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="cm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="{{ section.settings.heading_size }}">{{ title | escape }}</h1>
+      {%- if text != blank -%}
+        <div class="cm-page-hero__text">{{ text | escape | newline_to_br }}</div>
+      {%- endif -%}
+      {%- if section.settings.show_intro and intro != blank -%}
+        <div class="cm-page-hero__text rte">{{ intro | metafield_tag }}</div>
+      {%- endif -%}
+      {%- if cta_label != blank -%}
+        <div class="cm-page-hero__buttons">
+          <a href="{{ cta_url | default: '/pages/contact-us' }}" class="button">{{ cta_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if image != blank -%}
+      <div class="cm-page-hero__image">
+        {{
+          image
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '750, 1100, 1500, 2000, 2400',
+            sizes: '100vw',
+            alt: title
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Reads the page metafields custom.hero_title, custom.hero_text, custom.hero_image, custom.intro, custom.cta_label and custom.cta_url. The settings below are used when a metafield is empty."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Defaults to the page title."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "default": "h0",
+      "label": "Heading size",
+      "options": [
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" },
+        { "value": "hxl", "label": "Extra large" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "default": true,
+      "label": "Show intro metafield"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "default": "left",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page hero"
+    }
+  ]
+}
+{% endschema %}

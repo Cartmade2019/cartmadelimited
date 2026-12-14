@@ -1,0 +1,51 @@
+{% doc %}
+  Renders a portfolio card for a project metaobject entry.
+
+  @param {object} project - A metaobject entry of type project.
+  @param {string} [image_ratio] - CSS aspect ratio for the image, for example '4 / 3'. Defaults to '4 / 3'.
+  @param {boolean} [lazy_load] - Lazy load the image. Defaults to true.
+
+  @example
+  {% render 'cm-project-card', project: project, image_ratio: '4 / 3' %}
+{% enddoc %}
+{%- liquid
+  assign ratio = image_ratio | default: '4 / 3'
+  assign loading = 'lazy'
+  if lazy_load == false
+    assign loading = 'eager'
+  endif
+  assign image = project.hero_image.value
+  assign url = project.system.url
+  assign card_tag = 'div'
+  if url != blank
+    assign card_tag = 'a'
+  endif
+  assign industry = project.industry.value
+-%}
+<{{ card_tag }} class="cm-card"{% if url != blank %} href="{{ url }}"{% endif %}>
+  <div class="cm-card__media" style="aspect-ratio: {{ ratio }};">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 1200
+        | image_tag:
+          loading: loading,
+          widths: '400, 600, 800, 1200',
+          sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+          alt: project.title.value
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="cm-card__body">
+    <h3 class="cm-card__title h4">{{ project.title.value | escape }}</h3>
+    {%- if industry != blank or project.client != blank -%}
+      <p class="cm-card__meta">
+        {%- if project.client != blank -%}{{ project.client.value | escape }}{%- endif -%}
+        {%- if project.client != blank and industry != blank %} · {% endif -%}
+        {%- if industry != blank -%}{{ industry.name.value | escape }}{%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</{{ card_tag }}>

@@ -1,0 +1,326 @@
+/**
+ * Cartmade interactions, ported from the WordPress theme's js/thescripts.js
+ * (jQuery, Swiper and Bootstrap JS replaced with plain browser APIs).
+ *
+ * - .navbar gets .scrollBack when scrolling up past 120px
+ * - mobile menu (.burger-nav / .close-icon / .menu-item-has-children)
+ * - accordions: button[data-cm-collapse] toggles its data-cm-target (one open per group)
+ * - "Load More" for FAQ lists: [data-cm-more]
+ * - lazy hero video: video[data-cm-lazy-video] with <source data-src>
+ * - .fade-reveal gets .is-visible when it enters the viewport
+ * - sliders: [data-cm-slider] scroll-snap tracks with optional autoplay
+ * - video dialogs: [data-cm-dialog-open] opens the <dialog> it names
+ *
+ * Every part re-initialises on shopify:section:load so the theme editor works.
+ */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = () => window.matchMedia('(max-width: 979px)').matches;
+
+  /* Navbar scroll state */
+  let lastScroll = 0;
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const current = window.scrollY;
+        document.querySelectorAll('.cm-scope .navbar').forEach((navbar) => {
+          navbar.classList.toggle('scrollBack', current < lastScroll && current > 120);
+        });
+        lastScroll = current;
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  /* Mobile navigation */
+  function initNavigation(root) {
+    const burger = root.querySelector('.burger-nav');
+    const wrapper = root.querySelector('.mobile-navigation-wrapper');
+    if (!burger || !wrapper || burger.dataset.cmReady) return;
+    burger.dataset.cmReady = 'true';
+    const close = wrapper.querySelector('.close-icon');
+
+    const open = () => {
+      wrapper.classList.add('mobile-menu-open');
+      document.body.classList.add('open-nav');
+      document.body.style.overflow = 'hidden';
+      burger.setAttribute('aria-expanded', 'true');
+      close?.focus();
+    };
+    const shut = () => {
+      wrapper.classList.remove('mobile-menu-open');
+      document.body.classList.remove('open-nav');
+      document.body.style.overflow = '';
+      burger.setAttribute('aria-expanded', 'false');
+    };
+
+    burger.addEventListener('click', open);
+    burger.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+    close?.addEventListener('click', shut);
+    close?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        shut();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && wrapper.classList.contains('mobile-menu-open')) {
+        shut();
+        burger.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (!isMobile() && wrapper.classList.contains('mobile-menu-open')) shut();
+    });
+
+    root.querySelectorAll('.menu-item-has-children').forEach((item) => {
+      const trigger = item.querySelector(':scope > a');
+      const menu = item.querySelector(':scope > .sub-menu');
+      if (!trigger || !menu) return;
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      const setOpen = (state) => {
+        item.classList.toggle('dropdown-open', state);
+        trigger.setAttribute('aria-expanded', String(state));
+        if (!isMobile()) {
+          menu.style.visibility = state ? 'visible' : '';
+          menu.style.opacity = state ? '1' : '';
+        }
+      };
+
+      item.addEventListener('mouseenter', () => !isMobile() && setOpen(true));
+      item.addEventListener('mouseleave', () => !isMobile() && setOpen(false));
+      item.addEventListener('focusin', () => !isMobile() && setOpen(true));
+      item.addEventListener('focusout', (event) => {
+        if (!isMobile() && !item.contains(event.relatedTarget)) setOpen(false);
+      });
+      trigger.addEventListener('click', (event) => {
+        if (!isMobile()) return;
+        event.preventDefault();
+        const expanded = item.classList.toggle('active');
+        trigger.setAttribute('aria-expanded', String(expanded));
+      });
+    });
+  }
+
+  /* Accordions (Bootstrap .collapse markup, one open item per group) */
+  function slide(element, open) {
+    if (reduceMotion) {
+      element.classList.toggle('show', open);
+      return;
+    }
+    element.style.overflow = 'hidden';
+    if (open) {
+      element.classList.add('show');
+      const height = element.scrollHeight;
+      element.animate([{ height: '0px' }, { height: `${height}px` }], { duration: 300, easing: 'ease' }).onfinish =
+        () => (element.style.overflow = '');
+    } else {
+      const height = element.scrollHeight;
+      element.animate([{ height: `${height}px` }, { height: '0px' }], { duration: 300, easing: 'ease' }).onfinish =
+        () => {
+          element.classList.remove('show');
+          element.style.overflow = '';
+        };
+    }
+  }
+
+  function initAccordions(root) {
+    root.querySelectorAll('button[data-cm-collapse]').forEach((button) => {
+      if (button.dataset.cmReady) return;
+      button.dataset.cmReady = 'true';
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        const group = button.closest('[data-cm-accordion]') || root;
+        const target = document.getElementById(button.getAttribute('aria-controls'));
+        if (!target) return;
+        const opening = button.classList.contains('collapsed');
+
+        if (opening) {
+          group.querySelectorAll('button[data-cm-collapse]').forEach((other) => {
+            if (other === button || other.classList.contains('collapsed')) return;
+            other.classList.add('collapsed');
+            other.setAttribute('aria-expanded', 'false');
+            const otherTarget = document.getElementById(other.getAttribute('aria-controls'));
+            if (otherTarget?.classList.contains('show')) slide(otherTarget, false);
+          });
+        }
+
+        button.classList.toggle('collapsed', !opening);
+        button.setAttribute('aria-expanded', String(opening));
+        slide(target, opening);
+      });
+    });
+  }
+
+  /* "Load More" toggles for long lists */
+  function initLoadMore(root) {
+    root.querySelectorAll('[data-cm-more]').forEach((toggle) => {
+      if (toggle.dataset.cmReady) return;
+      toggle.dataset.cmReady = 'true';
+      const container = toggle.closest('[data-cm-more-scope]') || root;
+      const label = toggle.querySelector('.btn-text');
+      const icon = toggle.querySelector('img');
+
+      toggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        const expand = toggle.getAttribute('aria-expanded') !== 'true';
+        container.querySelectorAll('.faq-extra-item').forEach((item) => {
+          item.classList.toggle('d-none', !expand);
+          if (!expand) {
+            item.querySelectorAll('.accordion-collapse.show').forEach((open) => open.classList.remove('show'));
+            item.querySelectorAll('button[data-cm-collapse]').forEach((button) => {
+              button.classList.add('collapsed');
+              button.setAttribute('aria-expanded', 'false');
+            });
+          }
+        });
+        toggle.setAttribute('aria-expanded', String(expand));
+        if (label) label.textContent = expand ? toggle.dataset.lessLabel : toggle.dataset.moreLabel;
+        if (icon) icon.style.transform = expand ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (!expand) container.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  /* Hero video: load after first render, pause when off-screen */
+  function initLazyVideo(root) {
+    root.querySelectorAll('video[data-cm-lazy-video]').forEach((video) => {
+      if (video.dataset.cmReady || reduceMotion) return;
+      video.dataset.cmReady = 'true';
+      video.muted = true;
+
+      const start = () => {
+        const source = video.querySelector('source[data-src]');
+        if (!source) return;
+        source.src = source.dataset.src;
+        source.removeAttribute('data-src');
+        video.load();
+        video.play().catch(() => {});
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(() => setTimeout(start, 1200));
+      else setTimeout(start, 1500);
+
+      new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) video.pause();
+            else if (video.currentSrc) video.play().catch(() => {});
+          });
+        },
+        { threshold: 0.2 }
+      ).observe(video);
+    });
+  }
+
+  /* Reveal on scroll */
+  const revealObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -100px 0px' }
+        )
+      : null;
+
+  function initReveal(root) {
+    root.querySelectorAll('.fade-reveal:not(.is-visible)').forEach((element) => {
+      if (reduceMotion || !revealObserver) element.classList.add('is-visible');
+      else revealObserver.observe(element);
+    });
+  }
+
+  /* Sliders: native horizontal scrolling with scroll-snap, optional autoplay */
+  function initSliders(root) {
+    root.querySelectorAll('[data-cm-slider]').forEach((slider) => {
+      if (slider.dataset.cmReady) return;
+      slider.dataset.cmReady = 'true';
+      const track = slider.querySelector('.swiper-wrapper');
+      const delay = Number(slider.dataset.cmAutoplay || 0);
+      if (!track || !delay || reduceMotion) return;
+
+      let timer;
+      let stopped = false;
+      const step = () => {
+        const slide = track.querySelector('.swiper-slide');
+        if (!slide) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + slide.offsetWidth + gap, behavior: 'smooth' });
+      };
+      const play = () => {
+        if (stopped) return;
+        clearInterval(timer);
+        timer = setInterval(step, delay);
+      };
+      const pause = () => clearInterval(timer);
+      const stop = () => {
+        stopped = true;
+        pause();
+      };
+
+      slider.addEventListener('mouseenter', pause);
+      slider.addEventListener('mouseleave', play);
+      slider.addEventListener('focusin', pause);
+      track.addEventListener('pointerdown', stop, { once: true });
+      track.addEventListener('wheel', stop, { once: true, passive: true });
+
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? play() : pause()));
+      }).observe(slider);
+    });
+  }
+
+  /* Video dialogs ("Hear from our client") */
+  function initDialogs(root) {
+    root.querySelectorAll('[data-cm-dialog-open]').forEach((button) => {
+      if (button.dataset.cmReady) return;
+      button.dataset.cmReady = 'true';
+      const dialog = document.getElementById(button.dataset.cmDialogOpen);
+      if (!dialog) return;
+      const video = dialog.querySelector('video');
+
+      button.addEventListener('click', () => {
+        dialog.showModal();
+        video?.play().catch(() => {});
+      });
+      dialog.addEventListener('close', () => video?.pause());
+      dialog.querySelectorAll('[data-cm-dialog-close]').forEach((close) =>
+        close.addEventListener('click', () => dialog.close())
+      );
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  }
+
+  function init(root = document) {
+    initNavigation(root);
+    initAccordions(root);
+    initLoadMore(root);
+    initLazyVideo(root);
+    initReveal(root);
+    initSliders(root);
+    initDialogs(root);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
+  else init();
+  document.addEventListener('shopify:section:load', (event) => init(event.target));
+})();

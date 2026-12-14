@@ -1,0 +1,203 @@
+{%- comment -%} Port of the home page banner (index.php .banner-section). {%- endcomment -%}
+{%- assign arrow = 'cm-icon-arrowUp.svg' | asset_url -%}
+<div class="cm-page--home-page">
+  <section class="banner-section blue-gradient-bg min-h-100-vh pt-110">
+    <div class="custom-container pt-110 pt-mb-78">
+      <div class="flex gap-5 items-end justify-between flex-wrap-979">
+        <div class="common-item w-70">
+          <div class="pb-2 select-partner-icon fade-reveal">
+            {%- if section.settings.badge != blank -%}
+              {{ section.settings.badge | image_url: width: 456 | image_tag: width: 228, alt: section.settings.badge.alt, loading: 'eager' }}
+            {%- else -%}
+              <img src="{{ 'cm-shopify-select-partner.png' | asset_url }}" width="228" height="116" alt="Shopify Select Partner">
+            {%- endif -%}
+          </div>
+          <div class="small-title text-white font-300 pb-2 opacity-5 text-capitalize">
+            <p>{{ section.settings.small_text | escape }}</p>
+          </div>
+          <div class="main-title text-white">
+            <h1>{{ section.settings.heading }}</h1>
+          </div>
+
+          <a href="{{ section.settings.rating_link | default: '#review-section' }}" class="flex items-center items-start pt-3 text-left w-fit-content">
+            <div class="rating-item pr-20">
+              <div class="flex items-center gap-2" role="img" aria-label="Rated 5 out of 5">
+                {%- for i in (1..5) -%}
+                  <div class="star-icon">
+                    <img src="{{ 'cm-icon-star.svg' | asset_url }}" alt="" class="star-glowing-img" width="24" height="24">
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+            <div class="person-stacked-item">
+              <div class="flex items-center">
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                    <div class="person-photo" {{ block.shopify_attributes }}>
+                      {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 120, class: 'person-small-img', loading: 'eager' %}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="common-item w-30">
+          <div class="text-container">
+            <div class="text-item text-white">
+              <p>{{ section.settings.text | escape }}</p>
+            </div>
+            <div class="common-button pt-3 free-audit-btn">
+              <a href="{{ section.settings.button_link | default: '/pages/contact-us' }}">
+                {{- section.settings.button_label | escape }}
+                <img src="{{ arrow }}" alt="" width="15" height="15">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {%- liquid
+        assign video_src = section.settings.video_url
+        if video_src != blank
+          unless video_src contains '/'
+            assign video_src = video_src | asset_url
+          endunless
+        endif
+        assign poster_src = ''
+        if section.settings.poster != blank
+          assign poster_src = section.settings.poster | image_url: width: 1920
+        elsif section.settings.poster_asset != blank
+          assign poster_src = section.settings.poster_asset | asset_url
+        endif
+        if section.settings.video != blank
+          assign video_source = section.settings.video.sources | where: 'mime_type', 'video/mp4' | first
+          assign video_src = video_source.url
+        endif
+      -%}
+      {%- if video_src != blank or poster_src != blank -%}
+        <div class="video-wrapper pt-110">
+          <div class="video-section" id="targetSection">
+            <video
+              id="customVideo"
+              playsinline
+              muted
+              loop
+              preload="none"
+              data-cm-lazy-video
+              {% if poster_src != blank %}
+                poster="{{ poster_src }}"
+              {% endif %}
+            >
+              {%- if video_src != blank -%}
+                <source data-src="{{ video_src }}" type="video/mp4">
+              {%- endif -%}
+            </video>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Home banner",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "badge",
+      "label": "Partner badge",
+      "info": "Defaults to the Shopify Select Partner badge."
+    },
+    {
+      "type": "text",
+      "id": "small_text",
+      "label": "Small text",
+      "default": "Trusted By 150+ Brands Worldwide"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shopify Development Agency for Ambitious Brands."
+    },
+    {
+      "type": "text",
+      "id": "rating_link",
+      "label": "Rating link",
+      "default": "#review-section"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We build, customise, and scale Shopify stores for ambitious brands with a team that communicates clearly and delivers on time."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get a Free Store Audit"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Upload the MP4 in Content > Files."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Or video URL (MP4)",
+      "info": "MP4 URL, or the name of an MP4 file in the theme assets. Used when no video is uploaded."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster image"
+    },
+    {
+      "type": "text",
+      "id": "poster_asset",
+      "label": "Poster theme image file",
+      "info": "Used when no image is selected: the name of an image file in the theme's assets."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "client",
+      "name": "Client photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home banner"
+    }
+  ]
+}
+{% endschema %}

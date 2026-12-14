@@ -1,0 +1,93 @@
+{%- comment -%} Port of the home page technology partners section. {%- endcomment -%}
+<div class="cm-page--home-page">
+  <section class="partner-section">
+    <div class="custom-container">
+      <div class="partner-wrapper black-gradient-bg">
+        <div class="flex items-end justify-between pt-0 flex-wrap-979 pt-0-imp-979 partner-content-wrapper">
+          <div class="common-item w-50 text-white pb-3-979">
+            <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+            <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+          </div>
+          <div class="common-item w-50">
+            <div class="text-container">
+              <div class="text-item text-white"><p>{{ section.settings.text | escape }}</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="partners-grid-container pt-5">
+          <div class="partners-grid">
+            {%- for block in section.blocks -%}
+              <div class="partner-card" {{ block.shopify_attributes }}>
+                <div class="card-inner">
+                  {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                    {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 400, alt: block.settings.name %}
+                  {%- else -%}
+                    <span class="text-white">{{ block.settings.name | escape }}</span>
+                  {%- endif -%}
+                  <div class="card-overlay"></div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Technology partners",
+  "class": "cm-scope",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Our Technology Partners"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Apps and platforms we're proud to partner with"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We work with the leading Shopify apps and platforms so your store connects seamlessly with the tools that drive growth."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Technology partners"
+    }
+  ]
+}
+{% endschema %}

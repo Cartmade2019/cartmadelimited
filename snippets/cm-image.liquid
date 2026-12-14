@@ -1,0 +1,39 @@
+{% doc %}
+  Renders an image picked in the editor, or else a theme asset copied from the WordPress media library.
+  Asset names end in -<width>x<height>.<ext> (e.g. cm-wp-rosa-80x80.png) so the img tag gets real dimensions.
+
+  @param {object} [image] - Image from an image_picker setting. Wins when set.
+  @param {string} [asset] - Theme asset file name used when no image is picked.
+  @param {number} [width] - Width to request for picked images. Defaults to 800.
+  @param {string} [class] - Class on the img tag.
+  @param {string} [alt] - Alt text. Defaults to the picked image's alt, else empty.
+  @param {string} [loading] - 'lazy' (default) or 'eager'.
+
+  @example
+  {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 400 %}
+{% enddoc %}
+{%- assign loading = loading | default: 'lazy' -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign alt_text = alt | default: image.alt | default: ''
+    assign request_width = width | default: 800
+  -%}
+  {{ image | image_url: width: request_width | image_tag: class: class, alt: alt_text, loading: loading }}
+{%- elsif asset != blank -%}
+  {%- liquid
+    assign stem = asset | split: '.' | first
+    assign dims = stem | split: '-' | last | split: 'x'
+    assign asset_width = dims[0] | plus: 0
+    assign asset_height = dims[1] | plus: 0
+  -%}
+  <img
+    src="{{ asset | asset_url }}"
+    alt="{{ alt | escape }}"
+    width="{{ asset_width }}"
+    height="{{ asset_height }}"
+    {% if class != blank %}
+      class="{{ class }}"
+    {% endif %}
+    loading="{{ loading }}"
+  >
+{%- endif -%}

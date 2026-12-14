@@ -1,0 +1,30 @@
+{
+ "faq_category": {
+  "autoparts": "gid://shopify/Metaobject/974564360574",
+  "consulting": "gid://shopify/Metaobject/974564393342",
+  "cro": "gid://shopify/Metaobject/974564426110",
+  "global": "gid://shopify/Metaobject/974564458878",
+  "migration": "gid://shopify/Metaobject/974564491646",
+  "mobileapp": "gid://shopify/Metaobject/974564524414",
+  "onlinestore": "gid://shopify/Metaobject/974564557182",
+  "seo": "gid://shopify/Metaobject/974564589950",
+  "shopifyapp": "gid://shopify/Metaobject/974564622718",
+  "shopifyappnew": "gid://shopify/Metaobject/974564655486"
+ },
+ "project_category": {
+  "design": "gid://shopify/Metaobject/974564688254",
+  "design-development-and-migration": "gid://shopify/Metaobject/974564721022",
+  "development": "gid://shopify/Metaobject/974564753790",
+  "development-design": "gid://shopify/Metaobject/974564786558",
+  "development-migration": "gid://shopify/Metaobject/974564819326",
+  "ecommerce-website": "gid://shopify/Metaobject/974564852094",
+  "ecommerce-website-design-and-maintenance": "gid://shopify/Metaobject/974564884862"
+ },
+ "project_industry": {
+  "auto-parts": "gid://shopify/Metaobject/974564917630",
+  "fashion-beauty": "gid://shopify/Metaobject/974564950398",
+  "food-beverages": "gid://shopify/Metaobject/974564983166",
+  "life-style-home": "gid://shopify/Metaobject/974565015934",
+  "vitamin-supplements": "gid://shopify/Metaobject/974565048702"
+ }
+}

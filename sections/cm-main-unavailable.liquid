@@ -1,0 +1,60 @@
+{% comment %}
+  Cartmade.com is a content-only site with no catalogue or checkout.
+  Product, collection and cart URLs still exist on every Shopify store,
+  so their templates render this section instead of commerce UI.
+{% endcomment %}
+<div class="template-404 page-width page-margin center section-{{ section.id }}-padding">
+  <h1 class="title">{{ section.settings.heading | escape }}</h1>
+  {%- if section.settings.text != blank -%}
+    <div class="rte">{{ section.settings.text }}</div>
+  {%- endif -%}
+  {%- if section.settings.button_label != blank -%}
+    <a href="{{ section.settings.button_link | default: routes.root_url }}" class="button">
+      {{- section.settings.button_label | escape -}}
+    </a>
+  {%- endif -%}
+</div>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .section-{{ section.id }}-padding .title + * {
+    margin-top: 2rem;
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Page unavailable",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "This page isn't available",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Looking for help with your Shopify store? Our team would love to hear from you.</p>",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Back to home",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ]
+}
+{% endschema %}

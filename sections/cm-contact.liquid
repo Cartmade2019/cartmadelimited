@@ -1,0 +1,139 @@
+{%- comment -%}
+  Port of template-parts/section-contact.php (contact-section-v3).
+  Uses the Shopify contact form: submissions are emailed to the store's sender email.
+{%- endcomment -%}
+{%- liquid
+  assign email = section.settings.email | default: settings.organization_email | default: shop.email
+  assign phone_link = section.settings.phone_e164 | remove: ' '
+  assign arrow = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.5002 0H2.10004C1.74029 0 1.44833 0.291968 1.44833 0.651714C1.44833 1.01146 1.74029 1.30343 2.10004 1.30343H8.92652L0.190952 10.039C-0.0636507 10.2936 -0.0636507 10.7064 0.190952 10.961C0.445555 11.2156 0.858307 11.2156 1.11291 10.961L9.84848 2.22539V9.05187C9.84848 9.41161 10.1396 9.70358 10.5002 9.70358C10.8599 9.70358 11.1519 9.41161 11.1519 9.05187V0.651714C11.1519 0.291968 10.8599 0 10.5002 0Z" fill="white"/></svg>'
+  assign project_types = section.settings.project_types | newline_to_br | split: '<br />'
+  assign lead_sources = section.settings.lead_sources | newline_to_br | split: '<br />'
+-%}
+<section class="contact-section blue-gradient-bg-dark pt-0 contact-section-v3" id="contact">
+  <div class="custom-container pt-110">
+    <div class="contact-wrapper">
+      <div class="flex flex-wrap justify-between">
+        <div class="common-item w-50 text-white pb-4-979">
+          <div class="small-title font-500"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title pt-2 pb-4"><h2 class="font-400 h0">{{ section.settings.heading | escape }}</h2></div>
+          <div class="text-item font-300 opacity-6"><p>{{ section.settings.text | escape }}</p></div>
+          <div class="contact-detail-inner pt-42">
+            {%- if email != blank -%}
+              <div class="single-contact-item">
+                <div class="flex items-center gap-3 gap-mb-7">
+                  <div class="flex items-center gap-3">
+                    <div class="contact-icon"><img src="{{ 'cm-icon-mail.svg' | asset_url }}" alt="" width="24" height="24"></div>
+                    <div class="contact-title"><p>{{ section.settings.email_label | escape }}</p></div>
+                  </div>
+                  <div class="contact-info text-white">
+                    <a href="mailto:{{ email }}" class="text-white"><p>{{ email | escape }}</p></a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.phone_display != blank -%}
+              <div class="single-contact-item">
+                <div class="flex items-center gap-3 gap-mb-7">
+                  <div class="flex items-center gap-3">
+                    <div class="contact-icon"><img src="{{ 'cm-icon-whatsapp.svg' | asset_url }}" alt="" width="24" height="24"></div>
+                    <div class="contact-title"><p>{{ section.settings.phone_label | escape }}</p></div>
+                  </div>
+                  <div class="contact-info text-white">
+                    <a href="tel:{{ phone_link }}" class="text-white"><p>{{ section.settings.phone_display | escape }}</p></a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="common-item w-50">
+          <div class="form-item">
+            <div class="custom-form">
+              <span class="form-title">{{ section.settings.form_title | escape }}</span>
+              <span class="small-title mb-3 mb-lg-4">{{ section.settings.form_text | escape }}</span>
+              {%- form 'contact', id: 'wpClickupContact' -%}
+                {%- if form.posted_successfully? -%}
+                  <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
+                {%- elsif form.errors -%}
+                  <div class="form-group full-width" role="alert">{{ form.errors | default_errors }}</div>
+                {%- endif -%}
+                <div class="form-group">
+                  <label for="fullName">Full Name <span style="color: #e74c3c;">*</span></label>
+                  <input type="text" id="fullName" name="contact[name]" autocomplete="name" placeholder="What's your name?" required value="{{ form.name }}">
+                </div>
+                <div class="form-group">
+                  <label for="phoneNo">Phone No.</label>
+                  <input type="tel" id="phoneNo" name="contact[phone]" autocomplete="tel" placeholder="What's your contact number?" pattern="[0-9+ \-]{7,15}" title="Phone number must be between 7 and 15 digits." value="{{ form.phone }}">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email <span style="color: #e74c3c;">*</span></label>
+                  <input type="email" id="email" name="contact[email]" autocomplete="email" placeholder="Your company email address" required value="{{ form.email }}">
+                </div>
+                <div class="form-group">
+                  <label for="projectType">Project type <span style="color: #e74c3c;">*</span></label>
+                  <select id="projectType" name="contact[Project type]" required>
+                    <option value="" disabled selected>Select your project type</option>
+                    {%- for option in project_types -%}
+                      {%- assign option = option | strip -%}
+                      {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="leadSource">How did you find us? <span style="color: #e74c3c;">*</span></label>
+                  <select id="leadSource" name="contact[How did you find us]" required>
+                    <option value="" disabled selected>Select an option</option>
+                    {%- for option in lead_sources -%}
+                      {%- assign option = option | strip -%}
+                      {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="message">Message <span style="color: #e74c3c;">*</span></label>
+                  <textarea id="message" name="contact[body]" placeholder="Please give as much detail as possible, and feel free to attach brief files below." rows="3" required>{{ form.body }}</textarea>
+                </div>
+                <div class="submit-wrapper form-footer full-width">
+                  <div class="button-container">
+                    <button type="submit" class="pill-btn">
+                      <span class="btn-text">{{ section.settings.submit_label | escape }}</span>
+                      {{ arrow }}
+                    </button>
+                    <div class="contact-info text-center full-width">{{ section.settings.footnote | escape | newline_to_br }}</div>
+                  </div>
+                </div>
+              {%- endform -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title", "default": "Contact Us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Great things start with a conversation." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tell us about your project and we'll get back to you within one business day." },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "email us:" },
+    { "type": "text", "id": "email", "label": "Email", "info": "Defaults to the organization email in theme settings." },
+    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "call/whatsapp:" },
+    { "type": "text", "id": "phone_display", "label": "Phone (displayed)", "default": "(+44) 07585579353" },
+    { "type": "text", "id": "phone_e164", "label": "Phone (for tel: link)", "default": "+447585579353" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_title", "label": "Form title", "default": "Send us a message" },
+    { "type": "text", "id": "form_text", "label": "Form text", "default": "Fill in the details below and we'll get back to you within one business day." },
+    { "type": "textarea", "id": "project_types", "label": "Project types", "info": "One per line.", "default": "Shopify Store\nCustomisation\nApp development\nGeneral Inquiry\nOthers" },
+    { "type": "textarea", "id": "lead_sources", "label": "How did you find us options", "info": "One per line.", "default": "Google Search\nFrom Cartmade website directly\nLinkedin\nRecommended\nFacebook/Instagram\nShopify Website\nChatGPT/ AI Search\nOther" },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Submit Message" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Thanks, your message has been sent." },
+    { "type": "textarea", "id": "footnote", "label": "Note under the button", "default": "We typically respond within a few hours during business hours.\nFor urgent queries, WhatsApp us directly." }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

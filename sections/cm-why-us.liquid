@@ -1,0 +1,96 @@
+{%- comment -%} Port of the home page "why work with us" section. {%- endcomment -%}
+<div class="cm-page--home-page">
+  <section class="why-work-section bg-white">
+    <div class="custom-container">
+      <div class="flex items-end justify-between pt-5 flex-wrap-979 pt-0-imp">
+        <div class="common-item w-50 pb-2-979">
+          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
+          <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+        </div>
+        <div class="common-item w-50">
+          <div class="text-container">
+            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="features-wrapper pt-110 pb-50">
+        {%- for block in section.blocks -%}
+          <div class="feature-item" {{ block.shopify_attributes }}>
+            <div class="feature-item-inner">
+              <div class="feature-icon">
+                {%- if block.settings.icon != blank or block.settings.icon_asset != blank -%}
+                  {% render 'cm-image', image: block.settings.icon, asset: block.settings.icon_asset, width: 120 %}
+                {%- endif -%}
+              </div>
+              <div class="title-item"><h5 class="font-400">{{ block.settings.title | escape }}</h5></div>
+            </div>
+            <div class="feature-content">{{ block.settings.content | escape }}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Why work with us",
+  "class": "cm-scope",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "connect. launch. grow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why brands keep coming back to Cartmade."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Icon theme image file",
+          "info": "Used when no image is selected: the name of an image file in the theme's assets."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why work with us"
+    }
+  ]
+}
+{% endschema %}

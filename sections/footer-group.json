@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "cm-footer",
+      "settings": {
+        "cta_label": "View all projects",
+        "cta_link": "/pages/portfolio-collection",
+        "intro": "Ready to start your next project?",
+        "email_prefix": "Let's talk",
+        "email": "info@cartmade.com",
+        "menu": "footer",
+        "copyright": "Cartmade Limited. All Rights Reserved.",
+        "legal_menu": "legal"
+      },
+      "blocks": {
+        "london": {
+          "type": "office",
+          "settings": {
+            "title": "London office",
+            "company": "Cartmade Limited",
+            "address_1": "5th Floor 167-169 Great Portland St",
+            "address_2": "London W1W 5PF",
+            "phone": "(+44) 07585 579353",
+            "email": "suman@cartmade.com",
+            "company_reg": "Company Reg No: 15811181",
+            "vat_reg": "VAT Reg No: 507038903"
+          }
+        },
+        "kathmandu": {
+          "type": "office",
+          "settings": {
+            "title": "Kathmandu office",
+            "company": "Cartmade eCommerce Pvt. Ltd",
+            "address_1": "Sanepa - 02",
+            "address_2": "Lalitpur Nepal",
+            "phone": "(+977) 9843309042",
+            "email": "info@cartmade.com",
+            "company_reg": "Company Reg No: 217397/75/076",
+            "vat_reg": "VAT Reg No: 609557662"
+          }
+        }
+      },
+      "block_order": ["london", "kathmandu"]
+    }
+  },
+  "order": ["footer"]
+}

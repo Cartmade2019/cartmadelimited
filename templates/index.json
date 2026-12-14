@@ -1,0 +1,598 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "cm-banner",
+      "settings": {
+        "small_text": "Trusted By 150+ Brands Worldwide",
+        "heading": "Shopify Development Agency for Ambitious Brands.",
+        "rating_link": "#review-section",
+        "text": "We build, customise, and scale Shopify stores for ambitious brands with a team that communicates clearly and delivers on time.",
+        "button_label": "Get a Free Store Audit",
+        "button_link": "/pages/contact-us",
+        "video_url": "cm-wp-2000.mp4",
+        "poster_asset": "cm-wp-optimized-banner-poster3-1920x1154.webp"
+      },
+      "blocks": {
+        "client_1": {
+          "type": "client",
+          "settings": {
+            "image_asset": "cm-wp-rosa-80x80.png"
+          }
+        },
+        "client_2": {
+          "type": "client",
+          "settings": {
+            "image_asset": "cm-wp-qr-80x80.png"
+          }
+        },
+        "client_3": {
+          "type": "client",
+          "settings": {
+            "image_asset": "cm-wp-logo-sob-1-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "client_1",
+        "client_2",
+        "client_3"
+      ]
+    },
+    "who_we_are": {
+      "type": "cm-who-we-are",
+      "settings": {
+        "small_title": "who we are",
+        "heading": "Real people who know your business and the Shopify expertise to grow it.",
+        "text": "We're a team of 20+ Shopify developers and designers working with ambitious brands across the UK, US, and beyond. From store builds to custom apps, we bring deep platform expertise and clear communication to every project.",
+        "button_1_label": "Learn More",
+        "button_1_link": "/pages/about",
+        "button_2_label": "Meet The Team",
+        "button_2_link": "/pages/about#teamMembers"
+      },
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider2-optimized-430x320.png"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider-1-optimized-960x640.jpg"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider4-optimized-858x640.jpg"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider5-optimized-858x644.jpg"
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider7-optimized-858x644.jpg"
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider1-optimized-858x640.jpg"
+          }
+        },
+        "image_7": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider8-optimized-858x644.jpg"
+          }
+        },
+        "image_8": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-wp-slider6-optimized-430x320.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8"
+      ]
+    },
+    "clients": {
+      "type": "cm-clients",
+      "settings": {
+        "small_title": "featured Clients",
+        "heading": "Trusted by ambitious brands worldwide.",
+        "text": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
+      },
+      "blocks": {
+        "top_1": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Dukeshil",
+            "image_asset": "cm-wp-dukeshil-155x50.png"
+          }
+        },
+        "top_2": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Frkl",
+            "image_asset": "cm-wp-frkl-white-logo-109x50.png"
+          }
+        },
+        "top_3": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Chewy",
+            "image_asset": "cm-wp-chewy-white-logo-125x75.png"
+          }
+        },
+        "top_4": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Manly",
+            "image_asset": "cm-wp-manly-white-logo-242x75.png"
+          }
+        },
+        "top_5": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Camellia",
+            "image_asset": "cm-wp-camellia-157x50.png"
+          }
+        },
+        "top_6": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Sob",
+            "image_asset": "cm-wp-sob-white-logo-135x50.png"
+          }
+        },
+        "top_7": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Saltrock",
+            "image_asset": "cm-wp-saltrock-white-logo-167x29.png"
+          }
+        },
+        "top_8": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Stanray",
+            "image_asset": "cm-wp-stanray-white-logo-117x50.png"
+          }
+        },
+        "top_9": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Solargarden",
+            "image_asset": "cm-wp-solargarden-white-logo-155x29.png"
+          }
+        },
+        "top_10": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Imperial",
+            "image_asset": "cm-wp-imperial-white-logo-113x65.png"
+          }
+        },
+        "bottom_1": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Signal",
+            "image_asset": "cm-wp-signal-white-logo-167x38.png"
+          }
+        },
+        "bottom_2": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Gb Racing",
+            "image_asset": "cm-wp-gb-racing-white-logo-170x80.png"
+          }
+        },
+        "bottom_3": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Torque Monsta",
+            "image_asset": "cm-wp-torque-monsta-white-logo-67x50.png"
+          }
+        },
+        "bottom_4": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Wheyhey",
+            "image_asset": "cm-wp-wheyhey-white-logo-123x50.png"
+          }
+        },
+        "bottom_5": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Aue White",
+            "image_asset": "cm-wp-aue-white-808x309.png"
+          }
+        },
+        "bottom_6": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Little Bird",
+            "image_asset": "cm-wp-little-bird-white-logo-89x50.png"
+          }
+        },
+        "bottom_7": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Choi Clergy",
+            "image_asset": "cm-wp-choi-clergy-white-logo-93x50.png"
+          }
+        },
+        "bottom_8": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Bcp",
+            "image_asset": "cm-wp-bcp-white-logo-90x50.png"
+          }
+        },
+        "bottom_9": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Carpanel",
+            "image_asset": "cm-wp-carpanel-white-logo-255x60.png"
+          }
+        },
+        "bottom_10": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Hdp",
+            "image_asset": "cm-wp-hdp-white-logo-131x50.png"
+          }
+        }
+      },
+      "block_order": [
+        "top_1",
+        "top_2",
+        "top_3",
+        "top_4",
+        "top_5",
+        "top_6",
+        "top_7",
+        "top_8",
+        "top_9",
+        "top_10",
+        "bottom_1",
+        "bottom_2",
+        "bottom_3",
+        "bottom_4",
+        "bottom_5",
+        "bottom_6",
+        "bottom_7",
+        "bottom_8",
+        "bottom_9",
+        "bottom_10"
+      ]
+    },
+    "expertise": {
+      "type": "cm-expertise",
+      "settings": {
+        "small_title": "our expertise",
+        "heading": "Everything your Shopify store needs, under one roof.",
+        "button_label": "Explore All Services",
+        "button_link": "/pages/our-services",
+        "open_item": 2
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Consulting",
+            "content": "<p>Strategic guidance for brands looking to launch, migrate, or scale from platform audits and roadmap planning to hands-on expert advice.</p>",
+            "icon_asset": "cm-wp-support-38x38.svg"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Online Store Development",
+            "content": "<p>We build fast, conversion-focused Shopify stores from scratch, custom design, theme development, and everything in between.</p>",
+            "icon_asset": "cm-wp-cart-43x41.svg"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Shopify App Development",
+            "content": "<p>Custom Shopify apps and integrations built specifically for your store’s needs from private apps to full Shopify App Store listings.</p>",
+            "icon_asset": "cm-wp-app-development-1-108x120.png"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Mobile App Development",
+            "content": "<p>Native and cross-platform mobile apps that extend your brand beyond the browser and keep customers coming back.</p>",
+            "icon_asset": "cm-wp-mobile-102x126.png"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Platform & Data Migration",
+            "content": "<p>Moving from WooCommerce, Magento, Squarespace or another platform? We migrate your store, products, and data cleanly with zero downtime.</p>",
+            "icon_asset": "cm-wp-platform-data-migration-120x120.png"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Support, Maintenance & SEO",
+            "content": "<p>Ongoing Shopify support, performance maintenance, and SEO optimisation keeping your store fast, visible, and growing long after launch.</p>",
+            "icon_asset": "cm-wp-support-114x123.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ]
+    },
+    "why_us": {
+      "type": "cm-why-us",
+      "settings": {
+        "small_title": "connect. launch. grow",
+        "heading": "Why brands keep coming back to Cartmade.",
+        "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results."
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "trusted by clients worldwide",
+            "content": "150+ businesses across the UK, US, Australia, and beyond have trusted us to build and grow their stores.",
+            "icon_asset": "cm-wp-world-79x81.svg"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "comprehensive services",
+            "content": "From eCommerce consulting and store development to mobile apps, SEO, and ongoing support - everything your brand needs in one place.",
+            "icon_asset": "cm-wp-service-61x60.svg"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "shopify select partner",
+            "content": "As a certified Shopify Select Partner, we bring verified expertise and direct access to Shopify's latest tools and features.",
+            "icon_asset": "cm-wp-shopify-72x79.svg"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "title": "in-house development",
+            "content": "Every project is handled by our own team. No handoffs, no miscommunication, just consistent quality from start to finish.",
+            "icon_asset": "cm-wp-development-72x72.svg"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "title": "cost-effective solutions",
+            "content": "World-class Shopify development at competitive rates without compromising on quality, speed, or communication.",
+            "icon_asset": "cm-wp-dollar-39x68.svg"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5"
+      ]
+    },
+    "portfolio": {
+      "type": "cm-portfolio",
+      "settings": {
+        "small_title": "portfolio",
+        "heading": "Stores we've built.\nResults we've delivered.",
+        "text": "A selection of stores we've designed, built, and launched for brands across industries and markets.",
+        "featured_only": false,
+        "limit": 9,
+        "button_label": "View All Portfolio",
+        "button_link": "/pages/portfolio-collection"
+      }
+    },
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Latest clients reviews",
+        "heading": "Featured Clients’ Reviews",
+        "verified_text": "verified reviews from shopify partners directory",
+        "button_label": "View All",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "rating_label": "Quality of work & Communication"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "project": "Ecommerce Store Design & Build",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_asset": "cm-wp-image1-1-547x620.png",
+            "front_asset": "cm-wp-image2-2-378x413.png",
+            "company_asset": "cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "project": "Ecommerce Store Design & Build",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_asset": "cm-wp-review-2-547x620.jpg",
+            "front_asset": "cm-wp-review-1-378x413.jpg",
+            "company_asset": "cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
+    },
+    "partners": {
+      "type": "cm-partners",
+      "settings": {
+        "small_title": "Our Technology Partners",
+        "heading": "Apps and platforms we're proud to partner with",
+        "text": "We work with the leading Shopify apps and platforms so your store connects seamlessly with the tools that drive growth."
+      },
+      "blocks": {
+        "partner_1": {
+          "type": "partner",
+          "settings": {
+            "name": "Autofitai",
+            "image_asset": "cm-wp-autofitai-icon-250x62.png"
+          }
+        },
+        "partner_2": {
+          "type": "partner",
+          "settings": {
+            "name": "Klaviyo",
+            "image_asset": "cm-wp-klaviyo-icon-320x94.png"
+          }
+        },
+        "partner_3": {
+          "type": "partner",
+          "settings": {
+            "name": "Yotpo",
+            "image_asset": "cm-wp-yotpo-icon-300x102.png"
+          }
+        },
+        "partner_4": {
+          "type": "partner",
+          "settings": {
+            "name": "Gorgias",
+            "image_asset": "cm-wp-gorgias-icon-340x82.png"
+          }
+        },
+        "partner_5": {
+          "type": "partner",
+          "settings": {
+            "name": "Recharge",
+            "image_asset": "cm-wp-recharge-200x40.png"
+          }
+        },
+        "partner_6": {
+          "type": "partner",
+          "settings": {
+            "name": "Seal",
+            "image_asset": "cm-wp-seal-icon-285x46.png"
+          }
+        },
+        "partner_7": {
+          "type": "partner",
+          "settings": {
+            "name": "Shipstation",
+            "image_asset": "cm-wp-shipstation-icon-200x31.png"
+          }
+        },
+        "partner_8": {
+          "type": "partner",
+          "settings": {
+            "name": "Pagefly",
+            "image_asset": "cm-wp-pagefly-icon-185x46.png"
+          }
+        }
+      },
+      "block_order": [
+        "partner_1",
+        "partner_2",
+        "partner_3",
+        "partner_4",
+        "partner_5",
+        "partner_6",
+        "partner_7",
+        "partner_8"
+      ]
+    },
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video_url": "cm-wp-cartmade-video-testimonial-1.mp4"
+      }
+    },
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for?<br> <a href=\"/pages/contact-us\">Contact us</a> and we’ll get back to you.</p>",
+        "category": "global",
+        "visible": 5,
+        "more_label": "Load More",
+        "less_label": "Load Less",
+        "output_schema": true
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "who_we_are",
+    "clients",
+    "expertise",
+    "why_us",
+    "portfolio",
+    "reviews",
+    "partners",
+    "testimonials",
+    "faq",
+    "contact"
+  ]
+}
