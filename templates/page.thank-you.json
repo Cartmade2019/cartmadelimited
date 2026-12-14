@@ -1,45 +1,11 @@
 {
   "sections": {
     "main": {
-      "type": "rich-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Thank you",
-            "heading_size": "h0"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We've received your message and will be in touch soon.</p>"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Back to home",
-            "button_link": "/",
-            "button_style_secondary": false,
-            "button_label_2": "View our work",
-            "button_link_2": "/pages/portfolio-collection",
-            "button_style_secondary_2": true
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
+      "type": "cm-thank-you",
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "full_width": true,
-        "padding_top": 100,
-        "padding_bottom": 100
+        "heading": "Thank You! Your enquiry has been received",
+        "text": "We appreciate you reaching out. A strategy expert from our team will review your project requirements and connect with you shortly.",
+        "button_label": "Go to Home"
       }
     }
   },
@@ -47,3 +13,4 @@
     "main"
   ]
 }
+

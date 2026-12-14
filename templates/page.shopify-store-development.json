@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-shopify-store-development-01",
+      "settings": {}
+    },
+    "wp_02": {
+      "type": "cm-wp-page-shopify-store-development-02",
+      "settings": {}
+    },
+    "wp_03": {
+      "type": "cm-wp-page-shopify-store-development-03",
+      "settings": {}
+    },
+    "wp_04": {
+      "type": "cm-wp-page-shopify-store-development-04",
+      "settings": {}
+    },
+    "wp_05": {
+      "type": "cm-wp-page-shopify-store-development-05",
+      "settings": {}
+    },
+    "wp_06": {
+      "type": "cm-wp-page-shopify-store-development-06",
+      "settings": {}
+    },
+    "wp_07": {
+      "type": "cm-wp-page-shopify-store-development-07",
+      "settings": {}
+    },
+    "wp_08": {
+      "type": "cm-wp-page-shopify-store-development-08",
+      "settings": {}
+    },
+    "wp_09": {
+      "type": "cm-wp-page-shopify-store-development-09",
+      "settings": {}
+    },
+    "wp_10": {
+      "type": "cm-wp-page-shopify-store-development-10",
+      "settings": {}
+    },
+    "wp_11": {
+      "type": "cm-wp-page-shopify-store-development-11",
+      "settings": {}
+    },
+    "wp_12": {
+      "type": "cm-wp-page-shopify-store-development-12",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01",
+    "wp_02",
+    "wp_03",
+    "wp_04",
+    "wp_05",
+    "wp_06",
+    "wp_07",
+    "wp_08",
+    "wp_09",
+    "wp_10",
+    "wp_11",
+    "wp_12"
+  ]
+}

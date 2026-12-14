@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-our-services-01",
+      "settings": {}
+    },
+    "wp_02": {
+      "type": "cm-wp-page-our-services-02",
+      "settings": {}
+    },
+    "wp_03": {
+      "type": "cm-wp-page-our-services-03",
+      "settings": {}
+    },
+    "wp_04": {
+      "type": "cm-wp-page-our-services-04",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01",
+    "wp_02",
+    "wp_03",
+    "wp_04"
+  ]
+}

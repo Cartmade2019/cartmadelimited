@@ -52,7 +52,7 @@
             <div class="custom-form">
               <span class="form-title">{{ section.settings.form_title | escape }}</span>
               <span class="small-title mb-3 mb-lg-4">{{ section.settings.form_text | escape }}</span>
-              {%- form 'contact', id: 'wpClickupContact' -%}
+              {%- form 'contact', id: 'wpClickupContact', return_to: '/pages/thank-you' -%}
                 {%- if form.posted_successfully? -%}
                   <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
                 {%- elsif form.errors -%}

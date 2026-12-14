@@ -42,24 +42,22 @@
 @media (min-width: 1399px) { .cm-scope .mySwiper { --cm-per-view: 4; } }
 @media (min-width: 1599px) { .cm-scope .mySwiper { --cm-per-view: 5; --cm-slide-gap: 30px; } }
 
-/* Masonry replacement: CSS columns, same breakpoints as the WP masonry widths */
-.cm-scope .masonry-grid {
-  opacity: 1;
-  transform: none;
-  column-count: 4;
-  column-gap: 0;
-}
+/* portfolio-swiper (online store development page): 1.2 / 2.5 / 4.2 / 5.2 per view */
+.cm-scope .portfolio-swiper { --cm-per-view: 1.2; --cm-slide-gap: 12px; }
+@media (min-width: 768px) { .cm-scope .portfolio-swiper { --cm-per-view: 2.5; --cm-slide-gap: 16px; } }
+@media (min-width: 1199px) { .cm-scope .portfolio-swiper { --cm-per-view: 4.2; --cm-slide-gap: 20px; } }
+@media (min-width: 1600px) { .cm-scope .portfolio-swiper { --cm-per-view: 5.2; } }
 
-.cm-scope .masonry-grid .masonry-grid-item {
-  float: none;
-  width: 100%;
-  display: inline-block;
-  break-inside: avoid;
-}
+/* work-cards-slider (auto parts page): 1.5 / 2 / 3 / 4 / 5 per view */
+.cm-scope .work-cards-slider { --cm-per-view: 1.5; --cm-slide-gap: 16px; }
+@media (min-width: 640px) { .cm-scope .work-cards-slider { --cm-per-view: 2; --cm-slide-gap: 20px; } }
+@media (min-width: 768px) { .cm-scope .work-cards-slider { --cm-per-view: 3; } }
+@media (min-width: 1024px) { .cm-scope .work-cards-slider { --cm-per-view: 4; } }
+@media (min-width: 1921px) { .cm-scope .work-cards-slider { --cm-per-view: 5; --cm-slide-gap: 24px; } }
 
-@media (max-width: 1600px) { .cm-scope .masonry-grid { column-count: 3; } }
-@media (max-width: 979px) { .cm-scope .masonry-grid { column-count: 2; } }
-@media (max-width: 767px) { .cm-scope .masonry-grid { column-count: 1; } }
+/* Masonry grids are laid out by cm-wp.js (initMasonry) with the WP item widths */
+.cm-scope .masonry-grid { opacity: 1; transform: none; }
+.cm-scope .masonry-grid::after { content: ''; display: block; clear: both; }
 
 /* Video dialog (Bootstrap modal replacement) */
 .cm-scope .cm-video-dialog {
@@ -136,3 +134,27 @@
 div:empty:where(.cm-scope *) {
   display: block;
 }
+
+/*
+ * WordPress paints its section backgrounds with ::after layers at z-index -1 behind the page (the body
+ * background is on the canvas). Here each section wrapper has its own white background, which would hide
+ * those layers, so the white moves to <main> (a stacking context) and the wrappers inside it are transparent.
+ */
+#MainContent {
+  isolation: isolate;
+  background-color: #fff;
+}
+
+#MainContent > .cm-scope {
+  background-color: transparent;
+}
+
+/* WordPress core helpers used inside ported page content (cookie policy) */
+.cm-scope .screen-reader-text { border: 0; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; word-wrap: normal; }
+.cm-scope .cmplz-hidden { display: none; }
+
+/* Dawn's .field (flex + pseudo-element border) must not style ported WordPress form fields */
+.cm-scope .field { display: block; position: static; width: auto; transition: none; }
+.cm-scope .field::before,
+.cm-scope .field::after { content: none; }
+

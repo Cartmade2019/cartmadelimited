@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-accessibility-01",
+      "settings": {}
+    },
+    "wp_02": {
+      "type": "cm-wp-page-accessibility-02",
+      "settings": {}
+    },
+    "wp_03": {
+      "type": "cm-wp-page-accessibility-03",
+      "settings": {}
+    },
+    "wp_04": {
+      "type": "cm-wp-page-accessibility-04",
+      "settings": {}
+    },
+    "wp_05": {
+      "type": "cm-wp-page-accessibility-05",
+      "settings": {}
+    },
+    "wp_06": {
+      "type": "cm-wp-page-accessibility-06",
+      "settings": {}
+    },
+    "wp_07": {
+      "type": "cm-wp-page-accessibility-07",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01",
+    "wp_02",
+    "wp_03",
+    "wp_04",
+    "wp_05",
+    "wp_06",
+    "wp_07"
+  ]
+}

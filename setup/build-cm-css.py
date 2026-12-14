@@ -31,6 +31,10 @@ SOURCES = [  # same order WordPress loads them
     WP_THEME / 'css/vendor/bootstrap-5.3.7.min.css',
     WP_THEME / 'css/global.css',
     WP_THEME / 'css/thestyles.css',
+    # page-specific stylesheets, loaded by WordPress only on those templates (scoped by their own wrappers)
+    WP_THEME / 'css/our-products.css',  # .op-page / body.op-body (our-products, pim-plus, cartmade-bound)
+    WP_THEME / 'css/partner-reviews.css',  # .cmpr-page
+    WP_THEME.parent.parent.parent / 'plugins/complianz-gdpr/assets/css/document.min.css',  # cookie policy document
 ]
 OUTPUT = ROOT / 'assets/cm-wp.css'
 SCOPE = '.cm-scope'
@@ -42,6 +46,9 @@ SAFELIST = {
     'is-playing', 'menu-open', 'open',
     # inside blog post bodies (article.content) and the contents list cm-wp.js builds
     'cm-table-wrapper', 'cm-table', 'toc-h2', 'toc-h3', 'active-tag',
+    # added by assets/cm-wp-pages.js and the partner reviews script on ported WordPress pages
+    'op-body', 'in', 'invalid', 'state-frozen', 'is-loading', 'modal-backdrop', 'modal-open', 'd-none',
+    'cmpr-col', 'is-clamped', 'is-entering', 'is-js', 'is-active', 'is-done', 'open',
 }
 
 # WordPress wraps every page in #content-wrapper and a page id (#home-page ...).
@@ -59,6 +66,7 @@ URL_MAP = {
     '../img/icons//minus.svg': 'cm-icon-minus.svg',
     '../img/icons/minus.svg': 'cm-icon-minus.svg',
     'https://cartmade.com/wp-content/uploads/2026/06/contact-us-bg.png': 'cm-contact-us-bg.png',
+    '../images/chevron-down.svg': 'cm-cmplz-chevron-down.svg',  # complianz document.min.css
 }
 
 # Bootstrap :root variables and components we never use.

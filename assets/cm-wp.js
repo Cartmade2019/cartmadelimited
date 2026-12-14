@@ -371,6 +371,44 @@
     });
   }
 
+  /* Masonry grids (WP used masonry.js): absolute positions, each card goes into the
+     shortest column, column count from the CSS item width. Below 768px WP stacks them. */
+  function layoutMasonry(grid) {
+    const items = [...grid.querySelectorAll(':scope > .masonry-grid-item')].filter((item) => !item.hidden);
+    const stacked = window.matchMedia('(max-width: 767px)').matches;
+    grid.querySelectorAll(':scope > .masonry-grid-item').forEach((item) => {
+      item.style.position = item.style.left = item.style.top = '';
+    });
+    grid.style.position = grid.style.height = '';
+    if (stacked || !items.length) return;
+    const width = grid.clientWidth;
+    const columnWidth = items[0].getBoundingClientRect().width;
+    const columns = Math.max(1, Math.round(width / columnWidth));
+    const heights = new Array(columns).fill(0);
+    const placed = items.map((item) => item.getBoundingClientRect().height);
+    grid.style.position = 'relative';
+    items.forEach((item, index) => {
+      const column = heights.indexOf(Math.min(...heights));
+      item.style.position = 'absolute';
+      item.style.left = `${(column * 100) / columns}%`;
+      item.style.top = `${heights[column]}px`;
+      heights[column] += placed[index];
+    });
+    grid.style.height = `${Math.max(...heights)}px`;
+  }
+
+  function initMasonry(root) {
+    root.querySelectorAll('.masonry-grid').forEach((grid) => {
+      const relayout = () => requestAnimationFrame(() => layoutMasonry(grid));
+      relayout();
+      if (grid.dataset.cmMasonry) return;
+      grid.dataset.cmMasonry = 'true';
+      grid.addEventListener('load', relayout, true);
+      grid.addEventListener('cm:layout', relayout);
+      new ResizeObserver(relayout).observe(grid);
+    });
+  }
+
   function init(root = document) {
     initNavigation(root);
     initAccordions(root);
@@ -380,6 +418,7 @@
     initSliders(root);
     initDialogs(root);
     initBlogToc(root);
+    initMasonry(root);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());

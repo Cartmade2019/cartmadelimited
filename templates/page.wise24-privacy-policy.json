@@ -1,0 +1,13 @@
+{
+  "layout": "cm-standalone",
+  "sections": {
+    "main": {
+      "type": "cm-wise24-privacy-policy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
+

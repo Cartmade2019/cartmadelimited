@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-cookie-policy-01",
+      "settings": {}
+    },
+    "wp_02": {
+      "type": "cm-wp-page-cookie-policy-02",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01",
+    "wp_02"
+  ]
+}

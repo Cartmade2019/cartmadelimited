@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-pim-plus-01",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01"
+  ]
+}

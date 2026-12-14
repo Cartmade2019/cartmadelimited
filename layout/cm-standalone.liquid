@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {%- comment -%}
+      Standalone pages without the site header and footer (port of WordPress templates that
+      skip get_header()/get_footer(), e.g. wise24-policy.php). SEO tags match the main layout.
+    {%- endcomment -%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {% render 'cm-head-seo' %}
+
+    {{ content_for_header }}
+
+    {% style %}
+      {%- assign brand_font_files = 'Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700' | split: ',' -%}
+      {%- for entry in brand_font_files -%}
+        {%- assign parts = entry | split: ':' -%}
+        @font-face {
+          font-family: 'Season Sans';
+          src: url({{ 'SeasonSans-' | append: parts[0] | append: '-TRIAL.woff2' | asset_url }}) format('woff2');
+          font-weight: {{ parts[1] }};
+          font-style: normal;
+          font-display: swap;
+        }
+      {%- endfor -%}
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: #ffffff; font-family: 'Season Sans', sans-serif; font-weight: 400; }
+      *, *::before, *::after { box-sizing: border-box; }
+    {% endstyle %}
+    {% comment %}theme-check-disable AssetPreload{% endcomment %}
+    <link rel="preload" as="font" href="{{ 'SeasonSans-Regular-TRIAL.woff2' | asset_url }}" type="font/woff2" crossorigin>
+    {% comment %}theme-check-enable AssetPreload{% endcomment %}
+  </head>
+
+  <body>
+    {{ content_for_layout }}
+    {% render 'structured-data-organization' %}
+  </body>
+</html>

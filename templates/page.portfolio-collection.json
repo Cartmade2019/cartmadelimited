@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "wp_01": {
+      "type": "cm-wp-page-portfolio-collection-01",
+      "settings": {}
+    },
+    "wp_02": {
+      "type": "cm-wp-page-portfolio-collection-02",
+      "settings": {}
+    },
+    "wp_03": {
+      "type": "cm-wp-page-portfolio-collection-03",
+      "settings": {}
+    },
+    "wp_04": {
+      "type": "cm-wp-page-portfolio-collection-04",
+      "settings": {}
+    },
+    "wp_05": {
+      "type": "cm-wp-page-portfolio-collection-05",
+      "settings": {}
+    },
+    "wp_06": {
+      "type": "cm-wp-page-portfolio-collection-06",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wp_01",
+    "wp_02",
+    "wp_03",
+    "wp_04",
+    "wp_05",
+    "wp_06"
+  ]
+}
