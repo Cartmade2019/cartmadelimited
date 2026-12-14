@@ -19,7 +19,9 @@
   endif
 %}
 
-<meta property="og:site_name" content="{{ shop.name }}">
+{%- comment -%} WordPress (Yoast) used the site name "Cartmade"; the Shopify shop name is lowercase. {%- endcomment -%}
+<meta property="og:site_name" content="Cartmade">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
@@ -30,6 +32,18 @@
   <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
   <meta property="og:image:width" content="{{ page_image.width }}">
   <meta property="og:image:height" content="{{ page_image.height }}">
+{%- else -%}
+  {%- comment -%} Same default share image the WordPress site used {%- endcomment -%}
+  <meta property="og:image" content="https:{{ 'cm-og-image.jpg' | asset_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+{%- endif -%}
+
+{%- if request.page_type == 'article' -%}
+  <meta property="article:published_time" content="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}">
+  <meta property="article:modified_time" content="{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}">
+  <meta name="author" content="{{ article.author | escape }}">
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}

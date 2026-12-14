@@ -15,12 +15,37 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
-    <title>
-      {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
-    </title>
+    {%- liquid
+      # Same rule as Yoast on WordPress: a custom SEO title is used as-is,
+      # otherwise "Title - Cartmade" (title template %%title%% %%sep%% %%sitename%%, separator "-").
+      # Tag listings (the old category/tag archives) use Yoast's "Term Archives - Cartmade".
+      assign site_name = 'Cartmade'
+      assign custom_title = blank
+      case request.page_type
+        when 'article'
+          assign custom_title = article.metafields.global.title_tag
+        when 'page'
+          assign custom_title = page.metafields.global.title_tag
+        when 'blog'
+          assign custom_title = blog.metafields.global.title_tag
+        when 'metaobject'
+          assign custom_title = metaobject.seo_title.value
+        when 'index'
+          assign custom_title = page_title
+      endcase
+      if current_tags
+        assign document_title = current_tags | join: ', ' | append: ' Archives'
+      else
+        assign document_title = page_title
+      endif
+      if current_page != 1
+        assign document_title = document_title | append: ' - Page ' | append: current_page
+      endif
+      if custom_title == blank or current_tags
+        assign document_title = document_title | append: ' - ' | append: site_name
+      endif
+    -%}
+    <title>{{ document_title }}</title>
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
@@ -334,6 +359,7 @@
 
     {% sections 'footer-group' %}
 
+    {% render 'structured-data-organization' %}
     {%- unless request.page_type == 'index' -%}
       {% render 'structured-data-breadcrumbs' %}
     {%- endunless -%}

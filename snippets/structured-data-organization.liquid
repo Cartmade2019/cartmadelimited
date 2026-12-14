@@ -1,0 +1,69 @@
+{% doc %}
+  Outputs Organization JSON-LD on every page and WebSite JSON-LD on the home page, replacing the
+  schema Yoast generated on WordPress. Dawn printed these from sections/header.liquid, which the
+  Cartmade header (cm-header) replaces, so the layout renders this snippet instead.
+
+  @example
+  {% render 'structured-data-organization' %}
+{% enddoc %}
+{%- liquid
+  assign same_as = ''
+  assign social_settings = 'social_facebook_link,social_instagram_link,social_linkedin_link,social_twitter_link,social_youtube_link,social_tiktok_link,social_pinterest_link,social_vimeo_link'
+  assign social_keys = social_settings | split: ','
+  for key in social_keys
+    if settings[key] != blank
+      assign same_as = same_as | append: '|' | append: settings[key]
+    endif
+  endfor
+  assign same_as = same_as | remove_first: '|' | split: '|'
+
+  if settings.logo
+    assign logo_url = settings.logo | image_url: width: 500 | prepend: 'https:'
+  else
+    assign logo_url = 'cm-logo-header.png' | asset_url | prepend: 'https:'
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": {{ request.origin | append: '/#organization' | json }},
+    "name": {{ settings.organization_name | default: shop.name | json }},
+    "logo": {{ logo_url | json }},
+    {% if settings.organization_email != blank %}
+      "email": {{ settings.organization_email | json }},
+    {% endif %}
+    {% if settings.organization_phone != blank %}
+      "telephone": {{ settings.organization_phone | json }},
+    {% endif %}
+    {% if settings.organization_street != blank %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ settings.organization_street | json }},
+        "addressLocality": {{ settings.organization_city | json }},
+        "postalCode": {{ settings.organization_postcode | json }},
+        "addressCountry": {{ settings.organization_country | json }}
+      },
+    {% endif %}
+    "sameAs": {{ same_as | json }},
+    "url": {{ request.origin | append: '/' | json }}
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {%- assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Cartmade",
+      "url": {{ request.origin | append: '/' | json }},
+      "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}

@@ -292,7 +292,7 @@ def plain(text):
 def yoast(value, title):
     if not value:
         return ''
-    value = value.replace('%%title%%', title).replace('%%sitename%%', 'Cartmade').replace('%%sep%%', '|').replace('%%page%%', '')
+    value = value.replace('%%title%%', title).replace('%%sitename%%', 'Cartmade').replace('%%sep%%', '-').replace('%%page%%', '')
     return re.sub(r'%%[^%]+%%', '', value).strip()
 
 
@@ -387,6 +387,9 @@ def export_pages_posts_redirects(data):
             'image': attachment(mm.get('_thumbnail_id')),
             'seo_title': yoast(mm.get('_yoast_wpseo_title'), p['title']),
             'seo_description': yoast(mm.get('_yoast_wpseo_metadesc'), p['title']),
+            # ACF fields shown in the post header -> article metafields custom.author_position / custom.author_link
+            'author_position': mm.get('author_position', ''), 'author_link': mm.get('author_link', ''),
+            'categories': [t['name'] for t in cats.get(p['id'], [])],
         })
         redirect(f"blog/{p['slug']}", f"/blogs/{BLOG_HANDLE}/{p['slug']}")
     # Category and tag archives (/blog/category/x/, /blog/tag/x/) -> Shopify tag filters

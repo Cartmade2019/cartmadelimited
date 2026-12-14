@@ -10,6 +10,7 @@
  * - .fade-reveal gets .is-visible when it enters the viewport
  * - sliders: [data-cm-slider] scroll-snap tracks with optional autoplay
  * - video dialogs: [data-cm-dialog-open] opens the <dialog> it names
+ * - blog post contents: #table-of-contents lists the post's h2s and highlights the one in view
  *
  * Every part re-initialises on shopify:section:load so the theme editor works.
  */
@@ -310,6 +311,66 @@
     });
   }
 
+  /* Blog post "In this article" contents, built from the post's h2 headings */
+  function initBlogToc(root) {
+    root.querySelectorAll('#table-of-contents').forEach((toc) => {
+      if (toc.dataset.cmReady) return;
+      toc.dataset.cmReady = 'true';
+      const page = toc.closest('.cm-page--blog-detail-page');
+      const content = page?.querySelector('.dynamic-wp-content');
+      if (!content) return;
+      const headings = [...content.querySelectorAll('h2')].filter((heading) => heading.textContent.trim());
+
+      if (!headings.length) {
+        page.querySelector('.post-sidebar-col')?.setAttribute('hidden', '');
+        const grid = page.querySelector('.blog-layout-grid');
+        if (grid) grid.style.gridTemplateColumns = '1fr';
+        return;
+      }
+
+      const list = document.createElement('ul');
+      const links = new Map();
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          const slug = heading.textContent
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .trim()
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-');
+          heading.id = slug && !document.getElementById(slug) ? slug : `heading-${index}`;
+        }
+        const item = document.createElement('li');
+        item.className = `toc-${heading.tagName.toLowerCase()}`;
+        const link = document.createElement('a');
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent.trim();
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const top = heading.getBoundingClientRect().top + window.scrollY - 140;
+          window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+          history.pushState(null, '', `#${heading.id}`);
+        });
+        item.append(link);
+        list.append(item);
+        links.set(heading, link);
+      });
+      toc.append(list);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => link.classList.remove('active'));
+            links.get(entry.target)?.classList.add('active');
+          });
+        },
+        { rootMargin: '-120px 0px -70% 0px', threshold: 0 }
+      );
+      headings.forEach((heading) => observer.observe(heading));
+    });
+  }
+
   function init(root = document) {
     initNavigation(root);
     initAccordions(root);
@@ -318,6 +379,7 @@
     initReveal(root);
     initSliders(root);
     initDialogs(root);
+    initBlogToc(root);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());

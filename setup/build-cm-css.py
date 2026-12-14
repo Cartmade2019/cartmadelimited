@@ -40,6 +40,8 @@ REM_PX = 24
 SAFELIST = {
     'show', 'collapsed', 'collapsing', 'active', 'scrollBack', 'is-visible', 'revealed',
     'is-playing', 'menu-open', 'open',
+    # inside blog post bodies (article.content) and the contents list cm-wp.js builds
+    'cm-table-wrapper', 'cm-table', 'toc-h2', 'toc-h3', 'active-tag',
 }
 
 # WordPress wraps every page in #content-wrapper and a page id (#home-page ...).

@@ -1,0 +1,270 @@
+{%- comment -%}
+  Port of single.php (Blog Post Detail Template): gradient header with categories, date and author,
+  featured image, sticky "In this article" table of contents (built by cm-wp.js from the post's h2s),
+  post body, topic tags, previous/next links, CTA strip and related articles.
+
+  WordPress kept categories and tags apart; on Shopify both are article tags. Tags listed in the
+  "Category tags" setting are shown as categories in the header, the rest as "Topics" under the post.
+{%- endcomment -%}
+{%- liquid
+  assign category_names = section.settings.category_tags | newline_to_br | split: '<br />'
+  assign categories = ''
+  assign topics = ''
+  for tag in article.tags
+    assign is_category = false
+    for name in category_names
+      assign clean = name | strip
+      if clean == tag
+        assign is_category = true
+        break
+      endif
+    endfor
+    if is_category
+      assign categories = categories | append: tag | append: '|||'
+    else
+      assign topics = topics | append: tag | append: '|||'
+    endif
+  endfor
+  assign categories = categories | split: '|||'
+  assign topics = topics | split: '|||'
+
+  assign author_position = article.metafields.custom.author_position.value
+  assign author_link = article.metafields.custom.author_link.value
+  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+
+  assign older = blog.next_article
+  assign newer = blog.previous_article
+  assign older_url = older.url | default: older
+  assign newer_url = newer.url | default: newer
+-%}
+
+<div class="cm-page--blog-detail-page">
+  <article id="post-{{ article.id }}">
+    <section class="detail-header-section blue-gradient-bg">
+      <div class="custom-container">
+        <div class="pt-110 pb-40 mw-800 margin-auto text-center">
+          <h1 style="margin-bottom: 20px;">{{ article.title | escape }}</h1>
+
+          {%- if categories.size > 0 -%}
+            <div
+              class="post-tags pt-10"
+              style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding-bottom: 30px;"
+            >
+              <span class="text-white">Categories: </span>
+              {%- for tag in categories -%}
+                <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="tag-link" style="text-decoration: none;">
+                  {{- tag | escape -}}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="post-meta text-white pb-3">
+            <span>Published on {{ article.published_at | date: '%B %-d, %Y' }}</span>
+            <span style="margin: 0 10px;">|</span>
+            <span
+              >By
+              {% if author_link != blank -%}
+                <a href="{{ author_link }}" target="_blank" rel="noopener noreferrer" class="text-white">
+                  {{- article.author | escape -}}
+                </a>
+              {%- else -%}
+                <span class="text-white">{{ article.author | escape }}</span>
+              {%- endif %}
+              {% if author_position != blank -%}
+                <small>- {{ author_position | escape }}</small>
+              {%- endif -%}
+            </span>
+          </div>
+        </div>
+        {%- if article.image -%}
+          <div class="detail-media-section">
+            <div class="mw-1000 margin-auto image-item image-web-accessiblity">
+              {{
+                article.image
+                | image_url: width: 2000
+                | image_tag:
+                  class: 'w-100',
+                  style: 'border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);object-fit: cover;',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  widths: '600, 900, 1200, 1600, 2000',
+                  sizes: '(min-width: 1100px) 1000px, 100vw',
+                  alt: article.image.alt
+                  | default: article.title
+              }}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <section class="detail-body-section pb-60">
+      <div class="custom-container pt-0">
+        <div class="blog-layout-grid margin-auto">
+          <aside class="post-sidebar-col">
+            <div class="sticky-toc-wrapper">
+              <h2 class="toc-title">{{ section.settings.toc_title | escape }}</h2>
+              <nav id="table-of-contents" aria-label="{{ section.settings.toc_title | escape }}"></nav>
+            </div>
+          </aside>
+
+          <div class="post-content-col">
+            <div class="dynamic-wp-content">
+              {{ article.content }}
+            </div>
+
+            {%- if topics.size > 0 -%}
+              <div class="post-content-tags pt-40">
+                <div class="seo-tags-wrapper">
+                  <span class="tags-title">Topics:</span>
+                  <div class="tags-inline-list">
+                    {%- for tag in topics -%}
+                      <a href="{{ blog.url }}/tagged/{{ tag | handle }}" rel="tag">{{ tag | escape }}</a>
+                      {%- unless forloop.last %} {% endunless -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div
+          class="mw-800 margin-auto post-navigation-footer pt-60"
+          style="border-top: 1px solid #eee; display: flex; justify-content: space-between; margin-top: 40px;"
+        >
+          <div class="prev-link text-grey">
+            {%- if older_url != blank -%}
+              <a href="{{ older_url }}" rel="prev">&laquo; Previous Post</a>
+            {%- endif -%}
+          </div>
+          <div class="common-btn display-inline back-to-blog">
+            <a href="{{ blog.url }}">Back to Blog</a>
+          </div>
+          <div class="next-link text-grey">
+            {%- if newer_url != blank -%}
+              <a href="{{ newer_url }}" rel="next">Next Post &raquo;</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {%- if section.settings.cta_text != blank -%}
+      <section class="blog-cta-strip">
+        <div class="custom-container">
+          <div class="blog-cta-inner flex items-center justify-between gap-3">
+            <p class="blog-cta-title text-white font-400">{{ section.settings.cta_text | escape }}</p>
+            {%- if section.settings.cta_label != blank -%}
+              <div class="common-button">
+                <a href="{{ section.settings.cta_link | default: '/pages/contact-us' }}">
+                  {{ section.settings.cta_label | escape }}
+                  <img src="{{ arrow }}" alt="" width="12" height="12">
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- liquid
+      # Same rule as WP: the 3 newest other posts sharing a category; any post when it has none.
+      assign related_count = 0
+    -%}
+    <section class="related-posts-section pb-80 pt-40 bg-lightGrey">
+      <div class="custom-container">
+        <div class="mw-1200 margin-auto">
+          <div class="related-section-header pb-4">
+            <h2 class="related-section-title">Related Articles</h2>
+          </div>
+
+          {%- capture related_cards -%}
+            {%- for item in blog.articles limit: 50 -%}
+              {%- if item.id == article.id or related_count >= 3 -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign match = false
+                if categories.size == 0
+                  assign match = true
+                else
+                  for tag in categories
+                    if item.tags contains tag
+                      assign match = true
+                      break
+                    endif
+                  endfor
+                endif
+              -%}
+              {%- if match -%}
+                {%- assign related_count = related_count | plus: 1 -%}
+                <article class="blog-card">
+                  {%- if item.image -%}
+                    <div class="image-item">
+                      <a href="{{ item.url }}">
+                        {{
+                          item.image
+                          | image_url: width: 768
+                          | image_tag:
+                            class: 'w-100',
+                            loading: 'lazy',
+                            widths: '384, 576, 768',
+                            sizes: '(min-width: 992px) 380px, (min-width: 641px) 50vw, 100vw',
+                            alt: item.image.alt
+                            | default: item.title
+                        }}
+                      </a>
+                    </div>
+                  {%- endif -%}
+                  <div class="blog-content">
+                    <span class="text-black text-16">{{ item.published_at | date: '%B %-d, %Y' }}</span>
+                    <h3>
+                      <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                    </h3>
+                    <p>{{ item.excerpt_or_content | strip_html | truncatewords: 18, '...' }}</p>
+                  </div>
+                  <div class="common-button black-btn pt-20">
+                    <a href="{{ item.url }}">Read Article</a>
+                  </div>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- if related_count > 0 -%}
+            <div class="blog-grid related-grid">{{ related_cards }}</div>
+          {%- else -%}
+            <div class="no-related-posts text-center pt-20 pb-20">
+              <p class="empty-message">No related posts found.</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "toc_title", "label": "Contents title", "default": "In this article" },
+    {
+      "type": "textarea",
+      "id": "category_tags",
+      "label": "Category tags",
+      "info": "One per line. These tags are shown as categories in the post header; other tags are listed as topics under the post.",
+      "default": "Autoparts Solution\nOnline Store Development\nShopify Store Development\nShopify Development Agency\nShopify App Development\nConversion Rate Optimisation\nsearch engine optimization\nshopify agency in london"
+    },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_text", "label": "Text", "default": "Let's connect and turn your vision into reality." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Contact Us" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ]
+}
+{% endschema %}
