@@ -30,11 +30,24 @@
   if custom_title == blank or current_tags
     assign document_title = document_title | append: ' - ' | append: site_name
   endif
+
+  # Home page: the homepage title/description in Online Store > Preferences win. While they are empty
+  # Shopify gives the shop name ("cartmade") and no description, so use the theme settings instead
+  # (pre-filled with the WordPress/Yoast front-page values).
+  assign social_title = page_title
+  assign document_description = page_description
+  if request.page_type == 'index' and page_title == shop.name and settings.home_seo_title != blank
+    assign document_title = settings.home_seo_title
+    assign social_title = settings.home_seo_title
+  endif
+  if request.page_type == 'index' and document_description == blank
+    assign document_description = settings.home_seo_description
+  endif
 -%}
 <title>{{ document_title }}</title>
 
-{% if page_description %}
-  <meta name="description" content="{{ page_description | escape }}">
+{% if document_description != blank %}
+  <meta name="description" content="{{ document_description | escape }}">
 {% endif %}
 
 {%- liquid
@@ -54,4 +67,4 @@
   <meta name="robots" content="noindex, follow">
 {%- endif -%}
 
-{% render 'meta-tags' %}
+{% render 'meta-tags', title: social_title, description: document_description %}

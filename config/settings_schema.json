@@ -1043,5 +1043,27 @@
         "info": "Two-letter ISO code, for example GB."
       }
     ]
+  },
+  {
+    "name": "Home page SEO",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used while the home page title and meta description in Online Store > Preferences are empty."
+      },
+      {
+        "type": "text",
+        "id": "home_seo_title",
+        "label": "Title",
+        "default": "Cartmade | Top Shopify Agency in the UK | Shopify Select Partner"
+      },
+      {
+        "type": "textarea",
+        "id": "home_seo_description",
+        "label": "Meta description",
+        "default": "Cartmade is a UK-based Shopify Select Partner agency trusted by 150+ brands for store design, development & SEO. Get a free store audit today.",
+        "info": "Aim for 120 to 160 characters."
+      }
+    ]
   }
 ]

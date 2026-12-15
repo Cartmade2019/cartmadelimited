@@ -450,6 +450,36 @@ def portfolio_all_items(body):
     return body[:grid.end()] + ''.join(tagged) + body[close:]
 
 
+SVG_IDS = {'n': 0}
+
+
+def fix_a11y(text):
+    """WordPress markup fixes that are invisible on screen:
+    - <img> without an alt attribute gets alt="" (the ones left are decorative arrows and icons), so
+      screen readers skip them instead of reading out the file name;
+    - ids inside inline SVGs (clip0_251_108 ...) repeat once per icon on a page, which is invalid and
+      makes every url(#id) point at the first copy; each SVG gets its own suffix."""
+    text = re.sub(r'<img\b(?![^>]*\salt=)([^>]*?)(\s*/?>)', r'<img\1 alt=""\2', text)
+
+    # Only ids that repeat: a unique id may be a script or CSS hook (e.g. #timelinePath)
+    counts = {}
+    for found in re.findall(r'\sid="([^"]+)"', text):
+        counts[found] = counts.get(found, 0) + 1
+
+    def svg(m):
+        body = m.group(0)
+        ids = {i for i in re.findall(r'\sid="([^"]+)"', body) if counts.get(i, 0) > 1}
+        if not ids:
+            return body
+        SVG_IDS['n'] += 1
+        for old in ids:
+            new = f'{old}-s{SVG_IDS["n"]}'
+            body = body.replace(f'id="{old}"', f'id="{new}"').replace(f'#{old})', f'#{new})').replace(f'"#{old}"', f'"#{new}"')
+        return body
+
+    return re.sub(r'<svg\b.*?</svg>', svg, text, flags=re.S)
+
+
 def clean(text, page_handle, redirects, media, missing_links, missing_media):
     text = re.sub(r'<script\b[^>]*>.*?</script>', '', text, flags=re.S)
     text = text.replace('{{', '{{ "{{" }}').replace('{%', '{{ "{%" }}')
@@ -471,6 +501,7 @@ def clean(text, page_handle, redirects, media, missing_links, missing_media):
                   '<div id="cmplz-manage-consent-container-nojavascript">You can review or change your cookie choices at any time: '
                   '<a href="#" data-cm-cookie-preferences>manage cookie preferences</a>.</div>', text, flags=re.S)
     text = convert_forms(text, page_handle)
+    text = fix_a11y(text)
     text = re.sub(r'[ \t]*\n\s*', '\n', text)
     return text
 
