@@ -307,3 +307,13 @@ div:empty:where(.cm-scope *) {
   --bs-font-sans-serif: 'Season Sans', sans-serif;
   --bs-body-font-family: 'Season Sans', sans-serif;
 }
+
+/* Mobile menu open state. WordPress shows it with `body.open-nav .mobile-navigation-wrapper`,
+   which the CSS build drops (it targets body outside .cm-scope); cm-wp.js adds .mobile-menu-open. */
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  /* visibility switches at once so focus can move into the menu as it opens */
+  transition: all 0.3s ease, visibility 0s;
+}
