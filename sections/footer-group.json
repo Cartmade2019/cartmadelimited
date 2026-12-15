@@ -21,7 +21,8 @@
         "email": "info@cartmade.com",
         "menu": "footer",
         "copyright": "Cartmade Limited. All Rights Reserved.",
-        "legal_menu": "legal"
+        "legal_menu": "legal",
+        "logo": "shopify://shop_images/cartmade-footer-color.png"
       },
       "blocks": {
         "london": {
@@ -51,8 +52,13 @@
           }
         }
       },
-      "block_order": ["london", "kathmandu"]
+      "block_order": [
+        "london",
+        "kathmandu"
+      ]
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
