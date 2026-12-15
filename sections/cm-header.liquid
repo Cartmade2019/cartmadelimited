@@ -123,6 +123,15 @@
   </div>
 </div>
 
+{%- if section.settings.audit_popup -%}
+  {% render 'cm-free-audit-modal',
+    image: section.settings.audit_image,
+    heading: section.settings.audit_heading,
+    text: section.settings.audit_text,
+    footer_text: section.settings.audit_footer_text
+  %}
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Cartmade header",
@@ -185,7 +194,43 @@
     {
       "type": "url",
       "id": "cta_link",
-      "label": "Button link"
+      "label": "Button link",
+      "info": "Used when the audit popup is off, and when JavaScript is unavailable."
+    },
+    {
+      "type": "header",
+      "content": "Free audit popup"
+    },
+    {
+      "type": "checkbox",
+      "id": "audit_popup",
+      "default": true,
+      "label": "Open a popup form from \"Request Free Audit\" buttons",
+      "info": "Submissions arrive by email, like the contact form."
+    },
+    {
+      "type": "image_picker",
+      "id": "audit_image",
+      "label": "Image",
+      "info": "Hidden on screens narrower than 992px."
+    },
+    {
+      "type": "text",
+      "id": "audit_heading",
+      "default": "Free Ecommerce Audit",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "audit_text",
+      "default": "Unlock the full potential of your eCommerce store with our complimentary audit. Our expert team will thoroughly analyze your website, identifying strengths and pinpointing areas for improvement.",
+      "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "audit_footer_text",
+      "default": "You'll receive a comprehensive report detailing actionable insights to enhance your site's performance, boost conversions, and drive growth. Fill out the form to get started on your free audit today!",
+      "label": "Text beside the button"
     }
   ]
 }

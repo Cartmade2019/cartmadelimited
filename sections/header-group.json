@@ -20,7 +20,12 @@
         "mega_label": "Get in touch",
         "mega_link": "/pages/contact-us",
         "cta_label": "Request Free Audit",
-        "cta_link": "/pages/contact-us"
+        "cta_link": "/pages/contact-us",
+        "audit_popup": true,
+        "audit_image": "shopify://shop_images/cm-free-audit-image.png",
+        "audit_heading": "Free Ecommerce Audit",
+        "audit_text": "Unlock the full potential of your eCommerce store with our complimentary audit. Our expert team will thoroughly analyze your website, identifying strengths and pinpointing areas for improvement.",
+        "audit_footer_text": "You'll receive a comprehensive report detailing actionable insights to enhance your site's performance, boost conversions, and drive growth. Fill out the form to get started on your free audit today!"
       }
     }
   },

@@ -10,6 +10,7 @@
  * - .fade-reveal gets .is-visible when it enters the viewport
  * - sliders: [data-cm-slider] scroll-snap tracks with optional autoplay
  * - video dialogs: [data-cm-dialog-open] opens the <dialog> it names
+ * - free audit popup: every .free-audit-btn link opens <dialog id="CmFreeAudit"> (header section)
  * - blog post contents: #table-of-contents lists the post's h2s and highlights the one in view
  *
  * Every part re-initialises on shopify:section:load so the theme editor works.
@@ -311,6 +312,37 @@
     });
   }
 
+  /* "Request Free Audit" popup (WordPress #freeAudit). Delegated, so buttons in any section, including
+     ones the theme editor re-renders, open it; the link's own URL is the no-JavaScript fallback. */
+  const auditDialog = () => document.getElementById('CmFreeAudit');
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.free-audit-btn a');
+    const dialog = auditDialog();
+    if (!link || !dialog || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!dialog.open) dialog.showModal();
+  });
+
+  function initAuditDialog(root) {
+    const dialog = root.id === 'CmFreeAudit' ? root : root.querySelector('#CmFreeAudit');
+    if (!dialog || dialog.dataset.cmReady) return;
+    dialog.dataset.cmReady = 'true';
+    dialog.querySelectorAll('[data-cm-dialog-close]').forEach((close) =>
+      close.addEventListener('click', () => dialog.close())
+    );
+    // Close on a click on the backdrop (outside the dialog box)
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+    // A submission with errors reloads the page; reopen the popup so the errors are seen
+    if (dialog.querySelector('[data-cm-audit-error]') && !dialog.open) dialog.showModal();
+  }
+
   /* Blog post "In this article" contents, built from the post's h2 headings */
   function initBlogToc(root) {
     root.querySelectorAll('#table-of-contents').forEach((toc) => {
@@ -417,6 +449,7 @@
     initReveal(root);
     initSliders(root);
     initDialogs(root);
+    initAuditDialog(root);
     initBlogToc(root);
     initMasonry(root);
   }

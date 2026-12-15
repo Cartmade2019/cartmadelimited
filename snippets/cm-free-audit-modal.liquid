@@ -1,0 +1,107 @@
+{% doc %}
+  "Request Free Audit" popup, ported from the WordPress template-parts/free-audit-modal.php.
+  Every `.free-audit-btn a` link opens it (assets/cm-wp.js); without JavaScript the link still goes to
+  its own URL. The form is a Shopify contact form, so submissions arrive by email.
+
+  @param {object} [image] - Image shown beside the form (hidden below 992px).
+  @param {string} [heading] - Popup heading.
+  @param {string} [text] - Intro text under the heading.
+  @param {string} [footer_text] - Text beside the submit button.
+
+  @example
+  {% render 'cm-free-audit-modal', image: section.settings.audit_image, heading: section.settings.audit_heading %}
+{% enddoc %}
+{%- liquid
+  assign image = image | default: images['cm-free-audit-image.png']
+  assign heading = heading | default: 'Free Ecommerce Audit'
+  assign audit_areas = 'Website performance and speed|User Experience (UX) and Design|Customisation|Conversion Rate Optimization|SEO and Organic Traffic|Paid Advertising and ROI|Cart Abandonment Analysis|Product Page Effectiveness|Mobile Responsiveness|Security and Compliance|Digital Marketing Strategy|Email Marketing' | split: '|'
+-%}
+<dialog id="CmFreeAudit" class="cm-audit-dialog" aria-labelledby="CmFreeAudit-title">
+  <button type="button" class="close-modal" data-cm-dialog-close aria-label="Close">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" focusable="false">
+      <path d="M1.00098 1L13.0227 13.0217" stroke="#656565" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13.0215 1L0.999792 13.0217" stroke="#656565" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="audit-wrapper">
+    {%- if image != blank -%}
+      <div class="common-item">
+        {{
+          image
+          | image_url: width: 1100
+          | image_tag: alt: '', loading: 'lazy', widths: '400, 550, 800, 1100', sizes: '(min-width: 992px) 514px, 100vw'
+        }}
+      </div>
+    {%- endif -%}
+    <div class="common-item">
+      <h3 id="CmFreeAudit-title">{{ heading | escape }}</h3>
+      {%- if text != blank -%}
+        <p>{{ text | escape }}</p>
+      {%- endif -%}
+      <div class="custom-form aduit-form">
+        {%- form 'contact', id: 'CmFreeAuditForm', return_to: '/pages/thank-you' -%}
+          {%- if form.errors -%}
+            <div class="form-group full-width" role="alert" data-cm-audit-error>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+          <input type="hidden" name="contact[Request Type]" value="Free Ecommerce Audit">
+          <div class="form-group">
+            <label for="CmFreeAudit-name">Full Name <span class="cm-required" aria-hidden="true">*</span></label>
+            <input type="text" id="CmFreeAudit-name" name="contact[name]" placeholder="What's your name?" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="CmFreeAudit-phone">Phone No.</label>
+            <input
+              type="tel"
+              id="CmFreeAudit-phone"
+              name="contact[phone]"
+              placeholder="What's your contact number?"
+              autocomplete="tel"
+              pattern="[0-9+ \-]{7,15}"
+              title="Phone number must be between 7 and 15 digits."
+            >
+          </div>
+          <div class="form-group">
+            <label for="CmFreeAudit-email">Email <span class="cm-required" aria-hidden="true">*</span></label>
+            <input type="email" id="CmFreeAudit-email" name="contact[email]" placeholder="Your company email address" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="CmFreeAudit-website">Website</label>
+            <input type="text" id="CmFreeAudit-website" name="contact[Website]" placeholder="What's your web address" autocomplete="url">
+          </div>
+          <div class="form-group full-width">
+            <label for="CmFreeAudit-area">Audit Area <span class="cm-required" aria-hidden="true">*</span></label>
+            <select id="CmFreeAudit-area" name="contact[Audit Area]" required>
+              <option value="" disabled selected>Select Audit Focus Areas</option>
+              {%- for area in audit_areas -%}
+                <option value="{{ area | escape }}">{{ area | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="CmFreeAudit-message">Message <span class="cm-required" aria-hidden="true">*</span></label>
+            <textarea
+              id="CmFreeAudit-message"
+              name="contact[body]"
+              placeholder="Please give as much detail as possible, and feel free to attach brief files below."
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <div class="form-footer full-width">
+            {%- if footer_text != blank -%}
+              <p class="footer-text">{{ footer_text | escape }}</p>
+            {%- endif -%}
+            <button type="submit" class="pill-btn">
+              Submission
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+                <path d="M10.5002 0H2.10004C1.74029 0 1.44833 0.291968 1.44833 0.651714C1.44833 1.01146 1.74029 1.30343 2.10004 1.30343H8.92652L0.190952 10.039C-0.0636507 10.2936 -0.0636507 10.7064 0.190952 10.961C0.445555 11.2156 0.858307 11.2156 1.11291 10.961L9.84848 2.22539V9.05187C9.84848 9.41161 10.1396 9.70358 10.5002 9.70358C10.8599 9.70358 11.1519 9.41161 11.1519 9.05187V0.651714C11.1519 0.291968 10.8599 0 10.5002 0Z" fill="white"/>
+              </svg>
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</dialog>

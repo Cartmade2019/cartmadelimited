@@ -174,3 +174,129 @@ div:empty:where(.cm-scope *) {
 /* Ported WordPress images given width/height by setup/port-wp-pages.py (data-cm-size): keep their aspect ratio
    when CSS sets only a width. :where() keeps this at zero specificity, so every WordPress rule still wins. */
 :where(.cm-scope img[data-cm-size]) { height: auto; }
+
+/* "Request Free Audit" popup: WordPress #freeAudit rules (thestyles.css "Modal") on a native <dialog>,
+   which brings the backdrop, focus trap and Escape-to-close. */
+.cm-scope .cm-audit-dialog {
+  width: 90%;
+  max-width: 1240px;
+  max-height: 90%;
+  overflow: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 33px;
+  padding: 25px 60px 25px 25px;
+  background: #fff;
+  color: #000;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    overlay 0.4s allow-discrete, display 0.4s allow-discrete;
+}
+.cm-scope .cm-audit-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+@starting-style {
+  .cm-scope .cm-audit-dialog[open] {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.cm-scope .cm-audit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-scope .cm-audit-dialog {
+    transition: none;
+  }
+}
+.cm-scope .cm-audit-dialog .close-modal {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d9d9d9;
+  cursor: pointer;
+  transition: background 0.2s ease-in;
+}
+.cm-scope .cm-audit-dialog .close-modal:hover {
+  background: #c9c9c9;
+}
+.cm-scope .cm-audit-dialog .close-modal:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+.cm-scope .cm-audit-dialog .audit-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.cm-scope .cm-audit-dialog .common-item img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.cm-scope .cm-audit-dialog .common-item h3 {
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+.cm-scope .cm-audit-dialog .common-item p {
+  font-size: 14px;
+  line-height: 25px;
+  margin-bottom: 20px;
+}
+.cm-scope .cm-audit-dialog .common-item .footer-text {
+  margin: 0;
+}
+.cm-scope .cm-audit-dialog .cm-required {
+  color: #e74c3c;
+}
+@media (max-width: 1600px) {
+  .cm-scope .cm-audit-dialog .audit-wrapper {
+    gap: 30px;
+  }
+}
+@media (max-width: 1399px) {
+  .cm-scope .cm-audit-dialog .audit-wrapper {
+    align-items: flex-start;
+  }
+  .cm-scope .cm-audit-dialog .common-item:nth-of-type(1) {
+    max-width: 400px;
+  }
+  .cm-scope .cm-audit-dialog .common-item img {
+    width: 100%;
+  }
+  .cm-scope .cm-audit-dialog .common-item:nth-of-type(2) {
+    flex: 1;
+  }
+}
+@media (max-width: 991px) {
+  .cm-scope .cm-audit-dialog .common-item:nth-of-type(1) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .cm-scope .cm-audit-dialog {
+    padding: 25px;
+  }
+  .cm-scope .cm-audit-dialog .close-modal {
+    top: 10px;
+    right: 12px;
+    width: 25px;
+    height: 25px;
+  }
+  .cm-scope .cm-audit-dialog .close-modal svg {
+    width: 10px;
+    height: 10px;
+  }
+}
