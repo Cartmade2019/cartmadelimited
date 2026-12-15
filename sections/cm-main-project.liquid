@@ -1,167 +1,351 @@
-{{ 'cartmade-sections.css' | asset_url | stylesheet_tag }}
-{% render 'cm-section-padding', section: section %}
-
+{%- comment -%}
+  Port of the WordPress single-project.php template (portfolio project detail).
+  Every block reads the project metaobject fields imported from the WP ACF fields:
+  specs (json), banner_image, desc_title/desc_text/desc_images, custom_class, client_review (json),
+  brand_*, challenge_*, core_focus_list (json), solution_*, result_title/result_list (json),
+  site_url, banner_left/banner_right, mockups_title/mockups_image and next_project.
+  A block is skipped when its fields are empty, as in WordPress.
+{%- endcomment -%}
 {%- liquid
   assign project = metaobject
-  assign hero_image = project.hero_image.value
-  assign industry = project.industry.value
+  assign title = project.title.value
+  assign specs = project.specs.value
+  assign review = project.client_review.value
+  assign focus_list = project.core_focus_list.value
+  assign result_list = project.result_list.value
+  assign next = project.next_project.value
+  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+  assign img_sizes = '(min-width: 1440px) 1360px, 100vw'
 -%}
 
-<article class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
-  <div class="page-width">
-    <header class="cm-project__hero">
-      <div>
-        {%- if section.settings.back_label != blank -%}
-          <p class="cm-eyebrow">
-            <a href="{{ section.settings.back_link | default: '/pages/portfolio-collection' }}" class="link">
-              {{- section.settings.back_label | escape -}}
-            </a>
-          </p>
-        {%- endif -%}
-        <h1 class="h0">{{ project.title.value | escape }}</h1>
-        {%- if project.summary != blank -%}
-          <div class="rte cm-page-hero__text">{{ project.summary | metafield_tag }}</div>
-        {%- endif -%}
-
-        <dl class="cm-project__facts">
-          {%- if project.client != blank -%}
-            <div>
-              <dt>Client</dt>
-              <dd>{{ project.client.value | escape }}</dd>
+<div class="cm-page--projectDetailPage">
+  <section class="project-title-section blue-gradient-bg">
+    <div class="custom-container pt-200">
+      <h1 class="main-title text-white text-center font-400 fade-reveal">
+        {{ title | escape }}
+      </h1>
+      {%- if specs != blank -%}
+        <div class="project-specs pt-50">
+          <div class="flex justify-between flex-wrap-979 text-white text-center gap-4">
+            <div class="common-item w-50 text-20 fade-reveal">
+              <div class="project-specs-title">Industry</div>
+              <span class="font-700">{{ specs.industry | escape }}</span>
             </div>
-          {%- endif -%}
-          {%- if industry != blank -%}
-            <div>
-              <dt>Industry</dt>
-              <dd>{{ industry.name.value | escape }}</dd>
+            <div class="common-item w-50 text-20 fade-reveal">
+              <div class="project-specs-title">Service</div>
+              <span class="font-700">
+                {%- if specs.service_link != blank -%}
+                  <a href="{{ specs.service_link | replace: 'https://cartmade.com/', '/' | escape }}" style="color: inherit;">{{ specs.service | escape }}</a>
+                {%- else -%}
+                  {{ specs.service | escape }}
+                {%- endif -%}
+              </span>
             </div>
-          {%- endif -%}
-          {%- if project.category.value != blank -%}
-            <div>
-              <dt>Services</dt>
-              <dd>
-                {%- for term in project.category.value -%}
-                  {{ term.name.value | escape }}{% unless forloop.last %}, {% endunless %}
-                {%- endfor -%}
-              </dd>
+            <div class="common-item w-50 text-20 fade-reveal">
+              <div class="project-specs-title">Project Duration</div>
+              <span class="font-700">{{ specs.duration | escape }}</span>
             </div>
-          {%- endif -%}
-          {%- if project.site_url != blank -%}
-            <div>
-              <dt>Website</dt>
-              <dd>
-                <a href="{{ project.site_url.value }}" class="link" target="_blank" rel="noopener">
-                  {{- project.site_url.value | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first -}}
-                  <span class="visually-hidden">({{ 'accessibility.link_messages.new_window' | t }})</span>
-                </a>
-              </dd>
-            </div>
-          {%- endif -%}
-        </dl>
-      </div>
-
-      {%- if hero_image != blank -%}
-        <div class="cm-project__image">
-          {{
-            hero_image
-            | image_url: width: 2400
-            | image_tag:
-              loading: 'eager',
-              fetchpriority: 'high',
-              widths: '750, 1100, 1500, 2000, 2400',
-              sizes: '(min-width: 1600px) 1500px, 100vw',
-              alt: project.title.value
-          }}
+          </div>
         </div>
       {%- endif -%}
-    </header>
+    </div>
+  </section>
 
-    {%- if project.body != blank -%}
-      <div class="cm-project__body rte page-width--narrow">
-        {{ project.body.value }}
+  <section class="image-banner-section fade-reveal" style="--delay: 0.2s;">
+    <div class="custom-container pt-0">
+      {%- assign banner = project.banner_image.value -%}
+      {%- if banner != blank -%}
+        <section class="project-banner">
+          <div class="banner-wrapper">
+            {{ banner | image_url: width: 2720 | image_tag: alt: title, class: 'banner-img w-100', sizes: img_sizes, widths: '750, 1100, 1500, 2000, 2720', fetchpriority: 'high' }}
+          </div>
+        </section>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- if project.desc_title != blank or project.desc_text != blank -%}
+    <section class="project-description-section">
+      <div class="custom-container p-0">
+        <div class="desc-content text-center pb-60 fade-reveal">
+          {%- if project.desc_title != blank -%}
+            <h2 class="desc-title pb-20 font-400">{{ project.desc_title.value | escape }}</h2>
+          {%- endif -%}
+          {%- if project.desc_text != blank -%}
+            <div class="desc-text">{{ project.desc_text.value }}</div>
+          {%- endif -%}
+        </div>
       </div>
-    {%- endif -%}
 
-    {%- if project.results != blank -%}
-      <section class="cm-project__body rte page-width--narrow" aria-labelledby="ProjectResults-{{ section.id }}">
-        <h2 id="ProjectResults-{{ section.id }}">{{ section.settings.results_heading | escape }}</h2>
-        {{ project.results | metafield_tag }}
-      </section>
-    {%- endif -%}
+      {%- assign desc_images = project.desc_images.value -%}
+      {%- if desc_images.size > 0 -%}
+        <div class="creamy-bg {{ project.custom_class.value | escape }}">
+          <div class="custom-container p-0">
+            <div class="flex flex-wrap gap-4 items-center justify-between project-image-grid py-60">
+              {%- for image in desc_images -%}
+                <div class="grid-item fade-reveal" style="--delay: {{ forloop.index | times: 0.1 }}s;">
+                  {{ image | image_url: width: 1200 | image_tag: alt: 'Project Detail Image', class: 'w-100', loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 600, 900, 1200' }}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
 
-    {%- if project.gallery.value != blank -%}
-      <ul class="cm-project__gallery grid grid--1-col-tablet-down grid--2-col-desktop" role="list">
-        {%- for image in project.gallery.value -%}
-          <li class="grid__item">
-            {{
-              image
-              | image_url: width: 1600
-              | image_tag:
-                loading: 'lazy',
-                widths: '600, 900, 1200, 1600',
-                sizes: '(min-width: 990px) 50vw, 100vw',
-                alt: image.alt
-            }}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-  </div>
-</article>
+      {%- if review.text != blank -%}
+        <div class="creamy-bg">
+          <div class="client-review-portfolio-page fade-reveal">
+            {%- if review.shape_top_left != blank -%}
+              <div class="small-circle--shape-image top-left absolute fade-reveal fade-slow">
+                <img src="{{ review.shape_top_left }}" alt="shape" loading="lazy">
+              </div>
+            {%- endif -%}
+            {%- if review.shape_top_left_2 != blank -%}
+              <div class="large-circle--shape-image top-left-2 absolute fade-reveal fade-fast">
+                <img src="{{ review.shape_top_left_2 }}" alt="shape" loading="lazy">
+              </div>
+            {%- endif -%}
+            {%- if review.shape_bottom_left != blank -%}
+              <div class="small-random--shape-image bottom-left absolute fade-reveal fade-fast">
+                <img src="{{ review.shape_bottom_left }}" alt="shape" loading="lazy">
+              </div>
+            {%- endif -%}
+            {%- if review.shape_bottom_left_2 != blank -%}
+              <div class="large-random--shape-image bottom-left-2 absolute fade-reveal fade-slow">
+                <img src="{{ review.shape_bottom_left_2 }}" alt="shape" loading="lazy">
+              </div>
+            {%- endif -%}
+
+            <div class="main-content-text">
+              {%- if review.title != blank -%}
+                <h2 class="desc-title pb-1 font-400 text-center">{{ review.title | escape }}</h2>
+              {%- endif -%}
+
+              <div class="cm-ratings text-center pb-24">
+                <div class="cm-rating-row flex items-center gap-2 justify-center flex-wrap-979">
+                  <span class="cm-stars flex items-center gap-2 justify-center">
+                    {%- for i in (1..5) -%}
+                      <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.4349 0L15.3616 9.17166H24.8571L17.1763 14.8283L20.1029 24L12.4349 18.3307L4.75413 24L7.6808 14.8283L0 9.17166H9.49554L12.4349 0Z" fill="#D8A979"></path></svg>
+                    {%- endfor -%}
+                  </span>
+                  <span class="cm-rating-label">Quality of work / Communication </span>
+                </div>
+              </div>
+
+              <div class="bg-white client-review-content">
+                <div class="top-icon quote-icon">
+                  <svg width="65" height="57" viewBox="0 0 65 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.1768 56.8078C19.2954 56.0984 16.3593 54.5402 14.2347 53.1236C11.6927 51.4288 8.20018 48.1964 6.46092 45.9288C3.33687 41.8559 1.70258 37.7133 0.76348 31.4864C0.131902 27.2992 0.0869889 26.2361 0.0287178 14.0826C-0.0332429 1.15702 -0.0897339 1.96834 0.94288 0.944248C1.93923 -0.0441244 1.34977 0.000297664 13.4859 0.000298723C25.2074 0.000299745 24.7971 -0.0234201 25.7654 0.709277C26.0128 0.8963 26.3696 1.31022 26.5587 1.629L26.9022 2.20875L26.9367 13.2213L26.9713 24.2339L26.6964 24.8678C26.3736 25.6119 25.4877 26.4413 24.8186 26.6257C24.5442 26.7012 22.2584 26.7529 19.1729 26.7533L13.9882 26.754L13.9882 27.5475C13.9882 29.3543 14.5076 32.4205 15.1577 34.452C16.022 37.1529 17.3408 39.3306 19.251 41.2113C20.8095 42.7457 22.6141 43.9642 25.151 45.1954C27.0061 46.0956 27.2843 46.319 27.794 47.3173C27.929 47.5817 28.0189 48.0529 28.0234 48.5187C28.0298 49.193 27.945 49.4668 27.3184 50.797C24.9338 55.8589 24.7388 56.1801 23.7427 56.6841C23.0123 57.0538 21.9634 57.1042 21.1768 56.8078ZM58.8008 56.9003C58.0957 56.7712 54.7801 55.1619 52.9848 54.0774C47.538 50.7871 43.2863 46.3789 40.7982 41.4425C38.9789 37.8328 38.0778 34.1865 37.4431 27.8658C37.2744 26.1861 37.2261 23.6747 37.1805 14.2098C37.1176 1.14238 37.0606 1.96986 38.0946 0.944252C39.0909 -0.0439953 38.5022 0.000300905 50.631 0.000301963C62.453 0.000302994 62.0386 -0.0251907 62.9999 0.760763C63.2521 0.96697 63.6067 1.43087 63.788 1.79167L64.1175 2.44764L64.1147 13.3704C64.1119 24.0862 64.107 24.3039 63.8528 24.8611C63.5549 25.5139 63.1006 26.0223 62.4635 26.4158C62.0285 26.6846 61.8919 26.6924 56.549 26.754L51.0798 26.8171L51.1186 27.8267C51.219 30.4343 51.8537 33.5376 52.7351 35.7299C53.6414 37.984 54.7268 39.6283 56.374 41.2421C57.873 42.7107 59.4035 43.7573 61.8059 44.9562C64.1089 46.1054 64.7526 46.6351 65.0133 47.5952C65.3218 48.7316 65.1593 49.3041 63.6408 52.4351C62.7933 54.1824 62.0412 55.5582 61.7512 55.8919C61.0142 56.7395 59.9358 57.1082 58.8008 56.9003Z" fill="#E2E2E2"/></svg>
+                </div>
+
+                <div class="review-body-text">
+                  {%- assign paragraphs = review.text | strip | split: '
+
+' -%}
+                  {%- for paragraph in paragraphs -%}
+                    {%- assign paragraph = paragraph | strip -%}
+                    {%- if paragraph != blank -%}
+                      <p>{{ paragraph | escape | newline_to_br }}</p>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+
+                <div class="bottom-icon quote-icon">
+                  <svg width="66" height="57" viewBox="0 0 66 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M43.9658 56.8078C45.8472 56.0984 48.7833 54.5402 50.9079 53.1236C53.4499 51.4288 56.9424 48.1964 58.6817 45.9288C61.8057 41.8559 63.44 37.7133 64.3791 31.4864C65.0107 27.2992 65.0556 26.2361 65.1139 14.0826C65.1758 1.15701 65.2323 1.96834 64.1997 0.944248C63.2033 -0.0441252 63.7928 0.000297664 51.6567 0.000298723C39.9352 0.000299745 40.3455 -0.0234224 39.3772 0.709277C39.1298 0.8963 38.7729 1.31023 38.5839 1.629L38.2403 2.20875L38.2059 13.2213L38.1713 24.2339L38.4462 24.8678C38.769 25.6119 39.6549 26.4413 40.324 26.6257C40.5983 26.7012 42.8842 26.7529 45.9697 26.7533L51.1544 26.754L51.1544 27.5475C51.1544 29.3543 50.635 32.4205 49.9849 34.452C49.1206 37.1529 47.8018 39.3306 45.8916 41.2113C44.3331 42.7457 42.5284 43.9642 39.9916 45.1954C38.1365 46.0956 37.8583 46.319 37.3486 47.3173C37.2136 47.5817 37.1236 48.0529 37.1192 48.5187C37.1128 49.193 37.1976 49.4668 37.8242 50.797C40.2088 55.8589 40.4038 56.1801 41.3999 56.6841C42.1303 57.0538 43.1792 57.1042 43.9658 56.8078ZM6.34181 56.9003C7.04693 56.7712 10.3625 55.1619 12.1578 54.0774C17.6046 50.7871 21.8563 46.3789 24.3443 41.4425C26.1636 37.8328 27.0648 34.1865 27.6994 27.8658C27.8682 26.1861 27.9165 23.6747 27.9621 14.2098C28.025 1.14238 28.082 1.96985 27.048 0.944252C26.0517 -0.0439957 26.6404 0.000300905 14.5116 0.000301963C2.68962 0.000302994 3.10401 -0.025191 2.14265 0.760763C1.89047 0.966969 1.53588 1.43087 1.35458 1.79167L1.02504 2.44764L1.02784 13.3704C1.03064 24.0862 1.03561 24.3039 1.28982 24.8611C1.58767 25.5139 2.04201 26.0223 2.67906 26.4158C3.11406 26.6846 3.25071 26.6924 8.59356 26.754L14.0627 26.8171L14.0239 27.8267C13.9236 30.4343 13.2889 33.5376 12.4075 35.7299C11.5012 37.984 10.4158 39.6283 8.76863 41.2421C7.26959 42.7107 5.73911 43.7573 3.33672 44.9562C1.0337 46.1054 0.390031 46.6351 0.129333 47.5952C-0.179204 48.7316 -0.0167231 49.3041 1.50179 52.4351C2.34928 54.1824 3.10134 55.5582 3.39143 55.8919C4.12836 56.7395 5.20678 57.1082 6.34181 56.9003Z" fill="#E2E2E2"/></svg>
+                </div>
+              </div>
+            </div>
+
+            {%- if review.video != blank -%}
+              <div class="client-small-banner bottom-right absolute">
+                <video src="{{ review.video | asset_url }}" autoplay muted playsinline loop></video>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- assign brand_image = project.brand_image.value -%}
+  {%- if project.brand_title != blank or brand_image != blank -%}
+    <section class="project-brand-section">
+      <div class="brand-container">
+        <div class="bg-lightGrey">
+          <div class="custom-container p-0">
+            <div class="brand-info py-60 fade-reveal">
+              {%- if project.brand_title != blank -%}
+                <h2 class="brand-title pb-20 font-400">{{ project.brand_title.value | escape }}</h2>
+              {%- endif -%}
+              {%- if project.brand_description != blank -%}
+                <div class="brand-text">{{ project.brand_description.value }}</div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+        {%- if brand_image != blank -%}
+          <div class="custom-container p-0">
+            <div class="brand-visual py-50 fade-reveal">
+              {%- assign brand_alt = 'Branding for ' | append: title -%}
+              {{ brand_image | image_url: width: 2720 | image_tag: alt: brand_alt, class: 'w-100', loading: 'lazy', sizes: img_sizes, widths: '750, 1100, 1500, 2000, 2720' }}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if project.challenge_title != blank or project.challenge_description != blank -%}
+    <section class="project-challenge-section bg-lightGrey">
+      <div class="challenge-container custom-container py-60">
+        <div class="challenge-intro fade-reveal">
+          {%- if project.challenge_title != blank -%}
+            <h2 class="challenge-main-title font-400 pb-20">{{ project.challenge_title.value | escape }}</h2>
+          {%- endif -%}
+          {%- if project.challenge_description != blank -%}
+            <div class="challenge-text">{{ project.challenge_description.value }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="core-focus-block flex justify-between gap-4">
+          <h2 class="focus-static-title font-400">Core Focuses</h2>
+          {%- if focus_list.size > 0 -%}
+            <div class="focus-grid flex flex-wrap justify-between">
+              {%- for item in focus_list -%}
+                <div class="focus-item fade-reveal" style="--delay: {{ forloop.index | times: 0.1 }}s;">
+                  {%- if item.title != blank -%}
+                    <h4 class="font-700 pb-2 text-24">{{ item.title | escape }}</h4>
+                  {%- endif -%}
+                  {%- if item.desc != blank -%}
+                    <p>{{ item.desc | escape }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if project.solution_title != blank or project.solution_description != blank -%}
+    <section class="project-challenge-section">
+      <div class="challenge-container custom-container py-60">
+        <div class="challenge-intro fade-reveal">
+          {%- if project.solution_title != blank -%}
+            <h2 class="challenge-main-title pb-20 font-400">{{ project.solution_title.value | escape }}</h2>
+          {%- endif -%}
+          {%- if project.solution_description != blank -%}
+            <div class="challenge-text">{{ project.solution_description.value }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if project.result_title != blank or result_list.size > 0 -%}
+    <section class="project-result-section bg-lightGrey">
+      <div class="custom-container py-60">
+        {%- if project.result_title != blank -%}
+          <h2 class="result-heading font-400 pb-20">{{ project.result_title.value | escape }}</h2>
+        {%- endif -%}
+
+        <div class="flex justify-between gap-4 result-list-container fade-reveal">
+          {%- if result_list.size > 0 -%}
+            <div class="result-grid">
+              {%- for item in result_list -%}
+                <div class="result-item">
+                  {%- if item.title != blank -%}
+                    <span class="text-24 font-500">{{ item.title | escape }}</span>
+                  {%- endif %}
+                  {{ item.desc | escape }}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if project.site_url != blank -%}
+            <div class="common-button black-btn">
+              <a href="{{ project.site_url.value }}" class="btn-primary" target="_blank" rel="noopener noreferrer">
+                Visit Website
+                <img src="{{ arrow }}" alt="Arrow" width="15" height="15">
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- assign banner_left = project.banner_left.value -%}
+  {%- assign banner_right = project.banner_right.value -%}
+  {%- if banner_left != blank or banner_right != blank -%}
+    <section class="project-dual-banner">
+      <div class="dual-banner-container flex">
+        {%- if banner_left != blank -%}
+          <div class="banner-half">
+            {{ banner_left | image_url: width: 1600 | image_tag: alt: 'Project Detail Left', class: 'w-100', loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}
+          </div>
+        {%- endif -%}
+        {%- if banner_right != blank -%}
+          <div class="banner-half">
+            {{ banner_right | image_url: width: 1600 | image_tag: alt: 'Project Detail Right', class: 'w-100', loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- assign mockups_image = project.mockups_image.value -%}
+  {%- if mockups_image != blank -%}
+    <section class="project-mockup-section">
+      <div class="mockup-container custom-container py-60">
+        {%- if project.mockups_title != blank -%}
+          <h2 class="mockup-heading text-center pb-50 fade-reveal">{{ project.mockups_title.value | escape }}</h2>
+        {%- endif -%}
+        <div class="mockup-display">
+          {%- assign mockups_alt = project.mockups_title.value | default: 'Project Mockup' -%}
+          {{ mockups_image | image_url: width: 2720 | image_tag: alt: mockups_alt, class: 'w-100', loading: 'lazy', sizes: img_sizes, widths: '750, 1100, 1500, 2000, 2720' }}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <section class="project-navigation">
+    <div class="navigation-container custom-container p-0 pb-5 flex flex-wrap justify-between gap-4">
+      <div class="back-to-portfolio common-button black-btn">
+        <a href="{{ section.settings.back_link | default: '/pages/portfolio' }}" class="btn-primary">
+          <img src="{{ arrow }}" alt="Arrow" width="15" height="15" class="rotate--90"> {{ section.settings.back_label | escape }}
+        </a>
+      </div>
+
+      <div class="next-project-link common-button black-btn">
+        {%- if next != blank -%}
+          <a href="{{ next.system.url }}">
+            Next Project: {{ next.title.value | escape }} <img src="{{ arrow }}" alt="Arrow" width="15" height="15">
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
 
 {% schema %}
 {
-  "name": "Project",
-  "tag": "div",
-  "class": "section",
+  "name": "Project detail",
+  "class": "cm-scope",
   "settings": [
     {
       "type": "text",
       "id": "back_label",
-      "default": "← All work",
-      "label": "Back link label"
+      "label": "Back link label",
+      "default": "Back to Portfolio"
     },
     {
       "type": "url",
       "id": "back_link",
       "label": "Back link",
-      "info": "Defaults to /pages/portfolio-collection."
-    },
-    {
-      "type": "text",
-      "id": "results_heading",
-      "default": "Results",
-      "label": "Results heading"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 60
+      "info": "Defaults to /pages/portfolio."
     }
   ]
 }

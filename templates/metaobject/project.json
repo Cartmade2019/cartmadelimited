@@ -3,77 +3,21 @@
     "main": {
       "type": "cm-main-project",
       "settings": {
-        "back_label": "← All work",
-        "results_heading": "Results",
-        "color_scheme": "scheme-1",
-        "padding_top": 100,
-        "padding_bottom": 60
+        "back_label": "Back to Portfolio",
+        "back_link": "/pages/portfolio"
       }
     },
-    "more": {
-      "type": "cm-project-grid",
+    "contact": {
+      "type": "cm-contact",
       "settings": {
-        "heading": "More work",
-        "heading_size": "h2",
-        "featured_only": true,
-        "limit": 3,
-        "columns_desktop": 3,
-        "image_ratio": "4 / 3",
-        "show_filter": false,
-        "filter_by": "category",
-        "button_label": "View all work",
-        "button_link": "/pages/portfolio-collection",
-        "color_scheme": "scheme-2",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
-    "cta": {
-      "type": "rich-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Ready to start your next project?",
-            "heading_size": "h1"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Great things start with a conversation.</p>"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Let's talk",
-            "button_link": "/pages/contact-us",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "full_width": true,
-        "padding_top": 80,
-        "padding_bottom": 80
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
       }
     }
   },
   "order": [
     "main",
-    "more",
-    "cta"
+    "contact"
   ]
 }

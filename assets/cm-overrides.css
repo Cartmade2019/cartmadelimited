@@ -158,3 +158,15 @@ div:empty:where(.cm-scope *) {
 .cm-scope .field::before,
 .cm-scope .field::after { content: none; }
 
+
+/* Project detail: image_tag adds width/height attributes, WordPress images had none. */
+.cm-scope .cm-page--projectDetailPage img { height: auto; }
+
+/* WordPress form controls kept the browser line-height (normal); Dawn base.css gives them font: inherit (28.8px). */
+.cm-scope input,
+.cm-scope textarea,
+.cm-scope select,
+.cm-scope button { line-height: normal; }
+
+/* WordPress body used line-height: inherit from html (normal); here .cm-scope would inherit Dawn body line-height 1.8. */
+.cm-scope { line-height: normal; }
