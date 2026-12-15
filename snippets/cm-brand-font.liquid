@@ -1,0 +1,21 @@
+{% doc %}
+  @font-face rules for the self-hosted Season Sans brand font (assets/SeasonSans-*-TRIAL.woff2 / .woff),
+  weights 300 to 700. Output inside a {% style %} block. The "TRIAL" files must be replaced by licensed
+  ones before launch; keep the file names or update them here.
+
+  @example
+  {% style %}{% render 'cm-brand-font' %}{% endstyle %}
+{% enddoc %}
+{%- assign brand_font_files = 'Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700' | split: ',' -%}
+{%- for entry in brand_font_files -%}
+  {%- assign parts = entry | split: ':' -%}
+  {%- assign file = 'SeasonSans-' | append: parts[0] | append: '-TRIAL' -%}
+  @font-face {
+    font-family: 'Season Sans';
+    src: url({{ file | append: '.woff2' | asset_url }}) format('woff2'),
+      url({{ file | append: '.woff' | asset_url }}) format('woff');
+    font-weight: {{ parts[1] }};
+    font-style: normal;
+    font-display: swap;
+  }
+{%- endfor -%}

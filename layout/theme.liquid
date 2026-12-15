@@ -68,25 +68,17 @@
     %}
 
     {% style %}
-      {{ settings.type_body_font | font_face: font_display: 'swap' }}
-      {{ body_font_bold | font_face: font_display: 'swap' }}
-      {{ body_font_italic | font_face: font_display: 'swap' }}
-      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
-      {{ settings.type_header_font | font_face: font_display: 'swap' }}
-
       {%- if settings.use_brand_font -%}
-        {%- assign brand_font_files = 'Light:300,Regular:400,Medium:500,SemiBold:600,Bold:700' | split: ',' -%}
-        {%- for entry in brand_font_files -%}
-          {%- assign parts = entry | split: ':' -%}
-          @font-face {
-            font-family: 'Season Sans';
-            src: url({{ 'SeasonSans-' | append: parts[0] | append: '-TRIAL.woff2' | asset_url }}) format('woff2');
-            font-weight: {{ parts[1] }};
-            font-style: normal;
-            font-display: swap;
-          }
-        {%- endfor -%}
+        {%- comment -%} Season Sans replaces the editor fonts, so those are not downloaded {%- endcomment -%}
+        {% render 'cm-brand-font' %}
+      {%- else -%}
+        {{ settings.type_body_font | font_face: font_display: 'swap' }}
+        {{ body_font_bold | font_face: font_display: 'swap' }}
+        {{ body_font_italic | font_face: font_display: 'swap' }}
+        {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+        {{ settings.type_header_font | font_face: font_display: 'swap' }}
       {%- endif -%}
+
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
@@ -273,20 +265,18 @@
     {{ 'cm-wp.css' | asset_url | stylesheet_tag }}
     {{ 'cm-overrides.css' | asset_url | stylesheet_tag }}
 
-    {%- if settings.use_brand_font -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ 'SeasonSans-Regular-TRIAL.woff2' | asset_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endif -%}
-    {%- unless settings.type_body_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
-    {%- unless settings.type_header_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+    {%- comment -%} Season Sans preloads sit at the top of <head>; the editor fonts only load without it {%- endcomment -%}
+    {%- unless settings.use_brand_font -%}
+      {%- unless settings.type_body_font.system? -%}
+        {% comment %}theme-check-disable AssetPreload{% endcomment %}
+        <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+        {% comment %}theme-check-enable AssetPreload{% endcomment %}
+      {%- endunless -%}
+      {%- unless settings.type_header_font.system? -%}
+        {% comment %}theme-check-disable AssetPreload{% endcomment %}
+        <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+        {% comment %}theme-check-enable AssetPreload{% endcomment %}
+      {%- endunless -%}
     {%- endunless -%}
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}

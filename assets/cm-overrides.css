@@ -300,3 +300,10 @@ div:empty:where(.cm-scope *) {
     height: 10px;
   }
 }
+
+/* Season Sans everywhere: Bootstrap's own font variables (from the WordPress CSS) still name the system
+   font stack; point them at the brand font so no component falls back to Segoe UI / Roboto. */
+.cm-scope {
+  --bs-font-sans-serif: 'Season Sans', sans-serif;
+  --bs-body-font-family: 'Season Sans', sans-serif;
+}
