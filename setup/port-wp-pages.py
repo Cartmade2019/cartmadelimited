@@ -11,7 +11,8 @@ How:
        - wp-content media -> Shopify Files CDN URLs (uploads) or theme assets (theme images, videos)
        - links to WordPress URLs -> the Shopify URL from the redirect map
        - ClickUp AJAX forms -> Shopify contact forms ({% form 'contact' %}) with contact[...] field names,
-         returning to /pages/thank-you like the WordPress forms did
+         returning to /pages/thank-you like the WordPress forms did; each form's first field is a hidden
+         contact[Request Type] (REQUEST_TYPES) so the email says which form it came from
        - inline/data: scripts removed (the behaviours live in assets/cm-wp-pages.js)
   3. Every top-level element becomes one section, sections/cm-wp-<handle>-<nn>.liquid (schema class
      cm-scope, wrapped in the WordPress page id as .cm-page--<id>), and templates/page.<handle>.json lists
@@ -62,6 +63,27 @@ UUID_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 CLICKUP_LABELS = {
     'e641b9cd-1545-4502-aa93-86979614772a': 'Cartmade Bound',
     '9fca86b9-9eb7-4cfd-ab90-72c4ac2358c1': 'PIM Plus',
+}
+
+
+# Hidden "Request Type" field per form (WordPress form id -> purpose), shown in the contact email
+REQUEST_TYPES = {
+    'wpClickupContact': 'Contact Form',
+    'wpClickupAuditSeo': 'SEO Audit',
+    'wpClickupAuditAutopart': 'Autoparts Project',
+    'wpClickupAccessibilityAudit': 'Accessibility Audit',
+    'wpCartmadeStoreAuditForm': 'CRO Store Audit',
+    'wpCartmadeStrategyCallForm': 'Strategy Call (Consulting)',
+    'wpCartmadeNewMigrationForm': 'Store Migration',
+    'wpCartmadeShopifyAppForm': 'Shopify App Development',
+    'wpCartmadeMobileAppForm': 'Mobile App Development',
+    'wpCartmadeNewConsultationForm': 'Store Development Consultation',
+    'wpClickupAudit': 'Free Audit',
+}
+PRODUCT_REQUEST_TYPES = {
+    'our-products': 'Product Enquiry (Our Products)',
+    'pim-plus': 'Product Enquiry (PIM Plus)',
+    'cartmade-bound': 'Product Enquiry (Cartmade Bound)',
 }
 
 
@@ -218,6 +240,13 @@ def drop_srcset(text):
     return re.sub(r'\sstyle="--smush-placeholder-width:[^"]*"', '', text)
 
 
+def request_type(form_id, page_handle):
+    """What the form is for, sent as a hidden 'Request Type' field so the notification email shows it."""
+    if form_id == 'leadForm':  # the product pages share one form
+        return PRODUCT_REQUEST_TYPES.get(page_handle, 'Product Enquiry')
+    return REQUEST_TYPES.get(form_id, 'General Enquiry')
+
+
 def convert_forms(text, page_handle):
     def form(m):
         open_tag, inner = m.group(1), m.group(2)
@@ -262,6 +291,9 @@ def convert_forms(text, page_handle):
         inner = re.sub(r'<option([^>]*?)\svalue="([^"]*)"([^>]*)>([^<]*)</option>',
                        lambda o: f'<option{o.group(1)} value="{htmllib.escape(htmllib.unescape(o.group(4).strip()), quote=True) if UUID_RE.match(o.group(2)) else o.group(2)}"{o.group(3)}>{o.group(4)}</option>',
                        inner)
+        # First field of the form (after the renaming above), so it is listed first in the email
+        inner = (f'<input type="hidden" name="contact[Request Type]" '
+                 f'value="{htmllib.escape(request_type(form_id, page_handle), quote=True)}">') + inner
         errors = '{%- if form.errors -%}<div class="form-group full-width" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}'
         if page_handle in OP_PAGES:
             # product pages show their own inline success panel (#formSuccess), as on WordPress

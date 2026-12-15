@@ -30,6 +30,7 @@
       endif
     -%}
     {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+      <input type="hidden" name="contact[Request Type]" value="{{ section.settings.request_type | default: 'Contact Form' | escape }}">
       {%- if form.posted_successfully? -%}
         <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
           {{- 'icon-success.svg' | inline_asset_content -}}
@@ -144,6 +145,13 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "request_type",
+      "label": "Request type",
+      "info": "Hidden field, shown only in the notification email.",
+      "default": "Contact Form"
+    },
     {
       "type": "inline_richtext",
       "id": "heading",

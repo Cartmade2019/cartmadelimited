@@ -53,6 +53,7 @@
               <span class="form-title">{{ section.settings.form_title | escape }}</span>
               <span class="small-title mb-3 mb-lg-4">{{ section.settings.form_text | escape }}</span>
               {%- form 'contact', id: 'wpClickupContact', return_to: '/pages/thank-you' -%}
+                <input type="hidden" name="contact[Request Type]" value="{{ section.settings.request_type | default: 'Contact Form' | escape }}">
                 {%- if form.posted_successfully? -%}
                   <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
                 {%- elsif form.errors -%}
@@ -130,6 +131,7 @@
     { "type": "text", "id": "form_text", "label": "Form text", "default": "Fill in the details below and we'll get back to you within one business day." },
     { "type": "textarea", "id": "project_types", "label": "Project types", "info": "One per line.", "default": "Shopify Store\nCustomisation\nApp development\nGeneral Inquiry\nOthers" },
     { "type": "textarea", "id": "lead_sources", "label": "How did you find us options", "info": "One per line.", "default": "Google Search\nFrom Cartmade website directly\nLinkedin\nRecommended\nFacebook/Instagram\nShopify Website\nChatGPT/ AI Search\nOther" },
+    { "type": "text", "id": "request_type", "label": "Request type", "info": "Hidden field, shown only in the notification email.", "default": "Contact Form" },
     { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Submit Message" },
     { "type": "text", "id": "success_text", "label": "Success message", "default": "Thanks, your message has been sent." },
     { "type": "textarea", "id": "footnote", "label": "Note under the button", "default": "We typically respond within a few hours during business hours.\nFor urgent queries, WhatsApp us directly." }
