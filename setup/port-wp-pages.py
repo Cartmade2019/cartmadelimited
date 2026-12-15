@@ -156,6 +156,25 @@ def top_level_children(text):
     return [o for o in out if o]
 
 
+def balance_divs(chunk):
+    """Some WordPress template parts (the FAQ accordion) close </section> with a <div> still open and
+    leave the matching </div> loose between elements. In one WordPress page the browser repaired that;
+    split into Shopify sections, the loose </div> would close the section wrapper instead. Do what the
+    browser did: drop closing tags that come before the chunk's first element, and close divs left open
+    just before the root element's own end tag."""
+    chunk = re.sub(r'^(\s*</div>)+\s*', '', chunk)
+    missing = len(re.findall(r'<div\b', chunk)) - len(re.findall(r'</div>', chunk))
+    while missing < 0 and re.search(r'</(?!div>)[a-zA-Z0-9]+>\s*</div>\s*$', chunk):
+        chunk = re.sub(r'\s*</div>\s*$', '', chunk)  # loose </div> after the last element's end tag
+        missing += 1
+    if missing > 0:
+        root = re.match(r'\s*<([a-zA-Z0-9]+)', chunk)
+        end_tag = f'</{root.group(1)}>' if root else ''
+        at = chunk.rfind(end_tag) if end_tag and root.group(1).lower() != 'div' else -1
+        chunk = chunk[:at] + '</div>' * missing + chunk[at:] if at >= 0 else chunk + '</div>' * missing
+    return chunk
+
+
 def media_paths(text):
     return sorted(set(MEDIA_RE.findall(text)))
 
@@ -232,6 +251,76 @@ def fix_lazyload(text):
 
     text = re.sub(r'<(?:img|source|iframe|video)\b[^>]*>', tag, text)
     return text
+
+
+def image_size(path):
+    """(width, height) of a local WordPress media file, read from its header (PNG, GIF, JPEG, WebP, SVG)."""
+    try:
+        data = (WP_DIR / path).read_bytes()
+    except OSError:
+        return None
+    try:
+        if data[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+        if data[:6] in (b'GIF87a', b'GIF89a'):
+            return int.from_bytes(data[6:8], 'little'), int.from_bytes(data[8:10], 'little')
+        if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+            kind = data[12:16]
+            if kind == b'VP8X':
+                return int.from_bytes(data[24:27], 'little') + 1, int.from_bytes(data[27:30], 'little') + 1
+            if kind == b'VP8 ':
+                return int.from_bytes(data[26:28], 'little') & 0x3FFF, int.from_bytes(data[28:30], 'little') & 0x3FFF
+            if kind == b'VP8L':
+                bits = int.from_bytes(data[21:25], 'little')
+                return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if data[:2] == b'\xff\xd8':
+            i = 2
+            while i < len(data) - 9:
+                marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], 'big')
+                if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                    return int.from_bytes(data[i + 7:i + 9], 'big'), int.from_bytes(data[i + 5:i + 7], 'big')
+                i += 2 + length
+        if path.lower().endswith('.svg'):
+            head = data[:2000].decode('utf-8', 'ignore')
+            svg = re.search(r'<svg\b[^>]*>', head)
+            if svg:
+                w = re.search(r'\swidth="([\d.]+)(?:px)?"', svg.group(0))
+                h = re.search(r'\sheight="([\d.]+)(?:px)?"', svg.group(0))
+                if w and h:
+                    return round(float(w.group(1))), round(float(h.group(1)))
+                vb = re.search(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', svg.group(0))
+                if vb:
+                    return round(float(vb.group(1))), round(float(vb.group(2)))
+    except (IndexError, ValueError):
+        return None
+    return None
+
+
+def add_image_sizes(text):
+    """Gives WordPress <img> tags width and height from the media file, so the browser reserves their
+    space before they load (less layout shift; theme check ImgWidthAndHeight). A size already in the
+    markup is kept and the other side is scaled to match."""
+    def tag(m):
+        t = m.group(0)
+        src = re.search(r'\ssrc="([^"]+)"', t)
+        media = MEDIA_RE.match(src.group(1)) if src else None
+        has_w, has_h = re.search(r'\swidth="(\d+)', t), re.search(r'\sheight="(\d+)', t)
+        if not media or (has_w and has_h):
+            return t
+        size = image_size(media.group(1).split('?')[0])
+        if not size or not size[0] or not size[1]:
+            return t
+        w, h = size
+        if has_w:
+            w, h = int(has_w.group(1)), round(int(has_w.group(1)) * h / w)
+        elif has_h:
+            w, h = round(int(has_h.group(1)) * w / h), int(has_h.group(1))
+        # data-cm-size: assets/cm-overrides.css gives these height:auto at zero specificity, so a CSS width
+        # still scales them proportionally and any WordPress height rule still wins
+        extra = ('' if has_w else f' width="{w}"') + ('' if has_h else f' height="{h}"') + ' data-cm-size'
+        return re.sub(r'\s*/?>$', lambda e: extra + e.group(0), t)
+
+    return re.sub(r'<img\b[^>]*>', tag, text)
 
 
 def drop_srcset(text):
@@ -366,6 +455,7 @@ def clean(text, page_handle, redirects, media, missing_links, missing_media):
     text = text.replace('{{', '{{ "{{" }}').replace('{%', '{{ "{%" }}')
     text = fix_lazyload(text)
     text = drop_srcset(text)
+    text = add_image_sizes(text)
     text = MEDIA_RE.sub(lambda m: media_url(m.group(1), media, missing_media), text)
     text = re.sub(r'(\shref=")([^"]+)(")', lambda m: m.group(1) + map_link(htmllib.unescape(m.group(2)), redirects, missing_links).replace('&', '&amp;') + m.group(3), text)
     # Hero video on the home/portfolio pages starts after first paint (cm-wp.js)
@@ -412,15 +502,20 @@ def section_file(handle, index, chunk, wrapper_class, title, op_page, snippet_pa
 
 
 def split_chunk(chunk, limit=SECTION_LIMIT // 2):
-    """Splits markup into pieces of at most ~limit characters, cutting after a '>' outside Liquid tags.
+    """Splits markup into pieces of at most ~limit characters, cutting after a '>' outside Liquid tags
+    and outside inline <svg> elements (theme check parses each snippet on its own and rejects a split svg).
     (limit is in characters; half the byte limit leaves room for multi-byte text.)"""
+    def inside_svg(at):
+        return chunk.count('<svg', 0, at) > chunk.count('</svg>', 0, at)
+
     parts, i = [], 0
     while i < len(chunk):
         end = min(i + limit, len(chunk))
         if end < len(chunk):
             cut = chunk.rfind('>', i, end) + 1
             while cut > i and (chunk.rfind('{%', i, cut) > chunk.rfind('%}', i, cut)
-                               or chunk.rfind('{{', i, cut) > chunk.rfind('}}', i, cut)):
+                               or chunk.rfind('{{', i, cut) > chunk.rfind('}}', i, cut)
+                               or inside_svg(cut)):
                 cut = chunk.rfind('>', i, cut - 1) + 1
             end = cut if cut > i else end
         parts.append(chunk[i:end])
@@ -452,7 +547,7 @@ def build():
         if handle == 'portfolio-collection':
             body = portfolio_all_items(body)
         body = clean(body, handle, redirects, media, missing_links, missing_media)
-        chunks = top_level_children(body)
+        chunks = [c for c in (balance_divs(c) for c in top_level_children(body)) if c.strip()]
         if len(chunks) > 24:
             raise SystemExit(f'{handle}: {len(chunks)} sections, Shopify allows 25 per template')
         title = pages_meta.get(handle, {}).get('title', handle)

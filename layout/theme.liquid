@@ -9,11 +9,22 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'cm-favicon-32.png' | asset_url }}">
     {%- endif -%}
+    <link rel="apple-touch-icon" href="{{ 'cm-apple-touch-icon.png' | asset_url }}">
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
+    {%- if settings.use_brand_font -%}
+      {%- comment -%} Season Sans is a self-hosted brand font (not Google Fonts): preload the two weights most text uses {%- endcomment -%}
+      {% comment %}theme-check-disable AssetPreload{% endcomment %}
+      <link rel="preload" as="font" href="{{ 'SeasonSans-Regular-TRIAL.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      <link rel="preload" as="font" href="{{ 'SeasonSans-Medium-TRIAL.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+    {%- else -%}
+      {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+    {%- endif -%}
 
     {% render 'cm-head-seo' %}
 

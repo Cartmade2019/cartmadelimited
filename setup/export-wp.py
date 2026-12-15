@@ -396,8 +396,8 @@ def export_pages_posts_redirects(data):
     for kind, taxonomy in (('category', 'category'), ('tag', 'post_tag')):
         for slug, name in query(
             f"SELECT t.slug, t.name FROM {P}terms t JOIN {P}term_taxonomy tt USING(term_id) "
-            f"WHERE tt.taxonomy='{taxonomy}' AND tt.count>0"
-        ):
+            f"WHERE tt.taxonomy='{taxonomy}'"
+        ):  # every term, including empty ones: Yoast indexed those too
             target = f'/blogs/{BLOG_HANDLE}/tagged/{tag_handle(html.unescape(name))}' if slug in blog_terms else f'/blogs/{BLOG_HANDLE}'
             redirect(f'blog/{kind}/{slug}', target)
 
@@ -405,22 +405,52 @@ def export_pages_posts_redirects(data):
     for project in data['projects']:
         redirect(f"portfolio/{project['handle']}", f"/pages/portfolio/{project['handle']}")
     redirect('portfolio', '/pages/portfolio-collection')
-    for tax in ('project_category', 'project_industry'):
+    # Every custom type except projects keeps WordPress's default rewrite with_front, so its URLs
+    # start with the permalink front "blog/" (see the rewrite_rules option). The unprefixed paths
+    # are kept as well, since they were in the first redirect import and cost nothing.
+    front = 'blog/'
+    for tax, target in (('project_category', '/pages/portfolio-collection'), ('project_industry', '/pages/portfolio-collection'),
+                        ('testimonial_category', '/pages/cartmade-shopify-partners-reviews')):
         for (slug,) in query(f"SELECT t.slug FROM {P}terms t JOIN {P}term_taxonomy tt USING(term_id) WHERE tt.taxonomy='{tax}'"):
-            redirect(f"{tax.replace('_', '-')}/{slug}", '/pages/portfolio-collection')
+            for prefix in ('', front):
+                redirect(f"{prefix}{tax.replace('_', '-')}/{slug}", target)
 
-    # FAQ singles and archives -> the page that shows that FAQ category
+    # FAQ singles and archives -> the page that shows that FAQ category. The faq post type and the
+    # faq taxonomy share a query var, so WordPress links FAQ singles as /blog/faq-category/<slug>/.
     for faq in data['faqs']:
-        redirect(f"faq/{faq['handle']}", FAQ_CATEGORY_PAGES.get((faq['category'] or ['global'])[0], '/'))
+        target = FAQ_CATEGORY_PAGES.get((faq['category'] or ['global'])[0], '/')
+        for path in ('faq/', front + 'faq/', front + 'faq-category/'):
+            redirect(path + faq['handle'], target)
     for slug, target in FAQ_CATEGORY_PAGES.items():
-        redirect(f'faq-category/{slug}', target)
+        for prefix in ('', front):
+            redirect(f'{prefix}faq-category/{slug}', target)
     redirect('faq', '/')
+    redirect(front + 'faq', '/')
 
     # Other custom post types that WordPress published as single pages
     for post_type, target in (('service', '/pages/our-services'), ('team', '/pages/about'),
                               ('testimonials', '/pages/cartmade-shopify-partners-reviews'), ('our-expertise', '/')):
         for item in posts(post_type):
-            redirect(f"{post_type}/{item['slug']}", target)
+            for prefix in ('', front):
+                redirect(f"{prefix}{post_type}/{item['slug']}", target)
+
+    # Blog paging (/blog/page/N/, WordPress shows posts_per_page posts) -> the Shopify page holding
+    # the same posts as near as possible (cm-main-blog paginates by 9), feeds, date archives, sitemaps
+    per_page = int(query(f"SELECT option_value FROM {P}options WHERE option_name='posts_per_page'")[0][0])
+    shopify_pages = max(1, -(-len(data['posts']) // 9))
+    for n in range(2, -(-len(data['posts']) // per_page) + 1):
+        redirect(f'{front}page/{n}', f'/blogs/{BLOG_HANDLE}?page={min(n, shopify_pages)}')
+    for feed in ('feed', 'rss', 'feed/atom', 'comments/feed', front + 'feed', front + 'faq/feed'):
+        redirect(feed, f'/blogs/{BLOG_HANDLE}.atom')
+    for (period,) in query(
+        f"SELECT DISTINCT DATE_FORMAT(post_date, '%Y') FROM {P}posts WHERE post_type='post' AND post_status='publish' UNION "
+        f"SELECT DISTINCT DATE_FORMAT(post_date, '%Y/%m') FROM {P}posts WHERE post_type='post' AND post_status='publish'"
+    ):
+        redirect(front + period, f'/blogs/{BLOG_HANDLE}')
+    for sitemap in ('wp-sitemap.xml', 'page-sitemap.xml', 'post-sitemap.xml', 'project-sitemap.xml', 'faq-sitemap.xml',
+                    'category-sitemap.xml', 'post_tag-sitemap.xml', 'project_category-sitemap.xml',
+                    'project_industry-sitemap.xml', 'faq-category-sitemap.xml', 'author-sitemap.xml'):
+        redirect(sitemap, '/sitemap.xml')
     # Slugs WordPress still answers for (it redirects _wp_old_slug values to the current slug)
     prefixes = {'page': ('', '/pages/'), 'post': ('blog/', f'/blogs/{BLOG_HANDLE}/'), 'project': ('portfolio/', '/pages/portfolio/')}
     for old, post_type, slug in query(
@@ -434,6 +464,7 @@ def export_pages_posts_redirects(data):
     redirect('migration', '/pages/shopify-migration-agency')
     for (login,) in query(f"SELECT user_nicename FROM {P}users"):
         redirect(f'author/{login}', f'/blogs/{BLOG_HANDLE}')
+        redirect(f'{front}author/{login}', f'/blogs/{BLOG_HANDLE}')
     redirect('sitemap_index.xml', '/sitemap.xml')
 
     data['blog_terms'] = [{'handle': h, 'name': n} for h, n in sorted(blog_terms.items())]

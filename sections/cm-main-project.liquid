@@ -35,7 +35,15 @@
               <div class="project-specs-title">Service</div>
               <span class="font-700">
                 {%- if specs.service_link != blank -%}
-                  <a href="{{ specs.service_link | replace: 'https://cartmade.com/', '/' | escape }}" style="color: inherit;">{{ specs.service | escape }}</a>
+                  {%- comment -%} WordPress service URLs (https://cartmade.com/<slug>/) -> Shopify page /pages/<slug>, so the link skips the redirect {%- endcomment -%}
+                  {%- assign service_url = specs.service_link | remove: 'https://www.cartmade.com' | remove: 'https://cartmade.com' -%}
+                  {%- assign service_slug = service_url | split: '?' | first | remove: '/' -%}
+                  {%- if service_url contains '://' or service_url contains '/pages/' or service_slug == blank -%}
+                    {%- assign service_url = specs.service_link -%}
+                  {%- else -%}
+                    {%- assign service_url = '/pages/' | append: service_slug -%}
+                  {%- endif -%}
+                  <a href="{{ service_url | escape }}" style="color: inherit;">{{ specs.service | escape }}</a>
                 {%- else -%}
                   {{ specs.service | escape }}
                 {%- endif -%}

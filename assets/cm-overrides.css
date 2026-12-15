@@ -170,3 +170,7 @@ div:empty:where(.cm-scope *) {
 
 /* WordPress body used line-height: inherit from html (normal); here .cm-scope would inherit Dawn body line-height 1.8. */
 .cm-scope { line-height: normal; }
+
+/* Ported WordPress images given width/height by setup/port-wp-pages.py (data-cm-size): keep their aspect ratio
+   when CSS sets only a width. :where() keeps this at zero specificity, so every WordPress rule still wins. */
+:where(.cm-scope img[data-cm-size]) { height: auto; }

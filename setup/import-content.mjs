@@ -232,7 +232,8 @@ async function importPages() {
     const input = {
       title: page.title,
       handle: page.handle,
-      templateSuffix: page.template || null,
+      // Each ported page has its own template (templates/page.<handle>.json, made by port-wp-pages.py)
+      templateSuffix: existsSync(join(here, '..', 'templates', `page.${page.handle}.json`)) ? page.handle : page.template || null,
       metafields: seoMetafields(page),
       ...(page.body ? { body: await rehostImages(page.body, page.title) } : {}),
     };
