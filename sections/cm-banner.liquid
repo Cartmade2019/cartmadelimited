@@ -32,9 +32,9 @@
             <div class="person-stacked-item">
               <div class="flex items-center">
                 {%- for block in section.blocks -%}
-                  {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                  {%- if block.settings.image != blank -%}
                     <div class="person-photo" {{ block.shopify_attributes }}>
-                      {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 120, class: 'person-small-img', loading: 'eager' %}
+                      {% render 'cm-image', image: block.settings.image, width: 120, class: 'person-small-img', loading: 'eager' %}
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
@@ -58,19 +58,13 @@
       </div>
 
       {%- liquid
-        assign video_src = section.settings.video_url
-        if video_src != blank
-          unless video_src contains '/'
-            assign video_src = video_src | asset_url
-          endunless
-        endif
+        assign video_src = ''
         assign poster_src = ''
         if section.settings.poster != blank
           assign poster_src = section.settings.poster | image_url: width: 1920
-        elsif section.settings.poster_asset != blank
-          assign poster_src = section.settings.poster_asset | asset_url
         endif
         if section.settings.video != blank
+          # Liquid exposes one MP4 rendition (plus HLS, which needs a player library)
           assign video_source = section.settings.video.sources | where: 'mime_type', 'video/mp4' | first
           assign video_src = video_source.url
         endif
@@ -158,21 +152,9 @@
       "info": "Upload the MP4 in Content > Files."
     },
     {
-      "type": "text",
-      "id": "video_url",
-      "label": "Or video URL (MP4)",
-      "info": "MP4 URL, or the name of an MP4 file in the theme assets. Used when no video is uploaded."
-    },
-    {
       "type": "image_picker",
       "id": "poster",
       "label": "Poster image"
-    },
-    {
-      "type": "text",
-      "id": "poster_asset",
-      "label": "Poster theme image file",
-      "info": "Used when no image is selected: the name of an image file in the theme's assets."
     }
   ],
   "blocks": [
@@ -184,12 +166,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "image_asset",
-          "label": "Theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         }
       ]
     }

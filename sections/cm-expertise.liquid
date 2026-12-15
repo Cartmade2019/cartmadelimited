@@ -24,8 +24,8 @@
                     aria-controls="ExpertiseCollapse-{{ block.id }}"
                   >
                     <div class="accordion-icon">
-                      {%- if block.settings.icon != blank or block.settings.icon_asset != blank -%}
-                        {% render 'cm-image', image: block.settings.icon, asset: block.settings.icon_asset, width: 96 %}
+                      {%- if block.settings.icon != blank -%}
+                        {% render 'cm-image', image: block.settings.icon, width: 96 %}
                       {%- endif -%}
                     </div>
                     <span class="accordion-title">{{ block.settings.title | escape }}</span>
@@ -104,12 +104,6 @@
           "type": "image_picker",
           "id": "icon",
           "label": "Icon"
-        },
-        {
-          "type": "text",
-          "id": "icon_asset",
-          "label": "Icon theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "text",

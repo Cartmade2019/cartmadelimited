@@ -19,8 +19,8 @@
             {%- for block in section.blocks -%}
               <div class="partner-card" {{ block.shopify_attributes }}>
                 <div class="card-inner">
-                  {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
-                    {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 400, alt: block.settings.name %}
+                  {%- if block.settings.image != blank -%}
+                    {% render 'cm-image', image: block.settings.image, width: 400, alt: block.settings.name %}
                   {%- else -%}
                     <span class="text-white">{{ block.settings.name | escape }}</span>
                   {%- endif -%}
@@ -69,12 +69,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Logo"
-        },
-        {
-          "type": "text",
-          "id": "image_asset",
-          "label": "Theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "text",

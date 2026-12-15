@@ -34,14 +34,14 @@
                 {%- for block in logos -%}
                   <div class="clients-item"{% if pass == 2 %} aria-hidden="true"{% else %} {{ block.shopify_attributes }}{% endif %}>
                     <div class="clients-item-wrapper">
-                      {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                      {%- if block.settings.image != blank -%}
                         {%- liquid
                           assign alt = block.settings.image.alt | default: block.settings.name
                           if pass == 2
                             assign alt = ''
                           endif
                         -%}
-                        {% render 'cm-image', image: block.settings.image, asset: block.settings.image_asset, width: 400, alt: alt %}
+                        {% render 'cm-image', image: block.settings.image, width: 400, alt: alt %}
                       {%- else -%}
                         <span class="text-white">{{ block.settings.name | escape }}</span>
                       {%- endif -%}
@@ -94,12 +94,6 @@
         },
         {
           "type": "text",
-          "id": "image_asset",
-          "label": "Theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
-        },
-        {
-          "type": "text",
           "id": "name",
           "label": "Brand name"
         }
@@ -113,12 +107,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Logo"
-        },
-        {
-          "type": "text",
-          "id": "image_asset",
-          "label": "Theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "text",

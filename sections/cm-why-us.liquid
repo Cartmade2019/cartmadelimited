@@ -18,8 +18,8 @@
           <div class="feature-item" {{ block.shopify_attributes }}>
             <div class="feature-item-inner">
               <div class="feature-icon">
-                {%- if block.settings.icon != blank or block.settings.icon_asset != blank -%}
-                  {% render 'cm-image', image: block.settings.icon, asset: block.settings.icon_asset, width: 120 %}
+                {%- if block.settings.icon != blank -%}
+                  {% render 'cm-image', image: block.settings.icon, width: 120 %}
                 {%- endif -%}
               </div>
               <div class="title-item"><h5 class="font-400">{{ block.settings.title | escape }}</h5></div>
@@ -66,12 +66,6 @@
           "type": "image_picker",
           "id": "icon",
           "label": "Icon"
-        },
-        {
-          "type": "text",
-          "id": "icon_asset",
-          "label": "Icon theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "text",

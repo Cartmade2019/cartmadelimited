@@ -17,16 +17,10 @@
     assign client_image = 'cm-client-1.webp' | asset_url
   endif
   assign has_video = false
-  if section.settings.video != blank or section.settings.video_url != blank
+  if section.settings.video != blank
     assign has_video = true
   endif
   assign dialog_id = 'TestimonialVideo-' | append: section.id
-  assign video_src = section.settings.video_url
-  if video_src != blank
-    unless video_src contains '/'
-      assign video_src = video_src | asset_url
-    endunless
-  endif
 -%}
 {%- capture video_button -%}
   <div class="common-button black-btn no-invert small-padding">
@@ -113,13 +107,7 @@
       <button type="button" class="cm-video-dialog__close" data-cm-dialog-close aria-label="Close">
         <img src="{{ cross }}" alt="" width="16" height="16">
       </button>
-      {%- if section.settings.video != blank -%}
-        {{ section.settings.video | video_tag: controls: true, playsinline: true, loop: true, preload: 'none' }}
-      {%- else -%}
-        <video controls playsinline loop preload="none">
-          <source src="{{ video_src }}" type="video/mp4">
-        </video>
-      {%- endif -%}
+      {{ section.settings.video | video_tag: controls: true, playsinline: true, loop: true, preload: 'none' }}
     </dialog>
   {%- endif -%}
 </div>
@@ -196,12 +184,6 @@
       "type": "video",
       "id": "video",
       "label": "Video"
-    },
-    {
-      "type": "text",
-      "id": "video_url",
-      "label": "Video URL or theme file (MP4)",
-      "info": "MP4 URL, or the name of an MP4 file in the theme assets. Used when no video is uploaded."
     }
   ],
   "presets": [

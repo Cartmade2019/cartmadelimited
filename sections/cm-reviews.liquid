@@ -31,13 +31,13 @@
                   <span class="cm-client-project">{{ b.project | escape }}</span>
                 </div>
                 <div class="cm-image-stack__bg fade-reveal">
-                  {%- if b.back_image != blank or b.back_asset != blank -%}
-                    {% render 'cm-image', image: b.back_image, asset: b.back_asset, width: 1400 %}
+                  {%- if b.back_image != blank -%}
+                    {% render 'cm-image', image: b.back_image, width: 1400 %}
                   {%- endif -%}
                 </div>
                 <div class="cm-image-stack__fg fade-reveal" style="--delay: 0.02s;">
-                  {%- if b.front_image != blank or b.front_asset != blank -%}
-                    {% render 'cm-image', image: b.front_image, asset: b.front_asset, width: 900 %}
+                  {%- if b.front_image != blank -%}
+                    {% render 'cm-image', image: b.front_image, width: 900 %}
                   {%- endif -%}
                 </div>
               </div>
@@ -57,8 +57,8 @@
                   {{ b.text }}
                   <div class="mt-3 flex flex-wrap gap-2 items-center">
                     <div class="client-review-image">
-                      {%- if b.company_image != blank or b.company_asset != blank -%}
-                        {% render 'cm-image', image: b.company_image, asset: b.company_asset, width: 160, class: 'client-img', alt: b.client %}
+                      {%- if b.company_image != blank -%}
+                        {% render 'cm-image', image: b.company_image, width: 160, class: 'client-img', alt: b.client %}
                       {%- endif -%}
                     </div>
                     <div class="review-details-wrapper">
@@ -142,21 +142,9 @@
           "label": "Background image"
         },
         {
-          "type": "text",
-          "id": "back_asset",
-          "label": "Background theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
-        },
-        {
           "type": "image_picker",
           "id": "front_image",
           "label": "Foreground image"
-        },
-        {
-          "type": "text",
-          "id": "front_asset",
-          "label": "Foreground theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "range",
@@ -176,12 +164,6 @@
           "type": "image_picker",
           "id": "company_image",
           "label": "Company logo"
-        },
-        {
-          "type": "text",
-          "id": "company_asset",
-          "label": "Logo theme image file",
-          "info": "Used when no image is selected: the name of an image file in the theme's assets."
         },
         {
           "type": "text",
