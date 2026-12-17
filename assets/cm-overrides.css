@@ -18,6 +18,19 @@
   -webkit-overflow-scrolling: touch;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .cm-scope [data-cm-slider] .swiper-wrapper {
+    cursor: grab;
+  }
+}
+
+.cm-scope [data-cm-slider] .swiper-wrapper.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
 .cm-scope [data-cm-slider] .swiper-wrapper::-webkit-scrollbar {
   display: none;
 }

@@ -8,7 +8,7 @@
  * - "Load More" for FAQ lists: [data-cm-more]
  * - lazy hero video: video[data-cm-lazy-video] with <source data-src>
  * - .fade-reveal gets .is-visible when it enters the viewport
- * - sliders: [data-cm-slider] scroll-snap tracks with optional autoplay
+ * - sliders: [data-cm-slider] scroll-snap tracks with mouse drag and optional autoplay
  * - video dialogs: [data-cm-dialog-open] opens the <dialog> it names
  * - free audit popup: every .free-audit-btn link opens <dialog id="CmFreeAudit"> (header section)
  * - blog post contents: #table-of-contents lists the post's h2s and highlights the one in view
@@ -254,17 +254,24 @@
       if (slider.dataset.cmReady) return;
       slider.dataset.cmReady = 'true';
       const track = slider.querySelector('.swiper-wrapper');
+      if (!track) return;
       const delay = Number(slider.dataset.cmAutoplay || 0);
-      if (!track || !delay || reduceMotion) return;
+      const autoplay = delay > 0 && !reduceMotion;
+
+      const slideStep = () => {
+        const slide = track.querySelector('.swiper-slide');
+        if (!slide) return 0;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return slide.offsetWidth + gap;
+      };
 
       let timer;
-      let stopped = false;
+      let stopped = !autoplay;
       const step = () => {
-        const slide = track.querySelector('.swiper-slide');
-        if (!slide) return;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const distance = slideStep();
+        if (!distance) return;
         const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-        track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + slide.offsetWidth + gap, behavior: 'smooth' });
+        track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + distance, behavior: 'smooth' });
       };
       const play = () => {
         if (stopped) return;
@@ -272,16 +279,81 @@
         timer = setInterval(step, delay);
       };
       const pause = () => clearInterval(timer);
+      // Like Swiper's disableOnInteraction: once someone moves the slider themselves, autoplay ends
       const stop = () => {
         stopped = true;
         pause();
       };
 
-      slider.addEventListener('mouseenter', pause);
-      slider.addEventListener('mouseleave', play);
+      /* Mouse drag (Swiper's grabCursor); touch and trackpads already scroll the track natively */
+      let drag = null;
+      let suppressClick = false;
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse') {
+          stop();
+          return;
+        }
+        if (event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, moved: false };
+        suppressClick = false;
+      });
+      track.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.x;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 5) return;
+          drag.moved = true;
+          stop();
+          track.setPointerCapture(drag.id);
+          track.classList.add('is-dragging');
+        }
+        track.scrollLeft = drag.left - dx;
+      });
+      const endDrag = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const { moved, left } = drag;
+        drag = null;
+        if (!moved) return;
+        suppressClick = true;
+        // Settle on the nearest slide, leaning in the drag direction
+        const distance = slideStep();
+        const max = track.scrollWidth - track.clientWidth;
+        let target = track.scrollLeft;
+        if (distance) {
+          const position = track.scrollLeft / distance;
+          const index = track.scrollLeft > left ? Math.ceil(position - 0.2) : Math.floor(position + 0.2);
+          target = Math.min(max, Math.max(0, index * distance));
+        }
+        track.classList.remove('is-dragging');
+        track.scrollTo({ left: target, behavior: 'smooth' });
+      };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      // A drag that ends on a link (testimonial cards) must not follow it
+      track.addEventListener(
+        'click',
+        (event) => {
+          if (!suppressClick) return;
+          suppressClick = false;
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        true
+      );
+      track.addEventListener('dragstart', (event) => event.preventDefault());
+
+      if (!autoplay) return;
+
       slider.addEventListener('focusin', pause);
-      track.addEventListener('pointerdown', stop, { once: true });
-      track.addEventListener('wheel', stop, { once: true, passive: true });
+      slider.addEventListener('focusout', play);
+      // Only a sideways wheel/trackpad swipe counts; scrolling the page past the slider does not
+      track.addEventListener(
+        'wheel',
+        (event) => {
+          if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stop();
+        },
+        { passive: true }
+      );
 
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => (entry.isIntersecting ? play() : pause()));
