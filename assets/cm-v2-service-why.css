@@ -1,0 +1,196 @@
+/* Service "Why Cartmade" (Figma: Service – … › 09 Why Cartmade). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   Reasons beside a dark stats panel from 1024px; stacked below. */
+.cm-scope .cmv2-swhy {
+  --sw-panel: 100%;
+  --sw-pad: 28px;
+  --sw-value: 28px;
+  --sw-stat-gap: 20px;
+}
+
+.cm-scope .cmv2-swhy__body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: var(--v2-stack);
+}
+
+/* ---------- Reasons ---------- */
+.cm-scope .cmv2-swhy__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-swhy__reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cm-scope .cmv2-swhy__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.cm-scope .cmv2-swhy__title {
+  margin: 0;
+  font-size: var(--v2-card-title);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-swhy__text {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--v2-body);
+}
+
+/* ---------- Stats panel: navy with brand tiles in two corners ---------- */
+.cm-scope .cmv2-swhy__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: var(--sw-pad);
+  overflow: hidden;
+  border-radius: 24px;
+  background: url('cm-v2-pattern-top.svg') right top / 372px auto no-repeat,
+    url('cm-v2-pattern-bottom.svg') left bottom / 248px auto no-repeat, #061446;
+  list-style: none;
+  color: #fff;
+}
+
+.cm-scope .cmv2-swhy__stat + .cmv2-swhy__stat {
+  margin-top: var(--sw-stat-gap);
+  padding-top: var(--sw-stat-gap);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cm-scope .cmv2-swhy__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--sw-value);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.cm-scope .cmv2-swhy__suffix {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-swhy__label,
+.cm-scope .cmv2-swhy__stars {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-swhy__stars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.cm-scope .cmv2-swhy__stars .cmv2-stars {
+  gap: 8px;
+}
+
+.cm-scope .cmv2-swhy__stars .cmv2-stars img {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-swhy {
+    --sw-pad: 40px;
+    --sw-value: 30px;
+    --sw-stat-gap: 28px;
+  }
+
+  .cm-scope .cmv2-swhy__body {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-swhy__reasons {
+    gap: 32px;
+  }
+
+  .cm-scope .cmv2-swhy__reason {
+    gap: 16px;
+  }
+
+  .cm-scope .cmv2-swhy__text {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-swhy {
+    --sw-panel: 378px;
+    --sw-value: 38px;
+  }
+
+  .cm-scope .cmv2-swhy__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--sw-panel);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-swhy {
+    --sw-panel: 444px;
+    --sw-pad: 48px;
+    --sw-value: 42px;
+  }
+
+  .cm-scope .cmv2-swhy__body {
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-swhy {
+    --sw-panel: 499px;
+    --sw-value: 48px;
+  }
+
+  .cm-scope .cmv2-swhy__body {
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-swhy__value {
+    line-height: 1.14;
+  }
+}
+
+/* Panel grows to the 747px column; reasons centred beside it */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-swhy {
+    --sw-panel: 747px;
+    --sw-pad: 56px;
+    --sw-value: 44px;
+    --sw-stat-gap: 46px;
+  }
+
+  .cm-scope .cmv2-swhy__body {
+    align-items: center;
+    gap: 96px;
+  }
+}

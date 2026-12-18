@@ -1,0 +1,238 @@
+{%- comment -%}
+  Plan comparison table for service pages (Figma: Service – Online Store Development › 08 Compare plans). Up to four
+  plan columns (one can be highlighted); each "Row" block is a feature. Cell values "yes" and "no" show the included /
+  not included icons. Below 1024px the table swipes sideways with a hint above it.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-compare.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign columns = 0
+  for i in (1..4)
+    assign key = 'column_' | append: i
+    if section.settings[key] != blank
+      assign columns = i
+    endif
+  endfor
+  assign highlight = section.settings.highlight | plus: 0
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-scompare">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if columns > 0 and section.blocks.size > 0 -%}
+        {%- if section.settings.swipe_hint != blank -%}
+          <p class="cmv2-scompare__hint" aria-hidden="true">{{ section.settings.swipe_hint | escape }}</p>
+        {%- endif -%}
+        <div
+          class="cmv2-scompare__scroller"
+          role="region"
+          aria-label="{{ section.settings.small_title | default: 'Plan comparison' | escape }}"
+          tabindex="0"
+        >
+          <table class="cmv2-scompare__table" style="--sc-cols: {{ columns }};">
+            <thead>
+              <tr>
+                <th scope="col" class="cmv2-scompare__label">{{ section.settings.label_heading | escape }}</th>
+                {%- for i in (1..columns) -%}
+                  {%- assign key = 'column_' | append: i -%}
+                  {%- assign lines = section.settings[key] | newline_to_br | split: '<br />' -%}
+                  <th scope="col"{% if i == highlight %} class="is-highlight"{% endif %}>
+                    {%- for line in lines -%}
+                      {%- if forloop.first -%}
+                        <span class="cmv2-scompare__col-name">{{ line | strip | escape }}</span>
+                      {%- else -%}
+                        <span class="cmv2-scompare__col-sub">{{ line | strip | escape }}</span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </th>
+                {%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row" class="cmv2-scompare__label">{{ block.settings.label | escape }}</th>
+                  {%- for i in (1..columns) -%}
+                    {%- liquid
+                      assign key = 'value_' | append: i
+                      assign value = block.settings[key] | strip
+                      assign token = value | downcase
+                    -%}
+                    <td{% if i == highlight %} class="is-highlight"{% endif %}>
+                      {%- case token -%}
+                        {%- when 'yes', '✓', 'included' -%}
+                          <img
+                            class="cmv2-scompare__icon"
+                            src="{{ 'cm-v2-icon-circle-check.svg' | asset_url }}"
+                            alt="Included"
+                            width="22"
+                            height="22"
+                            loading="lazy"
+                          >
+                        {%- when 'no', '-', '—', '✕', 'not included' -%}
+                          <img
+                            class="cmv2-scompare__icon cmv2-scompare__icon--no"
+                            src="{{ 'cm-v2-icon-circle-x.svg' | asset_url }}"
+                            alt="Not included"
+                            width="20"
+                            height="20"
+                            loading="lazy"
+                          >
+                        {%- else -%}
+                          {{- value | escape | newline_to_br -}}
+                      {%- endcase -%}
+                    </td>
+                  {%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service plan comparison",
+  "class": "cm-scope",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "At a glance"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What's included in each package."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "swipe_hint",
+      "label": "Swipe hint",
+      "info": "Shown above the table on phones and tablets.",
+      "default": "Swipe to compare all plans →"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Columns",
+      "info": "Leave a column empty to hide it. A line break starts a smaller second line."
+    },
+    {
+      "type": "text",
+      "id": "label_heading",
+      "label": "First column heading",
+      "default": "What's included"
+    },
+    {
+      "type": "textarea",
+      "id": "column_1",
+      "label": "Column 1"
+    },
+    {
+      "type": "textarea",
+      "id": "column_2",
+      "label": "Column 2"
+    },
+    {
+      "type": "textarea",
+      "id": "column_3",
+      "label": "Column 3"
+    },
+    {
+      "type": "textarea",
+      "id": "column_4",
+      "label": "Column 4"
+    },
+    {
+      "type": "select",
+      "id": "highlight",
+      "label": "Highlighted column",
+      "default": "2",
+      "options": [
+        { "value": "0", "label": "None" },
+        { "value": "1", "label": "Column 1" },
+        { "value": "2", "label": "Column 2" },
+        { "value": "3", "label": "Column 3" },
+        { "value": "4", "label": "Column 4" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Feature",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "value_1",
+          "label": "Column 1",
+          "info": "Text, or yes / no for the included and not included icons.",
+          "default": "yes"
+        },
+        {
+          "type": "textarea",
+          "id": "value_2",
+          "label": "Column 2",
+          "default": "yes"
+        },
+        {
+          "type": "textarea",
+          "id": "value_3",
+          "label": "Column 3",
+          "default": "yes"
+        },
+        {
+          "type": "textarea",
+          "id": "value_4",
+          "label": "Column 4",
+          "default": "yes"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service plan comparison"
+    }
+  ]
+}
+{% endschema %}

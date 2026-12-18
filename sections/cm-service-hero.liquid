@@ -1,0 +1,211 @@
+{%- comment -%}
+  Service detail hero (Figma: Service – … › 01 Hero), shared by every service page. The dark gradient of the other
+  heroes: breadcrumb and headline beside a lead, a row of tag pills, two buttons, a divider and a row of stats.
+  Button targets accept a section key of this page (for example "pricing" or "contact"), an #anchor or a URL.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+  assign section_prefix = section.id | split: '__' | first | prepend: '#shopify-section-' | append: '__'
+
+  assign targets = section.settings.button_target | append: '|' | append: section.settings.button_2_target | split: '|'
+  assign hrefs = ''
+  for raw_target in targets
+    assign target = raw_target | strip
+    if target == blank
+      assign href = '#'
+    elsif target contains '/' or target contains '#' or target contains ':'
+      assign href = target
+    else
+      assign href = section_prefix | append: target
+    endif
+    assign hrefs = hrefs | append: href | append: '|'
+  endfor
+  assign hrefs = hrefs | split: '|'
+
+  assign parent_link = section.settings.breadcrumb_link | default: '/pages/our-services'
+  assign current_label = section.settings.breadcrumb_current | default: page.title
+  assign tags = section.blocks | where: 'type', 'tag'
+  assign stats = section.blocks | where: 'type', 'stat'
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-svhero">
+    <div class="cmv2-container cmv2-svhero__content">
+      <div class="cmv2-svhero__row">
+        <div class="cmv2-svhero__headline">
+          {%- if section.settings.breadcrumb_label != blank or current_label != blank -%}
+            <nav class="cmv2-svhero__crumbs" aria-label="Breadcrumb">
+              <ol role="list">
+                {%- if section.settings.breadcrumb_label != blank -%}
+                  <li><a href="{{ parent_link }}">{{ section.settings.breadcrumb_label | escape }}</a></li>
+                {%- endif -%}
+                {%- if current_label != blank -%}
+                  <li aria-current="page">{{ current_label | escape }}</li>
+                {%- endif -%}
+              </ol>
+            </nav>
+          {%- endif -%}
+          <h1 class="cmv2-svhero__title">{{ section.settings.heading }}</h1>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-svhero__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if tags.size > 0 -%}
+        <ul class="cmv2-svhero__tags" role="list">
+          {%- for block in tags -%}
+            <li class="cmv2-svc-tag cmv2-svc-tag--on-dark" {{ block.shopify_attributes }}>
+              {{- block.settings.label | escape -}}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
+        <div class="cmv2-svhero__ctas">
+          {% render 'cm-button',
+            label: section.settings.button_label,
+            url: hrefs[0],
+            class: 'cmv2-btn',
+            icon: arrow
+          %}
+          {% render 'cm-button',
+            label: section.settings.button_2_label,
+            url: hrefs[1],
+            class: 'cmv2-btn cmv2-btn--outline-light',
+            icon: arrow
+          %}
+        </div>
+      {%- endif -%}
+
+      {%- if stats.size > 0 -%}
+        <ul class="cmv2-svhero__stats" role="list">
+          {%- for block in stats -%}
+            <li class="cmv2-svhero__stat" {{ block.shopify_attributes }}>
+              <p class="cmv2-svhero__stat-value">{{ block.settings.value | escape }}</p>
+              <p class="cmv2-svhero__stat-label">{{ block.settings.label | escape }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service hero",
+  "class": "cm-scope",
+  "max_blocks": 14,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Parent page label",
+      "default": "Services"
+    },
+    {
+      "type": "url",
+      "id": "breadcrumb_link",
+      "label": "Parent page link",
+      "info": "Defaults to /pages/our-services."
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_current",
+      "label": "Current page label",
+      "info": "Leave empty to use the page title."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Italic text shows in coral.",
+      "default": "A Shopify store built to sell, not just to look good."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We design and build custom Shopify stores from the ground up, tailored to your brand, your products and your growth goals."
+    },
+    {
+      "type": "header",
+      "content": "Buttons",
+      "info": "Targets take a section key of this page template (for example pricing or contact), an #anchor or a URL."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Get a free consultation"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Primary button target",
+      "default": "contact"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary button label",
+      "default": "See packages & pricing"
+    },
+    {
+      "type": "text",
+      "id": "button_2_target",
+      "label": "Secondary button target",
+      "default": "pricing"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Tag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Custom design"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "150+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Stores launched"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service hero"
+    }
+  ]
+}
+{% endschema %}

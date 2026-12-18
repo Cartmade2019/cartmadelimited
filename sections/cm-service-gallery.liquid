@@ -1,0 +1,115 @@
+{%- comment -%}
+  Project screenshot strip for service pages (Figma: Service – … › 03 Portfolio): tall store screenshots with the
+  client name and a project tag, in a full-bleed slider that autoplays and can be dragged or swiped.
+{%- endcomment -%}
+{{ 'cm-v2-service-gallery.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign autoplay = 0
+  if section.settings.autoplay
+    assign autoplay = 3000
+  endif
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-sgal">
+    {%- if section.settings.title != blank -%}
+      <h2 class="visually-hidden">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-sgal__slider" data-cm-slider{% if autoplay > 0 %} data-cm-autoplay="{{ autoplay }}"{% endif %}>
+        <ul class="swiper-wrapper cmv2-sgal__track" role="list">
+          {%- for block in section.blocks -%}
+            <li class="swiper-slide cmv2-sgal__item" {{ block.shopify_attributes }}>
+              {%- capture card -%}
+                <div class="cmv2-sgal__image">
+                  {%- if block.settings.image != blank -%}
+                    {%- assign alt = block.settings.image.alt | default: block.settings.name -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 720
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: alt,
+                        widths: '360, 540, 720',
+                        sizes: '(min-width: 1920px) 354px, (min-width: 768px) 290px, 176px'
+                    }}
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </div>
+                <div class="cmv2-sgal__info">
+                  <span class="cmv2-sgal__name">{{ block.settings.name | escape }}</span>
+                  {%- if block.settings.tag != blank -%}
+                    <span class="cmv2-sgal__tag">{{ block.settings.tag | escape }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endcapture -%}
+              {%- if block.settings.link != blank -%}
+                <a class="cmv2-sgal__card" href="{{ block.settings.link }}">{{ card }}</a>
+              {%- else -%}
+                <div class="cmv2-sgal__card">{{ card }}</div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service project strip",
+  "class": "cm-scope",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading for screen readers",
+      "default": "Stores we've built"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot",
+          "info": "Portrait, about 440 x 595 px."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Client name",
+          "default": "Client"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Design & Build"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service project strip"
+    }
+  ]
+}
+{% endschema %}

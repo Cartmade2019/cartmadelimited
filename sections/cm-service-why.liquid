@@ -1,0 +1,174 @@
+{%- comment -%}
+  "Why Cartmade" for service pages (Figma: Service – … › 09 Why Cartmade): section header, a list of reasons with
+  check icons beside a dark stats panel with brand tiles (stacked below 1024px). Generic for any service page.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-why.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign reasons = section.blocks | where: 'type', 'reason'
+  assign stats = section.blocks | where: 'type', 'stat'
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-swhy">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="cmv2-swhy__body">
+        {%- if reasons.size > 0 -%}
+          <ul class="cmv2-swhy__reasons" role="list">
+            {%- for block in reasons -%}
+              <li class="cmv2-swhy__reason" {{ block.shopify_attributes }}>
+                <img
+                  class="cmv2-swhy__icon"
+                  src="{{ 'cm-v2-icon-circle-check.svg' | asset_url }}"
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                >
+                <div>
+                  <h3 class="cmv2-swhy__title">{{ block.settings.title | escape }}</h3>
+                  {%- if block.settings.text != blank -%}
+                    <p class="cmv2-swhy__text">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if stats.size > 0 -%}
+          <ul class="cmv2-swhy__panel" role="list">
+            {%- for block in stats -%}
+              <li class="cmv2-swhy__stat" {{ block.shopify_attributes }}>
+                <p class="cmv2-swhy__value">
+                  {{- block.settings.value | escape -}}
+                  {%- if block.settings.suffix != blank %}
+                    <span class="cmv2-swhy__suffix">{{ block.settings.suffix | escape }}</span>
+                  {%- endif -%}
+                </p>
+                {%- if block.settings.stars -%}
+                  <p class="cmv2-swhy__stars">
+                    <span class="cmv2-stars" role="img" aria-label="Rated {{ block.settings.value | escape }} out of 5">
+                      {%- for i in (1..5) -%}
+                        <img src="{{ 'cm-icon-star-v2.svg' | asset_url }}" alt="" width="24" height="24" loading="lazy">
+                      {%- endfor -%}
+                    </span>
+                    {%- if block.settings.label != blank %}
+                      <span>{{ block.settings.label | escape }}</span>
+                    {%- endif -%}
+                  </p>
+                {%- elsif block.settings.label != blank -%}
+                  <p class="cmv2-swhy__label">{{ block.settings.label | escape }}</p>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service why us",
+  "class": "cm-scope",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Why Cartmade"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The team behind 150+ Shopify stores."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "mosaic",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Reason"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "150+"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Text after the value",
+          "info": "Small text on the value's line, for example \"on Shopify\"."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shopify stores launched"
+        },
+        {
+          "type": "checkbox",
+          "id": "stars",
+          "label": "Show five stars before the label",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service why us"
+    }
+  ]
+}
+{% endschema %}

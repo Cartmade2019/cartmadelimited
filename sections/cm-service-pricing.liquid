@@ -1,0 +1,403 @@
+{%- comment -%}
+  Service packages (Figma: Service – Online Store Development › 07 Pricing): section header, plan cards (a swipe
+  slider below 1440px, three columns above; the featured plan leads on phones), an optional dark "Enterprise" band
+  and a note. Plan features are one per line; a line starting with # is a group title.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-pricing.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign section_prefix = section.id | split: '__' | first | prepend: '#shopify-section-' | append: '__'
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+  assign plans = section.blocks | where: 'type', 'plan'
+  assign bands = section.blocks | where: 'type', 'enterprise'
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sprice">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if plans.size > 0 -%}
+      <div class="cmv2-sprice__plans" data-cm-slider>
+        <ul class="swiper-wrapper cmv2-svc-track cmv2-sprice__track" role="list">
+          {%- for block in plans -%}
+            {%- liquid
+              assign target = block.settings.button_target | strip
+              if target == blank
+                assign href = section_prefix | append: 'contact'
+              elsif target contains '/' or target contains '#' or target contains ':'
+                assign href = target
+              else
+                assign href = section_prefix | append: target
+              endif
+            -%}
+            <li
+              class="swiper-slide cmv2-sprice__card{% if block.settings.featured %} is-featured{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="cmv2-sprice__head">
+                <div class="cmv2-sprice__label-row">
+                  {%- if block.settings.label != blank -%}
+                    <p class="cmv2-sprice__label">{{ block.settings.label | escape }}</p>
+                  {%- endif -%}
+                  {%- if block.settings.featured and block.settings.featured_label != blank -%}
+                    <span class="cmv2-svc-tag cmv2-sprice__badge">{{ block.settings.featured_label | escape }}</span>
+                  {%- endif -%}
+                </div>
+                <h3 class="cmv2-sprice__name">{{ block.settings.name | escape }}</h3>
+                <p class="cmv2-sprice__price">
+                  <span class="cmv2-sprice__amount">{{ block.settings.price | escape }}</span>
+                  {%- if block.settings.price_note != blank %}
+                    <span class="cmv2-sprice__vat">{{ block.settings.price_note | escape }}</span>
+                  {%- endif -%}
+                </p>
+                {%- if block.settings.meta != blank -%}
+                  <p class="cmv2-sprice__meta">{{ block.settings.meta | escape }}</p>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.features != blank -%}
+                {%- liquid
+                  assign features = block.settings.features | strip
+                  assign first_char = features | slice: 0
+                  assign groups = features | split: '#'
+                -%}
+                <div class="cmv2-sprice__features">
+                  {%- for group in groups -%}
+                    {%- assign lines = group | strip | newline_to_br | split: '<br />' -%}
+                    {%- if lines.size == 0 -%}{%- continue -%}{%- endif -%}
+                    {%- liquid
+                      assign has_title = false
+                      if forloop.index > 1 or first_char == '#'
+                        assign has_title = true
+                      endif
+                    -%}
+                    <div class="cmv2-sprice__group">
+                      {%- if has_title -%}
+                        <p class="cmv2-sprice__group-title">{{ lines.first | strip | escape }}</p>
+                      {%- endif -%}
+                      <ul class="cmv2-sprice__list" role="list">
+                        {%- for line in lines -%}
+                          {%- if has_title and forloop.first -%}{%- continue -%}{%- endif -%}
+                          {%- assign item = line | strip -%}
+                          {%- if item != blank -%}
+                            <li class="cmv2-svc-check">{{ item | escape }}</li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                {%- liquid
+                  if block.settings.featured
+                    assign button_class = 'cmv2-btn cmv2-btn--dark cmv2-sprice__cta'
+                  else
+                    assign button_class = 'cmv2-btn cmv2-btn--outline cmv2-sprice__cta'
+                  endif
+                -%}
+                {% render 'cm-button', label: block.settings.button_label, url: href, class: button_class, icon: arrow %}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cmv2-slider-controls cmv2-sprice__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous package">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next package">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- for block in bands limit: 1 -%}
+      {%- liquid
+        assign target = block.settings.button_target | strip
+        if target == blank
+          assign href = section_prefix | append: 'contact'
+        elsif target contains '/' or target contains '#' or target contains ':'
+          assign href = target
+        else
+          assign href = section_prefix | append: target
+        endif
+      -%}
+      <div class="cmv2-container">
+        <div class="cmv2-sprice__band" {{ block.shopify_attributes }}>
+          <div class="cmv2-sprice__band-plan">
+            <div class="cmv2-sprice__band-heading">
+              {%- if block.settings.label != blank -%}
+                <p class="cmv2-sprice__band-label">{{ block.settings.label | escape }}</p>
+              {%- endif -%}
+              <h3 class="cmv2-sprice__band-title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.price != blank -%}
+                <p class="cmv2-sprice__band-price">{{ block.settings.price | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.detail_1 != blank or block.settings.detail_2 != blank -%}
+              <ul class="cmv2-sprice__band-details" role="list">
+                {%- if block.settings.detail_1 != blank -%}
+                  <li>
+                    <img src="{{ 'cm-v2-icon-calendar.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+                    {{- block.settings.detail_1 | escape -}}
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.detail_2 != blank -%}
+                  <li>
+                    <img src="{{ 'cm-v2-icon-message-square.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+                    {{- block.settings.detail_2 | escape -}}
+                  </li>
+                {%- endif -%}
+              </ul>
+            {%- endif -%}
+            {% render 'cm-button',
+              label: block.settings.button_label,
+              url: href,
+              class: 'cmv2-btn cmv2-sprice__band-cta',
+              icon: arrow
+            %}
+          </div>
+          {%- for i in (1..2) -%}
+            {%- liquid
+              assign title_key = 'list_' | append: i | append: '_title'
+              assign items_key = 'list_' | append: i
+              assign items = block.settings[items_key] | newline_to_br | split: '<br />'
+            -%}
+            {%- if block.settings[items_key] != blank -%}
+              <div class="cmv2-sprice__band-list">
+                {%- if block.settings[title_key] != blank -%}
+                  <h4 class="cmv2-sprice__band-list-title">{{ block.settings[title_key] | escape }}</h4>
+                {%- endif -%}
+                <ul role="list">
+                  {%- for line in items -%}
+                    {%- assign item = line | strip -%}
+                    {%- if item != blank -%}
+                      <li class="cmv2-svc-check">{{ item | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+
+    {%- if section.settings.note != blank -%}
+      <div class="cmv2-container">
+        <p class="cmv2-sprice__note">{{ section.settings.note | escape }}</p>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service packages",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Packages & pricing"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick the package that fits your stage."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the packages"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "grey",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Package",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Fast launch"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Starter"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "From £2,400"
+        },
+        {
+          "type": "text",
+          "id": "price_note",
+          "label": "Price note",
+          "default": "excl. VAT"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Details line",
+          "info": "For example hours, delivery time and support."
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features",
+          "info": "One per line. Start a line with # to make it a group title (do not use # elsewhere)."
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured package",
+          "info": "Highlighted, with a dark button; shown first on phones.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "featured_label",
+          "label": "Featured badge",
+          "default": "Most popular"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Get started"
+        },
+        {
+          "type": "text",
+          "id": "button_target",
+          "label": "Button target",
+          "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to the contact section.",
+          "default": "contact"
+        }
+      ]
+    },
+    {
+      "type": "enterprise",
+      "name": "Enterprise band",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Custom · Shopify Plus"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Enterprise"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "Custom quote"
+        },
+        {
+          "type": "text",
+          "id": "detail_1",
+          "label": "Detail with calendar icon",
+          "default": "Timeline & scope based on requirements"
+        },
+        {
+          "type": "text",
+          "id": "detail_2",
+          "label": "Detail with message icon",
+          "default": "Dedicated channel"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Talk to us"
+        },
+        {
+          "type": "text",
+          "id": "button_target",
+          "label": "Button target",
+          "info": "Section key in this page template, an #anchor or a URL. Defaults to the contact section.",
+          "default": "contact"
+        },
+        {
+          "type": "text",
+          "id": "list_1_title",
+          "label": "First list title"
+        },
+        {
+          "type": "textarea",
+          "id": "list_1",
+          "label": "First list",
+          "info": "One item per line."
+        },
+        {
+          "type": "text",
+          "id": "list_2_title",
+          "label": "Second list title"
+        },
+        {
+          "type": "textarea",
+          "id": "list_2",
+          "label": "Second list",
+          "info": "One item per line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service packages"
+    }
+  ]
+}
+{% endschema %}

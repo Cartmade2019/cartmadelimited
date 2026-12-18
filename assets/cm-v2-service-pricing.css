@@ -1,0 +1,411 @@
+/* Service packages (Figma: Service – Online Store Development › 07 Pricing). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   Plans: swipe slider below 1440 (controls below 1024), three columns from 1440. Featured plan: 4px brand border. */
+.cm-scope .cmv2-sprice {
+  --sp-w: 300px;
+  --sp-gap: 12px;
+  --sp-pad: 24px;
+  --sp-radius: 16px;
+  --sp-rule: 20px; /* head -> divider -> features */
+  --sp-name: 24px;
+  --sp-price: 30px;
+}
+
+/* ---------- Plans ---------- */
+.cm-scope .cmv2-sprice__plans {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
+  --cm-slide-gap: var(--sp-gap);
+  align-items: stretch;
+}
+
+.cm-scope .cmv2-sprice__plans .swiper-slide.cmv2-sprice__card {
+  flex: 0 0 var(--sp-w);
+}
+
+.cm-scope .cmv2-sprice__card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-pad);
+  border-radius: var(--sp-radius);
+  background: #fff;
+}
+
+.cm-scope .cmv2-svc--white .cmv2-sprice__card {
+  border: 1px solid var(--v2-border);
+}
+
+.cm-scope .cmv2-sprice__card.is-featured {
+  border: 4px solid var(--v2-brand);
+}
+
+/* The featured plan leads the slider on phones */
+@media (max-width: 767px) {
+  .cm-scope .cmv2-sprice__card.is-featured {
+    order: -1;
+  }
+}
+
+.cm-scope .cmv2-sprice__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 26px;
+}
+
+.cm-scope .cmv2-sprice__label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-sprice__badge {
+  margin-left: auto;
+  border-color: var(--v2-brand-soft);
+  background: var(--v2-brand-soft);
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-sprice__name {
+  margin: 12px 0 0;
+  font-size: var(--sp-name);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-sprice__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+}
+
+.cm-scope .cmv2-sprice__amount {
+  font-size: var(--sp-price);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-sprice__vat {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-sprice__meta {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-sprice__features {
+  margin-top: var(--sp-rule);
+  padding-top: var(--sp-rule);
+  border-top: 1px solid var(--v2-border);
+}
+
+.cm-scope .cmv2-sprice__group + .cmv2-sprice__group {
+  margin-top: 24px;
+}
+
+.cm-scope .cmv2-sprice__group-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-sprice__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-sprice__list li {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-sprice__cta {
+  margin-top: auto;
+  padding-top: var(--sp-rule);
+}
+
+.cm-scope .cmv2-sprice__cta.common-button.cmv2-btn a {
+  width: 100%;
+  height: 60px;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.cm-scope .cmv2-sprice__controls {
+  padding-inline: var(--v2-gutter);
+}
+
+/* ---------- Enterprise band (dark) ---------- */
+.cm-scope .cmv2-sprice__band {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: var(--v2-stack);
+  padding: 28px 24px;
+  border-radius: var(--sp-radius);
+  background: var(--v2-ink);
+  color: #fff;
+}
+
+.cm-scope .cmv2-sprice__band-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cm-scope .cmv2-sprice__band-label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-sprice__band-title {
+  margin: 8px 0 0;
+  font-size: var(--sp-name);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cm-scope .cmv2-sprice__band-price {
+  margin: 8px 0 0;
+  font-size: var(--v2-card-title);
+  line-height: 1.3;
+  color: #fff;
+}
+
+.cm-scope .cmv2-sprice__band-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-sprice__band-details li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-sprice__band-details img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.cm-scope .cmv2-sprice__band-cta.common-button.cmv2-btn a {
+  width: 100%;
+  height: 60px;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.cm-scope .cmv2-sprice__band-list-title {
+  margin: 0;
+  font-size: var(--v2-card-title);
+  line-height: 1.3;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cm-scope .cmv2-sprice__band-list ul {
+  --svc-check: 22px;
+  --svc-check-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-sprice__band-list li {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-sprice__note {
+  margin: var(--v2-stack) 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--v2-body);
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-sprice {
+    --sp-w: 579px;
+    --sp-pad: 28px;
+    --sp-radius: 24px;
+    --sp-rule: 24px;
+    --sp-name: 28px;
+    --sp-price: 32px;
+  }
+
+  .cm-scope .cmv2-sprice__band {
+    gap: 40px;
+    padding: 48px 40px;
+  }
+
+  .cm-scope .cmv2-sprice__band-plan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-sprice__band-cta {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope .cmv2-sprice__band-cta.common-button.cmv2-btn a {
+    width: auto;
+  }
+
+  .cm-scope .cmv2-sprice__band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .cm-scope .cmv2-sprice__band-plan {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope .cmv2-sprice__band-details li {
+    font-size: 16px;
+  }
+
+  .cm-scope .cmv2-sprice__band-list li {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .cm-scope .cmv2-sprice__note {
+    font-size: 16px;
+  }
+}
+
+/* ---------- 1024: plans keep swiping (no controls); band plan in one row ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-sprice {
+    --sp-w: 431px;
+    --sp-gap: 20px;
+    --sp-price: 34px;
+  }
+
+  .cm-scope .cmv2-sprice__plans .swiper-slide.cmv2-sprice__card.is-featured {
+    flex-basis: calc(var(--sp-w) + 8px);
+  }
+
+  .cm-scope .cmv2-sprice__controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-sprice__band {
+    column-gap: 40px;
+    padding: 48px;
+  }
+
+  .cm-scope .cmv2-sprice__band-plan {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-sprice__band-cta {
+    flex: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-sprice {
+    --sp-w: 522px;
+    --sp-gap: 24px;
+    --sp-pad: 40px;
+    --sp-name: 29px;
+    --sp-price: 44px;
+  }
+}
+
+/* ---------- 1440: three columns ---------- */
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-sprice {
+    --sp-name: 32px;
+    --sp-price: 48px;
+  }
+
+  .cm-scope .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-gap);
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-sprice__plans {
+    gap: 0;
+  }
+}
+
+/* ---------- 1920: band in three columns (plan, list, list) ---------- */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-sprice {
+    --sp-name: 33px;
+    --sp-price: 44px;
+  }
+
+  .cm-scope .cmv2-sprice__band {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.82fr);
+    column-gap: 64px;
+    padding: 64px 56px;
+  }
+
+  .cm-scope .cmv2-sprice__band-plan {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 28px;
+  }
+}

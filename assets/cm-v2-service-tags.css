@@ -1,0 +1,61 @@
+/* Service tags (Figma: Service – Online Store Development › 04 Industries). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   Phones: two rows that swipe sideways. 768: centred rows. 1024–1440: left-aligned rows. 1920: one centred row. */
+.cm-scope .cmv2-stags__scroller {
+  margin-top: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cm-scope .cmv2-stags__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.cm-scope .cmv2-stags__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  justify-content: start;
+  gap: 8px;
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--v2-gutter);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-stags__scroller {
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin: 32px auto 0;
+    overflow: visible;
+  }
+
+  .cm-scope .cmv2-stags__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-stags__list {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-stags {
+    padding-block: 96px;
+  }
+
+  .cm-scope .cmv2-stags__scroller {
+    margin-top: 48px;
+  }
+
+  .cm-scope .cmv2-stags__list {
+    justify-content: center;
+    gap: 12px;
+  }
+}

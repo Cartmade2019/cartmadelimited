@@ -1,0 +1,90 @@
+{%- comment -%}
+  Section header with a cloud of tag pills (Figma: Service – Online Store Development › 04 Industries). Generic for
+  any service page list of industries, platforms, standards or similar. The tags swipe sideways in two rows on phones.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-tags.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-stags">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-stags__scroller">
+        <ul class="cmv2-stags__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="cmv2-svc-tag" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service tags",
+  "class": "cm-scope",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Proven across industries"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One process. Every kind of store."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Tag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Fashion & apparel"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service tags"
+    }
+  ]
+}
+{% endschema %}

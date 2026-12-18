@@ -1,0 +1,107 @@
+/* Service in-page menu (Figma: Service – … › 02 In-page menu (sticky)). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   The section wrapper itself is sticky (inline style in the section); targets leave room for the bar. */
+html:has(.cmv2-snav) .shopify-section {
+  scroll-margin-top: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cmv2-snav) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The site navbar slides back in when scrolling up: keep the menu below it */
+body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav) {
+  top: 84px !important;
+}
+
+.cm-scope .cmv2-snav {
+  border-bottom: 1px solid var(--v2-border);
+  background: #fff;
+}
+
+.cm-scope .cmv2-snav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 49px;
+  padding-block: 12px;
+}
+
+/* Links: a swipeable row until they fit */
+.cm-scope .cmv2-snav__links {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.cm-scope .cmv2-snav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.cm-scope .cmv2-snav__links li {
+  flex: none;
+}
+
+.cm-scope .cmv2-snav__link {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.cm-scope .cmv2-snav__link:hover,
+.cm-scope .cmv2-snav__link[aria-current] {
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-snav__cta {
+  display: none;
+  flex: none;
+}
+
+.cm-scope .cmv2-snav .common-button.cmv2-btn a {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav) {
+    top: 112px !important;
+  }
+
+  .cm-scope .cmv2-snav__inner {
+    min-height: 72px;
+  }
+
+  .cm-scope .cmv2-snav__cta {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav) {
+    top: 118px !important;
+  }
+
+  .cm-scope .cmv2-snav__links {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-snav__links {
+    gap: 40px;
+  }
+}

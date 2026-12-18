@@ -1,66 +1,1117 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-shopify-store-development-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Online Store Development",
+        "heading": "A Shopify store built to sell, not just to look good.",
+        "text": "We design and build custom Shopify stores from the ground up, tailored to your brand, your products and your growth goals, and obsess over every detail that drives sales: navigation, speed, product presentation and checkout.",
+        "button_label": "Get my free consultation",
+        "button_target": "contact",
+        "button_2_label": "See packages & pricing",
+        "button_2_target": "pricing"
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Custom Design"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "Store Setup"
+          }
+        },
+        "tag_3": {
+          "type": "tag",
+          "settings": {
+            "label": "Development"
+          }
+        },
+        "tag_4": {
+          "type": "tag",
+          "settings": {
+            "label": "Mobile Optimization"
+          }
+        },
+        "tag_5": {
+          "type": "tag",
+          "settings": {
+            "label": "Launch"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating on Shopify"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "label": "Stores launched"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "20+",
+            "label": "In-house team"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "5-star client reviews"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4",
+        "tag_5",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-shopify-store-development-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Get my free consultation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "What's included",
+            "target": "included"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Process",
+            "target": "process"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Pricing",
+            "target": "pricing"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Why Cartmade",
+            "target": "why"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "target": "reviews"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-shopify-store-development-03",
-      "settings": {}
+    "projects": {
+      "type": "cm-service-gallery",
+      "settings": {
+        "title": "Stores we've built",
+        "autoplay": true
+      },
+      "blocks": {
+        "project_1": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Camellias-1.png",
+            "name": "Camellias",
+            "tag": "Build + Migration"
+          }
+        },
+        "project_2": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/SOB-1.png",
+            "name": "SOB",
+            "tag": "Design & Build"
+          }
+        },
+        "project_3": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Stanray-1.png",
+            "name": "Stanray",
+            "tag": "Ecommerce Build"
+          }
+        },
+        "project_4": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/BCP.png",
+            "name": "BCP",
+            "tag": "Design & Build"
+          }
+        },
+        "project_5": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/eatchewy.png",
+            "name": "eatchewy",
+            "tag": "Ecommerce Build"
+          }
+        },
+        "project_6": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/solagarden_a98775d5-5d4e-49c8-8426-8949b1cfca17.png",
+            "name": "solagarden",
+            "tag": "Ecommerce Build"
+          }
+        },
+        "project_7": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/thesignalsource.png",
+            "name": "thesignalsource",
+            "tag": "Design & Build"
+          }
+        },
+        "project_8": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/aue-1.png",
+            "name": "aue",
+            "tag": "Design & Build"
+          }
+        },
+        "project_9": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Frkl-1.png",
+            "name": "Frkl",
+            "tag": "Design & Build"
+          }
+        },
+        "project_10": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/choirandclergy.png",
+            "name": "choirandclergy",
+            "tag": "Design & Build"
+          }
+        },
+        "project_11": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/GB_42288a41-dd9b-4fcd-ad26-da29c81c02a4.png",
+            "name": "GB Racing",
+            "tag": "Ecommerce Build"
+          }
+        },
+        "project_12": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/saltrock.png",
+            "name": "saltrock",
+            "tag": "Design & Build"
+          }
+        },
+        "project_13": {
+          "type": "project",
+          "settings": {
+            "image": "shopify://shop_images/Dukeshill-1.png",
+            "name": "Dukeshill",
+            "tag": "Design & Build"
+          }
+        }
+      },
+      "block_order": [
+        "project_1",
+        "project_2",
+        "project_3",
+        "project_4",
+        "project_5",
+        "project_6",
+        "project_7",
+        "project_8",
+        "project_9",
+        "project_10",
+        "project_11",
+        "project_12",
+        "project_13"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-shopify-store-development-04",
-      "settings": {}
+    "industries": {
+      "type": "cm-service-tags",
+      "settings": {
+        "small_title": "Proven across industries",
+        "heading": "One process. Every kind of store.",
+        "text": "The stores in the banner above aren't stock images. They're brands we've built for, across wildly different catalogues and customers.",
+        "background": "white"
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Fashion & apparel"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "Food & drink"
+          }
+        },
+        "tag_3": {
+          "type": "tag",
+          "settings": {
+            "label": "Health & supplements"
+          }
+        },
+        "tag_4": {
+          "type": "tag",
+          "settings": {
+            "label": "Beauty & skincare"
+          }
+        },
+        "tag_5": {
+          "type": "tag",
+          "settings": {
+            "label": "Automotive & parts"
+          }
+        },
+        "tag_6": {
+          "type": "tag",
+          "settings": {
+            "label": "Home & garden"
+          }
+        },
+        "tag_7": {
+          "type": "tag",
+          "settings": {
+            "label": "Audio & equipment"
+          }
+        },
+        "tag_8": {
+          "type": "tag",
+          "settings": {
+            "label": "B2B & wholesale"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4",
+        "tag_5",
+        "tag_6",
+        "tag_7",
+        "tag_8"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-shopify-store-development-05",
-      "settings": {}
+    "clients": {
+      "type": "cm-clients",
+      "settings": {
+        "small_title": "Featured clients",
+        "heading": "Trusted by ambitious brands worldwide.",
+        "text": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
+      },
+      "blocks": {
+        "top_1": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Dukeshil",
+            "image": "shopify://shop_images/cm-wp-dukeshil-155x50.png"
+          }
+        },
+        "top_2": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Frkl",
+            "image": "shopify://shop_images/cm-wp-frkl-white-logo-109x50.png"
+          }
+        },
+        "top_3": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Chewy",
+            "image": "shopify://shop_images/cm-wp-chewy-white-logo-125x75.png"
+          }
+        },
+        "top_4": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Manly",
+            "image": "shopify://shop_images/cm-wp-manly-white-logo-242x75.png"
+          }
+        },
+        "top_5": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Camellia",
+            "image": "shopify://shop_images/cm-wp-camellia-157x50.png"
+          }
+        },
+        "top_6": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Sob",
+            "image": "shopify://shop_images/cm-wp-sob-white-logo-135x50.png"
+          }
+        },
+        "top_7": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Saltrock",
+            "image": "shopify://shop_images/cm-wp-saltrock-white-logo-167x29.png"
+          }
+        },
+        "top_8": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Stanray",
+            "image": "shopify://shop_images/cm-wp-stanray-white-logo-117x50.png"
+          }
+        },
+        "top_9": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Solargarden",
+            "image": "shopify://shop_images/cm-wp-solargarden-white-logo-155x29.png"
+          }
+        },
+        "top_10": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Imperial",
+            "image": "shopify://shop_images/cm-wp-imperial-white-logo-113x65.png"
+          }
+        },
+        "bottom_1": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Signal",
+            "image": "shopify://shop_images/cm-wp-signal-white-logo-167x38.png"
+          }
+        },
+        "bottom_2": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Gb Racing",
+            "image": "shopify://shop_images/cm-wp-gb-racing-white-logo-170x80.png"
+          }
+        },
+        "bottom_3": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Torque Monsta",
+            "image": "shopify://shop_images/cm-wp-torque-monsta-white-logo-67x50.png"
+          }
+        },
+        "bottom_4": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Wheyhey",
+            "image": "shopify://shop_images/cm-wp-wheyhey-white-logo-123x50.png"
+          }
+        },
+        "bottom_5": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Aue White",
+            "image": "shopify://shop_images/cm-wp-aue-white-808x309.png"
+          }
+        },
+        "bottom_6": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Little Bird",
+            "image": "shopify://shop_images/cm-wp-little-bird-white-logo-89x50.png"
+          }
+        },
+        "bottom_7": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Choi Clergy",
+            "image": "shopify://shop_images/cm-wp-choi-clergy-white-logo-93x50.png"
+          }
+        },
+        "bottom_8": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Bcp",
+            "image": "shopify://shop_images/cm-wp-bcp-white-logo-90x50.png"
+          }
+        },
+        "bottom_9": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Carpanel",
+            "image": "shopify://shop_images/cm-wp-carpanel-white-logo-255x60.png"
+          }
+        },
+        "bottom_10": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Hdp",
+            "image": "shopify://shop_images/cm-wp-hdp-white-logo-131x50.png"
+          }
+        }
+      },
+      "block_order": [
+        "top_1",
+        "top_2",
+        "top_3",
+        "top_4",
+        "top_5",
+        "top_6",
+        "top_7",
+        "top_8",
+        "top_9",
+        "top_10",
+        "bottom_1",
+        "bottom_2",
+        "bottom_3",
+        "bottom_4",
+        "bottom_5",
+        "bottom_6",
+        "bottom_7",
+        "bottom_8",
+        "bottom_9",
+        "bottom_10"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-shopify-store-development-06",
-      "settings": {}
+    "included": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What's included",
+        "heading": "From first sketch to live store, one team, end to end.",
+        "text": "Whether you're launching from scratch, redesigning an underperforming store, or moving to Shopify from another platform, everything is handled in-house.",
+        "background": "white"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Discovery & strategy",
+            "text": "We dig into your business, audience and competitors before we open Figma, so the store is built around a plan, not a template."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "Custom UX & design in Figma",
+            "text": "Every screen is designed and shared for your feedback and approval. Development only starts once you've signed off the design."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Theme & front-end development",
+            "text": "A fast, fully responsive, mobile-first custom theme with sections and functionality tailored to your catalogue."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Third-party integrations",
+            "text": "Email, reviews, subscriptions, shipping, support: we wire your store into the tools that run your business."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Migration to Shopify",
+            "text": "Coming from WooCommerce, Magento or elsewhere? Products, customers, orders and SEO preserved. We've migrated 400,000+ customer records without loss."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "QA, launch & 3 months support",
+            "text": "Comprehensive in-house testing before you ever see the build, managed go-live support, and three months of complimentary post-launch support as standard."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-shopify-store-development-07",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How we work",
+        "heading": "Our process, from first conversation to launch.",
+        "text": "A clear, structured path so you always know what's happening, what's next, and what to expect.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "footnote": "<p>Typical timeline: a standard store takes <strong>3–4 weeks</strong>; complex builds with custom features or migrations run <strong>8–12 weeks</strong>. You'll have a clear timeline agreed before any work begins.</p>",
+        "button_label": "Get my free consultation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Discovery",
+            "text": "A detailed briefing call to understand your business, audience, competitors and goals: what makes your brand unique and what the store needs to achieve.",
+            "note": "Before a single line of code"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Strategy & estimation",
+            "text": "A full project estimate covering scope, timeline, deliverables and investment. Once agreed, your dedicated ClickUp board gives you full visibility from day one.",
+            "note": "Fixed quote, no surprises"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Design in Figma",
+            "text": "Brand direction, palette and typography agreed first, then every screen designed in Figma and shared for your feedback and approval.",
+            "note": "You sign off before we build"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Development",
+            "text": "Our developers build the approved designs: responsive front-end, custom functionality, integrations and performance optimisation, with progress visible on ClickUp.",
+            "note": "Follow along in real time"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Quality assurance",
+            "text": "Our in-house QA team runs full testing (functionality, performance, cross-device and browser) before the build ever reaches you for review.",
+            "note": "Tested before you test it"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Launch & support",
+            "text": "After your sign-off we go live, and every project includes three months of free post-launch support covering the original scope.",
+            "note": "We're still here after go-live"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-shopify-store-development-08",
-      "settings": {}
+    "pricing": {
+      "type": "cm-service-pricing",
+      "settings": {
+        "small_title": "Packages & pricing",
+        "heading": "Three builds. One goal: a faster store that sells.",
+        "text": "Pick the level that matches your stage, from a fast launch to a fully custom, conversion-optimised storefront. Every package includes a premium theme, a proper store setup and free post-launch support.",
+        "note": "All prices exclude VAT. After your free support ends, ongoing care starts at £400/month for 10–12 hours of monthly support from the same team.",
+        "background": "grey"
+      },
+      "blocks": {
+        "plan_starter": {
+          "type": "plan",
+          "settings": {
+            "label": "Fast launch",
+            "name": "Starter Store",
+            "price": "From £2,400",
+            "price_note": "excl. VAT",
+            "meta": "≈ 60 build hours · 2–3 week delivery · 3 months free support",
+            "features": "# Store configuration\nPremium theme setup & full store configuration\nPayments & shipping configured\nDomain connected & launch-ready\nUp to 50 products uploaded, plus guidelines for adding more\n# Design & build\nHomepage designed in Figma: typography & layout\nProduct, collection, search, cart & checkout pages\nMobile-responsive across every page\n5 standard content pages\n# SEO & handover\nEssential SEO setup & optimisation\nCross-browser & responsive QA testing\nHandover & training call\nProject tracking in ClickUp: you're invited as a guest",
+            "featured": false,
+            "featured_label": "Most popular",
+            "button_label": "Start with Starter",
+            "button_target": "contact"
+          }
+        },
+        "plan_growth": {
+          "type": "plan",
+          "settings": {
+            "label": "Growth build",
+            "name": "Growth Store",
+            "price": "From £4,800",
+            "price_note": "excl. VAT",
+            "meta": "≈ 120 build hours · 4–6 week delivery · 3 months priority support",
+            "features": "# Everything in Starter, plus\n5 key pages designed in Figma, desktop & mobile, then built\nUp to 250 products uploaded, plus guidelines\nUp to 10 content pages\n# Merchandising & product pages\nUp to 5 apps installed & integrated: reviews, email marketing, wishlist & more\nProduct listing & detail pages with 3 template variations\nProduct metafields & metaobjects configured\nSEO setup & Google Analytics\n# Support\n3 months post-launch priority support\nPriority tracking & updates in ClickUp",
+            "featured": true,
+            "featured_label": "Most popular",
+            "button_label": "Start with Growth",
+            "button_target": "contact"
+          }
+        },
+        "plan_pro": {
+          "type": "plan",
+          "settings": {
+            "label": "Scale build",
+            "name": "Pro Store",
+            "price": "From £7,500",
+            "price_note": "excl. VAT",
+            "meta": "≈ 200 build hours · 6–9 week delivery · 3 months priority support",
+            "features": "# Everything in Growth, plus\nFully custom store design in Figma, desktop & mobile\nUp to 3 product-listing & 3 product-detail templates\nUnlimited products uploaded & full catalogue setup\nUp to 10 apps integrated: loyalty, rewards, Klaviyo, subscriptions & more\n# Conversion & quality\nCRO & accessibility pass across the store\nAdvanced structured data & performance tuning\nUp to 15 pages of content entry\n# Support\n3 months post-launch priority support\nPriority tracking & updates in ClickUp",
+            "featured": false,
+            "featured_label": "Most popular",
+            "button_label": "Start with Pro",
+            "button_target": "contact"
+          }
+        },
+        "enterprise": {
+          "type": "enterprise",
+          "settings": {
+            "label": "Custom · Shopify Plus",
+            "title": "Enterprise Store",
+            "price": "Custom quote",
+            "detail_1": "Timeline & scope based on requirements",
+            "detail_2": "Dedicated channel",
+            "button_label": "Talk to us about Enterprise",
+            "button_target": "contact",
+            "list_1_title": "Everything in Pro, plus",
+            "list_1": "Shopify & Shopify Plus development\nHeadless (Hydrogen) builds where required\nCustom apps, features & business workflows\nData migration & platform modernisation\nERP / PIM / third-party integrations\nSubscription, loyalty & membership solutions\nCustom checkout & Shopify Functions (where supported)",
+            "list_2_title": "Ongoing partnership",
+            "list_2": "Custom reporting & performance dashboards\nPriority response & a dedicated channel\nOngoing optimisation & feature roadmap"
+          }
+        }
+      },
+      "block_order": [
+        "plan_starter",
+        "plan_growth",
+        "plan_pro",
+        "enterprise"
+      ]
     },
-    "wp_09": {
-      "type": "cm-wp-page-shopify-store-development-09",
-      "settings": {}
+    "compare": {
+      "type": "cm-service-compare",
+      "settings": {
+        "small_title": "At a glance",
+        "heading": "What's included in each package.",
+        "swipe_hint": "Swipe to compare all plans →",
+        "background": "white",
+        "label_heading": "What's included",
+        "column_1": "Starter\nFrom £2,400",
+        "column_2": "Growth\nFrom £4,800 · Most popular",
+        "column_3": "Pro\nFrom £7,500",
+        "column_4": "Enterprise\nCustom quote",
+        "highlight": "2"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Premium theme setup & store configuration",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Figma design",
+            "value_1": "Homepage",
+            "value_2": "5 key pages, desktop & mobile",
+            "value_3": "Full store, desktop & mobile",
+            "value_4": "Fully custom"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Products uploaded",
+            "value_1": "Up to 50",
+            "value_2": "Up to 250",
+            "value_3": "Unlimited",
+            "value_4": "Unlimited"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Product listing templates",
+            "value_1": "1",
+            "value_2": "3",
+            "value_3": "Up to 3",
+            "value_4": "Custom"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Product detail templates",
+            "value_1": "1",
+            "value_2": "3",
+            "value_3": "Up to 3",
+            "value_4": "Custom"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Content pages",
+            "value_1": "5",
+            "value_2": "Up to 10",
+            "value_3": "Up to 15",
+            "value_4": "Custom"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "Apps installed & integrated",
+            "value_1": "no",
+            "value_2": "Up to 5",
+            "value_3": "Up to 10",
+            "value_4": "Custom + your own apps"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label": "Metafields & metaobjects",
+            "value_1": "no",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
+            "label": "CRO & accessibility pass",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "label": "Multi-market & catalogue",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "label": "B2B / wholesale",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "label": "International & multi-language",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": "yes"
+          }
+        },
+        "row_13": {
+          "type": "row",
+          "settings": {
+            "label": "Shopify Plus & ERP / PIM integrations",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "no",
+            "value_4": "yes"
+          }
+        },
+        "row_14": {
+          "type": "row",
+          "settings": {
+            "label": "Custom Shopify apps",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "no",
+            "value_4": "yes"
+          }
+        },
+        "row_15": {
+          "type": "row",
+          "settings": {
+            "label": "Post-launch support",
+            "value_1": "3 months",
+            "value_2": "3 months priority",
+            "value_3": "3 months priority",
+            "value_4": "Ongoing"
+          }
+        },
+        "row_16": {
+          "type": "row",
+          "settings": {
+            "label": "Typical delivery",
+            "value_1": "2–3 weeks",
+            "value_2": "4–6 weeks",
+            "value_3": "6–9 weeks",
+            "value_4": "Scope-based"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8",
+        "row_9",
+        "row_10",
+        "row_11",
+        "row_12",
+        "row_13",
+        "row_14",
+        "row_15",
+        "row_16"
+      ]
     },
-    "wp_10": {
-      "type": "cm-wp-page-shopify-store-development-10",
-      "settings": {}
+    "why": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "Why Cartmade",
+        "heading": "The team behind 150+ Shopify stores.",
+        "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results.",
+        "background": "mosaic"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Shopify Select Partner",
+            "text": "Certified expertise, verified by Shopify, with direct access to the platform's latest tools and features."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Everything in-house",
+            "text": "Design, development and QA under one roof: 20+ specialists, no outsourcing, no hand-offs, no miscommunication."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Full visibility, always",
+            "text": "A shared ClickUp board from day one: follow progress, leave feedback, and always know what's happening with your project."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Clear communication, on time",
+            "text": "What clients mention most in their reviews: responsive, straightforward communication and on-time delivery."
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "World-class work, competitive rates",
+            "text": "London presence, Kathmandu engineering, and quality builds priced to reflect the calibre of our work."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "6+ years",
+            "label": "Designing, building and growing Shopify stores",
+            "stars": false
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "label": "Shopify stores launched",
+            "stars": false
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "on Shopify",
+            "label": "",
+            "stars": true
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "2",
+            "label": "Offices: London (UK) and Kathmandu (Nepal)",
+            "stars": false
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
     },
-    "wp_11": {
-      "type": "cm-wp-page-shopify-store-development-11",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
+            "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
+            "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
     },
-    "wp_12": {
-      "type": "cm-wp-page-shopify-store-development-12",
-      "settings": {}
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
+      }
+    },
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "onlinestore",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08",
-    "wp_09",
-    "wp_10",
-    "wp_11",
-    "wp_12"
+    "hero",
+    "menu",
+    "projects",
+    "industries",
+    "clients",
+    "included",
+    "process",
+    "pricing",
+    "compare",
+    "why",
+    "reviews",
+    "testimonials",
+    "faq",
+    "contact"
   ]
 }

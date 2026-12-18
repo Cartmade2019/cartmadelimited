@@ -1,0 +1,188 @@
+/*
+ * Service detail pages (Figma: "Service – …" frames), shared by the cm-service-* sections and cm-process.
+ * Section header with the dotted eyebrow, section backgrounds, tag pills and check-list icons.
+ * Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+ */
+
+/* ---------- Section shell ---------- */
+.cm-scope .cmv2-svc {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+
+@media (max-width: 767px) {
+  .cm-scope .cmv2-svc {
+    --v2-h2: 30px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-svc {
+    --v2-h2: 62px;
+  }
+}
+
+.cm-scope .cmv2-svc--grey,
+.cm-scope .cmv2-svc--mosaic {
+  background: var(--v2-surface-alt);
+}
+
+/* bg/logo-mosaic: the Home services tiles (32px tiles on phones and tablets, 1/24 of the width above) */
+.cm-scope .cmv2-svc--mosaic {
+  --svc-mosaic: 768px;
+  overflow: hidden;
+}
+
+.cm-scope .cmv2-svc--mosaic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.48;
+  background: url('cm-v2-mosaic-top.svg') right top / var(--svc-mosaic) auto no-repeat,
+    url('cm-v2-mosaic-bottom.svg') left bottom / var(--svc-mosaic) auto no-repeat;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-svc--mosaic {
+    --svc-mosaic: 100%;
+  }
+}
+
+/* ---------- Section header: dotted eyebrow + H2 left, intro right from 1024px ---------- */
+.cm-scope .cmv2-eyebrow.cmv2-svc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cm-scope .cmv2-svc-eyebrow::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2-brand);
+}
+
+.cm-scope .cmv2-head.cmv2-svc-head {
+  gap: 16px;
+}
+
+.cm-scope .cmv2-svc-head__text {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-head.cmv2-svc-head {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-head.cmv2-svc-head {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-svc-head__main {
+    flex: 0 1 529px;
+  }
+
+  .cm-scope .cmv2-svc-head__text {
+    flex: 0 1 375px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-svc-head__main {
+    flex-basis: 654px;
+  }
+
+  .cm-scope .cmv2-svc-head__text {
+    flex-basis: 466px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-svc-head__main {
+    flex-basis: 735px;
+  }
+
+  .cm-scope .cmv2-svc-head__text {
+    flex-basis: 480px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-svc-head__main {
+    flex-basis: 860px;
+  }
+
+  .cm-scope .cmv2-svc-head__text {
+    flex-basis: 560px;
+  }
+}
+
+/* ---------- Tag pill (Figma "Tag"): dot + label ---------- */
+.cm-scope .cmv2-svc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-heading);
+  white-space: nowrap;
+}
+
+.cm-scope .cmv2-svc-tag::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2-brand);
+}
+
+.cm-scope .cmv2-svc-tag--on-dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.cm-scope .cmv2-svc-tag--on-dark::before {
+  background: var(--v2-coral);
+}
+
+/* ---------- Check list item (Figma "List item / Check"): circle-check icon + label ---------- */
+.cm-scope .cmv2-svc-check {
+  position: relative;
+  padding-left: calc(var(--svc-check, 20px) + 12px);
+}
+
+.cm-scope .cmv2-svc-check::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1lh - var(--svc-check, 20px)) / 2);
+  width: var(--svc-check, 20px);
+  height: var(--svc-check, 20px);
+  background: var(--svc-check-color, var(--v2-brand));
+  -webkit-mask: url('cm-v2-icon-circle-check.svg') center / contain no-repeat;
+  mask: url('cm-v2-icon-circle-check.svg') center / contain no-repeat;
+}
+
+/* ---------- Slider track helpers (pricing, process): bleed to the right edge, start at the gutter ---------- */
+.cm-scope .cmv2-svc-track.swiper-wrapper {
+  margin: 0;
+  padding: 0 var(--v2-gutter);
+  scroll-padding-inline: var(--v2-gutter);
+  list-style: none;
+}

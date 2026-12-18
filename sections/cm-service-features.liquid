@@ -1,0 +1,171 @@
+{%- comment -%}
+  Feature cards for service pages (Figma: Service – Online Store Development › 05 What's included): section header,
+  then icon + title + text cards in three columns (two from 768px). On phones the cards become an accordion with the
+  first one open. Generic for "What we build", "What we audit", "What you get" and similar lists.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-features.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sfeat">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-sfeat__grid" role="list" data-cm-accordion>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign is_open = false
+              if forloop.first
+                assign is_open = true
+              endif
+            -%}
+            <li class="cmv2-sfeat__card" {{ block.shopify_attributes }}>
+              <h3 class="cmv2-sfeat__heading" id="FeatureHeading-{{ block.id }}">
+                <button
+                  class="cmv2-sfeat__toggle{% unless is_open %} collapsed{% endunless %}"
+                  type="button"
+                  data-cm-collapse
+                  aria-expanded="{{ is_open }}"
+                  aria-controls="FeaturePanel-{{ block.id }}"
+                >
+                  {%- if block.settings.icon_name != blank -%}
+                    <span class="cmv2-sfeat__icon">
+                      <img
+                        src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}"
+                        alt=""
+                        width="56"
+                        height="56"
+                        loading="lazy"
+                      >
+                    </span>
+                  {%- elsif block.settings.icon != blank -%}
+                    <span class="cmv2-sfeat__icon">
+                      {%- render 'cm-image', image: block.settings.icon, width: 112 -%}
+                    </span>
+                  {%- endif -%}
+                  <span class="cmv2-sfeat__title">{{ block.settings.title | escape }}</span>
+                  <span class="cmv2-sfeat__plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              {%- if block.settings.text != blank -%}
+                <div
+                  id="FeaturePanel-{{ block.id }}"
+                  class="cmv2-sfeat__panel accordion-collapse collapse{% if is_open %} show{% endif %}"
+                  role="region"
+                  aria-labelledby="FeatureHeading-{{ block.id }}"
+                >
+                  <p class="cmv2-sfeat__text">{{ block.settings.text | escape }}</p>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service feature cards",
+  "class": "cm-scope",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "What's included"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From first sketch to live store, one team, end to end."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_name",
+          "label": "Theme icon",
+          "default": "badge-check",
+          "options": [
+            { "value": "", "label": "Uploaded image" },
+            { "value": "badge-check", "label": "Badge check" },
+            { "value": "blocks", "label": "Blocks" },
+            { "value": "calendar", "label": "Calendar" },
+            { "value": "circle-check", "label": "Circle check" },
+            { "value": "code-xml", "label": "Code" },
+            { "value": "compass", "label": "Compass" },
+            { "value": "database-backup", "label": "Database" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "headset", "label": "Headset" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "message-square", "label": "Message" },
+            { "value": "pen-tool", "label": "Pen tool" },
+            { "value": "plug", "label": "Plug" },
+            { "value": "receipt-text", "label": "Receipt" },
+            { "value": "rocket", "label": "Rocket" },
+            { "value": "shopping-cart", "label": "Shopping cart" },
+            { "value": "smartphone", "label": "Smartphone" },
+            { "value": "users-round", "label": "Team" }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Uploaded icon",
+          "info": "Used when the theme icon is set to Uploaded image. Square, shown at 42–56 px."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service feature cards"
+    }
+  ]
+}
+{% endschema %}

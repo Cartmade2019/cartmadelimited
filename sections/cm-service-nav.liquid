@@ -1,0 +1,147 @@
+{%- comment -%}
+  Sticky in-page menu for service pages (Figma: Service – … › 02 In-page menu). Links scroll sideways below 1024px;
+  the button hides on phones. Each link target is a section key of this page template (for example "pricing"),
+  an #anchor or a URL; the link of the section in view is marked with aria-current.
+{%- endcomment -%}
+{{ 'cm-v2-service-nav.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign section_prefix = section.id | split: '__' | first | prepend: '#shopify-section-' | append: '__'
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+
+  assign button_target = section.settings.button_target | strip
+  if button_target == blank
+    assign button_href = '#'
+  elsif button_target contains '/' or button_target contains '#' or button_target contains ':'
+    assign button_href = button_target
+  else
+    assign button_href = section_prefix | append: button_target
+  endif
+-%}
+<style>
+  #shopify-section-{{ section.id }} {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: top 0.3s ease;
+  }
+</style>
+<div class="cm-page--service-page">
+  <nav class="cmv2-snav" aria-label="{{ section.settings.label | default: 'On this page' | escape }}" data-cm-snav>
+    <div class="cmv2-container cmv2-snav__inner">
+      <ul class="cmv2-snav__links" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign target = block.settings.target | strip
+            if target contains '/' or target contains '#' or target contains ':'
+              assign href = target
+            else
+              assign href = section_prefix | append: target
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="cmv2-snav__link" href="{{ href }}">{{ block.settings.label | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'cm-button',
+        label: section.settings.button_label,
+        url: button_href,
+        class: 'cmv2-btn cmv2-btn--dark cmv2-snav__cta',
+        icon: arrow
+      %}
+    </div>
+  </nav>
+</div>
+
+<script>
+  (() => {
+    const nav = document.querySelector('#shopify-section-{{ section.id }} [data-cm-snav]');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    const links = [...nav.querySelectorAll('.cmv2-snav__link')].filter((link) => link.hash.length > 1);
+    const targets = new Map();
+    links.forEach((link) => {
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (target) targets.set(target, link);
+    });
+    if (!targets.size) return;
+    const visible = new Set();
+    const update = () => {
+      const current = [...targets.keys()].find((target) => visible.has(target));
+      links.forEach((link) => link.removeAttribute('aria-current'));
+      const link = current && targets.get(current);
+      if (!link) return;
+      link.setAttribute('aria-current', 'true');
+      const list = link.closest('.cmv2-snav__links');
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: link.offsetLeft - list.offsetLeft - 20, behavior: 'smooth' });
+      }
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+        update();
+      },
+      { rootMargin: '-80px 0px -55% 0px' }
+    );
+    targets.forEach((_, target) => observer.observe(target));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Service in-page menu",
+  "class": "cm-scope",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Menu name for screen readers",
+      "default": "On this page"
+    },
+    {
+      "type": "header",
+      "content": "Button",
+      "info": "Hidden on phones. The target takes a section key of this page template, an #anchor or a URL."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get a free consultation"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "default": "contact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Pricing"
+        },
+        {
+          "type": "text",
+          "id": "target",
+          "label": "Target",
+          "info": "Section key in this page template (for example pricing, reviews or faq), an #anchor or a URL.",
+          "default": "pricing"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service in-page menu"
+    }
+  ]
+}
+{% endschema %}

@@ -1,15 +1,33 @@
 {%- comment -%}
   Numbered process steps on the logo-mosaic background (Figma: Services › 03 Process). A swipe slider with dots and
   arrows on phones, a grid of cards from 768px.
+  Optional, for the service detail pages (Figma: Service – … › 06 Process): dotted eyebrow, plain background, a note
+  at the foot of each step and a footnote row with a button under the cards.
 {%- endcomment -%}
+{%- if section.settings.eyebrow_dot -%}
+  {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {{ 'cm-v2-process.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign background = section.settings.background | default: 'mosaic'
+  assign button_target = section.settings.button_target | strip
+  if button_target == blank
+    assign button_href = '/pages/contact-us'
+  elsif button_target contains '/' or button_target contains '#' or button_target contains ':'
+    assign button_href = button_target
+  else
+    assign button_href = section.id | split: '__' | first | prepend: '#shopify-section-' | append: '__' | append: button_target
+  endif
+-%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-process">
+  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-process__head">
         <div class="cmv2-process__intro">
           {%- if section.settings.small_title != blank -%}
-            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+            <p class="cmv2-eyebrow{% if section.settings.eyebrow_dot %} cmv2-svc-eyebrow{% endif %}">
+              {{- section.settings.small_title | escape -}}
+            </p>
           {%- endif -%}
           <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
         </div>
@@ -31,6 +49,9 @@
                   <p class="cmv2-process__desc">{{ block.settings.text | escape }}</p>
                 {%- endif -%}
               </div>
+              {%- if block.settings.note != blank -%}
+                <p class="cmv2-process__note">{{ block.settings.note | escape }}</p>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ol>
@@ -50,6 +71,20 @@
             </button>
           </div>
         </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.footnote != blank or section.settings.button_label != blank -%}
+      <div class="cmv2-container cmv2-process__foot">
+        {%- if section.settings.footnote != blank -%}
+          <div class="cmv2-process__footnote">{{ section.settings.footnote }}</div>
+        {%- endif -%}
+        {% render 'cm-button',
+          label: section.settings.button_label,
+          url: button_href,
+          class: 'cmv2-btn cmv2-btn--dark cmv2-process__cta',
+          icon: 'cm-v2-icon-arrow-up-right.svg'
+        %}
       </div>
     {%- endif -%}
   </section>
@@ -78,6 +113,45 @@
       "id": "text",
       "label": "Text",
       "default": "Every project follows a clear, structured process, so you always know what's happening, what's next, and what to expect."
+    },
+    {
+      "type": "checkbox",
+      "id": "eyebrow_dot",
+      "label": "Dot before the small title",
+      "info": "Service detail page style.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "mosaic",
+      "options": [
+        { "value": "mosaic", "label": "Light grey with tile mosaic" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "white", "label": "White" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Footnote",
+      "info": "Optional row under the steps."
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Footnote"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to /pages/contact-us."
     }
   ],
   "blocks": [
@@ -95,6 +169,12 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note",
+          "info": "Optional line at the foot of the card."
         }
       ]
     }

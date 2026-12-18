@@ -183,3 +183,117 @@
     flex-basis: 560px;
   }
 }
+
+/* ---------- Optional service-page variant (Figma: Service – … › 06 Process) ---------- */
+.cm-scope .cmv2-process--white {
+  background: #fff;
+}
+
+.cm-scope .cmv2-process--white::before,
+.cm-scope .cmv2-process--grey::before {
+  display: none;
+}
+
+.cm-scope .cmv2-process--grey .cmv2-process__card {
+  border-color: transparent;
+}
+
+/* Note at the foot of a step card */
+.cm-scope .cmv2-process__note {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--v2-border);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--v2-brand);
+}
+
+/* Footnote + button under the cards */
+.cm-scope .cmv2-process__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-process__footnote,
+.cm-scope .cmv2-process__footnote p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-process__footnote strong {
+  font-weight: 400;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-process__cta.common-button.cmv2-btn a {
+  width: 100%;
+  height: 60px;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.cm-scope .cmv2-process__cta.common-button.cmv2-btn img {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-process__note {
+    font-size: 16px;
+  }
+
+  .cm-scope .cmv2-process__footnote,
+  .cm-scope .cmv2-process__footnote p {
+    line-height: 1.6;
+  }
+
+  .cm-scope .cmv2-process__foot {
+    align-items: flex-start;
+  }
+
+  .cm-scope .cmv2-process__cta.common-button.cmv2-btn a {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-process__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-process__footnote {
+    flex: 0 1 585px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-process__footnote {
+    flex-basis: 724px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-process__footnote {
+    flex-basis: 813px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-process__footnote,
+  .cm-scope .cmv2-process__footnote p {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-process__footnote {
+    flex-basis: 1100px;
+  }
+}
