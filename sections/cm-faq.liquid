@@ -27,7 +27,7 @@
         {%- endif -%}
         {% render 'cm-button',
           label: section.settings.button_label,
-          url: section.settings.button_link,
+          url: section.settings.button_link | default: '/pages/contact-us',
           class: 'cmv2-btn cmv2-btn--outline cmv2-faq__contact'
         %}
       </div>
@@ -144,7 +144,7 @@
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions we get asked a lot." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact us" },
-    { "type": "url", "id": "button_link", "label": "Button link", "default": "/pages/contact-us" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to /pages/contact-us." },
     { "type": "metaobject_list", "id": "faqs", "metaobject_type": "faq", "limit": 50, "label": "FAQs", "info": "Pick and order FAQs. Leave empty to use the category below." },
     { "type": "text", "id": "category", "label": "FAQ category handle", "default": "global", "info": "Handle of an FAQ category entry. Leave empty to show every FAQ." },
     { "type": "range", "id": "visible", "min": 3, "max": 15, "step": 1, "default": 5, "label": "FAQs shown before Load More" },
