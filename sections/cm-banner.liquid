@@ -1,58 +1,64 @@
-{%- comment -%} Port of the home page banner (index.php .banner-section). {%- endcomment -%}
-{%- assign arrow = 'cm-icon-arrowUp.svg' | asset_url -%}
+{%- comment -%} Home page hero (Figma: Home › 01 Hero). {%- endcomment -%}
+{{ 'cm-v2-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+  assign star = 'cm-icon-star-v2.svg' | asset_url
+-%}
 <div class="cm-page--home-page">
-  <section class="banner-section blue-gradient-bg min-h-100-vh pt-110">
-    <div class="custom-container pt-110 pt-mb-78">
-      <div class="flex gap-5 items-end justify-between flex-wrap-979">
-        <div class="common-item w-70">
-          <div class="pb-2 select-partner-icon fade-reveal">
+  <section class="cmv2-hero">
+    <div class="cmv2-container cmv2-hero__content">
+      <div class="cmv2-hero__row">
+        <div class="cmv2-hero__headline">
+          <div class="cmv2-hero__badge">
             {%- if section.settings.badge != blank -%}
-              {{ section.settings.badge | image_url: width: 456 | image_tag: width: 228, alt: section.settings.badge.alt, loading: 'eager' }}
+              {{ section.settings.badge | image_url: width: 264 | image_tag: width: 108, height: 56, alt: section.settings.badge.alt, loading: 'eager', class: 'cmv2-hero__badge-mark' }}
             {%- else -%}
-              <img src="{{ 'cm-shopify-select-partner.png' | asset_url }}" width="228" height="116" alt="Shopify Select Partner">
+              <img src="{{ 'cm-shopify-select-partner.png' | asset_url }}" width="108" height="56" alt="Shopify Select Partner" class="cmv2-hero__badge-mark">
+            {%- endif -%}
+            {%- if section.settings.small_text != blank -%}
+              <p>{{ section.settings.small_text | escape }}</p>
             {%- endif -%}
           </div>
-          <div class="small-title text-white font-300 pb-2 opacity-5 text-capitalize">
-            <p>{{ section.settings.small_text | escape }}</p>
-          </div>
-          <div class="main-title text-white">
-            <h1>{{ section.settings.heading }}</h1>
-          </div>
 
-          <a href="{{ section.settings.rating_link | default: '#review-section' }}" class="flex items-center items-start pt-3 text-left w-fit-content">
-            <div class="rating-item pr-20">
-              <div class="flex items-center gap-2" role="img" aria-label="Rated 5 out of 5">
-                {%- for i in (1..5) -%}
-                  <div class="star-icon">
-                    <img src="{{ 'cm-icon-star.svg' | asset_url }}" alt="" class="star-glowing-img" width="24" height="24">
-                  </div>
-                {%- endfor -%}
-              </div>
-            </div>
-            <div class="person-stacked-item">
-              <div class="flex items-center">
+          <h1 class="cmv2-hero__title">{{ section.settings.heading }}</h1>
+
+          <a href="{{ section.settings.rating_link | default: '#review-section' }}" class="cmv2-hero__proof">
+            {%- if section.blocks.size > 0 -%}
+              <span class="cmv2-hero__avatars">
                 {%- for block in section.blocks -%}
                   {%- if block.settings.image != blank -%}
-                    <div class="person-photo" {{ block.shopify_attributes }}>
-                      {% render 'cm-image', image: block.settings.image, width: 120, class: 'person-small-img', loading: 'eager' %}
-                    </div>
+                    <span class="cmv2-hero__avatar" {{ block.shopify_attributes }}>
+                      {{ block.settings.image | image_url: width: 96, height: 96, crop: 'center' | image_tag: width: 44, height: 44, alt: '', loading: 'eager' }}
+                    </span>
                   {%- endif -%}
                 {%- endfor -%}
-              </div>
-            </div>
+              </span>
+            {%- endif -%}
+            <span class="cmv2-hero__rating">
+              <span class="cmv2-stars" role="img" aria-label="Rated 5 out of 5">
+                {%- for i in (1..5) -%}<img src="{{ star }}" alt="" width="18" height="18">{%- endfor -%}
+              </span>
+              <span class="cmv2-hero__rating-line">
+                <span>{{ section.settings.rating_score | escape }}</span>
+                <span>{{ section.settings.rating_text | escape }}</span>
+              </span>
+            </span>
           </a>
         </div>
-        <div class="common-item w-30">
-          <div class="text-container">
-            <div class="text-item text-white">
-              <p>{{ section.settings.text | escape }}</p>
-            </div>
-            <div class="common-button pt-3 free-audit-btn">
-              <a href="{{ section.settings.button_link | default: '/pages/contact-us' }}">
-                {{- section.settings.button_label | escape }}
-                <img src="{{ arrow }}" alt="" width="15" height="15">
-              </a>
-            </div>
+
+        <div class="cmv2-hero__intro">
+          <p class="cmv2-hero__text">{{ section.settings.text | escape }}</p>
+          <div class="cmv2-hero__ctas">
+            {% render 'cm-button',
+              label: section.settings.button_label,
+              url: section.settings.button_link,
+              class: 'cmv2-btn free-audit-btn'
+            %}
+            {% render 'cm-button',
+              label: section.settings.button_2_label,
+              url: section.settings.button_2_link,
+              class: 'cmv2-btn cmv2-btn--outline-light'
+            %}
           </div>
         </div>
       </div>
@@ -70,24 +76,27 @@
         endif
       -%}
       {%- if video_src != blank or poster_src != blank -%}
-        <div class="video-wrapper pt-110">
-          <div class="video-section" id="targetSection">
-            <video
-              id="customVideo"
-              playsinline
-              muted
-              loop
-              preload="none"
-              data-cm-lazy-video
-              {% if poster_src != blank %}
-                poster="{{ poster_src }}"
-              {% endif %}
-            >
-              {%- if video_src != blank -%}
-                <source data-src="{{ video_src }}" type="video/mp4">
-              {%- endif -%}
-            </video>
-          </div>
+        <div class="cmv2-hero__media">
+          <video
+            playsinline
+            muted
+            loop
+            preload="none"
+            data-cm-lazy-video
+            {% if poster_src != blank %}
+              poster="{{ poster_src }}"
+            {% endif %}
+          >
+            {%- if video_src != blank -%}
+              <source data-src="{{ video_src }}" type="video/mp4">
+            {%- endif -%}
+          </video>
+          {%- if section.settings.case_label != blank and section.settings.case_link != blank -%}
+            <a class="cmv2-hero__case" href="{{ section.settings.case_link }}">
+              {{- section.settings.case_label | escape -}}
+              <img src="{{ arrow }}" alt="" width="15" height="15">
+            </a>
+          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -109,14 +118,27 @@
     {
       "type": "text",
       "id": "small_text",
-      "label": "Small text",
-      "default": "Trusted By 150+ Brands Worldwide"
+      "label": "Badge text",
+      "default": "Trusted by 150+ brands worldwide"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "Shopify Development Agency for Ambitious Brands."
+      "info": "Italic text shows in coral.",
+      "default": "Shopify Development Agency for <em>Ambitious Brands.</em>"
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "default": "from 58 verified reviews"
     },
     {
       "type": "text",
@@ -128,18 +150,29 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "We build, customise, and scale Shopify stores for ambitious brands with a team that communicates clearly and delivers on time."
+      "default": "We build, customise and scale Shopify stores for ambitious brands, with a team that communicates clearly and delivers on time."
     },
     {
       "type": "text",
       "id": "button_label",
       "label": "Button label",
-      "default": "Get a Free Store Audit"
+      "default": "Request Free Audit"
     },
     {
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "default": "See our work"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
     },
     {
       "type": "header",
@@ -155,6 +188,17 @@
       "type": "image_picker",
       "id": "poster",
       "label": "Poster image"
+    },
+    {
+      "type": "text",
+      "id": "case_label",
+      "label": "Video link label",
+      "default": "View case study"
+    },
+    {
+      "type": "url",
+      "id": "case_link",
+      "label": "Video link"
     }
   ],
   "blocks": [

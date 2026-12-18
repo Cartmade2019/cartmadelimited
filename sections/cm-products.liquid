@@ -1,0 +1,191 @@
+{%- comment -%}
+  Home page products (Figma: Home › "Our Products – Shopify apps and products we have built").
+  Phones get a swipe slider (cm-wp.js [data-cm-slider]); from 768px the cards form a grid.
+{%- endcomment -%}
+{{ 'cm-v2-products.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # Decorative logo mosaic: column (0-23, 10+ counted from the right edge), row, tone
+  assign mosaic = '23,0,sky|22,0,sky|21,0,sky|20,0,sky|19,0,sky|18,0,sky|17,0,sky|15,0,steel|13,0,steel|10,0,steel|23,1,sky|22,1,sky|21,1,sky|20,1,sky|18,1,sky|16,1,sky|23,2,sky|22,2,sky|20,2,sky|19,2,sky|23,3,sky|23,4,sky|23,6,blue|23,9,blue|23,12,navy|23,14,navy|0,0,coral|0,2,coral|0,5,coral|0,8,red|0,11,red|0,13,crimson|0,14,crimson|0,15,crimson|0,16,crimson' | split: '|'
+-%}
+<div class="cm-page--home-page">
+  <section class="cmv2-section cmv2-products" aria-labelledby="cmv2-products-title-{{ section.id }}">
+    <div class="cmv2-products__mosaic" aria-hidden="true">
+      {%- for tile in mosaic -%}
+        {%- assign t = tile | split: ',' -%}
+        <span class="cmv2-products__tile cmv2-products__tile--{{ t[2] }}{% if t[0] == '0' %} cmv2-products__tile--left{% endif %}" style="--c: {{ t[0] }}; --r: {{ t[1] }};"></span>
+      {%- endfor -%}
+    </div>
+
+    <div class="cmv2-container cmv2-head cmv2-products__head">
+      <div class="cmv2-products__title-block">
+        {%- if section.settings.small_title != blank -%}
+          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-h2" id="cmv2-products-title-{{ section.id }}">
+          {{- section.settings.heading | escape | newline_to_br -}}
+        </h2>
+      </div>
+      {%- if section.settings.text != blank -%}
+        <p class="cmv2-lead cmv2-products__intro">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-products__slider" data-cm-slider>
+        <ul class="swiper-wrapper cmv2-products__track" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign logo = block.settings.logo
+              assign external = false
+              if block.settings.link contains '://'
+                assign external = true
+              endif
+            -%}
+            <li class="swiper-slide cmv2-products__card" {{ block.shopify_attributes }}>
+              {%- if logo != blank -%}
+                {%- liquid
+                  assign logo_class = 'cmv2-products__logo'
+                  if logo.aspect_ratio < 1.3
+                    assign logo_class = 'cmv2-products__logo cmv2-products__logo--icon'
+                  endif
+                -%}
+                {{ logo | image_url: height: 96 | image_tag: height: 40, loading: 'lazy', alt: logo.alt, class: logo_class }}
+              {%- endif -%}
+              {%- if block.settings.tag != blank -%}
+                <span class="cmv2-products__tag">{{ block.settings.tag | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.name != blank -%}
+                <h3 class="cmv2-products__name">{{ block.settings.name | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="cmv2-products__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <a
+                  href="{{ block.settings.link | default: '#' }}"
+                  class="cmv2-products__link"
+                  {% if external %}
+                    target="_blank" rel="noopener"
+                  {% endif %}
+                >
+                  {{- block.settings.link_label | escape -}}
+                  {%- if external %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif -%}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cmv2-slider-controls cmv2-products__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Our products",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title", "default": "our products" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Shopify apps and products\nWe have built" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Alongside client work, we design, build and support our own apps and platforms, so we know what it takes to ship and maintain a product." }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Wordmarks show 40px tall; square app icons show at 48px with rounded corners." },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Shopify app" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Product name" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "A short description of what the product does." },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our products",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "tag": "Shopify app",
+            "name": "AutoFit AI - Year Make Model",
+            "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
+            "link_label": "autofitai.app",
+            "link": "https://autofitai.app"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "tag": "AI shopping assistant",
+            "name": "Wise24: AI Shopping Assistant",
+            "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
+            "link_label": "wise24.ai",
+            "link": "https://wise24.ai"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "tag": "Product information platform",
+            "name": "PIMplus",
+            "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
+            "link_label": "pimplus.com",
+            "link": "https://pimplus.com"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "tag": "Shopify app",
+            "name": "MarketWise: Merchandiser",
+            "text": "Merchandise each Shopify Market separately: collection sorting, product labels, free-shipping bars and back-in-stock alerts.",
+            "link_label": "Shopify App Store",
+            "link": "https://apps.shopify.com/marketwise-merchandiser"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "tag": "Lead pipeline tool",
+            "name": "Cartmade Outbound",
+            "text": "Tracks every lead through the outreach pipeline, from first added to meeting booked.",
+            "link_label": "cartmade-bound",
+            "link": "/pages/cartmade-bound"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "tag": "Shopify app",
+            "name": "CM: Catalog2Cart-Shoppable PDF",
+            "text": "Turns catalogue PDFs into shoppable pages where customers click a product and add it to their cart.",
+            "link_label": "Shopify App Store",
+            "link": "https://apps.shopify.com/pdf-converter"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

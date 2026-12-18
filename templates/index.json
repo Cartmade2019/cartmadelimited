@@ -12,15 +12,21 @@
     "banner": {
       "type": "cm-banner",
       "settings": {
-        "small_text": "Trusted By 150+ Brands Worldwide",
-        "heading": "Shopify Development Agency for Ambitious Brands.",
+        "small_text": "Trusted by 150+ brands worldwide",
+        "heading": "Shopify Development Agency for <em>Ambitious Brands.</em>",
         "rating_link": "#review-section",
-        "text": "We build, customise, and scale Shopify stores for ambitious brands with a team that communicates clearly and delivers on time.",
-        "button_label": "Get a Free Store Audit",
+        "text": "We build, customise and scale Shopify stores for ambitious brands, with a team that communicates clearly and delivers on time.",
+        "button_label": "Request Free Audit",
         "button_link": "/pages/contact-us",
         "video": "shopify://files/videos/cm-wp-2000.mp4",
         "poster": "shopify://shop_images/cm-wp-optimized-banner-poster3-1920x1154.webp",
-        "badge": "shopify://shop_images/cm-shopify-select-partner.png"
+        "badge": "shopify://shop_images/cm-shopify-select-partner.png",
+        "button_2_label": "See our work",
+        "button_2_link": "/pages/portfolio-collection",
+        "rating_score": "4.9/5",
+        "rating_text": "from 58 verified reviews",
+        "case_label": "View case study",
+        "case_link": "/pages/portfolio/stan-ray"
       },
       "blocks": {
         "client_1": {
@@ -51,12 +57,12 @@
     "who_we_are": {
       "type": "cm-who-we-are",
       "settings": {
-        "small_title": "who we are",
+        "small_title": "Who we are",
         "heading": "Real people who know your business and the Shopify expertise to grow it.",
         "text": "We're a team of 20+ Shopify developers and designers working with ambitious brands across the UK, US, and beyond. From store builds to custom apps, we bring deep platform expertise and clear communication to every project.",
         "button_1_label": "Learn More",
         "button_1_link": "/pages/about",
-        "button_2_label": "Meet The Team",
+        "button_2_label": "Meet the team",
         "button_2_link": "/pages/about#teamMembers"
       },
       "blocks": {
@@ -123,7 +129,7 @@
     "clients": {
       "type": "cm-clients",
       "settings": {
-        "small_title": "featured Clients",
+        "small_title": "Featured clients",
         "heading": "Trusted by ambitious brands worldwide.",
         "text": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
       },
@@ -295,11 +301,11 @@
     "expertise": {
       "type": "cm-expertise",
       "settings": {
-        "small_title": "our expertise",
+        "small_title": "Our expertise",
         "heading": "Everything your Shopify store needs, under one roof.",
-        "button_label": "Explore All Services",
+        "button_label": "Explore all services",
         "button_link": "/pages/our-services",
-        "open_item": 2
+        "open_item": 1
       },
       "blocks": {
         "item_1": {
@@ -307,7 +313,10 @@
           "settings": {
             "title": "Consulting",
             "content": "<p>Strategic guidance for brands looking to launch, migrate, or scale from platform audits and roadmap planning to hands-on expert advice.</p>",
-            "icon": "shopify://shop_images/cm-wp-support-38x38.svg"
+            "icon": "shopify://shop_images/cm-wp-support-38x38.svg",
+            "deliverables": "Store audits\nShopify Plus advice\nGrowth roadmaps",
+            "link": "/pages/consulting",
+            "icon_name": "compass"
           }
         },
         "item_2": {
@@ -315,7 +324,10 @@
           "settings": {
             "title": "Online Store Development",
             "content": "<p>We build fast, conversion-focused Shopify stores from scratch, custom design, theme development, and everything in between.</p>",
-            "icon": "shopify://shop_images/cm-wp-cart-43x41.svg"
+            "icon": "shopify://shop_images/cm-wp-cart-43x41.svg",
+            "deliverables": "Custom design in Figma\nTheme development\nShopify Plus builds",
+            "link": "/pages/shopify-store-development",
+            "icon_name": "shopping-cart"
           }
         },
         "item_3": {
@@ -323,7 +335,10 @@
           "settings": {
             "title": "Shopify App Development",
             "content": "<p>Custom Shopify apps and integrations built specifically for your store’s needs from private apps to full Shopify App Store listings.</p>",
-            "icon": "shopify://shop_images/cm-wp-app-development-1-108x120.png"
+            "icon": "shopify://shop_images/cm-wp-app-development-1-108x120.png",
+            "deliverables": "Private apps\nPublic App Store apps\nThird-party integrations",
+            "link": "/pages/shopify-app-development",
+            "icon_name": "blocks"
           }
         },
         "item_4": {
@@ -331,7 +346,10 @@
           "settings": {
             "title": "Mobile App Development",
             "content": "<p>Native and cross-platform mobile apps that extend your brand beyond the browser and keep customers coming back.</p>",
-            "icon": "shopify://shop_images/cm-wp-mobile-102x126.png"
+            "icon": "shopify://shop_images/cm-wp-mobile-102x126.png",
+            "deliverables": "Native iOS & Android\nLoyalty & push notifications\nSynced with Shopify",
+            "link": "/pages/shopify-mobile-app-development",
+            "icon_name": "smartphone"
           }
         },
         "item_5": {
@@ -339,7 +357,10 @@
           "settings": {
             "title": "Platform & Data Migration",
             "content": "<p>Moving from WooCommerce, Magento, Squarespace or another platform? We migrate your store, products, and data cleanly with zero downtime.</p>",
-            "icon": "shopify://shop_images/cm-wp-platform-data-migration-120x120.png"
+            "icon": "shopify://shop_images/cm-wp-platform-data-migration-120x120.png",
+            "deliverables": "Products, customers & orders\nSEO redirects preserved\nMinimal disruption",
+            "link": "/pages/shopify-migration-agency",
+            "icon_name": "database-backup"
           }
         },
         "item_6": {
@@ -347,23 +368,26 @@
           "settings": {
             "title": "Support, Maintenance & SEO",
             "content": "<p>Ongoing Shopify support, performance maintenance, and SEO optimisation keeping your store fast, visible, and growing long after launch.</p>",
-            "icon": "shopify://shop_images/cm-wp-support-114x123.png"
+            "icon": "shopify://shop_images/cm-wp-support-114x123.png",
+            "deliverables": "Monitoring & updates\nTechnical & on-page SEO\nOngoing development",
+            "link": "/pages/ecommerce-seo",
+            "icon_name": "headset"
           }
         }
       },
       "block_order": [
-        "item_1",
         "item_2",
+        "item_5",
         "item_3",
         "item_4",
-        "item_5",
-        "item_6"
+        "item_6",
+        "item_1"
       ]
     },
     "why_us": {
       "type": "cm-why-us",
       "settings": {
-        "small_title": "connect. launch. grow",
+        "small_title": "Connect. Launch. Grow.",
         "heading": "Why brands keep coming back to Cartmade.",
         "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results."
       },
@@ -371,41 +395,46 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "title": "trusted by clients worldwide",
+            "title": "Trusted worldwide",
             "content": "150+ businesses across the UK, US, Australia, and beyond have trusted us to build and grow their stores.",
-            "icon": "shopify://shop_images/cm-wp-world-79x81.svg"
+            "icon": "shopify://shop_images/cm-wp-world-79x81.svg",
+            "icon_name": "globe"
           }
         },
         "feature_2": {
           "type": "feature",
           "settings": {
-            "title": "comprehensive services",
+            "title": "Everything in one place",
             "content": "From eCommerce consulting and store development to mobile apps, SEO, and ongoing support - everything your brand needs in one place.",
-            "icon": "shopify://shop_images/cm-wp-service-61x60.svg"
+            "icon": "shopify://shop_images/cm-wp-service-61x60.svg",
+            "icon_name": "layers"
           }
         },
         "feature_3": {
           "type": "feature",
           "settings": {
-            "title": "shopify select partner",
+            "title": "Shopify Select Partner",
             "content": "As a certified Shopify Select Partner, we bring verified expertise and direct access to Shopify's latest tools and features.",
-            "icon": "shopify://shop_images/cm-wp-shopify-72x79.svg"
+            "icon": "shopify://shop_images/cm-wp-shopify-72x79.svg",
+            "icon_name": "badge-check"
           }
         },
         "feature_4": {
           "type": "feature",
           "settings": {
-            "title": "in-house development",
+            "title": "100% in-house",
             "content": "Every project is handled by our own team. No handoffs, no miscommunication, just consistent quality from start to finish.",
-            "icon": "shopify://shop_images/cm-wp-development-72x72.svg"
+            "icon": "shopify://shop_images/cm-wp-development-72x72.svg",
+            "icon_name": "users-round"
           }
         },
         "feature_5": {
           "type": "feature",
           "settings": {
-            "title": "cost-effective solutions",
+            "title": "Fair, fixed pricing",
             "content": "World-class Shopify development at competitive rates without compromising on quality, speed, or communication.",
-            "icon": "shopify://shop_images/cm-wp-dollar-39x68.svg"
+            "icon": "shopify://shop_images/cm-wp-dollar-39x68.svg",
+            "icon_name": "receipt-text"
           }
         }
       },
@@ -421,30 +450,32 @@
       "type": "cm-portfolio",
       "settings": {
         "small_title": "portfolio",
-        "heading": "Stores we've built.\nResults we've delivered.",
-        "text": "A selection of stores we've designed, built, and launched for brands across industries and markets.",
+        "heading": "Stores we’ve built. Results we’ve delivered.",
+        "text": "A selection of stores we’ve designed, built and launched for brands across industries and markets.",
         "featured_only": false,
-        "limit": 9,
-        "button_label": "View All Portfolio",
-        "button_link": "/pages/portfolio-collection"
+        "limit": 8,
+        "button_label": "View all case studies",
+        "button_link": "/pages/portfolio-collection",
+        "show_filters": true,
+        "filter_label": "Services"
       }
     },
     "reviews": {
       "type": "cm-reviews",
       "settings": {
-        "small_title": "Latest clients reviews",
-        "heading": "Featured Clients’ Reviews",
-        "verified_text": "verified reviews from shopify partners directory",
-        "button_label": "View All",
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
         "button_link": "/pages/cartmade-shopify-partners-reviews",
-        "rating_label": "Quality of work & Communication"
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
       },
       "blocks": {
         "review_1": {
           "type": "review",
           "settings": {
             "client": "Strengthen our bodies",
-            "project": "Ecommerce Store Design & Build",
             "rating": 5,
             "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
             "author": "Luke Siegel",
@@ -457,7 +488,6 @@
           "type": "review",
           "settings": {
             "client": "GBRacing",
-            "project": "Ecommerce Store Design & Build",
             "rating": 5,
             "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
             "author": "Tim Banks",
@@ -546,7 +576,8 @@
         "partner_6",
         "partner_7",
         "partner_8"
-      ]
+      ],
+      "disabled": true
     },
     "testimonials": {
       "type": "cm-testimonial-slider",
@@ -559,7 +590,9 @@
         "autoplay": true,
         "video_label": "Hear from our client",
         "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
-        "client_image": "shopify://shop_images/cm-client-1.webp"
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
       }
     },
     "faq": {
@@ -567,12 +600,14 @@
       "settings": {
         "small_title": "FAQs",
         "heading": "Questions we get asked a lot.",
-        "text": "<p>Can’t find what you’re looking for?<br> <a href=\"/pages/contact-us\">Contact us</a> and we’ll get back to you.</p>",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
         "category": "global",
-        "visible": 5,
-        "more_label": "Load More",
-        "less_label": "Load Less",
-        "output_schema": true
+        "visible": 7,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
       }
     },
     "contact": {
@@ -582,6 +617,89 @@
         "heading": "Great things start with a conversation.",
         "text": "Tell us about your project and we'll get back to you within one business day."
       }
+    },
+    "products": {
+      "type": "cm-products",
+      "settings": {
+        "small_title": "our products",
+        "heading": "Shopify apps and products\nWe have built",
+        "text": "Alongside client work, we design, build and support our own apps and platforms, so we know what it takes to ship and maintain a product."
+      },
+      "blocks": {
+        "autofit": {
+          "type": "product",
+          "settings": {
+            "logo": "shopify://shop_images/cm-wpt-products-logos-autofit-ai.svg",
+            "tag": "Shopify app",
+            "name": "AutoFit AI - Year Make Model",
+            "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
+            "link_label": "autofitai.app",
+            "link": "https://autofitai.app"
+          }
+        },
+        "wise24": {
+          "type": "product",
+          "settings": {
+            "logo": "shopify://shop_images/cm-wpt-products-logos-wise24.svg",
+            "tag": "AI shopping assistant",
+            "name": "Wise24: AI Shopping Assistant",
+            "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
+            "link_label": "wise24.ai",
+            "link": "https://wise24.ai"
+          }
+        },
+        "pimplus": {
+          "type": "product",
+          "settings": {
+            "logo": "shopify://shop_images/cm-wpt-products-logos-logo-pim-new.svg",
+            "tag": "Product information platform",
+            "name": "PIMplus",
+            "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
+            "link_label": "pimplus.com",
+            "link": "https://pimplus.com"
+          }
+        },
+        "marketwise": {
+          "type": "product",
+          "settings": {
+            "logo": "shopify://shop_images/cm-wpt-products-logos-marketwise.jpg",
+            "tag": "Shopify app",
+            "name": "MarketWise: Merchandiser",
+            "text": "Merchandise each Shopify Market separately: collection sorting, product labels, free-shipping bars and back-in-stock alerts.",
+            "link_label": "Shopify App Store",
+            "link": "https://apps.shopify.com/marketwise-merchandiser"
+          }
+        },
+        "outbound": {
+          "type": "product",
+          "settings": {
+            "logo": "shopify://shop_images/cm-wpt-products-logos-cartmade-bound.svg",
+            "tag": "Lead pipeline tool",
+            "name": "Cartmade Outbound",
+            "text": "Tracks every lead through the outreach pipeline, from first added to meeting booked.",
+            "link_label": "cartmade-bound",
+            "link": "/pages/cartmade-bound"
+          }
+        },
+        "catalog2cart": {
+          "type": "product",
+          "settings": {
+            "tag": "Shopify app",
+            "name": "CM: Catalog2Cart-Shoppable PDF",
+            "text": "Turns catalogue PDFs into shoppable pages where customers click a product and add it to their cart.",
+            "link_label": "Shopify App Store",
+            "link": "https://apps.shopify.com/pdf-converter"
+          }
+        }
+      },
+      "block_order": [
+        "autofit",
+        "wise24",
+        "pimplus",
+        "marketwise",
+        "outbound",
+        "catalog2cart"
+      ]
     }
   },
   "order": [
@@ -592,8 +710,9 @@
     "why_us",
     "portfolio",
     "reviews",
-    "partners",
     "testimonials",
+    "products",
+    "partners",
     "faq",
     "contact"
   ]

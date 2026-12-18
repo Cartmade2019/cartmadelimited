@@ -1,47 +1,89 @@
-{%- comment -%} Port of the home page "who we are" section. {%- endcomment -%}
+{%- comment -%} Home page "who we are" section (Figma: Home › 02 Who we are). {%- endcomment -%}
+{{ 'cm-v2-who-we-are.css' | asset_url | stylesheet_tag }}
 <div class="cm-page--home-page">
-  <section class="who-we-are-section">
-    <div class="custom-container">
-      <div class="flex items-end justify-between flex-wrap-979">
-        <div class="common-item w-60">
-          <div class="small-title font-500 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
-          <div class="pt-2 text-container d-none-desktop d-979">
-            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
-          </div>
-          <div class="button-group flex items-center gap-3 pt-4 flex-wrap">
-            {% render 'cm-button', label: section.settings.button_1_label, url: section.settings.button_1_link, class: 'black-btn' %}
-            {% render 'cm-button', label: section.settings.button_2_label, url: section.settings.button_2_link, class: 'grey-btn' %}
-          </div>
-        </div>
-        <div class="common-item w-40 d-none-979">
-          <div class="text-container">
-            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
-          </div>
+  <section class="cmv2-who">
+    <div class="cmv2-container cmv2-head cmv2-who__intro">
+      <div class="cmv2-who__header">
+        {%- if section.settings.small_title != blank -%}
+          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="cmv2-who__body">
+        {%- if section.settings.text != blank -%}
+          <div class="cmv2-lead"><p>{{ section.settings.text | escape }}</p></div>
+        {%- endif -%}
+        <div class="cmv2-who__buttons">
+          {% render 'cm-button',
+            label: section.settings.button_1_label,
+            url: section.settings.button_1_link,
+            class: 'cmv2-btn cmv2-btn--dark'
+          %}
+          {% render 'cm-button',
+            label: section.settings.button_2_label,
+            url: section.settings.button_2_link,
+            class: 'cmv2-btn cmv2-btn--outline'
+          %}
         </div>
       </div>
     </div>
 
-    {%- if section.blocks.size > 0 -%}
-      <div class="common-image-slider pt-110">
-        <div class="swiper five-swiper" data-cm-slider data-cm-autoplay="3000">
-          <div class="swiper-wrapper" tabindex="0" aria-label="{{ section.settings.small_title | escape }} gallery">
-            {%- for block in section.blocks -%}
-              <div class="swiper-slide" {{ block.shopify_attributes }}>
-                <div class="image-item">
-                  {%- if block.settings.image != blank -%}
-                    {{
-                      block.settings.image
-                      | image_url: width: 1024
-                      | image_tag: loading: 'lazy', widths: '400, 600, 800, 1024', sizes: '(min-width: 1399px) 20vw, (min-width: 768px) 33vw, 50vw', class: 'no-smush'
-                    }}
-                  {%- else -%}
-                    {{ 'image' | placeholder_svg_tag }}
+    {%- liquid
+      assign has_stats = false
+      assign first_stat_done = false
+      for i in (1..4)
+        assign value_key = 'stat_' | append: i | append: '_value'
+        if section.settings[value_key] != blank
+          assign has_stats = true
+        endif
+      endfor
+    -%}
+    {%- if has_stats -%}
+      <div class="cmv2-who__proof-wrap">
+        <div class="cmv2-who__proof">
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign value_key = 'stat_' | append: i | append: '_value'
+              assign label_key = 'stat_' | append: i | append: '_label'
+              assign sub_key = 'stat_' | append: i | append: '_sub'
+            -%}
+            {%- if section.settings[value_key] != blank -%}
+              {%- unless first_stat_done -%}
+                {%- assign first_stat_done = true -%}
+              {%- else -%}
+                <span class="cmv2-who__divider" aria-hidden="true"></span>
+              {%- endunless -%}
+              <div class="cmv2-who__stat">
+                <p class="cmv2-who__stat-value">{{ section.settings[value_key] | escape }}</p>
+                <p class="cmv2-who__stat-label">
+                  <span>{{ section.settings[label_key] | escape }}</span>
+                  {%- if section.settings[sub_key] != blank -%}
+                    <span class="cmv2-who__stat-sub">{{ section.settings[sub_key] | escape }}</span>
                   {%- endif -%}
-                </div>
+                </p>
               </div>
-            {%- endfor -%}
-          </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-who__slider" data-cm-slider data-cm-autoplay="3000">
+        <div class="swiper-wrapper" tabindex="0" role="group" aria-label="{{ section.settings.small_title | escape }} gallery">
+          {%- for block in section.blocks -%}
+            <div class="swiper-slide cmv2-who__slide" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 768px) 368px, 240px'
+                }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
         </div>
       </div>
     {%- endif -%}
@@ -58,7 +100,7 @@
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "who we are"
+      "default": "Who we are"
     },
     {
       "type": "inline_richtext",
@@ -87,12 +129,92 @@
       "type": "text",
       "id": "button_2_label",
       "label": "Second button label",
-      "default": "Meet The Team"
+      "default": "Meet the team"
     },
     {
       "type": "url",
       "id": "button_2_link",
       "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Stats"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a value empty to hide that stat."
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 value",
+      "default": "8+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Years in business"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_sub",
+      "label": "Stat 1 detail",
+      "default": "London & Kathmandu"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 value",
+      "default": "150+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Shopify stores launched"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_sub",
+      "label": "Stat 2 detail",
+      "default": "UK, US, Europe & Australia"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 value",
+      "default": "20+"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "In-house specialists"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_sub",
+      "label": "Stat 3 detail",
+      "default": "Design, development & growth"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_value",
+      "label": "Stat 4 value",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 label",
+      "default": "Average client rating"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_sub",
+      "label": "Stat 4 detail",
+      "default": "58 verified reviews"
     }
   ],
   "blocks": [

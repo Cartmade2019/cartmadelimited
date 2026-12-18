@@ -70,19 +70,21 @@
       </div>
     {%- endif -%}
 
-    {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link, class: 'free-audit-btn' %}
+    <div class="cmv2-nav-actions">
+      {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link, class: 'free-audit-btn' %}
 
-    <div
-      class="burger-nav"
-      role="button"
-      tabindex="0"
-      aria-label="Open menu"
-      aria-controls="MobileNav-{{ section.id }}"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
+      <div
+        class="burger-nav"
+        role="button"
+        tabindex="0"
+        aria-label="Open menu"
+        aria-controls="MobileNav-{{ section.id }}"
+        aria-expanded="false"
+      >
+        <svg width="17" height="11" viewBox="0 0 16.5 11" fill="none" aria-hidden="true" focusable="false">
+          <path d="M.917.917h14.666M.917 5.5h14.666M.917 10.083h14.666" stroke="#fff" stroke-width="1.833" stroke-linecap="round"/>
+        </svg>
+      </div>
     </div>
   </nav>
 

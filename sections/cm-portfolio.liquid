@@ -1,94 +1,181 @@
-{%- comment -%} Port of the home page portfolio masonry. Projects come from Content > Metaobjects > Project. {%- endcomment -%}
+{%- comment -%}
+  Home page portfolio (Figma: Home › 05 Portfolio). Projects come from Content > Metaobjects > Project.
+  The "Services" tags are the categories of the projects shown and filter the cards in place.
+{%- endcomment -%}
+{{ 'cm-v2-portfolio.css' | asset_url | stylesheet_tag }}
 {%- liquid
   if section.settings.projects != blank
     assign projects = section.settings.projects
   else
     assign projects = metaobjects.project.values
   endif
-  assign circle = 'cm-icon-arrowCircle.svg' | asset_url
   assign count = 0
+  assign filter_pairs = ''
 -%}
 <div class="cm-page--home-page">
-  <section class="portfolio-section bg-lightGrey">
-    <div class="custom-container pt-110">
-      <div class="flex items-end justify-between flex-wrap-979">
-        <div class="common-item w-50 pb-2-979">
-          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading | escape | newline_to_br }}</h2></div>
-        </div>
-        <div class="common-item w-50">
-          <div class="text-container">
-            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-masonry pt-110">
-        <div class="masonry-grid masonry-ready">
-          {%- for project in projects -%}
-            {%- if section.settings.projects == blank and section.settings.featured_only and project.featured.value != true -%}
-              {%- continue -%}
-            {%- endif -%}
-            {%- assign count = count | plus: 1 -%}
-            {%- if count > section.settings.limit -%}{%- break -%}{%- endif -%}
-            {%- liquid
-              assign names = ''
-              for term in project.category.value
-                assign names = names | append: term.name.value | append: ' | '
-              endfor
-              assign names = names | remove_last: ' | '
-              assign image = project.hero_image.value
-            -%}
-            <div class="masonry-grid-item single-item{% if count == 9 %} hide-on-desktop{% endif %}">
-              <div class="inner-item">
-                <a href="{{ project.system.url | default: '#' }}">
-                  <div class="image-item">
-                    <div class="masonry-image">
-                      {%- if image != blank -%}
-                        {{
-                          image
-                          | image_url: width: 1200
-                          | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200', sizes: '(min-width: 1600px) 25vw, (min-width: 980px) 33vw, (min-width: 768px) 50vw, 100vw', alt: project.title.value
-                        }}
-                      {%- else -%}
-                        {{ 'image' | placeholder_svg_tag }}
-                      {%- endif -%}
-                    </div>
-                    <div class="icon-item"><img src="{{ circle }}" alt="" width="48" height="48"></div>
-                  </div>
-                  <div class="text-container">
-                    <div class="small-title text-18 font-400"><p>{{ project.title.value | escape }}</p></div>
-                    <div class="title-item"><h6>{{ names | escape }}</h6></div>
-                  </div>
-                </a>
+  <section class="cmv2-section cmv2-portfolio" aria-labelledby="cmv2-portfolio-title-{{ section.id }}">
+    <cmv2-portfolio-filter class="cmv2-container cmv2-portfolio__inner">
+      {%- capture cards -%}
+        {%- for project in projects -%}
+          {%- if section.settings.projects == blank and section.settings.featured_only and project.featured.value != true -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign count = count | plus: 1 -%}
+          {%- if count > section.settings.limit -%}{%- break -%}{%- endif -%}
+          {%- liquid
+            assign names = ''
+            assign tags = ''
+            for term in project.category.value
+              assign names = names | append: term.name.value | append: ' & '
+              assign tags = tags | append: ' ' | append: term.system.handle
+              assign filter_pairs = filter_pairs | append: term.system.handle | append: '::' | append: term.name.value | append: '||'
+            endfor
+            assign names = names | remove_last: ' & '
+            assign image = project.hero_image.value
+          -%}
+          <li class="cmv2-portfolio__card" data-filter-tags="{{ tags | strip | escape }}">
+            <a href="{{ project.system.url | default: '#' }}" class="cmv2-portfolio__link">
+              <div class="cmv2-portfolio__media">
+                {%- if image != blank -%}
+                  {{
+                    image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '(min-width: 1920px) 420px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 40px)',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'cmv2-portfolio__placeholder' }}
+                {%- endif -%}
+                <span class="cmv2-portfolio__arrow" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </span>
               </div>
-            </div>
-          {%- endfor -%}
+              <div class="cmv2-portfolio__text">
+                <h3 class="cmv2-portfolio__client">{{ project.title.value | escape }}</h3>
+                {%- if names != blank -%}
+                  <span class="cmv2-portfolio__title">{{ names | escape }}</span>
+                {%- endif -%}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign filters = filter_pairs | split: '||' | uniq -%}
+
+      <div class="cmv2-portfolio__head">
+        <div class="cmv2-portfolio__title-block">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2" id="cmv2-portfolio-title-{{ section.id }}">
+            {{- section.settings.heading | escape | newline_to_br -}}
+          </h2>
         </div>
-        {%- if count == 0 -%}
-          <p>Add entries under Content &gt; Metaobjects &gt; Project to fill this section.</p>
+
+        {%- if section.settings.show_filters and filters.size > 1 -%}
+          <div class="cmv2-portfolio__filters" data-filter-controls hidden>
+            <p class="cmv2-portfolio__filters-label" id="cmv2-portfolio-filters-{{ section.id }}">
+              {{- section.settings.filter_label | escape -}}
+            </p>
+            <ul class="cmv2-portfolio__tags" role="list" aria-labelledby="cmv2-portfolio-filters-{{ section.id }}">
+              {%- for pair in filters -%}
+                {%- assign parts = pair | split: '::' -%}
+                <li>
+                  <button type="button" class="cmv2-portfolio__tag" data-filter-value="{{ parts[0] | escape }}" aria-pressed="false">
+                    {{- parts[1] | escape -}}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <p class="visually-hidden" role="status" data-filter-status></p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-portfolio__intro">{{ section.settings.text | escape }}</p>
         {%- endif -%}
       </div>
-      <div class="button-item flex justify-center pt-5">
-        {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn' %}
-      </div>
-    </div>
+
+      {%- if count > 0 -%}
+        <ul class="cmv2-portfolio__grid" role="list" data-filter-grid>
+          {{ cards }}
+        </ul>
+      {%- else -%}
+        <p class="cmv2-lead">Add entries under Content &gt; Metaobjects &gt; Project to fill this section.</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <div class="cmv2-portfolio__cta">
+          {% render 'cm-button',
+            label: section.settings.button_label,
+            url: section.settings.button_link,
+            class: 'cmv2-btn cmv2-btn--outline',
+            icon: 'cm-v2-icon-arrow-right.svg'
+          %}
+        </div>
+      {%- endif -%}
+    </cmv2-portfolio-filter>
   </section>
 </div>
 
+<script>
+  if (!customElements.get('cmv2-portfolio-filter')) {
+    customElements.define(
+      'cmv2-portfolio-filter',
+      class extends HTMLElement {
+        connectedCallback() {
+          if (this.ready) return;
+          this.ready = true;
+          this.grid = this.querySelector('[data-filter-grid]');
+          this.buttons = [...this.querySelectorAll('[data-filter-value]')];
+          if (!this.grid || !this.buttons.length) return;
+          this.cards = [...this.grid.children];
+          this.status = this.querySelector('[data-filter-status]');
+          this.querySelector('[data-filter-controls]')?.removeAttribute('hidden');
+          this.buttons.forEach((button) => button.addEventListener('click', () => this.apply(button)));
+        }
+
+        /* Pressing the active tag again clears the filter. Matching cards move to the front so the
+           per-breakpoint card limit and the staggered column keep working on what is shown. */
+        apply(button) {
+          const value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.filterValue;
+          this.buttons.forEach((other) => other.setAttribute('aria-pressed', String(Boolean(value) && other === button)));
+          const shown = [];
+          const hidden = [];
+          this.cards.forEach((card) => {
+            const match = !value || (card.dataset.filterTags || '').split(' ').includes(value);
+            card.hidden = !match;
+            (match ? shown : hidden).push(card);
+          });
+          this.grid.append(...shown, ...hidden);
+          if (this.status) {
+            this.status.textContent = value ? `${shown.length} ${shown.length === 1 ? 'project' : 'projects'}` : '';
+          }
+        }
+      }
+    );
+  }
+</script>
+
 {% schema %}
 {
-  "name": "Portfolio masonry",
+  "name": "Portfolio",
   "class": "cm-scope",
   "settings": [
     { "type": "text", "id": "small_title", "label": "Small title", "default": "portfolio" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Stores we've built.\nResults we've delivered." },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "A selection of stores we've designed, built, and launched for brands across industries and markets." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Stores we’ve built. Results we’ve delivered." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A selection of stores we’ve designed, built and launched for brands across industries and markets." },
     { "type": "metaobject_list", "id": "projects", "metaobject_type": "project", "limit": 50, "label": "Projects", "info": "Pick and order projects. Leave empty to use all (or featured) projects." },
     { "type": "checkbox", "id": "featured_only", "default": false, "label": "Only featured projects", "info": "Applies when no projects are picked." },
-    { "type": "range", "id": "limit", "min": 3, "max": 24, "step": 1, "default": 9, "label": "Maximum projects", "info": "The 9th project is hidden on large screens, as on the WordPress site." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View All Portfolio" },
+    { "type": "range", "id": "limit", "min": 3, "max": 12, "step": 1, "default": 8, "label": "Maximum projects", "info": "Phones show the first 3, tablets and laptops the first 6, screens 1920px and wider the first 8." },
+    { "type": "checkbox", "id": "show_filters", "default": true, "label": "Show service filters", "info": "Buttons built from the categories of the projects shown. Hidden on phones." },
+    { "type": "text", "id": "filter_label", "label": "Filters label", "default": "Services" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all case studies" },
     { "type": "url", "id": "button_link", "label": "Button link" }
   ],
-  "presets": [{ "name": "Portfolio masonry" }]
+  "presets": [{ "name": "Portfolio" }]
 }
 {% endschema %}

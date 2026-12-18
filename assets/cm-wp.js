@@ -342,6 +342,50 @@
       );
       track.addEventListener('dragstart', (event) => event.preventDefault());
 
+      /* Optional controls: [data-cm-prev] / [data-cm-next] buttons and a [data-cm-dots] container */
+      const prev = slider.querySelector('[data-cm-prev]');
+      const next = slider.querySelector('[data-cm-next]');
+      const dots = slider.querySelector('[data-cm-dots]');
+      if (prev || next || dots) {
+        const slides = track.querySelectorAll('.swiper-slide');
+        const goTo = (left) => {
+          stop();
+          track.scrollTo({ left, behavior: 'smooth' });
+        };
+        prev?.addEventListener('click', () => goTo(track.scrollLeft - slideStep()));
+        next?.addEventListener('click', () => goTo(track.scrollLeft + slideStep()));
+        if (dots) {
+          dots.replaceChildren(
+            ...Array.from(slides, (_, index) => {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'cm-slider-dot';
+              dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+              dot.addEventListener('click', () => goTo(index * slideStep()));
+              return dot;
+            })
+          );
+        }
+        const update = () => {
+          const max = track.scrollWidth - track.clientWidth;
+          const atStart = track.scrollLeft <= 4;
+          const atEnd = track.scrollLeft >= max - 4;
+          if (prev) prev.disabled = atStart;
+          if (next) next.disabled = atEnd;
+          if (dots) {
+            const distance = slideStep();
+            const current = atEnd ? slides.length - 1 : distance ? Math.round(track.scrollLeft / distance) : 0;
+            dots.querySelectorAll('.cm-slider-dot').forEach((dot, index) => {
+              if (index === current) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+          }
+        };
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
+      }
+
       if (!autoplay) return;
 
       slider.addEventListener('focusin', pause);

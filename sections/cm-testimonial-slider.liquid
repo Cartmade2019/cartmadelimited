@@ -1,14 +1,16 @@
 {%- comment -%}
-  Port of the home page testimonials slider (testimonials-section) with the "Hear from our client" video.
+  Testimonial card slider (Figma: Home › 06 Reviews, card slider). On the home page it sits right under
+  cm-reviews with "Dark background" on and the heading hidden, so both read as one section.
   Testimonials come from Content > Metaobjects > Testimonial.
 {%- endcomment -%}
+{{ 'cm-v2-reviews.css' | asset_url | stylesheet_tag }}
 {%- liquid
   if section.settings.testimonials != blank
     assign testimonials = section.settings.testimonials
   else
     assign testimonials = metaobjects.testimonial.values
   endif
-  assign star = 'cm-icon-star.svg' | asset_url
+  assign star = 'cm-icon-star-v2.svg' | asset_url
   assign play = 'cm-icon-play.svg' | asset_url
   assign cross = 'cm-icon-cross.svg' | asset_url
   if section.settings.client_image != blank
@@ -21,88 +23,107 @@
     assign has_video = true
   endif
   assign dialog_id = 'TestimonialVideo-' | append: section.id
+  assign classes = 'cmv2-testimonials'
+  if section.settings.dark
+    assign classes = classes | append: ' cmv2-testimonials--dark cmv2-on-dark'
+  endif
+  unless section.settings.show_heading
+    assign classes = classes | append: ' cmv2-testimonials--no-head'
+  endunless
 -%}
-{%- capture video_button -%}
-  <div class="common-button black-btn no-invert small-padding">
-    <button type="button" data-cm-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">
-      <div class="client-circle-image"><img src="{{ client_image }}" alt="" width="48" height="48"></div>
-      {{ section.settings.video_label | escape }}
-      <img src="{{ play }}" class="play-btn-image" alt="" width="24" height="24">
-    </button>
-  </div>
-{%- endcapture -%}
 <div class="cm-page--home-page">
-  <section class="testimonials-section" id="testimonials-section">
-    <div class="custom-container">
-      <div class="flex items-center justify-between flex-wrap-979">
-        <div class="common-item w-60 pb-2-979">
-          <div class="small-title font-500 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading | escape | newline_to_br }}</h2></div>
-          {%- if has_video -%}<div class="pt-4 hide-979">{{ video_button }}</div>{%- endif -%}
-        </div>
-        <div class="common-item w-40">
-          <div class="text-container">
-            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
+  <section class="{{ classes }}" id="testimonials-section">
+    {%- if section.settings.show_heading -%}
+      <div class="cmv2-container">
+        <div class="cmv2-head cmv2-testimonials__head">
+          <div>
+            {%- if section.settings.small_title != blank -%}
+              <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+            {%- endif -%}
+            <h2 class="cmv2-h2">{{ section.settings.heading | escape | newline_to_br }}</h2>
           </div>
-          {%- if has_video -%}<div class="pt-4 d-none-desktop d-979">{{ video_button }}</div>{%- endif -%}
+          {%- if section.settings.text != blank or has_video -%}
+            <div class="cmv2-testimonials__intro">
+              {%- if section.settings.text != blank -%}
+                <p>{{ section.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if has_video -%}
+                <div class="common-button black-btn no-invert small-padding">
+                  <button type="button" data-cm-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">
+                    <div class="client-circle-image"><img src="{{ client_image }}" alt="" width="48" height="48"></div>
+                    {{ section.settings.video_label | escape }}
+                    <img src="{{ play }}" class="play-btn-image" alt="" width="24" height="24">
+                  </button>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
       </div>
-    </div>
-    <div class="common-image-slider">
-      <div class="swiper mySwiper" data-cm-slider{% if section.settings.autoplay %} data-cm-autoplay="4000"{% endif %}>
-        <div class="swiper-wrapper">
-          {%- for testimonial in testimonials limit: section.settings.limit -%}
-            {%- liquid
-              assign rating = testimonial.rating.value | default: 5
-              assign photo = testimonial.photo.value | default: testimonial.logo.value
-              assign link = testimonial.source_url.value | default: section.settings.link
-            -%}
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <a href="{{ link | default: '#' }}">
-                  <div class="inner-item">
-                    <div class="flex items-center justify-between pb-3">
-                      <div class="rating-item" role="img" aria-label="Rated {{ rating }} out of 5">
-                        <div class="flex items-center gap-1">
-                          {%- for i in (1..5) -%}
-                            <div class="star-item {% if i <= rating %}is-filled{% else %}is-empty{% endif %}">
-                              <img width="20" height="20" src="{{ star }}" alt="" class="star-img">
-                            </div>
-                          {%- endfor -%}
-                        </div>
-                      </div>
-                    </div>
-                    <div class="client-detail">
-                      <div class="flex items-center">
-                        <div class="client-image pr-20">
-                          {%- if photo != blank -%}
-                            {{ photo | image_url: width: 150, height: 150, crop: 'center' | image_tag: class: 'client-img', loading: 'lazy', alt: testimonial.author_name.value }}
-                          {%- endif -%}
-                        </div>
-                        <div class="client-info text-16 font-500">
-                          <div class="client-company"><p>{{ testimonial.client.value | escape }}</p></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="client-message-item text-18 font-500 py-3">
-                      <p>{{ testimonial.quote.value | strip_html | escape }}</p>
-                    </div>
-                    <div class="date-item grey-light-text text-16 font-500 flex justify-between flex-wrap gap-1">
-                      <p>{%- if testimonial.date.value != blank -%}{{ testimonial.date.value | date: '%B %-d, %Y' }}{%- endif -%}</p>
-                      {%- if testimonial.author_name.value != blank -%}
-                        <div class="client-name"><p>{{ testimonial.author_name.value | escape }}</p></div>
-                      {%- endif -%}
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-          {%- endfor -%}
+    {%- endif -%}
+
+    <div
+      class="cmv2-testimonials__slider"
+      data-cm-slider
+      {% if section.settings.autoplay %}
+        data-cm-autoplay="4000"
+      {% endif %}
+    >
+      <div class="swiper-wrapper">
+        {%- for testimonial in testimonials limit: section.settings.limit -%}
+          {%- liquid
+            assign rating = testimonial.rating.value | default: 5
+            assign photo = testimonial.photo.value | default: testimonial.logo.value
+            assign link = testimonial.source_url.value | default: section.settings.link
+          -%}
+          <div class="swiper-slide">
+            <a class="cmv2-tcard" href="{{ link | default: '#' }}">
+              <span class="cmv2-tcard__stars" role="img" aria-label="Rated {{ rating }} out of 5">
+                {%- for i in (1..5) -%}
+                  <img src="{{ star }}" alt="" width="20" height="20"{% if i > rating %} class="is-empty"{% endif %}>
+                {%- endfor -%}
+              </span>
+              <span class="cmv2-tcard__client">
+                {%- if photo != blank -%}
+                  {{
+                    photo
+                    | image_url: width: 80, height: 80, crop: 'center'
+                    | image_tag: width: 40, height: 40, loading: 'lazy', alt: '', class: 'cmv2-tcard__photo'
+                  }}
+                {%- endif -%}
+                <span>{{ testimonial.client.value | escape }}</span>
+              </span>
+              <span class="cmv2-tcard__quote">{{ testimonial.quote.value | strip_html | escape }}</span>
+              <span class="cmv2-tcard__meta">
+                <span>
+                  {%- if testimonial.date.value != blank -%}{{ testimonial.date.value | date: '%B %-d, %Y' }}{%- endif -%}
+                </span>
+                {%- if testimonial.author_name.value != blank -%}
+                  <span>{{ testimonial.author_name.value | escape }}</span>
+                {%- endif -%}
+              </span>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="cmv2-slider-controls cmv2-testimonials__controls">
+        <div data-cm-dots></div>
+        <div class="cmv2-slider-controls__arrows">
+          <button type="button" data-cm-prev aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" data-cm-next aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
   </section>
-  {%- if has_video -%}
+  {%- if has_video and section.settings.show_heading -%}
     <dialog class="cm-video-dialog" id="{{ dialog_id }}" aria-label="{{ section.settings.video_label | escape }}">
       <button type="button" class="cm-video-dialog__close" data-cm-dialog-close aria-label="Close">
         <img src="{{ cross }}" alt="" width="16" height="16">
@@ -118,10 +139,23 @@
   "class": "cm-scope",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "dark",
+      "default": false,
+      "label": "Dark background",
+      "info": "Black with the blue glow of the Featured reviews section. Place this section right under it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "default": true,
+      "label": "Show heading"
+    },
+    {
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "testimonials"
+      "default": "Testimonials"
     },
     {
       "type": "textarea",
@@ -167,7 +201,8 @@
     },
     {
       "type": "header",
-      "content": "Client video"
+      "content": "Client video",
+      "info": "Shown under the heading text."
     },
     {
       "type": "text",

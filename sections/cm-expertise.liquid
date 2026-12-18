@@ -1,55 +1,97 @@
-{%- comment -%} Port of the home page expertise section (services accordion). {%- endcomment -%}
-{%- assign add_icon = 'cm-icon-add.svg' | asset_url -%}
+{%- comment -%}
+  Home page services (Figma: Home › 03 Services). Service cards from 768px; an accordion of cards on phones.
+{%- endcomment -%}
+{{ 'cm-v2-expertise.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg' | asset_url
+  assign check = 'cm-v2-icon-check.svg' | asset_url
+-%}
 <div class="cm-page--home-page">
-  <section class="expertise-section bg-lightGrey">
-    <div class="custom-container">
-      <div class="flex items-start justify-between flex-wrap-979 gap-2 gap-sm-4">
-        <div class="common-item w-50">
-          <div class="small-title font-500 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title pb-0 pb-sm-4"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
-          {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn hide-979' %}
+  <section class="cmv2-section cmv2-expertise">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-expertise__head">
+        <div class="cmv2-expertise__intro">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
         </div>
-        <div class="common-item w-50">
-          <div class="custom-accordion accordion" data-cm-accordion>
-            {%- for block in section.blocks -%}
-              {%- assign is_open = false -%}
-              {%- if forloop.index == section.settings.open_item -%}{%- assign is_open = true -%}{%- endif -%}
-              <div class="accordion-item" {{ block.shopify_attributes }}>
-                <h3 class="accordion-header" id="ExpertiseHeading-{{ block.id }}">
-                  <button
-                    class="accordion-button{% unless is_open %} collapsed{% endunless %}"
-                    type="button"
-                    data-cm-collapse
-                    aria-expanded="{{ is_open }}"
-                    aria-controls="ExpertiseCollapse-{{ block.id }}"
-                  >
-                    <div class="accordion-icon">
-                      {%- if block.settings.icon != blank -%}
-                        {% render 'cm-image', image: block.settings.icon, width: 96 %}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="cmv2-link cmv2-expertise__all">
+            {{- section.settings.button_label | escape -}}
+            <img src="{{ arrow }}" alt="" width="20" height="20">
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="cmv2-expertise__grid" data-cm-accordion>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign is_open = false
+            if forloop.index == section.settings.open_item
+              assign is_open = true
+            endif
+            assign deliverables = block.settings.deliverables | newline_to_br | split: '<br />'
+          -%}
+          <div class="cmv2-expertise__card" {{ block.shopify_attributes }}>
+            <h3 class="cmv2-expertise__heading" id="ExpertiseHeading-{{ block.id }}">
+              <button
+                class="cmv2-expertise__toggle{% unless is_open %} collapsed{% endunless %}"
+                type="button"
+                data-cm-collapse
+                aria-expanded="{{ is_open }}"
+                aria-controls="ExpertiseCollapse-{{ block.id }}"
+              >
+                {%- if block.settings.icon_name != blank -%}
+                  <span class="cmv2-expertise__icon">
+                    <img src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}" alt="" width="56" height="56" loading="lazy">
+                  </span>
+                {%- elsif block.settings.icon != blank -%}
+                  <span class="cmv2-expertise__icon">
+                    {%- render 'cm-image', image: block.settings.icon, width: 112 -%}
+                  </span>
+                {%- endif -%}
+                <span class="cmv2-expertise__title">{{ block.settings.title | escape }}</span>
+                <span class="cmv2-expertise__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="ExpertiseCollapse-{{ block.id }}"
+              class="cmv2-expertise__panel accordion-collapse collapse{% if is_open %} show{% endif %}"
+              role="region"
+              aria-labelledby="ExpertiseHeading-{{ block.id }}"
+            >
+              <div class="cmv2-expertise__body">
+                {%- if block.settings.content != blank -%}
+                  <div class="cmv2-expertise__text">{{ block.settings.content }}</div>
+                {%- endif -%}
+                {%- if block.settings.deliverables != blank -%}
+                  <ul class="cmv2-expertise__tags">
+                    {%- for item in deliverables -%}
+                      {%- assign label = item | strip -%}
+                      {%- if label != blank -%}
+                        <li class="cmv2-expertise__tag">
+                          <img src="{{ check }}" alt="" width="20" height="20">
+                          {{- label | escape -}}
+                        </li>
                       {%- endif -%}
-                    </div>
-                    <span class="accordion-title">{{ block.settings.title | escape }}</span>
-                    <div class="accordion-toggle-icon"><img src="{{ add_icon }}" alt="" width="24" height="24"></div>
-                  </button>
-                </h3>
-                <div
-                  id="ExpertiseCollapse-{{ block.id }}"
-                  class="accordion-collapse collapse{% if is_open %} show{% endif %}"
-                  role="region"
-                  aria-labelledby="ExpertiseHeading-{{ block.id }}"
-                >
-                  <div class="accordion-body">
-                    {{ block.settings.content }}
-                    {%- if block.settings.link != blank -%}
-                      <p><a href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a></p>
-                    {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                {%- if block.settings.link != blank -%}
+                  <div class="cmv2-expertise__cta">
+                    <a href="{{ block.settings.link }}" class="cmv2-expertise__explore">
+                      {%- assign link_label = block.settings.link_label | default: 'Explore' -%}
+                      <span>{{ link_label | escape }}</span>
+                      <span class="visually-hidden">: {{ block.settings.title | escape }}</span>
+                      <img src="{{ arrow }}" alt="" width="20" height="20">
+                    </a>
                   </div>
-                </div>
+                {%- endif -%}
               </div>
-            {%- endfor -%}
+            </div>
           </div>
-          {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn d-none-desktop d-979 pt-28' %}
-        </div>
+        {%- endfor -%}
       </div>
     </div>
   </section>
@@ -57,7 +99,7 @@
 
 {% schema %}
 {
-  "name": "Expertise accordion",
+  "name": "Expertise",
   "class": "cm-scope",
   "max_blocks": 20,
   "settings": [
@@ -65,7 +107,7 @@
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "our expertise"
+      "default": "Our expertise"
     },
     {
       "type": "inline_richtext",
@@ -76,13 +118,13 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
-      "default": "Explore All Services"
+      "label": "Link label",
+      "default": "Explore all services"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Link"
     },
     {
       "type": "range",
@@ -90,9 +132,9 @@
       "min": 0,
       "max": 10,
       "step": 1,
-      "default": 2,
-      "label": "Item open by default",
-      "info": "0 keeps all closed."
+      "default": 1,
+      "label": "Item open by default on phones",
+      "info": "0 keeps all closed. From tablet width every service shows as an open card."
     }
   ],
   "blocks": [
@@ -103,7 +145,29 @@
         {
           "type": "image_picker",
           "id": "icon",
-          "label": "Icon"
+          "label": "Icon",
+          "info": "Square, shown at 56 × 56 px."
+        },
+        {
+          "type": "select",
+          "id": "icon_name",
+          "label": "Theme icon",
+          "info": "Overrides the uploaded icon.",
+          "default": "",
+          "options": [
+            { "value": "", "label": "Uploaded image" },
+            { "value": "shopping-cart", "label": "Shopping cart" },
+            { "value": "database-backup", "label": "Database" },
+            { "value": "blocks", "label": "Blocks" },
+            { "value": "smartphone", "label": "Smartphone" },
+            { "value": "headset", "label": "Headset" },
+            { "value": "compass", "label": "Compass" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "badge-check", "label": "Badge check" },
+            { "value": "users-round", "label": "Team" },
+            { "value": "receipt-text", "label": "Receipt" }
+          ]
         },
         {
           "type": "text",
@@ -114,13 +178,19 @@
         {
           "type": "richtext",
           "id": "content",
-          "label": "Content"
+          "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "deliverables",
+          "label": "Deliverables",
+          "info": "One per line. Shown as tags with a check mark."
         },
         {
           "type": "text",
           "id": "link_label",
           "label": "Link label",
-          "default": "Learn more"
+          "default": "Explore"
         },
         {
           "type": "url",
@@ -132,7 +202,7 @@
   ],
   "presets": [
     {
-      "name": "Expertise accordion"
+      "name": "Expertise"
     }
   ]
 }

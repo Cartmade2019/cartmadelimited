@@ -264,6 +264,7 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'cm-wp.css' | asset_url | stylesheet_tag }}
     {{ 'cm-overrides.css' | asset_url | stylesheet_tag }}
+    {{ 'cm-v2.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} Season Sans preloads sit at the top of <head>; the editor fonts only load without it {%- endcomment -%}
     {%- unless settings.use_brand_font -%}

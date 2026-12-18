@@ -1,33 +1,43 @@
-{%- comment -%} Port of the home page "why work with us" section. {%- endcomment -%}
+{%- comment -%} Home page "why Cartmade" reasons (Figma: Home › 04 Why Cartmade). {%- endcomment -%}
+{{ 'cm-v2-why-us.css' | asset_url | stylesheet_tag }}
 <div class="cm-page--home-page">
-  <section class="why-work-section bg-white">
-    <div class="custom-container">
-      <div class="flex items-end justify-between pt-5 flex-wrap-979 pt-0-imp">
-        <div class="common-item w-50 pb-2-979">
-          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+  <section class="cmv2-section cmv2-why">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-why__head">
+        <div class="cmv2-why__intro">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
         </div>
-        <div class="common-item w-50">
-          <div class="text-container">
-            <div class="text-item"><p>{{ section.settings.text | escape }}</p></div>
-          </div>
-        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-why__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
       </div>
-      <div class="features-wrapper pt-110 pb-50">
-        {%- for block in section.blocks -%}
-          <div class="feature-item" {{ block.shopify_attributes }}>
-            <div class="feature-item-inner">
-              <div class="feature-icon">
-                {%- if block.settings.icon != blank -%}
-                  {% render 'cm-image', image: block.settings.icon, width: 120 %}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-why__grid">
+          {%- for block in section.blocks -%}
+            <li class="cmv2-why__card" {{ block.shopify_attributes }}>
+              <div class="cmv2-why__card-head">
+                {%- if block.settings.icon_name != blank -%}
+                  <span class="cmv2-why__icon">
+                    <img src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}" alt="" width="56" height="56" loading="lazy">
+                  </span>
+                {%- elsif block.settings.icon != blank -%}
+                  <span class="cmv2-why__icon">
+                    {%- render 'cm-image', image: block.settings.icon, width: 112 -%}
+                  </span>
                 {%- endif -%}
+                <h3 class="cmv2-why__title">{{ block.settings.title | escape }}</h3>
               </div>
-              <div class="title-item"><h5 class="font-400">{{ block.settings.title | escape }}</h5></div>
-            </div>
-            <div class="feature-content">{{ block.settings.content | escape }}</div>
-          </div>
-        {%- endfor -%}
-      </div>
+              {%- if block.settings.content != blank -%}
+                <p class="cmv2-why__desc">{{ block.settings.content | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </section>
 </div>
@@ -42,7 +52,7 @@
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "connect. launch. grow"
+      "default": "Connect. Launch. Grow."
     },
     {
       "type": "inline_richtext",
@@ -60,18 +70,40 @@
   "blocks": [
     {
       "type": "feature",
-      "name": "Feature",
+      "name": "Reason",
       "settings": [
         {
           "type": "image_picker",
           "id": "icon",
-          "label": "Icon"
+          "label": "Icon",
+          "info": "Square, shown at 42–56 px."
+        },
+        {
+          "type": "select",
+          "id": "icon_name",
+          "label": "Theme icon",
+          "info": "Overrides the uploaded icon.",
+          "default": "",
+          "options": [
+            { "value": "", "label": "Uploaded image" },
+            { "value": "shopping-cart", "label": "Shopping cart" },
+            { "value": "database-backup", "label": "Database" },
+            { "value": "blocks", "label": "Blocks" },
+            { "value": "smartphone", "label": "Smartphone" },
+            { "value": "headset", "label": "Headset" },
+            { "value": "compass", "label": "Compass" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "badge-check", "label": "Badge check" },
+            { "value": "users-round", "label": "Team" },
+            { "value": "receipt-text", "label": "Receipt" }
+          ]
         },
         {
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Feature"
+          "default": "Reason"
         },
         {
           "type": "textarea",

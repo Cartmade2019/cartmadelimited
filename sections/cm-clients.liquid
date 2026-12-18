@@ -1,22 +1,23 @@
-{%- comment -%} Port of the home page clients section (two opposite logo marquees). {%- endcomment -%}
+{%- comment -%} Home page clients section, two opposite logo marquees (Figma: Home › 02b Client logos). {%- endcomment -%}
+{{ 'cm-v2-clients.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign top_logos = section.blocks | where: 'type', 'logo_top'
   assign bottom_logos = section.blocks | where: 'type', 'logo_bottom'
 -%}
 <div class="cm-page--home-page">
-  <section class="clients-section black-gradient-bg">
-    <div class="custom-container mw-1465">
-      <div class="flex items-end justify-between flex-wrap-979 pt-110">
-        <div class="common-item w-60 pb-2-979">
-          <div class="small-title text-white font-300 pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title text-white"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
-        </div>
-        <div class="common-item w-40">
-          <div class="text-container">
-            <div class="text-item text-white"><p>{{ section.settings.text | escape }}</p></div>
-          </div>
-        </div>
+  <section class="cmv2-clients cmv2-on-dark black-gradient-bg">
+    <div class="cmv2-container cmv2-head cmv2-clients__head">
+      <div class="cmv2-clients__title">
+        {%- if section.settings.small_title != blank -%}
+          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
       </div>
+      {%- if section.settings.text != blank -%}
+        <div class="cmv2-clients__text">
+          <p>{{ section.settings.text | escape }}</p>
+        </div>
+      {%- endif -%}
     </div>
     <div class="clients-marquee-wrapper">
       {%- for row in (1..2) -%}
@@ -43,7 +44,7 @@
                         -%}
                         {% render 'cm-image', image: block.settings.image, width: 400, alt: alt %}
                       {%- else -%}
-                        <span class="text-white">{{ block.settings.name | escape }}</span>
+                        <span class="cmv2-clients__name">{{ block.settings.name | escape }}</span>
                       {%- endif -%}
                     </div>
                   </div>
@@ -67,7 +68,7 @@
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "featured Clients"
+      "default": "Featured clients"
     },
     {
       "type": "inline_richtext",

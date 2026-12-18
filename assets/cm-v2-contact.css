@@ -1,0 +1,451 @@
+/* Contact (Figma: Home › section.contact-section). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-contact {
+  --contact-pt: 40px;
+  --contact-pb: 0px;
+  background: radial-gradient(
+    123.58% 188.44% at 50% -42.52%,
+    #000 36.05%,
+    #04185f 64.09%,
+    #06319c 73.42%,
+    #0c4acc 80.31%,
+    #4585e0 86.54%,
+    #fff 93.65%
+  );
+  color: #fff;
+}
+
+.cm-scope .cmv2-contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 24px;
+  padding-top: var(--contact-pt);
+  padding-bottom: var(--contact-pb);
+}
+
+/* ---------- Left column ---------- */
+.cm-scope .cmv2-contact__eyebrow {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.cm-scope .cmv2-contact__title {
+  margin: 10px 0 0;
+  color: #fff;
+}
+
+.cm-scope .cmv2-contact__text {
+  margin: 35px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #fff;
+  opacity: 0.6;
+}
+
+.cm-scope .cmv2-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin: 42px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-contact__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.cm-scope .cmv2-contact__item:not(:last-child) {
+  padding-bottom: 35px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.cm-scope .cmv2-contact__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  color: #fff;
+}
+
+.cm-scope .cmv2-contact__icon {
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: none;
+}
+
+.cm-scope .cmv2-contact__value {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.cm-scope .cmv2-contact__value:hover,
+.cm-scope .cmv2-contact__value:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- Form card ---------- */
+.cm-scope .cmv2-contact__card.custom-form {
+  margin-inline: calc(-1 * var(--v2-gutter));
+  width: auto;
+  padding: 40px 20px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #141414;
+}
+
+.cm-scope .cmv2-contact__card-title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.8px;
+  font-weight: 400;
+  color: #141414;
+}
+
+.cm-scope .cmv2-contact__card-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 400;
+  color: #554c4c;
+}
+
+.cm-scope .cmv2-contact__card.custom-form form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 15px;
+  row-gap: 12px;
+  padding-top: 24px;
+  margin-top: 12px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form .form-group {
+  margin: 0;
+}
+
+.cm-scope .cmv2-contact__card.custom-form label {
+  display: block;
+  margin: 0 0 15px;
+  font-size: 15px;
+  line-height: 26px;
+  font-weight: 400;
+  color: #111;
+}
+
+.cm-scope .cmv2-contact__card.custom-form .form-group:has(textarea) label {
+  margin-bottom: 8px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form input,
+.cm-scope .cmv2-contact__card.custom-form select,
+.cm-scope .cmv2-contact__card.custom-form textarea {
+  display: block;
+  height: 30px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #d1d1d1;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 400;
+  color: #060606;
+}
+
+.cm-scope .cmv2-contact__card.custom-form select {
+  padding-left: 5px;
+  padding-right: 28px;
+  background-position: right 0 top 0;
+  background-size: 21px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form textarea {
+  height: 67px;
+  resize: vertical;
+}
+
+.cm-scope .cmv2-contact__card.custom-form input:focus,
+.cm-scope .cmv2-contact__card.custom-form select:focus,
+.cm-scope .cmv2-contact__card.custom-form textarea:focus {
+  border-bottom-color: #000;
+}
+
+.cm-scope .cmv2-contact__card.custom-form input:focus-visible,
+.cm-scope .cmv2-contact__card.custom-form select:focus-visible,
+.cm-scope .cmv2-contact__card.custom-form textarea:focus-visible {
+  outline: 2px solid var(--v2-brand);
+  outline-offset: 2px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form .form-footer {
+  display: block;
+  margin: 0;
+}
+
+.cm-scope .cmv2-contact__card.custom-form .button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form button.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 52px;
+  margin: 0;
+  padding: 16px 50px;
+  border-radius: 50px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.cm-scope .cmv2-contact__card.custom-form button.pill-btn svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.cm-scope .cmv2-contact__card.custom-form .contact-info {
+  margin: 0;
+  font-size: 14px;
+  line-height: 28px;
+  font-weight: 400;
+  color: #554c4c;
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-contact {
+    --contact-pt: 80px;
+    --contact-pb: 56px;
+  }
+
+  .cm-scope .cmv2-contact__inner {
+    row-gap: 32px;
+  }
+
+  .cm-scope .cmv2-contact__eyebrow {
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-contact__text {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-contact__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 35px;
+  }
+
+  .cm-scope .cmv2-contact__item {
+    gap: 24px;
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-contact__item:not(:last-child) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form {
+    margin-inline: 0;
+    padding: 36px 28px;
+    border: 4px solid #bebebe;
+    border-radius: 24px;
+  }
+
+  .cm-scope .cmv2-contact__card-title {
+    font-size: 30px;
+    line-height: 37px;
+  }
+
+  .cm-scope .cmv2-contact__card-text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form input,
+  .cm-scope .cmv2-contact__card.custom-form select,
+  .cm-scope .cmv2-contact__card.custom-form textarea {
+    height: 33px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form select {
+    background-size: 16px;
+    background-position: right 0 top 2px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form textarea {
+    height: 73px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
+    width: auto;
+    height: 66px;
+    padding-inline: 36px;
+  }
+}
+
+/* ---------- 1024: text left, form card right ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-contact {
+    --contact-pt: 76px;
+    --contact-pb: 52px;
+  }
+
+  .cm-scope .cmv2-contact__inner {
+    grid-template-columns: minmax(0, 44.4fr) minmax(0, 55.6fr);
+    align-items: start;
+    column-gap: 1px;
+  }
+
+  .cm-scope .cmv2-contact__eyebrow {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .cm-scope .cmv2-contact__details {
+    display: flex;
+  }
+
+  .cm-scope .cmv2-contact__item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 4px;
+    width: fit-content;
+  }
+
+  .cm-scope .cmv2-contact__item:not(:last-child) {
+    padding-bottom: 35px;
+    border-bottom: 1px solid #d9d9d9;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form {
+    padding: 40px;
+    border-radius: 30px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form form {
+    column-gap: 15px;
+    row-gap: 20px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form textarea {
+    height: 93px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
+    padding-inline: 50px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-contact {
+    --contact-pt: 89px;
+    --contact-pb: 61px;
+  }
+
+  .cm-scope .cmv2-contact__eyebrow {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-contact__item {
+    font-size: 24px;
+  }
+
+  .cm-scope .cmv2-contact__card-title {
+    font-size: 32px;
+    line-height: 39px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form textarea {
+    height: 73px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
+    height: 52px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-contact {
+    --contact-pt: 96px;
+    --contact-pb: 66px;
+  }
+
+  .cm-scope .cmv2-contact__title {
+    margin-top: 11px;
+  }
+
+  .cm-scope .cmv2-contact__card-title {
+    font-size: 34px;
+    line-height: 42px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-contact {
+    --contact-pt: 110px;
+    --contact-pb: 75px;
+  }
+
+  .cm-scope .cmv2-contact__inner {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 50fr);
+    justify-content: space-between;
+    column-gap: 10%;
+  }
+
+  .cm-scope .cmv2-contact__eyebrow {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .cm-scope .cmv2-contact__title {
+    font-size: 62px;
+  }
+
+  .cm-scope .cmv2-contact__text {
+    font-size: 23.6px;
+    line-height: 33.6px;
+  }
+
+  .cm-scope .cmv2-contact__card-title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
+    height: 66px;
+  }
+}

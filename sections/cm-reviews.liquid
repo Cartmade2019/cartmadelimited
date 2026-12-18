@@ -1,85 +1,102 @@
-{%- comment -%} Port of the home page "Featured clients' reviews" section (cm-reviews). {%- endcomment -%}
-{%- assign star = '<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.4349 0L15.3616 9.17166H24.8571L17.1763 14.8283L20.1029 24L12.4349 18.3307L4.75413 24L7.6808 14.8283L0 9.17166H9.49554L12.4349 0Z" fill="#D8A979"/></svg>' -%}
-{%- assign quote_top = '<svg aria-hidden="true" width="65" height="57" viewBox="0 0 65 57" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.9598 56.8078C19.0977 56.0984 16.1917 54.5402 14.0888 53.1236C11.5729 51.4288 8.11616 48.1964 6.39472 45.9288C3.30268 41.8559 1.68513 37.7133 0.755657 31.4864C0.13055 27.2992 0.0860977 26.2361 0.0284236 14.0826C-0.0329023 1.15702 -0.0888145 1.96834 0.933219 0.944249C1.91936 -0.0441244 1.33594 0.000299178 13.3477 0.000300228C24.9491 0.000301242 24.543 -0.0234216 25.5014 0.709277C25.7462 0.896301 26.0995 1.31023 26.2866 1.629L26.6266 2.20875L26.6607 13.2213L26.695 24.2339L26.4228 24.8678C26.1034 25.6119 25.2265 26.4413 24.5643 26.6257C24.2928 26.7012 22.0303 26.7529 18.9765 26.7533L13.8449 26.754L13.8449 27.5475C13.8449 29.3543 14.3589 32.4205 15.0024 34.452C15.8578 37.1529 17.1631 39.3306 19.0538 41.2113C20.5963 42.7457 22.3824 43.9642 24.8933 45.1954C26.7294 46.0956 27.0048 46.319 27.5092 47.3173C27.6428 47.5817 27.7319 48.0529 27.7363 48.5187C27.7426 49.193 27.6587 49.4668 27.0385 50.797C24.6784 55.8589 24.4853 56.1801 23.4994 56.6841C22.7765 57.0538 21.7383 57.1042 20.9598 56.8078ZM58.1983 56.9003C57.5004 56.7712 54.2188 55.1619 52.4419 54.0774C47.0509 50.7871 42.8427 46.3789 40.3802 41.4425C38.5796 37.8328 37.6876 34.1865 37.0595 27.8658C36.8925 26.1861 36.8447 23.6747 36.7996 14.2098C36.7372 1.14238 36.6808 1.96985 37.7043 0.944252C38.6904 -0.043995 38.1077 0.000302393 50.1122 0.000303442C61.8131 0.000304465 61.4029 -0.0251902 62.3544 0.760764C62.604 0.966969 62.955 1.43087 63.1344 1.79167L63.4606 2.44764L63.4578 13.3704C63.4551 24.0862 63.4501 24.3039 63.1985 24.8611C62.9037 25.5139 62.4541 26.0223 61.8235 26.4158C61.393 26.6846 61.2577 26.6924 55.9696 26.754L50.5565 26.8171L50.5949 27.8267C50.6942 30.4343 51.3224 33.5376 52.1948 35.7299C53.0918 37.984 54.1661 39.6283 55.7963 41.2421C57.28 42.7107 58.7948 43.7573 61.1726 44.9562C63.452 46.1054 64.0891 46.6351 64.3471 47.5952C64.6525 48.7316 64.4917 49.3041 62.9887 52.4351C62.1499 54.1824 61.4056 55.5582 61.1185 55.8919C60.3891 56.7395 59.3217 57.1082 58.1983 56.9003Z" fill="#E2E2E2" /></svg>' -%}
-{%- assign quote_bottom = '<svg aria-hidden="true" width="66" height="57" viewBox="0 0 66 57" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M43.966 56.8078C45.8474 56.0984 48.7835 54.5402 50.9082 53.1236C53.4501 51.4288 56.9426 48.1964 58.6819 45.9288C61.806 41.8559 63.4402 37.7133 64.3793 31.4864C65.0109 27.2992 65.0558 26.2361 65.1141 14.0826C65.1761 1.15702 65.2326 1.96834 64.1999 0.944248C63.2036 -0.0441244 63.7931 0.000297664 51.6569 0.000298723C39.9354 0.000299745 40.3458 -0.0234201 39.3774 0.709277C39.1301 0.8963 38.7732 1.31022 38.5841 1.629L38.2406 2.20875L38.2061 13.2213L38.1715 24.2339L38.4464 24.8678C38.7692 25.6119 39.6551 26.4413 40.3243 26.6257C40.5986 26.7012 42.8844 26.7529 45.9699 26.7533L51.1546 26.754L51.1546 27.5475C51.1546 29.3543 50.6353 32.4205 49.9851 34.452C49.1208 37.1529 47.8021 39.3306 45.8918 41.2113C44.3333 42.7457 42.5287 43.9642 39.9918 45.1954C38.1368 46.0956 37.8585 46.319 37.3488 47.3173C37.2138 47.5817 37.1239 48.0529 37.1194 48.5187C37.1131 49.193 37.1978 49.4668 37.8244 50.797C40.209 55.8589 40.404 56.1801 41.4001 56.6841C42.1306 57.0538 43.1795 57.1042 43.966 56.8078ZM6.34205 56.9003C7.04716 56.7712 10.3627 55.1619 12.1581 54.0774C17.6049 50.7871 21.8566 46.3789 24.3446 41.4425C26.1639 37.8328 27.0651 34.1865 27.6997 27.8658C27.8684 26.1861 27.9167 23.6747 27.9623 14.2098C28.0253 1.14238 28.0823 1.96986 27.0483 0.944252C26.0519 -0.0439953 26.6406 0.000300905 14.5119 0.000301963C2.68986 0.000302994 3.10425 -0.0251907 2.14288 0.760763C1.89071 0.96697 1.53612 1.43087 1.35481 1.79167L1.02528 2.44764L1.02808 13.3704C1.03088 24.0862 1.03585 24.3039 1.29006 24.8611C1.5879 25.5139 2.04225 26.0223 2.6793 26.4158C3.1143 26.6846 3.25095 26.6924 8.59379 26.754L14.063 26.8171L14.0242 27.8267C13.9238 30.4343 13.2892 33.5376 12.4077 35.7299C11.5014 37.984 10.416 39.6283 8.76887 41.2421C7.26982 42.7107 5.73935 43.7573 3.33696 44.9562C1.03393 46.1054 0.390266 46.6351 0.129569 47.5952C-0.178971 48.7316 -0.0164878 49.3041 1.50203 52.4351C2.34952 54.1824 3.10158 55.5582 3.39167 55.8919C4.12859 56.7395 5.20701 57.1082 6.34205 56.9003Z" fill="#E2E2E2" /></svg>' -%}
+{%- comment -%}
+  Home page reviews (Figma: Home › 06 Reviews, top half): header, rating badge and the featured review cards.
+  The testimonial card slider underneath is the next section (cm-testimonial-slider with "Dark background"
+  on and its heading hidden); both draw the same blue glow so they read as one section.
+{%- endcomment -%}
+{{ 'cm-v2-reviews.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign star = 'cm-icon-star-v2.svg' | asset_url
+  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+-%}
 <div class="cm-page--home-page">
-  <section class="cm-reviews" id="review-section">
-    <div class="custom-container py-60">
-      <div class="flex items-center justify-between flex-wrap-979 pb-50">
-        <div class="common-item w-50 pb-2-979">
-          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
+  <section class="cmv2-reviews cmv2-on-dark" id="review-section">
+    <div class="cmv2-container">
+      <div class="cmv2-reviews__head">
+        <div class="cmv2-reviews__title">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
         </div>
-        <div class="common-item w-50 flex justify-end reviews-verified-title">
-          <div class="cm-reviews__meta flex items-center gap-2">
-            <span class="cm-verified">
-              <svg width="29" height="29" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12.5" cy="12.5" r="12.5" fill="#10C08B"/><path d="M7 12.8l3.6 3.6L18 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              {{ section.settings.verified_text | escape }}
-            </span>
-            {% render 'cm-button', label: section.settings.button_label, url: section.settings.button_link, class: 'black-btn outlined-btn' %}
-          </div>
-        </div>
-      </div>
-      <div class="review-item-container">
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          <div class="cm-review-item" {{ block.shopify_attributes }}>
-            <div class="cm-review-item__visuals">
-              <div class="cm-image-stack">
-                <div class="cm-client-caption">
-                  <span class="cm-client-name">{{ b.client | escape }}</span>
-                  <span class="cm-client-project">{{ b.project | escape }}</span>
-                </div>
-                <div class="cm-image-stack__bg fade-reveal">
-                  {%- if b.back_image != blank -%}
-                    {% render 'cm-image', image: b.back_image, width: 1400 %}
-                  {%- endif -%}
-                </div>
-                <div class="cm-image-stack__fg fade-reveal" style="--delay: 0.02s;">
-                  {%- if b.front_image != blank -%}
-                    {% render 'cm-image', image: b.front_image, width: 900 %}
-                  {%- endif -%}
-                </div>
-              </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-reviews__intro">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.rating_score != blank -%}
+          <div class="cmv2-reviews__badge">
+            <p class="cmv2-reviews__score">{{ section.settings.rating_score | escape }}</p>
+            <div class="cmv2-reviews__badge-text">
+              <span class="cmv2-stars" role="img" aria-label="Rated {{ section.settings.rating_score | escape }} out of 5">
+                {%- for i in (1..5) -%}<img src="{{ star }}" alt="" width="18" height="18">{%- endfor -%}
+              </span>
+              {%- if section.settings.rating_text != blank -%}
+                <p class="cmv2-reviews__count">{{ section.settings.rating_text | escape }}</p>
+              {%- endif -%}
+              {%- if section.settings.button_label != blank -%}
+                <a class="cmv2-reviews__all" href="{{ section.settings.button_link | default: '#' }}">
+                  {{- section.settings.button_label | escape -}}
+                  <img src="{{ arrow }}" alt="" width="13" height="13">
+                </a>
+              {%- endif -%}
             </div>
-            <div class="cm-review-item__content">
-              <div class="cm-ratings">
-                <div class="cm-rating-row">
-                  <span class="cm-stars" role="img" aria-label="Rated {{ b.rating }} out of 5">
-                    {%- for i in (1..b.rating) -%}{{ star }}{%- endfor -%}
-                  </span>
-                  <span class="cm-rating-label">{{ section.settings.rating_label | escape }}</span>
-                </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="cmv2-reviews__featured">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign image = b.back_image | default: b.front_image
+            -%}
+            <article class="cmv2-review" {{ block.shopify_attributes }}>
+              <div class="cmv2-review__media">
+                {%- if image != blank -%}
+                  {{
+                    image
+                    | image_url: width: 1400
+                    | image_tag:
+                      widths: '400, 700, 1000, 1400',
+                      sizes: '(min-width: 1024px) 320px, 100vw',
+                      loading: 'lazy',
+                      alt: image.alt
+                  }}
+                {%- endif -%}
               </div>
-              <div class="cm-quote-wrapper">
-                <span class="cm-quote-icon top">{{ quote_top }}</span>
-                <div class="cm-review-paragraph">
-                  {{ b.text }}
-                  <div class="mt-3 flex flex-wrap gap-2 items-center">
-                    <div class="client-review-image">
-                      {%- if b.company_image != blank -%}
-                        {% render 'cm-image', image: b.company_image, width: 160, class: 'client-img', alt: b.client %}
-                      {%- endif -%}
-                    </div>
-                    <div class="review-details-wrapper">
-                      <span class="cm-reviewer"><p>{{ b.author | escape }}</p></span>
-                      <span class="cm-client-name">{{ b.client | escape }}</span>
-                    </div>
+              <div class="cmv2-review__body">
+                <div class="cmv2-review__top">
+                  <span class="cmv2-stars" role="img" aria-label="Rated {{ b.rating }} out of 5">
+                    {%- for i in (1..5) -%}
+                      <img src="{{ star }}" alt="" width="18" height="18"{% if i > b.rating %} class="is-empty"{% endif %}>
+                    {%- endfor -%}
+                  </span>
+                  <blockquote class="cmv2-review__quote">{{ b.text }}</blockquote>
+                </div>
+                <div class="cmv2-review__person">
+                  {%- if b.company_image != blank -%}
+                    {{
+                      b.company_image
+                      | image_url: width: 96, height: 96, crop: 'center'
+                      | image_tag: width: 48, height: 48, alt: b.client, loading: 'lazy', class: 'cmv2-review__logo'
+                    }}
+                  {%- endif -%}
+                  <div>
+                    {%- if b.author != blank -%}<p class="cmv2-review__name">{{ b.author | escape }}</p>{%- endif -%}
+                    {%- if b.client != blank -%}<p class="cmv2-review__company">{{ b.client | escape }}</p>{%- endif -%}
                   </div>
                 </div>
-                <span class="cm-quote-icon bottom">{{ quote_bottom }}</span>
               </div>
-            </div>
-          </div>
-        {%- endfor -%}
-      </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </section>
 </div>
 
 {% schema %}
 {
-  "name": "Partner directory reviews",
+  "name": "Featured reviews",
   "class": "cm-scope",
   "max_blocks": 10,
   "settings": [
@@ -87,36 +104,47 @@
       "type": "text",
       "id": "small_title",
       "label": "Small title",
-      "default": "Latest clients reviews"
+      "default": "Client reviews"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "Featured Clients’ Reviews"
+      "default": "Trusted by brands. Proven by reviews."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Real reviews from real clients, verified and published on the Shopify Partners Directory."
+    },
+    {
+      "type": "header",
+      "content": "Rating badge"
     },
     {
       "type": "text",
-      "id": "verified_text",
-      "label": "Verified label",
-      "default": "verified reviews from shopify partners directory"
+      "id": "rating_score",
+      "label": "Score",
+      "default": "4.9",
+      "info": "Leave empty to hide the badge."
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Text",
+      "default": "from 58 verified reviews"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
-      "default": "View All"
+      "label": "Link label",
+      "default": "Read all reviews"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
-    },
-    {
-      "type": "text",
-      "id": "rating_label",
-      "label": "Rating label",
-      "default": "Quality of work & Communication"
+      "label": "Link"
     }
   ],
   "blocks": [
@@ -131,20 +159,15 @@
           "default": "Client name"
         },
         {
-          "type": "text",
-          "id": "project",
-          "label": "Project type",
-          "default": "Ecommerce Store Design & Build"
-        },
-        {
           "type": "image_picker",
           "id": "back_image",
-          "label": "Background image"
+          "label": "Project image"
         },
         {
           "type": "image_picker",
           "id": "front_image",
-          "label": "Foreground image"
+          "label": "Fallback project image",
+          "info": "Used when no project image is picked."
         },
         {
           "type": "range",
@@ -175,7 +198,7 @@
   ],
   "presets": [
     {
-      "name": "Partner directory reviews"
+      "name": "Featured reviews"
     }
   ]
 }

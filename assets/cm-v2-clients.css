@@ -1,0 +1,227 @@
+/* Home clients marquee (Figma: Home › 02b Client logos). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   The marquee animation itself comes from cm-wp.css (.clients-marquee / .clients-inner / .opposite). */
+.cm-scope .cmv2-clients {
+  --v2-h2: 28.8px;
+  --clients-head-top: 30px;
+  --clients-head-bottom: 30px;
+  --clients-row-gap: 24px;
+  --clients-item-pad: 12px;
+  --clients-card-w: 150px;
+  --clients-card-h: 70px;
+  --clients-logo-w: 110px;
+  --clients-logo-h: 46px;
+  color: #fff;
+}
+
+/* ---------- Header ---------- */
+.cm-scope .cmv2-clients__head {
+  gap: 16px;
+  padding-top: var(--clients-head-top);
+  padding-bottom: var(--clients-head-bottom);
+}
+
+.cm-scope .cmv2-clients .cmv2-eyebrow {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.cm-scope .cmv2-clients .cmv2-h2 {
+  line-height: 1.2;
+}
+
+.cm-scope .cmv2-clients__text p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* ---------- Marquee ---------- */
+.cm-scope .cmv2-clients .clients-marquee-wrapper {
+  padding: 24px 0 48px;
+  box-shadow: none;
+}
+
+.cm-scope .cmv2-clients .clients-marquee-wrapper .clients-marquee:not(:last-child) {
+  margin-bottom: var(--clients-row-gap);
+}
+
+.cm-scope .cmv2-clients .clients-marquee-wrapper .clients-marquee .clients-inner .clients-item {
+  padding: 0 var(--clients-item-pad);
+}
+
+.cm-scope .cmv2-clients .clients-marquee-wrapper .clients-marquee .clients-inner .clients-item .clients-item-wrapper {
+  width: var(--clients-card-w);
+  height: var(--clients-card-h);
+}
+
+.cm-scope .cmv2-clients .clients-marquee-wrapper .clients-marquee .clients-inner .clients-item img {
+  width: auto;
+  height: auto;
+  max-width: var(--clients-logo-w);
+  max-height: var(--clients-logo-h);
+}
+
+.cm-scope .cmv2-clients__name {
+  font-size: 16px;
+  line-height: 1.2;
+  color: #fff;
+  white-space: normal;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-clients {
+    --v2-h2: 40px;
+    --clients-head-top: 56px;
+    --clients-head-bottom: 20px;
+  }
+
+  .cm-scope .cmv2-clients__head {
+    gap: 32px;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-eyebrow {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-h2 {
+    line-height: 1.14;
+  }
+
+  .cm-scope .cmv2-clients__text p {
+    font-size: 24px;
+  }
+}
+
+/* ---------- 1024: header becomes a row, bigger logo cards ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-clients {
+    --clients-head-top: 52px;
+    --clients-head-bottom: 52px;
+    --clients-row-gap: 30px;
+    --clients-item-pad: 24px;
+    --clients-card-w: 200px;
+    --clients-card-h: 100px;
+    --clients-logo-w: 150px;
+    --clients-logo-h: 70px;
+  }
+
+  .cm-scope .cmv2-clients__head {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-clients__title {
+    flex: 0 1 529px;
+  }
+
+  .cm-scope .cmv2-clients__text {
+    flex: 0 1 375px;
+  }
+
+  .cm-scope .cmv2-clients__text p {
+    max-width: 341px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-eyebrow {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .cm-scope .cmv2-clients .clients-marquee-wrapper {
+    padding: 48px 0 66px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-clients {
+    --v2-h2: 44px;
+    --clients-head-top: 61px;
+    --clients-head-bottom: 61px;
+    --clients-row-gap: 36px;
+  }
+
+  .cm-scope .cmv2-clients__head {
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-clients__title {
+    flex-basis: 652px;
+  }
+
+  .cm-scope .cmv2-clients__text {
+    flex-basis: 460px;
+  }
+
+  .cm-scope .cmv2-clients__text p {
+    max-width: 408px;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-eyebrow {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-clients .clients-marquee-wrapper {
+    padding-bottom: 78px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-clients {
+    --v2-h2: 48px;
+    --clients-head-top: 66px;
+    --clients-head-bottom: 66px;
+    --clients-row-gap: 42px;
+  }
+
+  .cm-scope .cmv2-clients__title {
+    flex-basis: 735px;
+  }
+
+  .cm-scope .cmv2-clients__text p {
+    max-width: 344px;
+  }
+
+  .cm-scope .cmv2-clients .clients-marquee-wrapper {
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-clients {
+    --v2-h2: 62px;
+    --clients-head-top: 75px;
+    --clients-head-bottom: 75px;
+    --clients-row-gap: 48px;
+  }
+
+  .cm-scope .cmv2-clients__title {
+    flex-basis: 879px;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-h2 {
+    max-width: 830px;
+  }
+
+  .cm-scope .cmv2-clients__text {
+    flex-basis: 586px;
+  }
+
+  .cm-scope .cmv2-clients__text p {
+    max-width: none;
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .cm-scope .cmv2-clients .cmv2-eyebrow {
+    font-size: 23.4px;
+    line-height: 1.45;
+  }
+
+  .cm-scope .cmv2-clients .clients-marquee-wrapper {
+    padding-bottom: 96px;
+  }
+}

@@ -1,10 +1,10 @@
 {%- comment -%}
-  Port of the home page FAQ section (faq-section): first item open, "Load More" after 5.
+  Home page FAQ (Figma: Home › 08 FAQ): intro + "Contact us" button left, accordion right from 1024px.
+  First item open, "Load More" after the visible count.
   FAQs come from Content > Metaobjects > FAQ, filtered by an FAQ category handle (WP used "global").
 {%- endcomment -%}
+{{ 'cm-v2-faq.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign add_icon = 'cm-icon-add.svg' | asset_url
-  assign arrow_down = 'cm-icon-arrowDownBlack.svg' | asset_url
   assign category = section.settings.category | strip
   assign visible = section.settings.visible
   assign shown = 0
@@ -15,81 +15,85 @@
   endif
 -%}
 <div class="cm-page--home-page">
-  <section class="faq-section">
-    <div class="custom-container pt-110">
-      <div class="flex items-start justify-between flex-wrap-979">
-        <div class="common-item w-50">
-          <div class="small-title pb-2"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title"><h2 class="font-400">{{ section.settings.heading }}</h2></div>
-          <div class="text-item py-4">{{ section.settings.text }}</div>
-        </div>
-        <div class="common-item w-50" data-cm-more-scope>
-          <div class="custom-accordion accordion">
-            <div class="accordion" data-cm-accordion>
-              {%- for faq in source -%}
-                {%- liquid
-                  assign include = true
-                  if section.settings.faqs == blank and category != blank
-                    assign include = false
-                    for term in faq.category.value
-                      if term.system.handle == category
-                        assign include = true
-                        break
-                      endif
-                    endfor
+  <section class="cmv2-faq">
+    <div class="cmv2-container cmv2-faq__grid">
+      <div class="cmv2-faq__intro">
+        {%- if section.settings.small_title != blank -%}
+          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="cmv2-faq__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {% render 'cm-button',
+          label: section.settings.button_label,
+          url: section.settings.button_link,
+          class: 'cmv2-btn cmv2-btn--outline cmv2-faq__contact'
+        %}
+      </div>
+      <div class="cmv2-faq__list" data-cm-more-scope>
+        <div data-cm-accordion>
+          {%- for faq in source -%}
+            {%- liquid
+              assign include = true
+              if section.settings.faqs == blank and category != blank
+                assign include = false
+                for term in faq.category.value
+                  if term.system.handle == category
+                    assign include = true
+                    break
                   endif
-                  unless include
-                    continue
-                  endunless
-                  assign shown = shown | plus: 1
-                  assign is_open = false
-                  if shown == 1
-                    assign is_open = true
-                  endif
-                -%}
-                <div class="accordion-item{% if shown > visible %} faq-extra-item d-none{% endif %}">
-                  <h3 class="accordion-header" id="FaqHeading-{{ section.id }}-{{ shown }}">
-                    <button
-                      class="accordion-button{% unless is_open %} collapsed{% endunless %}"
-                      type="button"
-                      data-cm-collapse
-                      aria-expanded="{{ is_open }}"
-                      aria-controls="FaqCollapse-{{ section.id }}-{{ shown }}"
-                    >
-                      <span class="accordion-title">{{ faq.question.value | escape }}</span>
-                      <div class="accordion-toggle-icon"><img src="{{ add_icon }}" alt="" width="24" height="24"></div>
-                    </button>
-                  </h3>
-                  <div
-                    id="FaqCollapse-{{ section.id }}-{{ shown }}"
-                    class="accordion-collapse collapse{% if is_open %} show{% endif %}"
-                    role="region"
-                    aria-labelledby="FaqHeading-{{ section.id }}-{{ shown }}"
-                  >
-                    <div class="accordion-body">{{ faq.answer | metafield_tag }}</div>
-                  </div>
-                </div>
-              {%- endfor -%}
-            </div>
-            {%- if shown > visible -%}
-              <div class="common-button black-btn mt-4 text-center">
-                <a
-                  href="#"
-                  role="button"
-                  aria-expanded="false"
-                  data-cm-more
-                  data-more-label="{{ section.settings.more_label | escape }}"
-                  data-less-label="{{ section.settings.less_label | escape }}"
+                endfor
+              endif
+              unless include
+                continue
+              endunless
+              assign shown = shown | plus: 1
+              assign is_open = false
+              if shown == 1
+                assign is_open = true
+              endif
+            -%}
+            <div class="cmv2-faq__item{% if shown > visible %} faq-extra-item d-none{% endif %}">
+              <h3 class="cmv2-faq__question" id="FaqHeading-{{ section.id }}-{{ shown }}">
+                <button
+                  class="cmv2-faq__toggle{% unless is_open %} collapsed{% endunless %}"
+                  type="button"
+                  data-cm-collapse
+                  aria-expanded="{{ is_open }}"
+                  aria-controls="FaqCollapse-{{ section.id }}-{{ shown }}"
                 >
-                  <span class="btn-text">{{ section.settings.more_label | escape }}</span>
-                  <img src="{{ arrow_down }}" style="transition: transform 0.3s;" alt="" width="16" height="16">
-                </a>
+                  <span>{{ faq.question.value | escape }}</span>
+                  <span class="cmv2-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                id="FaqCollapse-{{ section.id }}-{{ shown }}"
+                class="accordion-collapse collapse{% if is_open %} show{% endif %}"
+                role="region"
+                aria-labelledby="FaqHeading-{{ section.id }}-{{ shown }}"
+              >
+                <div class="cmv2-faq__answer">{{ faq.answer | metafield_tag }}</div>
               </div>
-            {%- elsif shown == 0 -%}
-              <p>No FAQs found.</p>
-            {%- endif -%}
-          </div>
+            </div>
+          {%- endfor -%}
         </div>
+        {%- if shown > visible -%}
+          <a
+            href="#"
+            class="cmv2-btn cmv2-btn--dark cmv2-faq__more"
+            role="button"
+            aria-expanded="false"
+            data-cm-more
+            data-more-label="{{ section.settings.more_label | escape }}"
+            data-less-label="{{ section.settings.less_label | escape }}"
+          >
+            <span class="btn-text">{{ section.settings.more_label | escape }}</span>
+            <img src="{{ 'cm-icon-arrowUp.svg' | asset_url }}" style="transition: transform 0.3s;" alt="" width="15" height="15">
+          </a>
+        {%- elsif shown == 0 -%}
+          <p class="cmv2-faq__empty">No FAQs found.</p>
+        {%- endif -%}
       </div>
     </div>
   </section>
@@ -138,12 +142,14 @@
   "settings": [
     { "type": "text", "id": "small_title", "label": "Small title", "default": "FAQs" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions we get asked a lot." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can’t find what you’re looking for?<br><a href=\"/pages/contact-us\">Contact us</a> and we’ll get back to you.</p>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/pages/contact-us" },
     { "type": "metaobject_list", "id": "faqs", "metaobject_type": "faq", "limit": 50, "label": "FAQs", "info": "Pick and order FAQs. Leave empty to use the category below." },
     { "type": "text", "id": "category", "label": "FAQ category handle", "default": "global", "info": "Handle of an FAQ category entry. Leave empty to show every FAQ." },
     { "type": "range", "id": "visible", "min": 3, "max": 15, "step": 1, "default": 5, "label": "FAQs shown before Load More" },
-    { "type": "text", "id": "more_label", "label": "Load more label", "default": "Load More" },
-    { "type": "text", "id": "less_label", "label": "Load less label", "default": "Load Less" },
+    { "type": "text", "id": "more_label", "label": "Load more label", "default": "View all FAQs" },
+    { "type": "text", "id": "less_label", "label": "Load less label", "default": "Show fewer FAQs" },
     { "type": "checkbox", "id": "output_schema", "default": true, "label": "Add FAQ structured data" }
   ],
   "presets": [{ "name": "FAQ accordion" }]

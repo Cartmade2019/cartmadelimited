@@ -1,7 +1,8 @@
 {%- comment -%}
-  Port of template-parts/section-contact.php (contact-section-v3).
+  Contact section (Figma: Home › section.contact-section). Port of template-parts/section-contact.php.
   Uses the Shopify contact form: submissions are emailed to the store's sender email.
 {%- endcomment -%}
+{{ 'cm-v2-contact.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign email = section.settings.email | default: settings.organization_email | default: shop.email
   assign phone_link = section.settings.phone_e164 | remove: ' '
@@ -9,106 +10,94 @@
   assign project_types = section.settings.project_types | newline_to_br | split: '<br />'
   assign lead_sources = section.settings.lead_sources | newline_to_br | split: '<br />'
 -%}
-<section class="contact-section blue-gradient-bg-dark pt-0 contact-section-v3" id="contact">
-  <div class="custom-container pt-110">
-    <div class="contact-wrapper">
-      <div class="flex flex-wrap justify-between">
-        <div class="common-item w-50 text-white pb-4-979">
-          <div class="small-title font-500"><p>{{ section.settings.small_title | escape }}</p></div>
-          <div class="main-title pt-2 pb-4"><h2 class="font-400 h0">{{ section.settings.heading | escape }}</h2></div>
-          <div class="text-item font-300 opacity-6"><p>{{ section.settings.text | escape }}</p></div>
-          <div class="contact-detail-inner pt-42">
-            {%- if email != blank -%}
-              <div class="single-contact-item">
-                <div class="flex items-center gap-3 gap-mb-7">
-                  <div class="flex items-center gap-3">
-                    <div class="contact-icon"><img src="{{ 'cm-icon-mail.svg' | asset_url }}" alt="" width="24" height="24"></div>
-                    <div class="contact-title"><p>{{ section.settings.email_label | escape }}</p></div>
-                  </div>
-                  <div class="contact-info text-white">
-                    <a href="mailto:{{ email }}" class="text-white"><p>{{ email | escape }}</p></a>
-                  </div>
-                </div>
-              </div>
-            {%- endif -%}
-            {%- if section.settings.phone_display != blank -%}
-              <div class="single-contact-item">
-                <div class="flex items-center gap-3 gap-mb-7">
-                  <div class="flex items-center gap-3">
-                    <div class="contact-icon"><img src="{{ 'cm-icon-whatsapp.svg' | asset_url }}" alt="" width="24" height="24"></div>
-                    <div class="contact-title"><p>{{ section.settings.phone_label | escape }}</p></div>
-                  </div>
-                  <div class="contact-info text-white">
-                    <a href="tel:{{ phone_link }}" class="text-white"><p>{{ section.settings.phone_display | escape }}</p></a>
-                  </div>
-                </div>
-              </div>
-            {%- endif -%}
-          </div>
-        </div>
+<section class="cmv2-contact" id="contact">
+  <div class="cmv2-container cmv2-contact__inner">
+    <div class="cmv2-contact__intro">
+      {%- if section.settings.small_title != blank -%}
+        <p class="cmv2-eyebrow cmv2-contact__eyebrow">{{ section.settings.small_title | escape }}</p>
+      {%- endif -%}
+      <h2 class="cmv2-h2 cmv2-contact__title">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="cmv2-contact__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <ul class="cmv2-contact__details">
+        {%- if email != blank -%}
+          <li class="cmv2-contact__item">
+            <span class="cmv2-contact__label">
+              <img src="{{ 'cm-icon-mail.svg' | asset_url }}" alt="" width="33" height="27" class="cmv2-contact__icon">
+              {{- section.settings.email_label | escape -}}
+            </span>
+            <a href="mailto:{{ email }}" class="cmv2-contact__value">{{ email | escape }}</a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.phone_display != blank -%}
+          <li class="cmv2-contact__item">
+            <span class="cmv2-contact__label">
+              <img src="{{ 'cm-icon-whatsapp.svg' | asset_url }}" alt="" width="32" height="32" class="cmv2-contact__icon">
+              {{- section.settings.phone_label | escape -}}
+            </span>
+            <a href="tel:{{ phone_link }}" class="cmv2-contact__value">{{ section.settings.phone_display | escape }}</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
 
-        <div class="common-item w-50">
-          <div class="form-item">
-            <div class="custom-form">
-              <span class="form-title">{{ section.settings.form_title | escape }}</span>
-              <span class="small-title mb-3 mb-lg-4">{{ section.settings.form_text | escape }}</span>
-              {%- form 'contact', id: 'wpClickupContact', return_to: '/pages/thank-you' -%}
-                <input type="hidden" name="contact[Request Type]" value="{{ section.settings.request_type | default: 'Contact Form' | escape }}">
-                {%- if form.posted_successfully? -%}
-                  <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
-                {%- elsif form.errors -%}
-                  <div class="form-group full-width" role="alert">{{ form.errors | default_errors }}</div>
-                {%- endif -%}
-                <div class="form-group">
-                  <label for="fullName">Full Name <span style="color: #e74c3c;">*</span></label>
-                  <input type="text" id="fullName" name="contact[name]" autocomplete="name" placeholder="What's your name?" required value="{{ form.name }}">
-                </div>
-                <div class="form-group">
-                  <label for="phoneNo">Phone No.</label>
-                  <input type="tel" id="phoneNo" name="contact[phone]" autocomplete="tel" placeholder="What's your contact number?" pattern="[0-9+ \-]{7,15}" title="Phone number must be between 7 and 15 digits." value="{{ form.phone }}">
-                </div>
-                <div class="form-group">
-                  <label for="email">Email <span style="color: #e74c3c;">*</span></label>
-                  <input type="email" id="email" name="contact[email]" autocomplete="email" placeholder="Your company email address" required value="{{ form.email }}">
-                </div>
-                <div class="form-group">
-                  <label for="projectType">Project type <span style="color: #e74c3c;">*</span></label>
-                  <select id="projectType" name="contact[Project type]" required>
-                    <option value="" disabled selected>Select your project type</option>
-                    {%- for option in project_types -%}
-                      {%- assign option = option | strip -%}
-                      {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
-                    {%- endfor -%}
-                  </select>
-                </div>
-                <div class="form-group full-width">
-                  <label for="leadSource">How did you find us? <span style="color: #e74c3c;">*</span></label>
-                  <select id="leadSource" name="contact[How did you find us]" required>
-                    <option value="" disabled selected>Select an option</option>
-                    {%- for option in lead_sources -%}
-                      {%- assign option = option | strip -%}
-                      {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
-                    {%- endfor -%}
-                  </select>
-                </div>
-                <div class="form-group full-width">
-                  <label for="message">Message <span style="color: #e74c3c;">*</span></label>
-                  <textarea id="message" name="contact[body]" placeholder="Please give as much detail as possible, and feel free to attach brief files below." rows="3" required>{{ form.body }}</textarea>
-                </div>
-                <div class="submit-wrapper form-footer full-width">
-                  <div class="button-container">
-                    <button type="submit" class="pill-btn">
-                      <span class="btn-text">{{ section.settings.submit_label | escape }}</span>
-                      {{ arrow }}
-                    </button>
-                    <div class="contact-info text-center full-width">{{ section.settings.footnote | escape | newline_to_br }}</div>
-                  </div>
-                </div>
-              {%- endform -%}
-            </div>
+    <div class="cmv2-contact__card custom-form">
+      <p class="cmv2-contact__card-title">{{ section.settings.form_title | escape }}</p>
+      <p class="cmv2-contact__card-text">{{ section.settings.form_text | escape }}</p>
+      {%- form 'contact', id: 'wpClickupContact', return_to: '/pages/thank-you' -%}
+        <input type="hidden" name="contact[Request Type]" value="{{ section.settings.request_type | default: 'Contact Form' | escape }}">
+        {%- if form.posted_successfully? -%}
+          <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
+        {%- elsif form.errors -%}
+          <div class="form-group full-width" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="form-group">
+          <label for="fullName">Full Name <span style="color: #e74c3c;">*</span></label>
+          <input type="text" id="fullName" name="contact[name]" autocomplete="name" placeholder="What's your name?" required value="{{ form.name }}">
+        </div>
+        <div class="form-group">
+          <label for="phoneNo">Phone No.</label>
+          <input type="tel" id="phoneNo" name="contact[phone]" autocomplete="tel" placeholder="What's your contact number?" pattern="[0-9+ \-]{7,15}" title="Phone number must be between 7 and 15 digits." value="{{ form.phone }}">
+        </div>
+        <div class="form-group">
+          <label for="email">Email <span style="color: #e74c3c;">*</span></label>
+          <input type="email" id="email" name="contact[email]" autocomplete="email" placeholder="Your company email address" required value="{{ form.email }}">
+        </div>
+        <div class="form-group">
+          <label for="projectType">Project type <span style="color: #e74c3c;">*</span></label>
+          <select id="projectType" name="contact[Project type]" required>
+            <option value="" disabled selected>Select your project type</option>
+            {%- for option in project_types -%}
+              {%- assign option = option | strip -%}
+              {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
+            {%- endfor -%}
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="leadSource">How did you find us? <span style="color: #e74c3c;">*</span></label>
+          <select id="leadSource" name="contact[How did you find us]" required>
+            <option value="" disabled selected>Select an option</option>
+            {%- for option in lead_sources -%}
+              {%- assign option = option | strip -%}
+              {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}
+            {%- endfor -%}
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="message">Message <span style="color: #e74c3c;">*</span></label>
+          <textarea id="message" name="contact[body]" placeholder="Please give as much detail as possible, and feel free to attach brief files below." rows="3" required>{{ form.body }}</textarea>
+        </div>
+        <div class="submit-wrapper form-footer full-width">
+          <div class="button-container">
+            <button type="submit" class="pill-btn">
+              <span class="btn-text">{{ section.settings.submit_label | escape }}</span>
+              {{ arrow }}
+            </button>
+            <div class="contact-info text-center full-width">{{ section.settings.footnote | escape | newline_to_br }}</div>
           </div>
         </div>
-      </div>
+      {%- endform -%}
     </div>
   </div>
 </section>

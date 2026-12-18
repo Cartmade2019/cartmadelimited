@@ -1,131 +1,125 @@
-{%- comment -%} Port of the WordPress footer.php. {%- endcomment -%}
-<footer id="footer-wrapper" class="footer">
-  <div class="custom-container">
-    <div class="flex flex-wrap items-end justify-between">
-      <div class="footer-content flex-1 align-self-start">
-        <div class="flex items-start">
-          <div class="footer-left">
-            {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link %}
-            <div class="footer-description text-16 text-white pt-32">
-              <p>{{ section.settings.intro | escape }}</p>
-              {%- if section.settings.email != blank -%}
-                <span>
-                  {{ section.settings.email_prefix | escape }}
-                  <a class="text-white" href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a>
-                </span>
-              {%- endif -%}
-            </div>
-          </div>
+{%- comment -%} Site footer (Figma: footer#footer-wrapper). Port of the WordPress footer.php. {%- endcomment -%}
+{{ 'cm-v2-footer.css' | asset_url | stylesheet_tag }}
+<footer id="footer-wrapper" class="cmv2-footer">
+  <div class="cmv2-container cmv2-footer__inner">
+    <div class="cmv2-footer__top">
+      <div class="cmv2-footer__cta">
+        {% render 'cm-button', label: section.settings.cta_label, url: section.settings.cta_link, class: 'cmv2-btn' %}
+        <div class="cmv2-footer__talk">
+          {%- if section.settings.intro != blank -%}
+            <p>{{ section.settings.intro | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}
+            <p>
+              {{ section.settings.email_prefix | escape }}
+              <a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a>
+            </p>
+          {%- endif -%}
         </div>
       </div>
 
-      <div class="footer-content flex-2">
-        <div class="flex gap-2">
+      {%- if section.blocks.size > 0 -%}
+        <div class="cmv2-footer__offices">
           {%- for block in section.blocks -%}
-            <div class="office-section text-white" {{ block.shopify_attributes }}>
-              <div class="small-title text-white pb-4">
-                <p>{{ block.settings.title | escape }}</p>
-              </div>
-              <div class="office-info text-16">
-                <div class="name-item font-500">
-                  <p>{{ block.settings.company | escape }}</p>
-                </div>
-                <ul>
-                  <li>
-                    <span>{{ block.settings.address_1 | escape }}</span>
-                    <br>
-                    <span>{{ block.settings.address_2 | escape }}</span>
+            <div class="cmv2-footer__office" {{ block.shopify_attributes }}>
+              <p class="cmv2-footer__office-title">{{ block.settings.title | escape }}</p>
+              {%- if block.settings.company != blank -%}
+                <p class="cmv2-footer__company">{{ block.settings.company | escape }}</p>
+              {%- endif -%}
+              <ul class="cmv2-footer__office-list">
+                {%- if block.settings.address_1 != blank or block.settings.address_2 != blank -%}
+                  <li class="cmv2-footer__address">
+                    {{ block.settings.address_1 | escape }}
+                    {%- if block.settings.address_1 != blank and block.settings.address_2 != blank %}<br>{% endif -%}
+                    {{ block.settings.address_2 | escape }}
                   </li>
-                  {%- if block.settings.phone != blank -%}
-                    <li>
-                      <a href="tel:{{ block.settings.phone | remove: ' ' | remove: '(' | remove: ')' }}">
-                        <p>{{ block.settings.phone | escape }}</p>
-                      </a>
-                    </li>
-                  {%- endif -%}
-                  {%- if block.settings.email != blank -%}
-                    <li>
-                      <p><a href="mailto:{{ block.settings.email }}">{{ block.settings.email | escape }}</a></p>
-                    </li>
-                  {%- endif -%}
-                </ul>
-                <div class="reg-vat name-item font-500">
-                  <p>{{ block.settings.company_reg | escape }}</p>
-                  <p>{{ block.settings.vat_reg | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.phone != blank -%}
+                  <li>
+                    <a href="tel:{{ block.settings.phone | remove: ' ' | remove: '(' | remove: ')' }}">{{ block.settings.phone | escape }}</a>
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.email != blank -%}
+                  <li><a href="mailto:{{ block.settings.email }}">{{ block.settings.email | escape }}</a></li>
+                {%- endif -%}
+              </ul>
+              {%- if block.settings.company_reg != blank or block.settings.vat_reg != blank -%}
+                <div class="cmv2-footer__reg">
+                  {%- if block.settings.company_reg != blank -%}<p>{{ block.settings.company_reg | escape }}</p>{%- endif -%}
+                  {%- if block.settings.vat_reg != blank -%}<p>{{ block.settings.vat_reg | escape }}</p>{%- endif -%}
                 </div>
-              </div>
+              {%- endif -%}
             </div>
           {%- endfor -%}
         </div>
-      </div>
+      {%- endif -%}
 
-      <div class="footer-content flex-2">
-        <div class="nav-section">
-          {%- if section.settings.menu != blank -%}
-            <ul class="nav-links">
-              {%- for link in section.settings.menu.links -%}
-                <li class="menu-item"><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {%- if section.settings.menu != blank -%}
+        <nav class="cmv2-footer__nav" aria-label="{{ section.settings.menu.title | default: 'Footer' | escape }}">
+          <ul class="cmv2-footer__menu">
+            {%- for link in section.settings.menu.links -%}
+              <li>
+                <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                  {{- link.title | escape -}}
+                  <span class="cmv2-footer__menu-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <div class="cmv2-footer__bottom">
+      <div class="cmv2-footer__brand">
+        <a href="{{ routes.root_url }}" class="cmv2-footer__logo">
+          {%- if section.settings.logo != blank -%}
+            {%- assign logo_width = section.settings.logo_width | default: 186 -%}
+            {%- assign logo_width_2x = logo_width | times: 2 -%}
+            {%- capture logo_widths %}{{ logo_width }},{{ logo_width_2x }}{% endcapture -%}
+            {%- capture logo_sizes %}{{ logo_width }}px{% endcapture -%}
+            {%- assign logo_height = logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
+            {{
+              section.settings.logo
+              | image_url: width: logo_width_2x
+              | image_tag:
+                alt: shop.name,
+                loading: 'lazy',
+                width: logo_width,
+                height: logo_height,
+                widths: logo_widths,
+                sizes: logo_sizes,
+                style: 'max-width: 100%; height: auto;'
+            }}
+          {%- else -%}
+            <img src="{{ 'cm-logoFull.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="186" height="39" loading="lazy">
+          {%- endif -%}
+        </a>
+        <div class="cmv2-footer__legal">
+          <span class="cmv2-footer__copyright">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</span>
+          {%- if section.settings.legal_menu != blank -%}
+            <ul class="cmv2-footer__legal-links">
+              {%- for link in section.settings.legal_menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
               {%- endfor -%}
             </ul>
           {%- endif -%}
         </div>
       </div>
-    </div>
 
-    <div class="footer-bottom">
-      <div class="flex items-center justify-between">
-        <div class="logo">
-          <div class="logo-item">
-            <a href="{{ routes.root_url }}">
-              {%- if section.settings.logo != blank -%}
-                {%- assign logo_width = section.settings.logo_width | default: 172 -%}
-                {%- assign logo_width_2x = logo_width | times: 2 -%}
-                {%- capture logo_widths %}{{ logo_width }},{{ logo_width_2x }}{% endcapture -%}
-                {%- capture logo_sizes %}{{ logo_width }}px{% endcapture -%}
-                {%- assign logo_height = logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
-                {{
-                  section.settings.logo
-                  | image_url: width: logo_width_2x
-                  | image_tag:
-                    alt: 'Cartmade',
-                    loading: 'lazy',
-                    width: logo_width,
-                    height: logo_height,
-                    widths: logo_widths,
-                    sizes: logo_sizes,
-                    style: 'max-width: 100%; height: auto;'
-                }}
-              {%- else -%}
-                <img src="{{ 'cm-logoFull.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="171" height="36" loading="lazy">
-              {%- endif -%}
-            </a>
-          </div>
-          <div class="copyright-row flex flex-wrap items-end">
-            <span class="inline-block copyright-text">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</span>
-            {%- if section.settings.legal_menu != blank -%}
-              <ul class="footer-links">
-                {%- for link in section.settings.legal_menu.links -%}
-                  <li class="menu-item"><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </div>
-        </div>
-
-        <div class="social-links">
-          {%- if settings.social_facebook_link != blank -%}
-            <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook</a>
-          {%- endif -%}
-          {%- if settings.social_instagram_link != blank -%}
-            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>
-          {%- endif -%}
-          {%- if settings.social_twitter_link != blank -%}
-            <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener">X</a>
-          {%- endif -%}
-          {%- if settings.social_linkedin_link != blank -%}
-            <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">LinkedIn</a>
-          {%- endif -%}
-        </div>
+      <div class="cmv2-footer__social">
+        {%- if settings.social_facebook_link != blank -%}
+          <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook</a>
+        {%- endif -%}
+        {%- if settings.social_instagram_link != blank -%}
+          <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>
+        {%- endif -%}
+        {%- if settings.social_twitter_link != blank -%}
+          <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener">X</a>
+        {%- endif -%}
+        {%- if settings.social_linkedin_link != blank -%}
+          <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">LinkedIn</a>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -181,11 +175,11 @@
     {
       "type": "range",
       "id": "logo_width",
-      "min": 80,
+      "min": 100,
       "max": 300,
-      "step": 4,
+      "step": 2,
       "unit": "px",
-      "default": 172,
+      "default": 186,
       "label": "Logo width"
     },
     {

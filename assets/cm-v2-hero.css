@@ -1,0 +1,364 @@
+/* Home hero (Figma: Home › 01 Hero). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-hero {
+  --hero-top: 112px; /* header offset (navbar top + height) + content padding */
+  --hero-gap: 32px;
+  --hero-media-h: 400px;
+  --hero-media-r: 0;
+  position: relative;
+  background: radial-gradient(
+    97.29% 148.35% at 50% -42.52%,
+    #061446 49.07%,
+    #04185f 68.8%,
+    #05257e 72.5%,
+    #06319c 76.2%,
+    #0c4acc 78.85%,
+    #1a59d1 80.95%,
+    #2968d6 83.06%,
+    #4585e0 87.26%,
+    #74a4e8 90.45%,
+    #a2c2f0 93.63%,
+    #d1e1f7 96.82%,
+    #fff 100%
+  );
+  color: #fff;
+}
+
+.cm-scope .cmv2-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-gap);
+  padding-top: var(--hero-top);
+}
+
+.cm-scope .cmv2-hero__row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cm-scope .cmv2-hero__headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Shopify Select Partner badge */
+.cm-scope .cmv2-hero__badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cm-scope .cmv2-hero__badge-mark {
+  flex: none;
+  width: 90px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.cm-scope .cmv2-hero__badge p {
+  margin: 0;
+  font-size: 15.8px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.cm-scope .cmv2-hero__title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cm-scope .cmv2-hero__title em,
+.cm-scope .cmv2-hero__title i {
+  font-style: normal;
+  color: var(--v2-coral);
+}
+
+/* Avatars + rating */
+.cm-scope .cmv2-hero__proof {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-hero__avatars {
+  display: flex;
+  isolation: isolate;
+}
+
+.cm-scope .cmv2-hero__avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin-right: -10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #061446;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cm-scope .cmv2-hero__avatar:last-child {
+  margin-right: 0;
+}
+
+.cm-scope .cmv2-hero__avatar:nth-child(1) { z-index: 6; }
+.cm-scope .cmv2-hero__avatar:nth-child(2) { z-index: 5; }
+.cm-scope .cmv2-hero__avatar:nth-child(3) { z-index: 4; }
+.cm-scope .cmv2-hero__avatar:nth-child(4) { z-index: 3; }
+.cm-scope .cmv2-hero__avatar:nth-child(5) { z-index: 2; }
+
+.cm-scope .cmv2-hero__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-scope .cmv2-hero__rating {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cm-scope .cmv2-hero__rating-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Intro + buttons */
+.cm-scope .cmv2-hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cm-scope .cmv2-hero__text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.cm-scope .cmv2-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Featured build video */
+.cm-scope .cmv2-hero__media {
+  position: relative;
+  height: var(--hero-media-h);
+  margin-inline: calc(-1 * var(--v2-gutter));
+  border-radius: var(--hero-media-r);
+  background: var(--v2-ink);
+  overflow: hidden;
+}
+
+.cm-scope .cmv2-hero__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-scope .cmv2-hero__case {
+  position: absolute;
+  right: 40px;
+  bottom: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 171px;
+  height: 48px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--v2-heading);
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-hero__case img {
+  width: 15px;
+  height: 15px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-hero {
+    --hero-top: 160px;
+    --hero-gap: 60px;
+    --hero-media-h: 645px;
+  }
+
+  .cm-scope .cmv2-hero__row {
+    gap: 32px;
+  }
+
+  .cm-scope .cmv2-hero__badge {
+    width: auto;
+    padding: 4px 16px 4px 8px;
+    border-radius: 80px;
+  }
+
+  .cm-scope .cmv2-hero__badge-mark {
+    width: 132px;
+    height: 68px;
+  }
+
+  .cm-scope .cmv2-hero__badge p {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-hero__title {
+    font-size: 52px;
+    line-height: 1.15;
+  }
+
+  .cm-scope .cmv2-hero__avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cm-scope .cmv2-hero__text {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
+    height: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-hero {
+    --hero-top: 182px;
+    --hero-gap: 40px;
+    --hero-media-h: 531px;
+    --hero-media-r: 20px;
+  }
+
+  .cm-scope .cmv2-hero__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-hero__headline {
+    flex: 0 1 460px;
+  }
+
+  .cm-scope .cmv2-hero__intro {
+    flex: 0 1 429px;
+  }
+
+  .cm-scope .cmv2-hero__badge {
+    border: 1px solid #a1a1a1;
+  }
+
+  .cm-scope .cmv2-hero__badge-mark {
+    width: 108px;
+    height: 56px;
+  }
+
+  .cm-scope .cmv2-hero__badge p {
+    font-size: 16px;
+  }
+
+  .cm-scope .cmv2-hero__text {
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
+    height: 52px;
+  }
+
+  .cm-scope .cmv2-hero__media {
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-hero {
+    --hero-top: 166px;
+    --hero-gap: 48px;
+    --hero-media-h: 570px;
+  }
+
+  .cm-scope .cmv2-hero__headline {
+    flex-basis: 572px;
+  }
+
+  .cm-scope .cmv2-hero__intro {
+    flex-basis: 527px;
+  }
+
+  .cm-scope .cmv2-hero__title {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-hero {
+    --hero-top: 202px;
+    --hero-gap: 56px;
+    --hero-media-h: 620px;
+  }
+
+  .cm-scope .cmv2-hero__headline {
+    flex-basis: 800px;
+  }
+
+  .cm-scope .cmv2-hero__intro {
+    flex-basis: 448px;
+  }
+
+  .cm-scope .cmv2-hero__badge p {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-hero__title {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-hero {
+    --hero-top: 216px;
+    --hero-gap: 110px;
+    --hero-media-h: 860px;
+  }
+
+  .cm-scope .cmv2-hero__headline {
+    flex-basis: 1000px;
+  }
+
+  .cm-scope .cmv2-hero__intro {
+    flex-basis: 520px;
+  }
+
+  .cm-scope .cmv2-hero__title {
+    font-size: 72px;
+  }
+
+  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
+    height: 60px;
+  }
+}
