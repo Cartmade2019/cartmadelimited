@@ -634,7 +634,8 @@
             "name": "AutoFit AI - Year Make Model",
             "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
             "link_label": "autofitai.app",
-            "link": "https://autofitai.app"
+            "link": "https://autofitai.app",
+            "logo_bg": "linear-gradient(120deg, #2563eb, #3b82f6 55%, #60a5fa)"
           }
         },
         "wise24": {
@@ -645,7 +646,8 @@
             "name": "Wise24: AI Shopping Assistant",
             "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
             "link_label": "wise24.ai",
-            "link": "https://wise24.ai"
+            "link": "https://wise24.ai",
+            "logo_bg": "linear-gradient(120deg, #52a960, #3a86e9)"
           }
         },
         "pimplus": {
@@ -678,7 +680,8 @@
             "name": "Cartmade Outbound",
             "text": "Tracks every lead through the outreach pipeline, from first added to meeting booked.",
             "link_label": "cartmade-bound",
-            "link": "/pages/cartmade-bound"
+            "link": "/pages/cartmade-bound",
+            "logo_bg": "#b6e551"
           }
         },
         "catalog2cart": {

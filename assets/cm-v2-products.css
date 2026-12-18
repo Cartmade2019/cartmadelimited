@@ -93,6 +93,22 @@
   object-fit: cover;
 }
 
+.cm-scope .cmv2-products__logo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
+
+.cm-scope .cmv2-products__logo-tile img {
+  display: block;
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+}
+
 .cm-scope .cmv2-products__tag {
   display: inline-flex;
   align-items: center;
