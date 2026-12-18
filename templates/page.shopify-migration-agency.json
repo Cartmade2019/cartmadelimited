@@ -1,71 +1,707 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-shopify-migration-agency-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Platform & Data Migration",
+        "heading": "Move to Shopify without losing data, orders or rankings.",
+        "text": "We migrate stores from WooCommerce, Magento, BigCommerce, Wix, Squarespace and custom platforms: products and variants, customers, full order history and SEO, using purpose-written scripts with failsafes at every step. Nothing left behind, nothing silently lost.",
+        "button_label": "Get my free migration plan",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "image": "shopify://shop_images/Migration-bannerimage.png"
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "400,000+",
+            "label": "Customer records migrated"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-shopify-migration-agency-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Get my free consultation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Platforms We Migrate From",
+            "target": "platforms"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "What Gets Migrated",
+            "target": "migrated"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "SEO Preservation",
+            "target": "seo"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Your Design, Your Call",
+            "target": "design"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Our Approach",
+            "target": "approach"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-shopify-migration-agency-03",
-      "settings": {}
+    "proof": {
+      "type": "cm-service-proof",
+      "settings": {
+        "background": "grey"
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "label": "Migrations handled end to end by one in-house team"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "label": "Certified Shopify Select Partner"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "label": "SEO preserved, non-negotiable"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "label": "Planned for zero downtime"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-shopify-migration-agency-04",
-      "settings": {}
+    "platforms": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Platforms we migrate from",
+        "heading": "Whatever you're on now, we've moved a store off it.",
+        "text": "Every platform stores its data differently, which is exactly why generic import apps break. We map your data structure to Shopify's properly, whichever system you're leaving behind.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "Also migrating from PrestaShop, OpenCart, Salesforce Commerce, Volusion, Shopware or something in-house? We've almost certainly seen it: tell us what you're on.",
+        "button_label": "Check if my store can be migrated",
+        "button_target": "contact",
+        "button_2_label": "See how we do it",
+        "button_2_target": "approach",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "WooCommerce → Shopify",
+            "text": "Off WordPress and onto a platform that doesn't need constant plugin maintenance, with custom fields, categories and order history carried across."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Magento → Shopify",
+            "text": "The complex ones: configurable products, attribute sets, customer groups and tiered pricing mapped carefully into Shopify's structure."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "BigCommerce → Shopify",
+            "text": "Catalogue, customers, orders and content moved intact, with your URL structure translated into a clean, redirect-mapped Shopify equivalent."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Wix → Shopify",
+            "text": "For brands that outgrew a website builder and need real ecommerce: products, customers and content rebuilt on a platform that scales."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Squarespace → Shopify",
+            "text": "Keep the look you've built if you want it: we can carry your design language across while moving the commerce onto Shopify."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Custom platform → Shopify",
+            "text": "Bespoke or legacy system with no export tool? We work directly from your database, CSVs or API and write the migration scripts from scratch."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-shopify-migration-agency-05",
-      "settings": {}
+    "migrated": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What gets migrated",
+        "heading": "Your whole store, not just the product list.",
+        "text": "Most cheap migrations move products and stop there. Order history, customer accounts and redirects are where the real business value sits, and where the real work is.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "rich",
+        "mobile_layout": "slider",
+        "note": "Not sure what's possible with your data? Send us the details and we'll tell you straight.",
+        "button_label": "Get my free migration plan",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "Products & variants",
+            "text": "The full catalogue, including the variant structures that generic importers usually flatten or break.",
+            "list": "All variants, options & combinations\nSKUs, barcodes, pricing & compare-at\nInventory levels & locations\nImages, alt text & galleries\nCategories → collections\nCustom fields → metafields"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "Customers & accounts",
+            "text": "Your customer base moves with you, so returning buyers still recognise their own account.",
+            "list": "Customer records & contact details\nMultiple saved addresses\nTags, groups & segments\nMarketing consent preserved\nLoyalty & wholesale tiers mapped\nAccount activation handled properly"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Order history",
+            "text": "Past orders carried across, so support, reporting, and customer lifetime value don't reset to zero on launch day.",
+            "list": "Historical orders & line items\nOrder status & fulfilment records\nTransactions & refund history\nShipping & billing addresses\nOrders linked to customer records\nReporting continuity from day one"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "globe",
+            "title": "URLs & 301 redirects",
+            "text": "Every old URL is mapped to its new home, so the rankings and backlinks you've spent years earning keep working.",
+            "list": "Full URL map, old → new\n301 redirects for every page\nCanonical tags configured\nMeta titles & descriptions carried over\nSitemap & Search Console transfer\nStructured data rebuilt"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Content & pages",
+            "text": "The pages that support the sale come too, not just the catalogue.",
+            "list": "Blog posts, authors & tags\nStatic & policy pages\nNavigation & menu structure\nMedia library & assets\nProduct reviews (where exportable)\nMulti-language content"
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Apps & integrations",
+            "text": "Your operational stack is rebuilt on the Shopify side, so nothing goes dark when you switch.",
+            "list": "Email & SMS (Klaviyo and others)\nReviews platforms\nSubscriptions & recurring orders\nERP, CRM & 3PL connections\nShipping & fulfilment tools\nAnalytics & tracking re-implemented"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-shopify-migration-agency-06",
-      "settings": {}
+    "seo": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "SEO preservation",
+        "heading": "Keep the rankings you spent years earning.",
+        "text": "The single biggest risk in replatforming isn't losing data, it's losing traffic. A migration done without a proper redirect map can wipe out organic rankings overnight. For us, SEO preservation isn't an add-on. It's non-negotiable.",
+        "background": "white",
+        "button_label": "Protect my rankings - talk to us",
+        "button_target": "contact",
+        "image": "shopify://shop_images/SEO-preservation.jpg"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "A complete URL map built before we migrate anything",
+            "text": ""
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "301 redirects for every product, collection and page",
+            "text": ""
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Canonical tags, meta data and structured data carried across",
+            "text": ""
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Sitemap submission and Search Console transfer",
+            "text": ""
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "Post-launch crawl to catch any broken link or 404",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-shopify-migration-agency-07",
-      "settings": {}
+    "design": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Your design, your call",
+        "heading": "Keep the look you have, or use the move to upgrade it.",
+        "text": "A migration doesn't have to mean a redesign, and a redesign doesn't have to wait for one. Both routes are on the table, and we'll tell you honestly which makes more sense for your brand.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "rich",
+        "mobile_layout": "stack",
+        "note": "Not sure which route fits? That's exactly what the free consultation is for.",
+        "button_label": "Ask us which route suits my store",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "",
+            "title": "Keep your current design",
+            "text": "We rebuild your existing look and feel on Shopify, so customers barely notice anything changed except the speed.",
+            "list": "Your layout, branding and structure recreated on Shopify\nFamiliar experience for returning customers\nFaster, lower-cost route to launch\nBuilt on a clean, maintainable Shopify theme\nPerformance improvements are included as standard"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "",
+            "title": "Redesign as part of the move",
+            "text": "You're rebuilding anyway. Use the opportunity to fix the UX problems that have been costing you sales for years.",
+            "list": "Fresh, custom design in Figma, approved before we build\nUX and navigation rethought around how customers shop\nProduct pages and checkout tuned for conversion\nMobile-first, speed-optimised build\nOne project instead of two: less disruption overall"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-shopify-migration-agency-08",
-      "settings": {}
+    "approach": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "Our approach",
+        "heading": "How we migrate a store, step by step.",
+        "text": "Migrations go wrong when people start moving data before they understand it. We investigate first, script second, and verify everything before anything goes live.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "3",
+        "mobile_layout": "slider",
+        "footnote": "",
+        "button_label": "Start with a free store investigation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Investigate your store",
+            "text": "We audit your existing platform in detail: data structures, catalogue complexity, custom fields, URL patterns, integrations and anything unusual hiding in the setup.",
+            "note": "Before anything is moved"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "You share what needs to move",
+            "text": "You tell us exactly what data matters: which products, how far back the order history goes, which customer fields are essential. We agree the full scope in writing.",
+            "note": "Scope agreed up front"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Data mapping",
+            "text": "We map every field from your platform to its Shopify equivalent, and decide together where things don't map cleanly, rather than letting a tool guess for you.",
+            "note": "No silent data loss"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Custom scripts with failsafes",
+            "text": "Our developers write migration scripts specific to your store, with validation, error logging, retry handling and rollback points built in, so a failure never becomes lost data.",
+            "note": "Written for your data, not generic"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Test migration & verification",
+            "text": "We run the full migration into a staging store first, then reconcile record counts and spot-check data against the source until everything matches.",
+            "note": "You review before go-live"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Go live & aftercare",
+            "text": "A final delta sync captures anything new, redirects go live with the store, and we monitor closely afterwards, backed by 3 months of free post-launch support.",
+            "note": "Planned for zero downtime"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ]
     },
-    "wp_09": {
-      "type": "cm-wp-page-shopify-migration-agency-09",
-      "settings": {}
+    "hold_up": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Why our migrations hold up",
+        "heading": "Custom scripts. Failsafes at every step.",
+        "text": "Off-the-shelf migration apps work fine for simple stores. They quietly fail on complex catalogues, unusual variant structures and large order histories, which is where our approach is different.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "stack",
+        "note": "Large catalogue or years of order history? That's the kind we like.",
+        "button_label": "Get my free migration plan",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Scripts, not plugins",
+            "text": "Migration code written for your specific data structure, so unusual fields and custom setups move properly instead of being dropped."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "circle-check",
+            "title": "Validation & reconciliation",
+            "text": "Record counts checked source against destination, with spot-checks on real records, so we can prove nothing was left behind."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Rollback points",
+            "text": "Every stage is reversible. If something doesn't look right, we roll back to a known-good state rather than patching over a broken import."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Your source stays untouched",
+            "text": "We read from your existing platform, never write to it. Your current store keeps trading normally until the day you decide to switch."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
     },
-    "wp_10": {
-      "type": "cm-wp-page-shopify-migration-agency-10",
-      "settings": {}
+    "why": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "Why Cartmade",
+        "heading": "Migrations at a scale most agencies avoid.",
+        "text": "",
+        "background": "mosaic",
+        "button_label": "",
+        "button_target": "",
+        "mark": "shopify://shop_images/cm-shopify-select-partner.png"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Proven at serious volume",
+            "text": "We've migrated stores with over 400,000 customer records and 100,000 past orders, including complex catalogues with custom pricing."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Shopify Select Partner",
+            "text": "Certified by Shopify, with 6+ years and 150+ projects on the platform: we know exactly how Shopify wants your data shaped."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Developers, not just importers",
+            "text": "A 20+ strong in-house team writing real migration code, which is why we can handle the stores that break off-the-shelf tools."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Full visibility throughout",
+            "text": "A shared ClickUp board from day one, so you can follow every stage of the migration and raise anything the moment you spot it."
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "3 months free support after launch",
+            "text": "The riskiest period is the weeks right after go-live. We're still there for it, as standard on every project."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "400k+",
+            "suffix": "",
+            "label": "Customer records migrated",
+            "stars": false
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "suffix": "",
+            "label": "Shopify projects delivered",
+            "stars": false
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "on Shopify",
+            "label": "",
+            "stars": true
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_11": {
-      "type": "cm-wp-page-shopify-migration-agency-11",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
+            "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
+            "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
     },
-    "wp_12": {
-      "type": "cm-wp-page-shopify-migration-agency-12",
-      "settings": {}
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
+      }
     },
-    "wp_13": {
-      "type": "cm-wp-page-shopify-migration-agency-13",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "migration",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08",
-    "wp_09",
-    "wp_10",
-    "wp_11",
-    "wp_12",
-    "wp_13"
+    "hero",
+    "menu",
+    "proof",
+    "platforms",
+    "migrated",
+    "seo",
+    "design",
+    "approach",
+    "hold_up",
+    "why",
+    "reviews",
+    "testimonials",
+    "faq",
+    "contact"
   ]
 }

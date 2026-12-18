@@ -194,3 +194,37 @@
     gap: 96px;
   }
 }
+
+/* ---------- Optional: partner mark, photo panel ---------- */
+.cm-scope .cmv2-swhy__mark img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 80px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.cm-scope .cmv2-swhy__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-swhy__body--image {
+    align-items: center;
+  }
+
+  .cm-scope .cmv2-swhy__media img {
+    aspect-ratio: 499 / 556;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-swhy__mark img {
+    height: 108px;
+  }
+}

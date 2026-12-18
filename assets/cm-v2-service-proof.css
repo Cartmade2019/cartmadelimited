@@ -1,0 +1,45 @@
+/* Service proof strip (Figma: Service – … › 03 Proof strip). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-sproof {
+  padding-block: 28px;
+  border-bottom: 1px solid var(--v2-border);
+}
+
+.cm-scope .cmv2-sproof__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-sproof__item {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-heading);
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-sproof {
+    padding-block: 32px;
+  }
+
+  .cm-scope .cmv2-sproof__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-sproof {
+    padding-block: 40px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-sproof__item {
+    font-size: 18px;
+  }
+}

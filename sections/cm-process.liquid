@@ -2,7 +2,8 @@
   Numbered process steps on the logo-mosaic background (Figma: Services › 03 Process). A swipe slider with dots and
   arrows on phones, a grid of cards from 768px.
   Optional, for the service detail pages (Figma: Service – … › 06 Process): dotted eyebrow, plain background, a note
-  at the foot of each step and a footnote row with a button under the cards.
+  at the foot of each step and a footnote row with a button under the cards (the button centres when there is no
+  footnote), four columns from 1280px, and stacked cards instead of the slider on phones.
 {%- endcomment -%}
 {%- if section.settings.eyebrow_dot -%}
   {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
@@ -10,6 +11,13 @@
 {{ 'cm-v2-process.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign background = section.settings.background | default: 'mosaic'
+  assign modifiers = ''
+  if section.settings.columns == '4'
+    assign modifiers = modifiers | append: ' cmv2-process--cols-4'
+  endif
+  if section.settings.mobile_layout == 'stack'
+    assign modifiers = modifiers | append: ' cmv2-process--stack'
+  endif
   assign button_target = section.settings.button_target | strip
   if button_target == blank
     assign button_href = '/pages/contact-us'
@@ -20,7 +28,7 @@
   endif
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}">
+  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}{{ modifiers }}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-process__head">
         <div class="cmv2-process__intro">
@@ -75,7 +83,7 @@
     {%- endif -%}
 
     {%- if section.settings.footnote != blank or section.settings.button_label != blank -%}
-      <div class="cmv2-container cmv2-process__foot">
+      <div class="cmv2-container cmv2-process__foot{% if section.settings.footnote == blank %} cmv2-process__foot--center{% endif %}">
         {%- if section.settings.footnote != blank -%}
           <div class="cmv2-process__footnote">{{ section.settings.footnote }}</div>
         {%- endif -%}
@@ -130,6 +138,26 @@
         { "value": "mosaic", "label": "Light grey with tile mosaic" },
         { "value": "grey", "label": "Light grey" },
         { "value": "white", "label": "White" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on large screens",
+      "default": "3",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4 (from 1280px)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Phone layout",
+      "default": "slider",
+      "options": [
+        { "value": "slider", "label": "Swipe slider" },
+        { "value": "stack", "label": "Stacked cards" }
       ]
     },
     {

@@ -1,46 +1,517 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-shopify-app-development-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Shopify App Development",
+        "heading": "Make Shopify do exactly what your store needs.",
+        "text": "Private apps, public App Store apps, and custom integrations designed, built and maintained by a Shopify Select Partner team that has shipped its own apps to the App Store.",
+        "button_label": "Get my free consultation",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": ""
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Shopify app development"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "Public"
+          }
+        },
+        "tag_3": {
+          "type": "tag",
+          "settings": {
+            "label": "Private"
+          }
+        },
+        "tag_4": {
+          "type": "tag",
+          "settings": {
+            "label": "Integrations"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "20+",
+            "label": "In-house developers"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "3",
+            "label": "Published App Store apps"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-shopify-app-development-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Get my free consultation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Why Custom",
+            "target": "need"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "What We Build",
+            "target": "build"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Proof, Not Promises",
+            "target": "proof"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Why Cartmade",
+            "target": "why"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-shopify-app-development-03",
-      "settings": {}
+    "need": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "When you need more than an app store",
+        "heading": "The right app is the one built around your store.",
+        "text": "Off-the-shelf apps are great until they aren't: too rigid, too many, or simply missing the one thing you need. That's where custom development pays for itself.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "stack",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "blocks",
+            "title": "Off-the-shelf doesn't fit",
+            "text": "Your workflow is specific. We build an app shaped around how your store actually runs, not the other way round."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "App bloat is costing you",
+            "text": "Five subscriptions slowing your store down? We can replace a stack of apps with one lean, custom build."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Systems that won't talk",
+            "text": "ERP, CRM, marketplace, 3PL: we connect Shopify to the tools you already run so data flows without manual work."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "You want your own app",
+            "text": "Turn an idea into a listed, approved App Store app: a new revenue stream, built and maintained for you."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-shopify-app-development-04",
-      "settings": {}
+    "build": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What we build",
+        "heading": "How we extend your Shopify store.",
+        "text": "From a private tool only your team uses, to a public app the whole Shopify world can install, and everything that connects in between.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Get my free app consultation",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "left"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Private & custom apps",
+            "text": "Bespoke apps built for one store: yours. Custom admin tools, automations and features that live inside the Shopify dashboard your team already uses."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Public App Store apps",
+            "text": "From idea to a listed, Shopify-approved app: design, build, submission, review and ongoing maintenance. We've taken our own apps all the way through."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Custom integrations",
+            "text": "Connect Shopify to ERPs, CRMs, marketplaces, 3PLs, payment and tax systems, and tools like Klaviyo, Gorgias, Recharge and ShipStation."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "blocks",
+            "title": "APIs & automation",
+            "text": "Storefront and Admin API work, webhooks and back-office automation that remove the repetitive manual steps eating your team's time."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Data & migrations at scale",
+            "text": "Complex catalogues and large datasets are familiar ground: we've handled stores with 400,000+ customer records and 100,000+ orders."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "headset",
+            "title": "App maintenance & support",
+            "text": "Apps need looking after as Shopify evolves. We keep yours secure, compliant and running on the platform's latest standards."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-shopify-app-development-05",
-      "settings": {}
+    "proof": {
+      "type": "cm-service-work",
+      "settings": {
+        "small_title": "Proof, not promises",
+        "heading": "Apps we built, shipped, and maintain.",
+        "text": "We don't just build apps for clients: we've designed, published and support our own apps on the Shopify App Store. The full lifecycle, proven.",
+        "header_style": "split",
+        "background": "white",
+        "layout": "grid",
+        "card_style": "card",
+        "button_label": "View all our apps on the Shopify App Store",
+        "button_target": "https://apps.shopify.com/partners/cartmade-commerce",
+        "caption": "Every one of these is publicly listed, Shopify-approved, and maintained by our team: the same team that will build yours."
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/ymm-autofit.png",
+            "logo": "shopify://shop_images/cm-wpt-products-logos-autofit-ai.svg",
+            "tag": "Free trial",
+            "title": "AutoFit AI - Year Make Model",
+            "text": "Helps auto-parts stores ensure fitment with Year/Make/Model filters and AI-assisted matching.",
+            "facts": "4.7 (7 reviews)\nFrom $19.99/month",
+            "button_label": "View on App Store",
+            "button_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+            "link_label": ""
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/app.png",
+            "logo": "shopify://shop_images/cm-wpt-products-logos-marketwise.jpg",
+            "tag": "Free plan",
+            "title": "MarketWise: Merchandiser",
+            "text": "A 4-in-1 merchandising toolkit: restock alerts, collection sorting, labels and free-shipping bars.",
+            "facts": "5.0 (2 reviews)\nFree plan, paid from $49",
+            "button_label": "View on App Store",
+            "button_link": "https://apps.shopify.com/marketwise-merchandiser",
+            "link_label": ""
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/catalog-cart.png",
+            "tag": "Free trial",
+            "title": "PDF Converter",
+            "text": "Turns static PDFs into interactive, shoppable images for a smoother browse-to-buy experience.",
+            "button_label": "View on App Store",
+            "button_link": "https://apps.shopify.com/pdf-converter",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-shopify-app-development-06",
-      "settings": {}
+    "why": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "Why Cartmade",
+        "heading": "A team that has actually shipped apps.",
+        "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results.",
+        "background": "mosaic",
+        "button_label": "Get my free app consultation",
+        "button_target": "contact",
+        "mark": "shopify://shop_images/cm-shopify-select-partner.png"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Shopify Select Partner",
+            "text": "Certified by Shopify: verified expertise and direct access to the platform's latest developer tools and APIs."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "We've published our own apps",
+            "text": "Three live App Store apps means we know the entire lifecycle first-hand: build, submission, approval and maintenance."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "20+ in-house developers",
+            "text": "No outsourcing and no hand-offs. The people who scope your app are the people who build, test and ship it."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Custom over bloat",
+            "text": "We lean toward lean, cost-effective custom development instead of stacking pre-built apps: clients tell us it pays off."
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "Built to last",
+            "text": "Scalable, secure and on Shopify's latest standards, with full visibility via a shared ClickUp board and 3 months free support."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "3 apps",
+            "suffix": "",
+            "label": "Published on the Shopify App Store",
+            "stars": false
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "20+",
+            "suffix": "",
+            "label": "In-house developers",
+            "stars": false
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "on Shopify",
+            "label": "",
+            "stars": true
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-shopify-app-development-07",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From idea to installed: a clear path.",
+        "text": "A structured process so you always know the scope, the timeline, and exactly what happens next.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "3",
+        "mobile_layout": "slider",
+        "footnote": "",
+        "button_label": "Get my free app consultation",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Discovery",
+            "text": "A call to understand your store, your systems and the problem to solve, and whether a private app, public app or integration is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Scope & quote",
+            "text": "A clear specification, architecture and fixed quote. Once agreed, your dedicated ClickUp board goes live from day one."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Design & architecture",
+            "text": "We map the data flows, app logic and any interface, and confirm the approach with you before development starts."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Development",
+            "text": "Our in-house team builds to Shopify's latest standards: secure, scalable, and visible to you the whole way through."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Quality assurance",
+            "text": "We test functionality, performance, security and edge cases thoroughly before anything touches your live store."
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Launch & support",
+            "text": "We deploy to your store, or manage App Store submission and approval, backed by 3 months of free post-launch support."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-shopify-app-development-08",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "Questions, answered",
+        "heading": "Before you book a call.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "shopifyappnew",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Explore All Services",
+        "button_link": "/pages/our-services"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08"
+    "hero",
+    "menu",
+    "need",
+    "build",
+    "proof",
+    "why",
+    "process",
+    "faq",
+    "contact"
   ]
 }

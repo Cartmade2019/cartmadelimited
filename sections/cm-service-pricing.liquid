@@ -55,6 +55,9 @@
                   {%- endif -%}
                 </div>
                 <h3 class="cmv2-sprice__name">{{ block.settings.name | escape }}</h3>
+                {%- if block.settings.text != blank -%}
+                  <p class="cmv2-sprice__meta cmv2-sprice__desc">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
                 <p class="cmv2-sprice__price">
                   <span class="cmv2-sprice__amount">{{ block.settings.price | escape }}</span>
                   {%- if block.settings.price_note != blank %}
@@ -268,6 +271,12 @@
           "id": "name",
           "label": "Name",
           "default": "Starter"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "info": "Optional short paragraph under the name."
         },
         {
           "type": "text",

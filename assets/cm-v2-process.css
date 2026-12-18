@@ -297,3 +297,47 @@
     flex-basis: 1100px;
   }
 }
+
+/* Button alone under the cards: centred */
+.cm-scope .cmv2-process__foot--center {
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-process__foot.cmv2-process__foot--center {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Stacked cards on phones instead of the slider */
+@media (max-width: 767px) {
+  .cm-scope .cmv2-process--stack .cmv2-process__slider .swiper-wrapper.cmv2-process__track {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+
+  .cm-scope .cmv2-process--stack .cmv2-process__slider .swiper-slide.cmv2-process__card {
+    flex: none;
+  }
+
+  .cm-scope .cmv2-process--stack .cmv2-process__controls {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-process--cols-4 .cmv2-process__slider .swiper-wrapper.cmv2-process__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-process--cols-4 .cmv2-process__slider .swiper-wrapper.cmv2-process__track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

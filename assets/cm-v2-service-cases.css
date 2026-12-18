@@ -1,0 +1,71 @@
+/* Service before & after rows (Figma: Accessibility › 07 Our Work). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   Stacked below 1024px; from 1024px the store image (38%) sits beside the results image (58%), sides alternating. */
+.cm-scope .cmv2-scases__list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: var(--v2-stack) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-scases__case {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-scases__case img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.cm-scope .cmv2-scases__caption {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-body);
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-scases__case {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-scases__case img {
+    border-radius: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-scases__list {
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-scases__case {
+    display: grid;
+    grid-template-columns: 38fr 58fr;
+    align-items: center;
+    gap: 4.3%;
+  }
+
+  .cm-scope .cmv2-scases__case:nth-child(even) {
+    grid-template-columns: 58fr 38fr;
+  }
+
+  .cm-scope .cmv2-scases__case:nth-child(even) .cmv2-scases__store {
+    order: 2;
+  }
+
+  .cm-scope .cmv2-scases__caption {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-scases__case img {
+    border-radius: 24px;
+  }
+}

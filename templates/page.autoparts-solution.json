@@ -1,56 +1,615 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-autoparts-solution-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Autoparts Solution",
+        "heading": "Shopify Auto Parts Store Development Experts",
+        "text": "Cartmade is the Shopify agency for auto parts ecommerce. We build Shopify auto parts websites and car parts stores with Year Make Model fitment, VIN and registration lookup, supplier feed integrations and large catalogue management. As an auto parts ecommerce development agency, we also build custom automotive apps.",
+        "button_label": "Get a Free Store Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": ""
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Shopify Select Partner"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "20+ Auto Parts Stores Built"
+          }
+        },
+        "tag_3": {
+          "type": "tag",
+          "settings": {
+            "label": "AutoFit AI - Official Developers"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "35m+",
+            "label": "SKUs migrated"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "62%",
+            "label": "Avg return drop"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-autoparts-solution-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Get a Free Store Audit",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Everything We Do",
+            "target": "services"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Our Own Technology",
+            "target": "technology"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Fitment Data Expertise",
+            "target": "fitment"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Our Work",
+            "target": "work"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Why We're The Best",
+            "target": "best"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-autoparts-solution-03",
-      "settings": {}
+    "services": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Everything we do",
+        "heading": "Full-Stack Auto Parts Shopify Expertise",
+        "text": "From brand-new builds to complex migrations and fitment system installs, we handle every layer of an auto parts store, inside and out.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "Custom Store Builds",
+            "text": "Custom Shopify 2.0 stores built from the ground up with integrated auto parts YMM fitment, faceted navigation, an ACES-ready catalog structure, and a mobile-first design that drives conversions."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Platform Migrations",
+            "text": "Moving from WooCommerce, Magento, or BigCommerce? We migrate your entire catalog, customer data, and order history with zero downtime."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "YMM Fitment Systems",
+            "text": "We install, configure, and populate our own AutoFit AI app: Year/Make/Model filter, My Garage, AI fitment chat, and checkout verification set up for your exact catalog."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Fitment Data Management",
+            "text": "ACES/PIES imports, TecDoc integration, bulk fitment table uploads, data normalization, and ongoing catalog maintenance. We are the fitment data specialists."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "Theme Development",
+            "text": "Custom themes built for high-SKU auto stores: fast load times, robust filtering, part number SEO, and conversion-optimized product pages. Not fashion-store templates repurposed."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Custom App Development",
+            "text": "When the app store doesn't cut it, we build bespoke Shopify apps: dealer pricing, trade account portals, custom order workflows, and mobile apps tailored to your operations."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-autoparts-solution-04",
-      "settings": {}
+    "technology": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Our own technology",
+        "heading": "We Built AutoFit AI. We Install It in Your Store.",
+        "text": "AutoFit AI is the fitment app we created and maintain on the Shopify App Store. Every auto parts store we build comes with it preconfigured and ready to use, not bolted on as an afterthought.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Year / Make / Model Filter",
+            "text": "Customers can select their vehicle anywhere on the store, ensuring only compatible parts are displayed. Supports over 500 million vehicle records across all major markets."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "My Garage Vehicle Storage",
+            "text": "Shoppers save their vehicles so every return visit shows fitment-filtered results instantly. Higher repeat purchase rate, lower bounce rate."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "message-square",
+            "title": "AI Fitment Chat",
+            "text": "An AI assistant answers fitment questions in natural language (\"will this fit my 2020 Silverado 5.3?\"), eliminating pre-purchase support tickets."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "circle-check",
+            "title": "Checkout Fitment Verification",
+            "text": "A final compatibility check at checkout confirms that the part fits the customer's saved vehicle, giving them the confidence to complete their purchase and reducing return-on-delivery rates."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Fitment Analytics Dashboard",
+            "text": "See exactly which vehicles drive search traffic, identify products with fitment data gaps, and understand where customers abandon their journey, all through actionable insights, not just charts."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Pre-Filled Vehicle Data Integration",
+            "text": "AutoFit AI includes 30,000+ pre-filled vehicle records, enabling users to quickly map products to compatible vehicles and manage fitment data at scale."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-autoparts-solution-05",
-      "settings": {}
+    "fitment": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Fitment data expertise",
+        "heading": "We're the Fitment Specialists.",
+        "text": "Moving platforms is only half the job. Auto parts stores live or die by fitment data accuracy. We've migrated millions of SKUs and fitment records without a single data loss or fitment gap.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "ACES & PIES Data Migrations",
+            "text": "We ingest your ACES fitment files and PIES product data, normalize and transform them into Shopify-compatible structures, and associate every fitment row to the correct product and vehicle combination."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Platform-to-Platform Transfers",
+            "text": "WooCommerce, Magento 1/2, BigCommerce, custom platforms: we extract catalog data, fitment tables, pricing rules, product images, and customer accounts. Nothing gets left behind."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Fitment Data Audit & Cleanup",
+            "text": "We review your existing fitment data for missing vehicles, duplicate records, inconsistent naming and incorrect matches. Then we clean and standardize it, so every part is linked to the right vehicles before it goes live."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Bulk Catalog Operations at Scale",
+            "text": "100,000+ SKU catalogs are routine for us. We've built pipelines that handle multi-million row fitment datasets, bulk metafield writes, and image CDN migrations without downtime."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "globe",
+            "title": "Supplier Feed Integrations",
+            "text": "Live connections to supplier data feeds (LKQ, Turn 14, Keystone, SDC, and more) with automatic fitment sync so your catalog stays current without manual updates."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "circle-check",
+            "title": "Post-Migration Fitment QA",
+            "text": "After every migration, we run a full fitment accuracy check sampling across vehicle families, part categories, and year ranges before we sign off and you go live."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-autoparts-solution-06",
-      "settings": {}
+    "work": {
+      "type": "cm-service-work",
+      "settings": {
+        "small_title": "Our work",
+        "heading": "Auto Parts Stores We've Built & Scaled",
+        "text": "20+ auto parts stores successfully launched. Every project below is a real Shopify build, showcasing different niches, unique challenges, and consistent results.",
+        "header_style": "centered",
+        "background": "white",
+        "layout": "slider",
+        "card_style": "browser",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "caption": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/car-panels-direct.png",
+            "title": "Car panels direct",
+            "tag": "Car Parts - UK",
+            "link_label": "View store"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/torque-monsta.png",
+            "title": "Torque Monsta",
+            "tag": "Performance Parts - US",
+            "link_label": "View store"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/BCP-Automotive.png",
+            "title": "BCP Automotive",
+            "tag": "Truck & Car Parts - WooCommerce → Shopify",
+            "link_label": "View store"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/rudy.png",
+            "title": "Rudysdiesel",
+            "tag": "Diesel & Parts - Shopify",
+            "link_label": "View store"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/flex-tred.png",
+            "title": "Flextreadmats",
+            "tag": "Floor Mats - Shopify",
+            "link_label": "View store"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/legendary.png",
+            "title": "Legendary Auto Interiors",
+            "tag": "Auto Interiors - Shopify",
+            "link_label": "View store"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-autoparts-solution-07",
-      "settings": {}
+    "best": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Why we're the best",
+        "heading": "Deeper Auto Parts Expertise. Better Shopify Results.",
+        "text": "Auto parts is one of our core specialties. We've built 20+ auto parts stores and created our own fitment app, AutoFit AI. We understand the fitment data, large catalogs and buying questions that come with selling parts online.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "left"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "We created the leading fitment app",
+            "text": "AutoFit AI is our own product on the Shopify App Store. No agency knows fitment technology more deeply than the team that built the tool from scratch. You benefit from that on every project."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "20+ auto parts stores and counting",
+            "text": "We've built stores across performance, OEM, truck accessories, lighting, off-road, and import parts niches. Every store has taught us something. That accumulated knowledge is applied to your project from day one."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "We've migrated millions of fitment records",
+            "text": "ACES, PIES, TecDoc, custom formats: we've processed them all at scale. When you move platforms with us, your fitment data comes across clean, complete, and correctly associated."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Results, not deliverables",
+            "text": "We measure success by conversion rate, return rate, and revenue, not by whether the store \"went live.\" Every decision we make, from navigation structure to fitment UX, is driven by what actually moves the numbers."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "A 20-person team, fully in-house",
+            "text": "No subcontracting, no freelancers. A dedicated internal team of Shopify developers, data engineers, and designers, all with auto parts ecommerce experience. Your project doesn't get handed off."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-autoparts-solution-08",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From First Call to Record-Breaking Launch",
+        "text": "Four clear steps. Fixed pricing. Milestone-driven delivery. You always know where your store is and when it ships.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "4",
+        "mobile_layout": "stack",
+        "footnote": "",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Discovery & Data Audit",
+            "text": "We audit your current catalog, fitment data format, platform, and integrations, then map a realistic scope with fixed pricing and a timeline you can hold us to."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Design & Architecture",
+            "text": "Custom UI designed around your catalog size, part category depth, and customer behavior. Technical architecture spec'd for optimal performance at your SKU volume."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Build, Migrate & QA",
+            "text": "Theme development, fitment data migration, and AutoFit AI config, all on staging with milestone reviews. Full performance, SEO, and fitment accuracy testing before sign-off."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Launch & Results",
+            "text": "Go-live with zero downtime, 301 redirects, and Google Shopping feeds live from day one. We stay on for 30 days post-launch measuring results, not just delivery."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
     },
-    "wp_09": {
-      "type": "cm-wp-page-autoparts-solution-09",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Reviews",
+        "heading": "Merchants using AutoFit AI app.",
+        "text": "",
+        "rating_score": "4.5",
+        "rating_text": "on the Shopify App Store",
+        "button_label": "Read all reviews",
+        "button_link": "https://apps.shopify.com/autofit-ai-year-make-model"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Majesticcarmats",
+            "rating": 5,
+            "back_image": "shopify://shop_images/Majesticcarmats-Autoparts-Store.png",
+            "text": "<p>AutoFit AI has been a fantastic addition to our Shopify store. The Year/Make/Model filter works flawlessly and has made it significantly easier for our customers to find the exact products they need. Since installing it, we've seen a smoother shopping experience and better product discovery, which has positively impacted our business.</p><p>I also want to specifically highlight the outstanding support from Bipul. He was responsive, knowledgeable, and genuinely committed to helping us get everything set up properly. Any questions or adjustments we needed were handled quickly and professionally.</p><p>Overall, this app delivers real value, both in functionality and customer support. I highly recommend it to any store that relies on precise vehicle fitment filtering.</p>",
+            "author": "Majesticcarmats, Car Parts - UK"
+          }
+        }
+      },
+      "block_order": [
+        "review_1"
+      ]
     },
-    "wp_10": {
-      "type": "cm-wp-page-autoparts-solution-10",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "autoparts",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08",
-    "wp_09",
-    "wp_10"
+    "hero",
+    "menu",
+    "services",
+    "technology",
+    "fitment",
+    "work",
+    "best",
+    "process",
+    "reviews",
+    "faq",
+    "contact"
   ]
 }

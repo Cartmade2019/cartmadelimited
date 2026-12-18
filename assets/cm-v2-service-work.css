@@ -1,0 +1,266 @@
+/* Service work cards (Figma: Mobile App › 05 Selected Work, Shopify App › 05 Proof, Not Promises,
+   Autoparts › 06 Our Work). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
+   Grid layout: swipe slider below 1024px, three columns above. Slider layout: swipe on every screen. */
+.cm-scope .cmv2-swork {
+  --wk-pad: 20px;
+  --wk-radius: 16px;
+  --wk-slide: 300px;
+}
+
+/* ---------- Centred header with the small title in a pill (Autoparts › Our Work) ---------- */
+.cm-scope .cmv2-swork__head--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 960px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cm-scope .cmv2-swork__head--centered .cmv2-h2,
+.cm-scope .cmv2-swork__head--centered .cmv2-lead {
+  margin: 0;
+}
+
+.cm-scope .cmv2-swork__pill {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  margin: 0;
+  padding: 0 19px;
+  border: 1px solid var(--v2-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-heading);
+}
+
+/* ---------- Track ---------- */
+.cm-scope .cmv2-swork__slider .swiper-wrapper.cmv2-swork__track > .swiper-slide {
+  flex: 0 0 var(--wk-slide);
+}
+
+/* ---------- Card ---------- */
+.cm-scope .cmv2-swork__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--v2-border);
+  border-radius: var(--wk-radius);
+  background: #fff;
+}
+
+.cm-scope .cmv2-swork__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cm-scope .cmv2-swork__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--wk-pad);
+}
+
+.cm-scope .cmv2-swork__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cm-scope .cmv2-swork__logo img {
+  display: block;
+  width: auto;
+  max-width: 188px;
+  height: 40px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.cm-scope .cmv2-swork__title,
+.cm-scope .cmv2-swork__name {
+  margin: 0;
+  font-size: var(--v2-card-title);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-swork__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-swork__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--v2-heading);
+  --svc-check: 16px;
+}
+
+.cm-scope .cmv2-swork__facts .cmv2-svc-check {
+  padding-left: 22px;
+}
+
+.cm-scope .cmv2-swork__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.cm-scope .cmv2-swork__actions .common-button.cmv2-btn a {
+  height: 48px;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.cm-scope .cmv2-swork__link img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Browser frame style (Autoparts store cards) ---------- */
+.cm-scope .cmv2-swork__browser {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--v2-border);
+  background: var(--v2-surface-alt);
+}
+
+.cm-scope .cmv2-swork__dots {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+}
+
+.cm-scope .cmv2-swork__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--v2-border);
+}
+
+.cm-scope .cmv2-swork__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 33px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 33px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-swork--browser .cmv2-swork__media img {
+  aspect-ratio: 438 / 453;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cm-scope .cmv2-swork__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-swork__meta {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-swork--browser .cmv2-swork__name {
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-swork {
+    --wk-pad: 24px;
+    --wk-radius: 20px;
+    --wk-slide: 340px;
+  }
+
+  .cm-scope .cmv2-swork__head--centered {
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-swork__text {
+    font-size: 18px;
+  }
+}
+
+/* Grid layout: three columns from 1024px */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-swork--grid .cmv2-swork__slider .swiper-wrapper.cmv2-swork__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-swork--grid .cmv2-swork__controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-swork--slider {
+    --wk-slide: 400px;
+  }
+
+  .cm-scope .cmv2-swork--slider .cmv2-swork__track {
+    --cm-slide-gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-swork--grid .cmv2-swork__slider .swiper-wrapper.cmv2-swork__track {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-swork--slider {
+    --wk-slide: 440px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-swork {
+    --wk-pad: 32px;
+    --wk-radius: 24px;
+  }
+
+  .cm-scope .cmv2-swork--slider {
+    --wk-slide: 560px;
+  }
+}

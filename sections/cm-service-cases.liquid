@@ -1,0 +1,128 @@
+{%- comment -%}
+  Before & after case rows for service pages (Figma: Accessibility › 07 Our Work): section header, then one row per
+  case with a store image beside a larger results image, alternating sides. Stacked on phones and tablets.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-cases.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-scases">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-scases__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="cmv2-scases__case"{{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <div class="cmv2-scases__store">
+                  {%- render 'cm-image', image: block.settings.image, width: 1000 -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.results_image != blank -%}
+                <div class="cmv2-scases__results">
+                  {%- render 'cm-image', image: block.settings.results_image, width: 1600 -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}
+                <p class="cmv2-scases__caption">{{ block.settings.caption | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {% render 'cm-service-actions',
+        section: section,
+        label: section.settings.button_label,
+        target: section.settings.button_target
+      %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service before & after",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Our work"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Before & after."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to /pages/contact-us."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "case",
+      "name": "Case",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Store image"
+        },
+        {
+          "type": "image_picker",
+          "id": "results_image",
+          "label": "Results image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service before & after"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,316 @@
+{%- comment -%}
+  Work / case cards for service pages (Figma: Mobile App › 05 Selected Work, Shopify App › 05 Proof, Not Promises,
+  Autoparts › 06 Our Work). Section header, then cards with an image, an optional logo + tag row, title, text, facts
+  and links. "Grid" swipes below 1024px and shows three columns above; "Slider" swipes on every screen.
+  The "Browser" card style frames each screenshot in a browser bar with the store name and link underneath.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-work.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign card_style = section.settings.card_style | default: 'card'
+  assign layout = section.settings.layout | default: 'grid'
+  assign link_icon = 'cm-v2-icon-arrow-right.svg' | asset_url
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-swork cmv2-swork--{{ layout }} cmv2-swork--{{ card_style }}">
+    <div class="cmv2-container">
+      {%- if section.settings.header_style == 'centered' -%}
+        <div class="cmv2-swork__head--centered">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-swork__pill">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="cmv2-lead">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="cmv2-head cmv2-svc-head">
+          <div class="cmv2-svc-head__main">
+            {%- if section.settings.small_title != blank -%}
+              <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+            {%- endif -%}
+            <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+          </div>
+          {%- if section.settings.text != blank -%}
+            <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-svc-slider cmv2-swork__slider" data-cm-slider>
+        <ul class="swiper-wrapper cmv2-svc-track cmv2-swork__track" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign facts = block.settings.facts | newline_to_br | split: '<br />' -%}
+            <li class="swiper-slide cmv2-swork__card" {{ block.shopify_attributes }}>
+              {%- if card_style == 'browser' -%}
+                <div class="cmv2-swork__browser" aria-hidden="true">
+                  <span class="cmv2-swork__dots"><span></span><span></span><span></span></span>
+                  <span class="cmv2-swork__url">{{ block.settings.browser_url | escape }}</span>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.image != blank -%}
+                <div class="cmv2-swork__media">
+                  {%- render 'cm-image', image: block.settings.image, width: 1000 -%}
+                </div>
+              {%- endif -%}
+              <div class="cmv2-swork__body">
+                {%- if card_style == 'browser' -%}
+                  <div class="cmv2-swork__footer">
+                    <div>
+                      <h3 class="cmv2-swork__name">{{ block.settings.title | escape }}</h3>
+                      {%- if block.settings.tag != blank -%}
+                        <p class="cmv2-swork__meta">{{ block.settings.tag | escape }}</p>
+                      {%- endif -%}
+                    </div>
+                    {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                      <a class="cmv2-link cmv2-swork__link" href="{{ block.settings.link }}">
+                        {{- block.settings.link_label | escape -}}
+                        <img src="{{ link_icon }}" alt="" width="18" height="18" loading="lazy">
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- else -%}
+                  {%- if block.settings.logo != blank or block.settings.tag != blank -%}
+                    <div class="cmv2-swork__brand">
+                      {%- if block.settings.logo != blank -%}
+                        <span class="cmv2-swork__logo">
+                          {%- render 'cm-image', image: block.settings.logo, width: 400 -%}
+                        </span>
+                      {%- endif -%}
+                      {%- if block.settings.tag != blank -%}
+                        <span class="cmv2-svc-tag cmv2-swork__tag">{{ block.settings.tag | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <h3 class="cmv2-swork__title">{{ block.settings.title | escape }}</h3>
+                  {%- if block.settings.text != blank -%}
+                    <p class="cmv2-swork__text">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                  {%- if block.settings.facts != blank -%}
+                    <ul class="cmv2-swork__facts" role="list">
+                      {%- for fact in facts -%}
+                        {%- assign fact_text = fact | strip -%}
+                        {%- if fact_text != blank -%}
+                          <li class="cmv2-svc-check">{{ fact_text | escape }}</li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                  {%- if block.settings.button_label != blank or block.settings.link != blank -%}
+                    <div class="cmv2-swork__actions">
+                      {%- if block.settings.button_label != blank -%}
+                        {% render 'cm-button',
+                          label: block.settings.button_label,
+                          url: block.settings.button_link,
+                          class: 'cmv2-btn cmv2-btn--dark',
+                          icon: 'cm-v2-icon-arrow-up-right.svg'
+                        %}
+                      {%- endif -%}
+                      {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                        <a class="cmv2-link cmv2-swork__link" href="{{ block.settings.link }}">
+                          {{- block.settings.link_label | escape -}}
+                          <img src="{{ link_icon }}" alt="" width="18" height="18" loading="lazy">
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cmv2-slider-controls cmv2-swork__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous project">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next project">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="cmv2-container">
+        {% render 'cm-service-actions',
+          section: section,
+          label: section.settings.button_label,
+          target: section.settings.button_target,
+          caption: section.settings.caption
+        %}
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service work cards",
+  "class": "cm-scope",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Selected work"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Work we're proud of."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "header_style",
+      "label": "Header",
+      "default": "split",
+      "options": [
+        { "value": "split", "label": "Heading left, text right" },
+        { "value": "centered", "label": "Centred, small title in a pill" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "Three columns (swipe below 1024px)" },
+        { "value": "slider", "label": "Swipe slider on every screen" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "default": "card",
+      "options": [
+        { "value": "card", "label": "Image, then text" },
+        { "value": "browser", "label": "Screenshot in a browser frame" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Button under the cards"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to /pages/contact-us."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Text under the button"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "browser_url",
+          "label": "Address bar text",
+          "info": "Browser frame card style only."
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "info": "A pill beside the logo, or a line under the name in the browser frame style."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Project"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "facts",
+          "label": "Facts",
+          "info": "One per line."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "View project"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service work cards"
+    }
+  ]
+}
+{% endschema %}

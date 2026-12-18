@@ -1,46 +1,610 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-ecommerce-seo-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Ecommerce SEO",
+        "heading": "Your Shopify store should be ranking on Google. Let us make it happen.",
+        "text": "Most Shopify stores leave thousands in revenue on the table every month because organic search is an afterthought. We fix that with technical SEO, strategic content, and ongoing optimization built specifically for the Shopify platform.",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": ""
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Average 40% organic traffic increase in 90 days"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "SEO delivers 14x ROI vs paid ads over 12 months"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "100+",
+            "label": "Stores improved"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "6+",
+            "label": "Years on Shopify"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "70+",
+            "label": "Verified reviews"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-ecommerce-seo-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Why Shopify SEO Matters",
+            "target": "matters"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Methodology",
+            "target": "methodology"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Pricing Plans",
+            "target": "pricing"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-ecommerce-seo-03",
-      "settings": {}
+    "matters": {
+      "type": "cm-service-points",
+      "settings": {
+        "small_title": "Why Shopify SEO matters",
+        "heading": "The numbers that make SEO non-negotiable.",
+        "text": "",
+        "background": "white",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "53%",
+            "label": "of all website traffic globally comes from organic search"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "14x",
+            "label": "higher ROI from SEO vs paid advertising over 12 months"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "30%",
+            "label": "of eCommerce returns are caused by poor product page SEO and unclear descriptions"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "3.5x",
+            "label": "higher conversion rate from organic traffic vs paid clicks"
+          }
+        },
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "heading": "Why Shopify SEO is a specialist skill",
+            "points": "Shopify uses Liquid templating and JavaScript rendering that most SEO agencies have never worked with\nFaceted navigation and collection URL structures create indexation problems that kill rankings if not handled correctly\nThird-party Shopify apps inject scripts that slow your store and confuse search engine crawlers\nCartmade has built and optimised 100+ Shopify stores"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "heading": "What you can expect from us",
+            "points": "No vanity metrics: we report on rankings, traffic, and revenue impact only\nFull transparency: every action tracked in a shared project board so you always know what we are working on\nShopify-specific expertise: not a generic SEO agency that happens to take Shopify clients\nResults within 60 to 90 days: measurable improvements backed by data, not promises"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4",
+        "column_1",
+        "column_2"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-ecommerce-seo-04",
-      "settings": {}
+    "methodology": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Our SEO methodology",
+        "heading": "Every area we work on to improve your rankings.",
+        "text": "We do not apply a one-size-fits-all template. Every store gets a custom strategy built on a full audit of where you are and where the biggest opportunities lie. Here is every discipline we work across.",
+        "background": "grey",
+        "columns": "3",
+        "card_style": "accordion",
+        "mobile_layout": "stack",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Keyword Research & Strategy",
+            "text": "We research the exact terms your target customers are searching, map them to the right pages on your store, and build a keyword strategy that prioritises high-intent, commercial searches that convert."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Keyword Gap Analysis",
+            "text": "We identify keywords your competitors rank for that you don't. These keyword gaps reveal opportunities to increase traffic, create new content, optimize existing pages, and capture quick wins."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "Competitor Analysis",
+            "text": "We perform a full analysis of your top competitors: their ranking pages, backlink profiles, content strategies, and technical setups to understand exactly what it takes to outrank them."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Technical SEO",
+            "text": "We fix the foundations that determine whether Google can crawl, render, and index your store. This includes Liquid rendering issues, JavaScript SEO, faceted URL handling, canonical tags, sitemaps, and crawl budget management."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "On-Page SEO",
+            "text": "We optimise every on-page element that influences rankings: title tags, meta descriptions, H1 and heading structures, and internal linking architecture."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Off-Page SEO & Link Building",
+            "text": "Sustainable authority building through editorial link acquisition, digital PR, and content that earns links naturally. We build the off-page signals that tell Google your store deserves to rank."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "Core Web Vitals & Page Speed",
+            "text": "Page speed is a direct Google ranking factor. We audit every app injecting code into your store, optimise images, fonts, and scripts, and improve LCP, INP, and CLS scores to meet Google's Core Web Vitals thresholds."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "message-square",
+            "title": "AI Readability & AI Search Visibility",
+            "text": "Search in 2026 is not just Google. AI tools like ChatGPT, Perplexity, and Google AI Overviews are surfacing product recommendations and brand mentions. We optimise your content and structured data to appear in AI-generated search results and recommendations."
+          }
+        },
+        "feature_9": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "globe",
+            "title": "Local SEO",
+            "text": "For brands with a physical presence or targeting specific regions, we optimise your Google Business Profile and build local citations to drive local traffic."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8",
+        "feature_9"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-ecommerce-seo-05",
-      "settings": {}
+    "pricing": {
+      "type": "cm-service-pricing",
+      "settings": {
+        "small_title": "Pricing plans",
+        "heading": "Three plans. One goal: more organic revenue for your store.",
+        "text": "Choose the level of SEO investment that matches your current stage. Every plan starts with a free audit so we both understand exactly where your store stands.",
+        "note": "",
+        "background": "grey"
+      },
+      "blocks": {
+        "plan_foundation": {
+          "type": "plan",
+          "settings": {
+            "label": "One-Time",
+            "name": "SEO Foundation",
+            "text": "For stores that need a clear picture of their SEO health and a prioritised action plan they can implement.",
+            "price": "Custom",
+            "price_note": "",
+            "meta": "Priced based on store size and catalogue complexity",
+            "features": "# Technical delivery\nFull technical SEO crawl and audit report\nJavaScript and Liquid rendering analysis\nIndexation and crawl budget review\nCore Web Vitals and page speed audit\nDuplicate content and canonical tag review\n# Strategy deliverables\nKeyword research and opportunity map\nCompetitor analysis and keyword gap report\nOn-page optimization recommendations\nPrioritized action plan with effort vs impact scoring\n60-minute strategy and findings call\n# What to expect\nA complete picture of your SEO position, a clear list of what is hurting your rankings, and a prioritised roadmap your team can begin implementing immediately.",
+            "featured": false,
+            "featured_label": "Most Popular",
+            "button_label": "Get a Quote",
+            "button_target": "contact"
+          }
+        },
+        "plan_growth": {
+          "type": "plan",
+          "settings": {
+            "label": "Growth Retainer",
+            "name": "SEO Growth",
+            "text": "For brands serious about building consistent organic traffic and revenue over a 6-month engagement.",
+            "price": "From £799/mo",
+            "price_note": "",
+            "meta": "6-month minimum · billed monthly · scales with store size",
+            "features": "# Includes everything in Foundation, plus\nMonthly technical SEO maintenance and fixes\nOn-page optimisation across collections and products\nCore Web Vitals monitoring and ongoing improvements\nAI readability and AI Overview optimisation\nContent strategy and monthly content updates\nLink building campaign (3 to 5 links per month)\nLocal SEO if applicable\nKeyword ranking tracker with weekly updates\nMonthly performance report with traffic and revenue impact\nMonthly strategy call with your dedicated account manager\nShared ClickUp project board with full visibility\n# What to expect at 6 months\nMeasurable improvement in keyword rankings across your target terms, a consistent increase in organic traffic, and clear attribution of SEO to revenue. Most stores see 30 to 50% organic traffic growth within the first 6 months.",
+            "featured": true,
+            "featured_label": "Most Popular",
+            "button_label": "Start with Free Audit",
+            "button_target": "contact"
+          }
+        },
+        "plan_enterprise": {
+          "type": "plan",
+          "settings": {
+            "label": "Enterprise / Ongoing",
+            "name": "SEO Enterprise",
+            "text": "For high-volume Shopify Plus stores needing aggressive SEO growth at scale, across large catalogues and multiple markets.",
+            "price": "Custom",
+            "price_note": "",
+            "meta": "Scoped to your catalogue size, markets, and growth targets",
+            "features": "# Includes everything in Growth, plus\nLarge catalogue SEO at scale (1,000 to 100,000+ SKUs)\nProgrammatic SEO for product and category pages\nInternational and multi-language SEO with hreflang\nAdvanced structured data and rich result optimisation\nCRO integration: SEO landing pages optimised to convert\nAI search presence management (ChatGPT, Perplexity, Gemini)\nCustom reporting dashboard with real-time data\nWeekly strategy calls with senior SEO lead\nPriority response and dedicated ClickUp channel\nQuarterly competitor landscape review\n# What to expect ongoing\nA compounding SEO programme that systematically covers every part of your store, with regular strategic reviews to adapt to algorithm changes and new opportunities as your business grows.",
+            "featured": false,
+            "featured_label": "Most Popular",
+            "button_label": "Get a Quote",
+            "button_target": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "plan_foundation",
+        "plan_growth",
+        "plan_enterprise"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-ecommerce-seo-06",
-      "settings": {}
+    "compare": {
+      "type": "cm-service-compare",
+      "settings": {
+        "small_title": "What is included in each plan",
+        "heading": "A quick reference guide across all three plans.",
+        "text": "",
+        "swipe_hint": "Swipe to compare all plans →",
+        "background": "white",
+        "label_heading": "Feature",
+        "column_1": "Foundation\nCustom",
+        "column_2": "Growth (6mo)\nFrom £799/mo · Most popular",
+        "column_3": "Enterprise\nCustom",
+        "column_4": "",
+        "highlight": "2"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Full technical SEO audit",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Keyword research and gap analysis",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Competitor analysis",
+            "value_1": "yes",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "On-page optimisation",
+            "value_1": "Recommendations only",
+            "value_2": "Monthly",
+            "value_3": "Weekly",
+            "value_4": ""
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Technical SEO fixes",
+            "value_1": "Recommendations only",
+            "value_2": "Monthly",
+            "value_3": "Ongoing",
+            "value_4": ""
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Core Web Vitals optimisation",
+            "value_1": "Audit only",
+            "value_2": "Ongoing",
+            "value_3": "Ongoing",
+            "value_4": ""
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "AI readability and AI search visibility",
+            "value_1": "no",
+            "value_2": "yes",
+            "value_3": "Advanced",
+            "value_4": ""
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label": "Link building",
+            "value_1": "no",
+            "value_2": "3 to 5 links/mo",
+            "value_3": "Custom volume",
+            "value_4": ""
+          }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
+            "label": "Content strategy and updates",
+            "value_1": "no",
+            "value_2": "Monthly",
+            "value_3": "Weekly",
+            "value_4": ""
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "label": "Local SEO",
+            "value_1": "no",
+            "value_2": "yes",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "label": "International SEO and hreflang",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "label": "CRO integration",
+            "value_1": "no",
+            "value_2": "no",
+            "value_3": "yes",
+            "value_4": ""
+          }
+        },
+        "row_13": {
+          "type": "row",
+          "settings": {
+            "label": "Monthly reporting",
+            "value_1": "no",
+            "value_2": "yes",
+            "value_3": "Custom dashboard",
+            "value_4": ""
+          }
+        },
+        "row_14": {
+          "type": "row",
+          "settings": {
+            "label": "Strategy calls",
+            "value_1": "1 handover call",
+            "value_2": "Monthly",
+            "value_3": "Weekly",
+            "value_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8",
+        "row_9",
+        "row_10",
+        "row_11",
+        "row_12",
+        "row_13",
+        "row_14"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-ecommerce-seo-07",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From free audit to ranking results.",
+        "text": "A clear, structured process so you always know what is happening, what is coming next, and what results to expect.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "4",
+        "mobile_layout": "stack",
+        "footnote": "",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Free SEO Audit",
+            "text": "Fill in the form below. We audit your store's technical SEO, on-page elements, speed, and keyword gaps and send you a detailed report."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Strategy Call",
+            "text": "We walk you through the audit findings, present a custom roadmap, and agree on a plan and timeline that matches your goals and budget."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Implementation",
+            "text": "We begin work on your store with full visibility via a shared ClickUp board. Technical fixes, on-page changes, content, and link building all tracked in real time."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Results & Reporting",
+            "text": "Monthly reports show ranking movements, traffic growth, and revenue attribution. We review results together and adapt the strategy as your store grows."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-ecommerce-seo-08",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "seo",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08"
+    "hero",
+    "menu",
+    "matters",
+    "methodology",
+    "pricing",
+    "compare",
+    "process",
+    "faq",
+    "contact"
   ]
 }

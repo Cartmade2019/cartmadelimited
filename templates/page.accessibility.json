@@ -1,41 +1,443 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-accessibility-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Accessibility",
+        "heading": "Make Your Shopify Store Accessible to Everyone.",
+        "text": "1 in 6 people globally live with a disability. An inaccessible store turns them away and exposes your business to legal risk. We build and remediate Shopify stores to WCAG 2.2 AA standards, so every customer can shop with confidence.",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "image": "shopify://shop_images/accessibility-report.png"
+      },
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "WCAG 2.2 AA Certified Development"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "Shopify Select Partner"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "1 in 6",
+            "label": "People have a disability"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "96%",
+            "label": "Of homepages fail WCAG"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "WCAG 2.2 AA",
+            "label": "Standard we target"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-accessibility-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Services",
+            "target": "services"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "What We Fix",
+            "target": "fix"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Standards We Work To",
+            "target": "standards"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Our Work",
+            "target": "work"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-accessibility-03",
-      "settings": {}
+    "services": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Services",
+        "heading": "Three Ways We Make Your Store Accessible",
+        "text": "Whether you're starting from scratch or fixing an existing store, we have a service that fits where you are right now.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Accessibility-First Builds",
+            "text": "New Shopify stores designed and developed to meet WCAG 2.2 AA standards from day one, with semantic markup, keyboard navigation, screen reader support, and sufficient colour contrast built into every component."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Accessibility Remediation",
+            "text": "We audit your existing Shopify store, identify every WCAG failure, then fix them systematically, from missing alt text and colour contrast issues to broken keyboard flows and inaccessible checkout forms."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Accessibility Audits",
+            "text": "A thorough manual + automated audit of your store against WCAG 2.2 AA. You receive a detailed report with every issue categorised by severity, success criterion, and a clear remediation roadmap."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "Team Training & Guidelines",
+            "text": "We train your content and dev team on accessible practices so every new product page, blog post, and campaign you publish stays compliant without needing us for every update."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Accessibility Statement",
+            "text": "We draft a legally-appropriate Accessibility Statement for your store: a compliance requirement in many jurisdictions and a strong trust signal for users with disabilities."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "calendar",
+            "title": "Ongoing Monitoring",
+            "text": "Accessibility isn't one-and-done. We offer quarterly re-audits and monitoring retainers so new theme updates, app installs, and content changes don't introduce regressions over time."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-accessibility-04",
-      "settings": {}
+    "fix": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What we fix",
+        "heading": "The Most Common Issues We Find & Resolve",
+        "text": "96% of Shopify homepages have detectable WCAG failures. Here's what typically needs fixing, and what our audit catches every time.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Start with Free Audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "Colour Contrast",
+            "text": "Text that fails the 4.5:1 contrast ratio, typically grey-on-white or light text over images. Affects 300M+ colour-blind users."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "blocks",
+            "title": "Keyboard Navigation",
+            "text": "Menus, dropdowns, modals, and cart drawers that trap focus or are completely unreachable without a mouse."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Missing Alt Text",
+            "text": "Product images, banners, and icons with empty or auto-generated alt attributes that mean nothing to screen reader users."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Form Accessibility",
+            "text": "Checkout and contact forms without proper labels, missing error descriptions, and fields that don't associate errors with inputs."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Focus Indicators",
+            "text": "Removed or invisible :focus styles making it impossible for keyboard users to know which element is currently active."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "smartphone",
+            "title": "Touch Target Size",
+            "text": "Buttons and links under 44×44px, a WCAG 2.2 AA requirement, especially common on mobile navigation and product option selectors."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "code-xml",
+            "title": "Heading Structure",
+            "text": "Skipped heading levels and decorative headings that break screen reader document structure and page navigation."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "Motion & Animation",
+            "text": "Auto-playing carousels and parallax effects without a prefers-reduced-motion override, triggering vestibular disorders."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-accessibility-05",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From Audit to Fully Compliant Store",
+        "text": "A clear four-step process that takes you from current state to WCAG 2.2 AA compliance with zero disruption to your live store.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "4",
+        "mobile_layout": "stack",
+        "footnote": "",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Accessibility Audit",
+            "text": "We run a full manual and automated audit of your store, every page template and every component, against all WCAG 2.2 AA success criteria. You receive a prioritised report within 5 business days."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Remediation Plan",
+            "text": "We walk you through the findings, agree on scope and timeline, and produce a fixed-price remediation plan. No surprises: you know exactly what's being fixed and what it costs."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Fix & Test",
+            "text": "Our team remediates every issue in a staging environment (fixing code, improving contrast, adding ARIA roles, rewriting forms), then tests with real screen readers (NVDA, VoiceOver, JAWS) before deploying."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Certificate & Statement",
+            "text": "We issue a post-remediation compliance report, help you publish an Accessibility Statement, and optionally set up monitoring to catch regressions from future theme or app updates."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-accessibility-06",
-      "settings": {}
+    "standards": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Standards we work to",
+        "heading": "Built on the Global Accessibility Standards",
+        "text": "Our work is grounded in internationally recognised guidelines: the same standards referenced by ADA, EAA, and Equality Act legislation.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "stack",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "globe",
+            "title": "WCAG 2.2",
+            "text": "Web Content Accessibility Guidelines: the primary international standard for digital accessibility. We target Level AA, the legal baseline in most jurisdictions."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "ADA Compliance",
+            "text": "The Americans with Disabilities Act increasingly applies to ecommerce. WCAG 2.2 AA compliance is the recognised way to demonstrate ADA conformance."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "circle-check",
+            "title": "EU Accessibility Act",
+            "text": "The European Accessibility Act (EAA) mandates digital accessibility for ecommerce targeting EU customers. Deadline: June 2025. We help stores comply."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "Equality Act 2010",
+            "text": "UK businesses are legally required not to discriminate against disabled users. An inaccessible store may constitute a breach of the Equality Act 2010."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-accessibility-07",
-      "settings": {}
+    "work": {
+      "type": "cm-service-cases",
+      "settings": {
+        "small_title": "Our work",
+        "heading": "ADA Compliance. Before & After",
+        "text": "WCAG 2.1 remediation overview",
+        "background": "white",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "case_1": {
+          "type": "case",
+          "settings": {
+            "image": "shopify://shop_images/ada-work.png",
+            "results_image": "shopify://shop_images/ada-dashboard.png",
+            "caption": ""
+          }
+        },
+        "case_2": {
+          "type": "case",
+          "settings": {
+            "image": "shopify://shop_images/ada-work-2.png",
+            "results_image": "shopify://shop_images/ada-dashboard-4.png",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "case_1",
+        "case_2"
+      ]
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07"
+    "hero",
+    "menu",
+    "services",
+    "fix",
+    "process",
+    "standards",
+    "work",
+    "contact"
   ]
 }

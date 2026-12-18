@@ -1,6 +1,8 @@
 {%- comment -%}
   "Why Cartmade" for service pages (Figma: Service – … › 09 Why Cartmade): section header, a list of reasons with
   check icons beside a dark stats panel with brand tiles (stacked below 1024px). Generic for any service page.
+  Optional: a partner mark at the top of the stats panel, a photo in place of the panel (Migration › SEO
+  Preservation, CRO › What You Get) and a button row under the section.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-why.css' | asset_url | stylesheet_tag }}
@@ -23,7 +25,7 @@
         {%- endif -%}
       </div>
 
-      <div class="cmv2-swhy__body">
+      <div class="cmv2-swhy__body{% if stats.size == 0 and section.settings.image != blank %} cmv2-swhy__body--image{% endif %}">
         {%- if reasons.size > 0 -%}
           <ul class="cmv2-swhy__reasons" role="list">
             {%- for block in reasons -%}
@@ -49,6 +51,11 @@
 
         {%- if stats.size > 0 -%}
           <ul class="cmv2-swhy__panel" role="list">
+            {%- if section.settings.mark != blank -%}
+              <li class="cmv2-swhy__stat cmv2-swhy__mark">
+                {%- render 'cm-image', image: section.settings.mark, width: 416 -%}
+              </li>
+            {%- endif -%}
             {%- for block in stats -%}
               <li class="cmv2-swhy__stat" {{ block.shopify_attributes }}>
                 <p class="cmv2-swhy__value">
@@ -74,8 +81,18 @@
               </li>
             {%- endfor -%}
           </ul>
+        {%- elsif section.settings.image != blank -%}
+          <div class="cmv2-swhy__media">
+            {%- render 'cm-image', image: section.settings.image, width: 1000 -%}
+          </div>
         {%- endif -%}
       </div>
+
+      {% render 'cm-service-actions',
+        section: section,
+        label: section.settings.button_label,
+        target: section.settings.button_target
+      %}
     </div>
   </section>
 </div>
@@ -113,6 +130,29 @@
         { "value": "grey", "label": "Light grey" },
         { "value": "mosaic", "label": "Light grey with tile mosaic" }
       ]
+    },
+    {
+      "type": "image_picker",
+      "id": "mark",
+      "label": "Badge at the top of the stats panel",
+      "info": "For example the Shopify Select Partner mark."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image in place of the stats panel",
+      "info": "Shown when the section has no stat blocks."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to /pages/contact-us."
     }
   ],
   "blocks": [

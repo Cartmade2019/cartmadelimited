@@ -1,61 +1,515 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-cro-audit-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "CRO Audit",
+        "heading": "Turn more of your visitors into buyers.",
+        "text": "A full audit of your store's UX, design, speed and checkout, pinpointing exactly where you're losing sales, with a prioritised, data-backed plan to win them back. Same traffic, more conversions.",
+        "button_label": "Get my free store audit",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "image": "shopify://shop_images/cro-banner-image.png"
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "label": "Shopify projects"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-cro-audit-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Get my free store audit",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Conversion, Specifically",
+            "target": "conversion"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "What We Audit",
+            "target": "audit"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "What You Get",
+            "target": "get"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Why Cartmade",
+            "target": "why"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-cro-audit-03",
-      "settings": {}
+    "proof": {
+      "type": "cm-service-proof",
+      "settings": {
+        "background": "grey"
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "label": "Expert eyes, backed by data, not guesswork"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "label": "Certified Shopify Select Partner"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "label": "Backed by data & user behaviour"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "label": "Delivered as a prioritised action plan"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-cro-audit-04",
-      "settings": {}
+    "conversion": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Conversion, specifically",
+        "heading": "We optimise for the numbers that become revenue.",
+        "text": "More traffic isn't the only way to grow. Converting more of the visitors you already have is usually faster, cheaper, and compounds every campaign you run afterwards.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "stack",
+        "note": "",
+        "button_label": "",
+        "button_target": "",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "Add-to-cart rate",
+            "text": "Clearer product pages, stronger calls to action, and fewer reasons to hesitate before adding to cart."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Checkout completion",
+            "text": "Fewer drop-offs at the final step by stripping friction out of your cart and checkout flow."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "layers",
+            "title": "Average order value",
+            "text": "Bigger baskets through smarter merchandising, bundles, and well-placed upsells that feel helpful, not pushy."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "users-round",
+            "title": "Repeat purchase rate",
+            "text": "A smoother, more trustworthy experience that brings customers back for a second and third order."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-cro-audit-05",
-      "settings": {}
+    "audit": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What we audit",
+        "heading": "A top-to-bottom look at what's costing you sales.",
+        "text": "We review every stage of your store the way a customer experiences it, then map each drop-off, friction point and missed opportunity, backed by data and real user behaviour.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Start with a free store investigation",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "UX & User Journey Analysis",
+            "text": "How visitors navigate your store, interact with your content, and where friction causes them to hesitate or leave."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "UI & Visual Design Review",
+            "text": "Whether your design builds trust and guides the eye: clarity, consistency, contrast, and the visual cues that drive action."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "Site Speed & Performance",
+            "text": "Core Web Vitals and load times across pages. Slow stores lose sales: we find what's dragging yours down and how to fix it."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "smartphone",
+            "title": "Mobile Experience Review",
+            "text": "Most of your traffic is on a phone. We check that everything is fast, thumb-friendly, and effortless on small screens."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Product Page Optimisation",
+            "text": "Imagery, copy, pricing clarity, reviews and add-to-cart placement: the details that turn interest into a purchase."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "Cart & Checkout Optimisation",
+            "text": "Where the money is won or lost. We pinpoint the steps and friction causing abandonment and how to recover those sales."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-cro-audit-06",
-      "settings": {}
+    "get": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "What you get",
+        "heading": "A prioritised report you can act on.",
+        "text": "No vague advice or 60-page PDF you'll never read. Just a clear, ranked list of what's costing you conversions and exactly how to fix each one, starting with the quick wins.",
+        "background": "white",
+        "button_label": "Get my free store audit",
+        "button_target": "contact",
+        "image": "shopify://shop_images/Prioritised-recommendations.png"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Every issue ranked by impact on conversion",
+            "text": ""
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Specific, actionable fixes, not generic tips",
+            "text": ""
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Quick wins separated from bigger projects",
+            "text": ""
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Backed by data and real user behaviour",
+            "text": ""
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "Yours to keep: implement it yourself, or we can",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-cro-audit-07",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From audit to uplift, step by step.",
+        "text": "A clear path from \"where are we losing sales?\" to a store that converts better, at whatever pace suits you.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "3",
+        "mobile_layout": "slider",
+        "footnote": "",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Request your audit",
+            "text": "Share your store URL and what you'd like to improve: conversion, UX, speed, or the whole store. The initial audit is free."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Understand your goals",
+            "text": "A short conversation about your customers, your numbers and your priorities so the audit focuses on what matters to your business."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Audit & analysis",
+            "text": "We review UX, design, speed, mobile, product pages and checkout, backed by data and real user behaviour, not opinions."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Your prioritised report",
+            "text": "You receive a ranked list of issues and fixes, quick wins first, so you know exactly what to do and in what order."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Implementation",
+            "text": "Want us to handle it? From targeted fixes to a full redesign, our in-house team makes the changes for you."
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Measure & iterate",
+            "text": "We track the metrics that matter (add to cart, checkout, AOV, repeat purchase) and keep improving from there."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-cro-audit-08",
-      "settings": {}
+    "why": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "Why Cartmade",
+        "heading": "We don't just spot problems. We fix them.",
+        "text": "",
+        "background": "mosaic",
+        "button_label": "",
+        "button_target": "",
+        "mark": "shopify://shop_images/cm-shopify-select-partner.png"
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Data-backed, not guesswork",
+            "text": "Every recommendation is grounded in analytics and real user behaviour, so you're fixing what actually costs you sales."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Audit and implementation under one roof",
+            "text": "Most agencies hand you a report and walk away. We can carry out the fixes too, from small changes to a full redesign."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Prioritised by impact",
+            "text": "You'll always know what to do first. We rank fixes by the difference they'll make so your effort goes where it pays off."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "A 20+ strong Shopify team",
+            "text": "Certified Shopify Select Partner, with in-house designers and developers: no outsourcing, no hand-offs."
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "Free to start",
+            "text": "Begin with a free store audit. See the value and the opportunities before you commit to anything."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "suffix": "",
+            "label": "Shopify projects delivered",
+            "stars": false
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "20+",
+            "suffix": "",
+            "label": "In-house designers and developers",
+            "stars": false
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "on Shopify",
+            "label": "",
+            "stars": true
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_09": {
-      "type": "cm-wp-page-cro-audit-09",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Before you book.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "cro",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
     },
-    "wp_10": {
-      "type": "cm-wp-page-cro-audit-10",
-      "settings": {}
-    },
-    "wp_11": {
-      "type": "cm-wp-page-cro-audit-11",
-      "settings": {}
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08",
-    "wp_09",
-    "wp_10",
-    "wp_11"
+    "hero",
+    "menu",
+    "proof",
+    "conversion",
+    "audit",
+    "get",
+    "process",
+    "why",
+    "faq",
+    "contact"
   ]
 }

@@ -1,0 +1,48 @@
+{% doc %}
+  Optional note and button row at the foot of a service page section (Figma: Service – … › "Notes" and "Actions").
+  Targets accept a section key of the same page template (for example "contact"), an #anchor or a URL.
+
+  @param {object} section - The calling section.
+  @param {string} [note] - Plain text shown above the buttons.
+  @param {string} [label] - Primary (dark) button label.
+  @param {string} [target] - Primary button target.
+  @param {string} [label_2] - Secondary (outline) button label.
+  @param {string} [target_2] - Secondary button target.
+  @param {string} [align] - 'center' (default) or 'left'.
+  @param {string} [caption] - Small text under the buttons.
+
+  @example
+  {% render 'cm-service-actions', section: section, label: section.settings.button_label, target: section.settings.button_target %}
+{% enddoc %}
+{%- liquid
+  assign section_prefix = section.id | split: '__' | first | prepend: '#shopify-section-' | append: '__'
+  assign raw_targets = target | append: '|' | append: target_2 | split: '|'
+  assign hrefs = ''
+  for raw_target in raw_targets
+    assign t = raw_target | strip
+    if t == blank
+      assign href = '/pages/contact-us'
+    elsif t contains '/' or t contains '#' or t contains ':'
+      assign href = t
+    else
+      assign href = section_prefix | append: t
+    endif
+    assign hrefs = hrefs | append: href | append: '|'
+  endfor
+  assign hrefs = hrefs | split: '|'
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+-%}
+{%- if note != blank -%}
+  <p class="cmv2-svc-note">{{ note | escape }}</p>
+{%- endif -%}
+{%- if label != blank or label_2 != blank -%}
+  <div class="cmv2-svc-actions cmv2-svc-actions--{{ align | default: 'center' }}">
+    <div class="cmv2-svc-actions__row">
+      {% render 'cm-button', label: label, url: hrefs[0], class: 'cmv2-btn cmv2-btn--dark', icon: arrow %}
+      {% render 'cm-button', label: label_2, url: hrefs[1], class: 'cmv2-btn cmv2-btn--outline', icon: arrow %}
+    </div>
+    {%- if caption != blank -%}
+      <p class="cmv2-svc-actions__caption">{{ caption | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

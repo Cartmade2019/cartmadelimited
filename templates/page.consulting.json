@@ -1,66 +1,566 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-consulting-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-service-hero",
+      "settings": {
+        "breadcrumb_label": "Services",
+        "breadcrumb_link": "/pages/our-services",
+        "breadcrumb_current": "Consulting",
+        "heading": "Know exactly what to do next with your store.",
+        "text": "Redesign? Migrate? Build an app? Fix conversion first? Spend more on ads? Talk it through with Shopify experts who've spent 10+ years in eCommerce, and get an honest, prioritised roadmap instead of another sales pitch.",
+        "button_label": "Book my free strategy call",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "image": "shopify://shop_images/consulting-1.png"
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "label": "Client rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "10+ years",
+            "label": "In eCommerce"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-consulting-02",
-      "settings": {}
+    "menu": {
+      "type": "cm-service-nav",
+      "settings": {
+        "label": "On this page",
+        "button_label": "Book my free strategy call",
+        "button_target": "contact"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Sound Familiar?",
+            "target": "familiar"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "What We Advise On",
+            "target": "advise"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Methodology",
+            "target": "methodology"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "How It Works",
+            "target": "process"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Who This Is For",
+            "target": "fit"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-consulting-03",
-      "settings": {}
+    "proof": {
+      "type": "cm-service-proof",
+      "settings": {
+        "background": "grey"
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "label": "Advice grounded in building and running real stores"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "label": "Certified Shopify Select Partner"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "label": "Advice from a 20+ in-house team"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "label": "Focused on revenue, not vanity"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-consulting-04",
-      "settings": {}
+    "familiar": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Sound familiar?",
+        "heading": "Ambitious brands rarely lack ideas. They lack a clear order.",
+        "text": "When you're growing, everything looks urgent, and every agency you speak to happens to recommend the exact service they sell. Getting the sequence wrong is expensive.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "stack",
+        "note": "Talk it through with someone who has no reason to oversell you.",
+        "button_label": "Book my free strategy call",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "\"Should we redesign or fix what we have?\"",
+            "text": "A rebuild is a big cheque. Sometimes it's the right call, and sometimes a handful of targeted fixes gets you most of the way there."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "\"Our platform is holding us back. Is it?\"",
+            "text": "Replatforming solves real problems and creates new ones. It's worth knowing which camp your store is actually in before you commit."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "\"We're spending more on ads for the same sales.\"",
+            "text": "Rising acquisition costs are often a conversion problem wearing a marketing costume. The fix usually isn't a bigger budget."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "smartphone",
+            "title": "\"Do we need an app? Everyone says we do.\"",
+            "text": "Apps are powerful for the right brand at the right stage, and a costly distraction for everyone else. It depends on your repeat rate."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-consulting-05",
-      "settings": {}
+    "advise": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "What we advise on",
+        "heading": "The full picture, not one service dressed as strategy.",
+        "text": "Because we design, build, migrate, develop apps and optimise stores ourselves, we can weigh every option properly, including the ones that cost you less.",
+        "background": "white",
+        "columns": "4",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "Bring one question or all of them: the call is yours to use.",
+        "button_label": "Schedule my call",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "pen-tool",
+            "title": "Store redesign",
+            "text": "Whether a redesign is justified yet, what it should fix, and what it would realistically cost you to do properly."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "database-backup",
+            "title": "Platform migration",
+            "text": "Whether replatforming to Shopify is worth the disruption, what the process involves, and which risks are worth planning for."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "shopping-cart",
+            "title": "New store development",
+            "text": "Launch your store properly the first time, covering platform choice, scope, budget, timeline, and what genuinely matters at launch."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "plug",
+            "title": "Shopify apps & integrations",
+            "text": "Where custom development beats another subscription, which apps to cut, and what to connect to your ERP or CRM."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "smartphone",
+            "title": "Mobile apps",
+            "text": "Whether your repeat-purchase behaviour justifies a native app yet, and what it would take to make it pay for itself."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "Conversion rate optimisation",
+            "text": "Learn where your funnel leaks, which fixes have the biggest impact, and what a realistic uplift looks like for your store."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "globe",
+            "title": "SEO strategy",
+            "text": "Technical health, site structure, content priorities and protecting your rankings through any big change."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "receipt-text",
+            "title": "Paid ads & CPC",
+            "text": "Whether your acquisition costs are an ads problem or a store problem, and where the budget is genuinely being wasted."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ]
     },
-    "wp_06": {
-      "type": "cm-wp-page-consulting-06",
-      "settings": {}
+    "methodology": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "How we advise",
+        "heading": "If the best move for your business is the cheaper one, or nothing at all, that's what we'll tell you.",
+        "text": "Plenty of agencies run \"free consultations\" that are really sales calls with a predetermined answer. Ours isn't. We'd rather be the people you trust for the next five years than win one oversized project this quarter.",
+        "background": "white",
+        "columns": "3",
+        "card_style": "feature",
+        "mobile_layout": "slider",
+        "note": "",
+        "button_label": "Get honest advice - book a call",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "message-square",
+            "title": "We'll talk you out of things",
+            "text": "If a redesign, an app or a migration won't earn its cost yet, we'll say so and explain what to do instead, even when it's a smaller job for us."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "compass",
+            "title": "Advice you can act on alone",
+            "text": "Your roadmap is yours. Take it to your in-house team, another agency, or nobody at all. There's no obligation attached to it."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "badge-check",
+            "title": "Grounded in real builds",
+            "text": "Our recommendations come from 150+ stores actually shipped: timelines, costs and trade-offs we've lived through, not theory."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ]
     },
-    "wp_07": {
-      "type": "cm-wp-page-consulting-07",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "From first call to a clear plan.",
+        "text": "Four simple steps. The first two are free, and there's no obligation at any point.",
+        "eyebrow_dot": true,
+        "background": "white",
+        "columns": "4",
+        "mobile_layout": "stack",
+        "footnote": "",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us about your store",
+            "text": "Fill in the short form below with your store, your stage and what's on your mind. It takes about a minute.",
+            "note": "Free"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "We schedule your call",
+            "text": "We'll confirm a time that suits you, usually within one business day, and review your store before we speak, so we arrive prepared.",
+            "note": "Free · 30 minutes"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Your prioritised roadmap",
+            "text": "After the call you get our recommendations in writing: what to do now, next and later, with the reasoning and rough costs behind each.",
+            "note": "Yours to keep"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Execute, with us or without",
+            "text": "Run it in-house, hand it to another team, or have us deliver it. If you'd like ongoing input, we also offer a consulting retainer.",
+            "note": "No obligation"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
     },
-    "wp_08": {
-      "type": "cm-wp-page-consulting-08",
-      "settings": {}
+    "fit": {
+      "type": "cm-service-features",
+      "settings": {
+        "small_title": "Who this is for",
+        "heading": "Built for brands with real ambition.",
+        "text": "We're upfront about fit: it saves everyone time, and a call that was never going to work helps nobody.",
+        "background": "white",
+        "columns": "2",
+        "card_style": "rich",
+        "mobile_layout": "stack",
+        "note": "Sound like a fit? The next step is a 30-minute conversation.",
+        "button_label": "Book my free strategy call",
+        "button_target": "contact",
+        "button_2_label": "",
+        "button_2_target": "",
+        "button_align": "center"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "",
+            "title": "A great fit if…",
+            "text": "",
+            "list": "You're on Shopify (or seriously considering moving to it)\nYou have real traffic and real orders, and want more from both\nYou're weighing a significant investment: redesign, migration, apps\nYour acquisition costs are climbing and you're not sure why\nYou have an in-house team who need a second, expert opinion\nYou want a plan for the next 6–12 months, not a quick fix"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "",
+            "title": "Probably not yet if…",
+            "text": "",
+            "list": "You haven't launched or validated a product yet\nYou're looking for the cheapest possible quote, not the right call\nYou want guaranteed revenue numbers before any analysis\nYou need marketing execution rather than strategic direction\nYou're not open to hearing that a plan should change"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2"
+      ]
     },
-    "wp_09": {
-      "type": "cm-wp-page-consulting-09",
-      "settings": {}
+    "why": {
+      "type": "cm-service-why",
+      "settings": {
+        "small_title": "Why take our advice",
+        "heading": "Consultants who still build.",
+        "text": "",
+        "background": "mosaic",
+        "button_label": "",
+        "button_target": ""
+      },
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "10+ years in eCommerce",
+            "text": "Our consultants have spent over a decade in eCommerce and on Shopify, through platform shifts, algorithm changes and rising ad costs."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Advice from practitioners",
+            "text": "We're not a strategy deck factory. The people advising you are the people who ship stores, apps and migrations every week."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Shopify Select Partner",
+            "text": "Certified by Shopify, with 150+ projects delivered and 100% five-star client reviews on the Partners Directory."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "title": "Full-spectrum perspective",
+            "text": "Design, development, apps, migrations, CRO, SEO and paid, so we can compare options instead of defending one."
+          }
+        },
+        "reason_5": {
+          "type": "reason",
+          "settings": {
+            "title": "We can execute what we recommend",
+            "text": "Advice you can hand straight to the same team to deliver, or take elsewhere entirely. Both are completely fine with us."
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "10+ yrs",
+            "suffix": "",
+            "label": "In eCommerce and on Shopify",
+            "stars": false
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "suffix": "",
+            "label": "Shopify projects delivered",
+            "stars": false
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "20+",
+            "suffix": "",
+            "label": "In-house specialists",
+            "stars": false
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9",
+            "suffix": "on Shopify",
+            "label": "",
+            "stars": true
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
     },
-    "wp_10": {
-      "type": "cm-wp-page-consulting-10",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Before you book.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "consulting",
+        "visible": 5,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
     },
-    "wp_11": {
-      "type": "cm-wp-page-consulting-11",
-      "settings": {}
-    },
-    "wp_12": {
-      "type": "cm-wp-page-consulting-12",
-      "settings": {}
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06",
-    "wp_07",
-    "wp_08",
-    "wp_09",
-    "wp_10",
-    "wp_11",
-    "wp_12"
+    "hero",
+    "menu",
+    "proof",
+    "familiar",
+    "advise",
+    "methodology",
+    "process",
+    "fit",
+    "why",
+    "faq",
+    "contact"
   ]
 }

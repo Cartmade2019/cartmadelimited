@@ -2,11 +2,39 @@
   Feature cards for service pages (Figma: Service – Online Store Development › 05 What's included): section header,
   then icon + title + text cards in three columns (two from 768px). On phones the cards become an accordion with the
   first one open. Generic for "What we build", "What we audit", "What you get" and similar lists.
+  Optional: 2 or 4 columns, "Card / Rich" cards (icon beside the title + check list), accordion cards on every screen
+  (SEO › Methodology), a swipe slider or stacked cards on phones, and a note + buttons row under the cards.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-features.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign columns = section.settings.columns | default: '3'
+  assign card_style = section.settings.card_style | default: 'feature'
+  assign mobile_layout = section.settings.mobile_layout | default: 'accordion'
+  assign modifiers = ''
+  if columns != '3'
+    assign modifiers = modifiers | append: ' cmv2-sfeat--cols-' | append: columns
+  endif
+  if card_style != 'feature'
+    assign modifiers = modifiers | append: ' cmv2-sfeat--' | append: card_style
+  endif
+  assign is_accordion = false
+  if card_style == 'accordion'
+    assign is_accordion = true
+  elsif card_style == 'feature' and mobile_layout == 'accordion'
+    assign is_accordion = true
+  endif
+  unless is_accordion
+    assign modifiers = modifiers | append: ' cmv2-sfeat--open'
+  endunless
+  assign is_slider = false
+  if mobile_layout == 'slider'
+    assign is_slider = true
+    assign modifiers = modifiers | append: ' cmv2-sfeat--slider'
+  endif
+-%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sfeat">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sfeat{{ modifiers }}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-svc-head">
         <div class="cmv2-svc-head__main">
@@ -19,59 +47,126 @@
           <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
         {%- endif -%}
       </div>
+    </div>
+
+    <div class="{% if is_slider %}cmv2-svc-slider cmv2-sfeat__slider{% else %}cmv2-container{% endif %}"{% if is_slider %} data-cm-slider{% endif %}>
 
       {%- if section.blocks.size > 0 -%}
-        <ul class="cmv2-sfeat__grid" role="list" data-cm-accordion>
+        <ul
+          class="cmv2-sfeat__grid{% if is_slider %} swiper-wrapper cmv2-svc-track{% endif %}"
+          role="list"
+          {% if is_accordion %}
+            data-cm-accordion
+          {% endif %}
+        >
           {%- for block in section.blocks -%}
-            {%- liquid
-              assign is_open = false
-              if forloop.first
-                assign is_open = true
-              endif
-            -%}
-            <li class="cmv2-sfeat__card" {{ block.shopify_attributes }}>
-              <h3 class="cmv2-sfeat__heading" id="FeatureHeading-{{ block.id }}">
-                <button
-                  class="cmv2-sfeat__toggle{% unless is_open %} collapsed{% endunless %}"
-                  type="button"
-                  data-cm-collapse
-                  aria-expanded="{{ is_open }}"
-                  aria-controls="FeaturePanel-{{ block.id }}"
-                >
-                  {%- if block.settings.icon_name != blank -%}
-                    <span class="cmv2-sfeat__icon">
-                      <img
-                        src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}"
-                        alt=""
-                        width="56"
-                        height="56"
-                        loading="lazy"
-                      >
-                    </span>
-                  {%- elsif block.settings.icon != blank -%}
-                    <span class="cmv2-sfeat__icon">
-                      {%- render 'cm-image', image: block.settings.icon, width: 112 -%}
-                    </span>
-                  {%- endif -%}
-                  <span class="cmv2-sfeat__title">{{ block.settings.title | escape }}</span>
-                  <span class="cmv2-sfeat__plus" aria-hidden="true"></span>
-                </button>
-              </h3>
-              {%- if block.settings.text != blank -%}
-                <div
-                  id="FeaturePanel-{{ block.id }}"
-                  class="cmv2-sfeat__panel accordion-collapse collapse{% if is_open %} show{% endif %}"
-                  role="region"
-                  aria-labelledby="FeatureHeading-{{ block.id }}"
-                >
-                  <p class="cmv2-sfeat__text">{{ block.settings.text | escape }}</p>
-                </div>
+            {%- capture icon_markup -%}
+              {%- if block.settings.icon_name != blank -%}
+                <span class="cmv2-sfeat__icon">
+                  <img
+                    src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}"
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                  >
+                </span>
+              {%- elsif block.settings.icon != blank -%}
+                <span class="cmv2-sfeat__icon">
+                  {%- render 'cm-image', image: block.settings.icon, width: 112 -%}
+                </span>
               {%- endif -%}
-            </li>
+            {%- endcapture -%}
+            {%- if is_accordion -%}
+              {%- liquid
+                assign is_open = false
+                if forloop.first and card_style == 'feature'
+                  assign is_open = true
+                endif
+              -%}
+              <li class="cmv2-sfeat__card{% if is_slider %} swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+                <h3 class="cmv2-sfeat__heading" id="FeatureHeading-{{ block.id }}">
+                  <button
+                    class="cmv2-sfeat__toggle{% unless is_open %} collapsed{% endunless %}"
+                    type="button"
+                    data-cm-collapse
+                    aria-expanded="{{ is_open }}"
+                    aria-controls="FeaturePanel-{{ block.id }}"
+                  >
+                    {{- icon_markup -}}
+                    <span class="cmv2-sfeat__title">{{ block.settings.title | escape }}</span>
+                    <span class="cmv2-sfeat__plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                {%- if block.settings.text != blank -%}
+                  <div
+                    id="FeaturePanel-{{ block.id }}"
+                    class="cmv2-sfeat__panel accordion-collapse collapse{% if is_open %} show{% endif %}"
+                    role="region"
+                    aria-labelledby="FeatureHeading-{{ block.id }}"
+                  >
+                    <p class="cmv2-sfeat__text">{{ block.settings.text | escape }}</p>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- else -%}
+              {%- assign list_items = block.settings.list | newline_to_br | split: '<br />' -%}
+              <li class="cmv2-sfeat__card{% if is_slider %} swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+                <div class="cmv2-sfeat__head">
+                  {{- icon_markup -}}
+                  <h3 class="cmv2-sfeat__title">{{ block.settings.title | escape }}</h3>
+                </div>
+                {%- if block.settings.text != blank -%}
+                  <p class="cmv2-sfeat__text">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.list != blank -%}
+                  <ul class="cmv2-sfeat__list" role="list">
+                    {%- for item in list_items -%}
+                      {%- assign item_text = item | strip -%}
+                      {%- if item_text != blank -%}
+                        <li class="cmv2-svc-check">{{ item_text | escape }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
           {%- endfor -%}
         </ul>
       {%- endif -%}
+
+      {%- if is_slider -%}
+        <div class="cmv2-slider-controls cmv2-sfeat__controls">
+            <div data-cm-dots></div>
+            <div class="cmv2-slider-controls__arrows">
+              <button type="button" data-cm-prev aria-label="Previous card">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" data-cm-next aria-label="Next card">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+      {%- endif -%}
     </div>
+
+    {%- if section.settings.note != blank or section.settings.button_label != blank or section.settings.button_2_label != blank -%}
+    <div class="cmv2-container">
+      {% render 'cm-service-actions',
+        section: section,
+        note: section.settings.note,
+        label: section.settings.button_label,
+        target: section.settings.button_target,
+        label_2: section.settings.button_2_label,
+        target_2: section.settings.button_2_target,
+        align: section.settings.button_align
+      %}
+    </div>
+    {%- endif -%}
   </section>
 </div>
 
@@ -107,6 +202,84 @@
         { "value": "white", "label": "White" },
         { "value": "grey", "label": "Light grey" },
         { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on large screens",
+      "default": "3",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4 (2 below 1280px)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "default": "feature",
+      "options": [
+        { "value": "feature", "label": "Icon above the title" },
+        { "value": "rich", "label": "Icon beside the title, with check list" },
+        { "value": "accordion", "label": "Accordion on every screen" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Phone layout",
+      "default": "accordion",
+      "info": "Accordion only applies to the icon-above-the-title card style.",
+      "options": [
+        { "value": "accordion", "label": "Accordion" },
+        { "value": "slider", "label": "Swipe slider" },
+        { "value": "stack", "label": "Stacked cards" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Foot of the section"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_target",
+      "label": "Button target",
+      "info": "Section key in this page template (for example contact), an #anchor or a URL. Defaults to /pages/contact-us."
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label"
+    },
+    {
+      "type": "text",
+      "id": "button_2_target",
+      "label": "Second button target"
+    },
+    {
+      "type": "select",
+      "id": "button_align",
+      "label": "Button alignment",
+      "default": "center",
+      "options": [
+        { "value": "center", "label": "Centre" },
+        { "value": "left", "label": "Left" }
       ]
     }
   ],
@@ -158,6 +331,12 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "list",
+          "label": "Check list",
+          "info": "One item per line. Shown with the icon-beside-the-title card style."
         }
       ]
     }

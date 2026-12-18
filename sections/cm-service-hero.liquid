@@ -2,6 +2,8 @@
   Service detail hero (Figma: Service – … › 01 Hero), shared by every service page. The dark gradient of the other
   heroes: breadcrumb and headline beside a lead, a row of tag pills, two buttons, a divider and a row of stats.
   Button targets accept a section key of this page (for example "pricing" or "contact"), an #anchor or a URL.
+  Optional image under the stats, flush with the hero's foot: full width, or centred when its height reaches the cap
+  (Mobile App, Accessibility, CRO and Consulting heroes).
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-hero.css' | asset_url | stylesheet_tag }}
@@ -30,7 +32,7 @@
   assign stats = section.blocks | where: 'type', 'stat'
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-svhero">
+  <section class="cmv2-svhero{% if section.settings.image != blank %} cmv2-svhero--media{% endif %}">
     <div class="cmv2-container cmv2-svhero__content">
       <div class="cmv2-svhero__row">
         <div class="cmv2-svhero__headline">
@@ -90,6 +92,13 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
+
+      {%- if section.settings.image != blank -%}
+        {%- assign media_ratio = section.settings.image.aspect_ratio | default: 2 -%}
+        <div class="cmv2-svhero__media" style="--svh-ratio: {{ media_ratio }};">
+          {%- render 'cm-image', image: section.settings.image, width: 2400, loading: 'eager' -%}
+        </div>
+      {%- endif -%}
     </div>
   </section>
 </div>
@@ -138,6 +147,12 @@
       "id": "text",
       "label": "Text",
       "default": "We design and build custom Shopify stores from the ground up, tailored to your brand, your products and your growth goals."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Optional, shown under the stats."
     },
     {
       "type": "header",

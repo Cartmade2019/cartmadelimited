@@ -1,0 +1,63 @@
+{%- comment -%}
+  Proof strip for service pages (Figma: Service – … › 03 Proof strip): a centred row of short check-marked proof
+  points under the in-page menu. Stacked on phones.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-service-proof.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--service-page">
+  <section class="cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sproof">
+    <div class="cmv2-container">
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-sproof__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="cmv2-svc-check cmv2-sproof__item" {{ block.shopify_attributes }}>
+              {{- block.settings.label | escape -}}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service proof strip",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "grey",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Proof point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shopify Select Partner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service proof strip",
+      "blocks": [
+        { "type": "point" }
+      ]
+    }
+  ]
+}
+{% endschema %}

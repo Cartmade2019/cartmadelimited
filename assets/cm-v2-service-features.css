@@ -178,3 +178,153 @@
     --sf-icon: 56px;
   }
 }
+
+/* ---------- Optional layouts (all off by default) ---------- */
+
+/* Cards without a toggle: icon + title head, text and an optional check list always visible */
+.cm-scope .cmv2-sfeat--open .cmv2-sfeat__card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-scope .cmv2-sfeat__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-sfeat__head .cmv2-sfeat__title {
+  margin: 0;
+  font-weight: 400;
+}
+
+.cm-scope .cmv2-sfeat--open .cmv2-sfeat__text {
+  padding-top: 8px;
+}
+
+.cm-scope .cmv2-sfeat__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-heading);
+}
+
+/* Card / Rich: icon beside the title */
+.cm-scope .cmv2-sfeat--rich .cmv2-sfeat__head {
+  flex-direction: row;
+  align-items: center;
+}
+
+.cm-scope .cmv2-sfeat--rich .cmv2-sfeat__text {
+  padding-top: 20px;
+}
+
+/* Phone slider: cards are slides, grid again from 768px */
+.cm-scope .cmv2-sfeat--slider .cmv2-sfeat__grid {
+  margin: 0;
+}
+
+.cm-scope .cmv2-sfeat--slider .cmv2-sfeat__card {
+  height: auto;
+}
+
+/* Accordion on every screen (SEO › Methodology): icon, title and +/- in a row, all closed */
+.cm-scope .cmv2-sfeat--accordion .cmv2-sfeat__card {
+  align-self: start;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-sfeat--open .cmv2-sfeat__head {
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__head {
+    gap: 16px;
+  }
+
+  .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__card {
+    padding: 32px;
+  }
+
+  .cm-scope .cmv2-sfeat__list {
+    font-size: 16px;
+  }
+
+  .cm-scope .cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sf-gap);
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-sfeat__controls {
+    display: none;
+  }
+
+  /* Keep the accordion working above 768px */
+  .cm-scope .cmv2-sfeat--accordion .cmv2-sfeat__toggle {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .cm-scope .cmv2-sfeat--accordion .cmv2-sfeat__plus {
+    display: block;
+  }
+
+  .cm-scope .cmv2-sfeat--accordion .cmv2-sfeat__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cm-scope .cmv2-sfeat.cmv2-sfeat--accordion .cmv2-sfeat__panel.collapse:not(.show) {
+    display: none;
+  }
+
+  .cm-scope .cmv2-sfeat--accordion .cmv2-sfeat__text {
+    padding-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-sfeat--cols-2 .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--cols-4 .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--cols-2.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track,
+  .cm-scope .cmv2-sfeat--cols-4.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-scope .cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-sfeat--cols-4 .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--cols-4.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__card {
+    padding: 40px;
+  }
+
+  .cm-scope .cmv2-sfeat__list {
+    font-size: 18px;
+  }
+}
