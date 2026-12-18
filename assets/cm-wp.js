@@ -110,8 +110,17 @@
       trigger.addEventListener('click', (event) => {
         if (!isMobile()) return;
         event.preventDefault();
+        const from = menu.getBoundingClientRect().height;
         const expanded = item.classList.toggle('active');
         trigger.setAttribute('aria-expanded', String(expanded));
+        if (reduceMotion) return;
+        // CSS switches the submenu between height 0 and auto; animate between the two measured heights
+        const to = expanded ? menu.scrollHeight : 0;
+        menu.getAnimations().forEach((animation) => animation.cancel());
+        menu.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+          duration: 350,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        });
       });
     });
   }

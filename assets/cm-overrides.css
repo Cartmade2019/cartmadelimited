@@ -323,10 +323,56 @@ div:empty:where(.cm-scope *) {
 
 /* Mobile menu open state. WordPress shows it with `body.open-nav .mobile-navigation-wrapper`,
    which the CSS build drops (it targets body outside .cm-scope); cm-wp.js adds .mobile-menu-open. */
+/* Closed: slide up and fade, then hide once the slide has finished */
+.cm-scope .mobile-navigation-wrapper {
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0s linear 0.45s;
+}
+
 .cm-scope .mobile-navigation-wrapper.mobile-menu-open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
   /* visibility switches at once so focus can move into the menu as it opens */
-  transition: all 0.3s ease, visibility 0s;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0s;
+}
+
+/* Menu items and the button fade up one after another as the menu opens */
+.cm-scope .mobile-navigation-wrapper .menu > li,
+.cm-scope .mobile-navigation-wrapper > .common-button {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li,
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open > .common-button {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
+}
+
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(2) { transition-delay: 0.2s; }
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(3) { transition-delay: 0.25s; }
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(4) { transition-delay: 0.3s; }
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(5) { transition-delay: 0.35s; }
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(n + 6) { transition-delay: 0.4s; }
+.cm-scope .mobile-navigation-wrapper.mobile-menu-open > .common-button { transition-delay: 0.45s; }
+
+/* Submenus: cm-wp.js animates the height; the fade and the +/- icon follow */
+.cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children .sub-menu {
+  transition: opacity 0.3s ease;
+}
+
+.cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children::after {
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-scope .mobile-navigation-wrapper,
+  .cm-scope .mobile-navigation-wrapper.mobile-menu-open,
+  .cm-scope .mobile-navigation-wrapper .menu > li,
+  .cm-scope .mobile-navigation-wrapper > .common-button,
+  .cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children .sub-menu {
+    transition: none;
+  }
 }

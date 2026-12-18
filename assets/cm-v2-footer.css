@@ -113,11 +113,12 @@
   row-gap: 20px;
 }
 
+/* Phones: two columns, the arrow sits 16px after the label (Figma 390) */
 .cm-scope .cmv2-footer__menu a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 16px;
   padding: 13px 0;
   border-bottom: 1px solid var(--footer-line);
   font-size: 22px;
@@ -255,6 +256,7 @@
   }
 
   .cm-scope .cmv2-footer__menu a {
+    justify-content: space-between;
     padding: 12px 0;
     font-size: 24px;
     line-height: 29px;
