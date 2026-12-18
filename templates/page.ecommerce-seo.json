@@ -43,7 +43,7 @@
         "stat_3": {
           "type": "stat",
           "settings": {
-            "value": "6+",
+            "value": "8+",
             "label": "Years on Shopify"
           }
         },
