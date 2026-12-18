@@ -1,0 +1,32 @@
+{% doc %}
+  Section header of the case study page (sections/cm-main-project.liquid): eyebrow, H2 and an optional intro.
+  When no heading is given the eyebrow text becomes the H2, so a project without the optional *_heading fields
+  still gets a title.
+
+  @param {string} id - Id of the H2, for aria-labelledby.
+  @param {string} [eyebrow] - Small title above the heading.
+  @param {string} [heading] - Heading.
+  @param {string} [text] - Intro on the right from 1024px.
+
+  @example
+  {% render 'cm-project-head', id: 'cs-results', eyebrow: project.result_title.value, heading: project.result_heading.value %}
+{% enddoc %}
+{%- liquid
+  assign head_eyebrow = eyebrow
+  assign head_title = heading
+  if head_title == blank
+    assign head_title = eyebrow
+    assign head_eyebrow = ''
+  endif
+-%}
+<div class="cmv2-head cmv2-svc-head cmv2-cs-head{% if text == blank %} cmv2-cs-head--single{% endif %}">
+  <div class="cmv2-svc-head__main">
+    {%- if head_eyebrow != blank -%}
+      <p class="cmv2-eyebrow">{{ head_eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="cmv2-h2" id="{{ id }}">{{ head_title | escape }}</h2>
+  </div>
+  {%- if text != blank -%}
+    <p class="cmv2-lead cmv2-svc-head__text">{{ text | escape }}</p>
+  {%- endif -%}
+</div>

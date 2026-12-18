@@ -4,7 +4,7 @@
       "type": "cm-main-project",
       "settings": {
         "back_label": "Back to Portfolio",
-        "back_link": "/pages/portfolio"
+        "back_link": "/pages/portfolio-collection"
       }
     },
     "contact": {

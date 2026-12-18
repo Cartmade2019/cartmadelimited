@@ -1,0 +1,176 @@
+/* Office locations (Figma: Contact › 02 Offices). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-offices {
+  --of-pad: 24px;
+  --of-gap: 20px;
+  --of-pin: 44px;
+  --of-city: 24px;
+  --of-reg-gap: 24px;
+}
+
+.cm-scope .cmv2-offices__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: var(--v2-stack) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-offices__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--of-gap);
+  min-width: 0;
+  padding: var(--of-pad);
+  border: 1px solid var(--v2-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--v2-card-shadow);
+}
+
+.cm-scope .cmv2-offices__pin {
+  display: block;
+  width: var(--of-pin);
+  height: var(--of-pin);
+}
+
+.cm-scope .cmv2-offices__title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cm-scope .cmv2-offices__city {
+  margin: 0;
+  font-size: var(--of-city);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-offices__company,
+.cm-scope .cmv2-offices__address {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-offices__address {
+  font-size: 16px;
+}
+
+.cm-scope .cmv2-offices__divider {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--v2-border);
+}
+
+.cm-scope .cmv2-offices__reg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px var(--of-reg-gap);
+  margin: 0;
+}
+
+.cm-scope .cmv2-offices__reg div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cm-scope .cmv2-offices__reg dt {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-offices__reg dd {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-offices__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-offices__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--v2-heading);
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-offices__contact a:hover {
+  text-decoration: underline;
+}
+
+.cm-scope .cmv2-offices__contact img {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-offices {
+    --of-pad: 32px;
+    --of-gap: 28px;
+    --of-pin: 56px;
+    --of-city: 28px;
+    --of-reg-gap: 40px;
+  }
+
+  .cm-scope .cmv2-offices__grid {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-offices__address {
+    font-size: 18px;
+  }
+}
+
+/* ---------- 1024: two cards side by side ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-offices__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-offices {
+    --of-pad: 40px;
+    --of-city: 29px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-offices {
+    --of-city: 32px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-offices {
+    --of-pad: 48px;
+    --of-gap: 32px;
+    --of-city: 33px;
+    --of-reg-gap: 64px;
+  }
+
+  .cm-scope .cmv2-offices__address {
+    font-size: 22px;
+  }
+}

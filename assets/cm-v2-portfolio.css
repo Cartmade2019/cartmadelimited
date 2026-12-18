@@ -373,3 +373,128 @@
     height: 60px;
   }
 }
+
+/* ======================================================================
+   Portfolio listing layout (Figma: Portfolio › 02 Portfolio).
+   Centred title over industry filters, every project, "Load More".
+   ====================================================================== */
+.cm-scope .cmv2-portfolio--listing {
+  --pf-col-gap: 0px;
+  --pf-row-gap: 16px;
+  --pf-filter-gap: 10px;
+  --v2-h2: 30px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__head {
+  text-align: center;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__filters {
+  display: block;
+  margin-top: 20px;
+  padding-top: 0;
+  text-align: left;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__filters[hidden] {
+  display: none;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__tags {
+  gap: var(--pf-filter-gap);
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__tag {
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Every card the script has not hidden is shown (no per-breakpoint cap) */
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__card:nth-child(n) {
+  display: block;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__card[hidden] {
+  display: none;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__cta[hidden] {
+  display: none;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__cta .cmv2-portfolio__more {
+  width: auto;
+  height: 52px;
+  padding-inline: 38px;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__more:focus-visible {
+  outline: 2px solid var(--v2-brand);
+  outline-offset: 2px;
+}
+
+/* The cards' bottom padding is part of the gap to the button here */
+.cm-scope .cmv2-portfolio--listing .cmv2-portfolio__grid {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: 24px;
+    --pf-row-gap: 40px;
+    --pf-text-gap: 20px;
+    --v2-h2: 40px;
+  }
+
+  .cm-scope .cmv2-portfolio--listing .cmv2-portfolio__filters {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: 20px;
+    --pf-row-gap: 20px;
+    --pf-filter-gap: 12px;
+  }
+
+  .cm-scope .cmv2-portfolio--listing .cmv2-portfolio__head {
+    display: block;
+  }
+
+  .cm-scope .cmv2-portfolio--listing .cmv2-portfolio__tags {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: 28px;
+    --pf-row-gap: 28px;
+    --v2-h2: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: 32px;
+    --pf-row-gap: 32px;
+    --v2-h2: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: 40px;
+    --pf-row-gap: 40px;
+    --pf-text-gap: 34px;
+    --v2-h2: 62px;
+    --v2-section-y: 64px;
+  }
+}

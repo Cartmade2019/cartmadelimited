@@ -1,0 +1,190 @@
+{%- comment -%}
+  Contact page hero (Figma: Contact › 01 Hero). A looping background video under a dark overlay, the headline beside
+  an intro, then a centred trust row: partner mark, client rating with stars and a projects stat.
+{%- endcomment -%}
+{{ 'cm-v2-contact-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign video_src = section.settings.video_url | strip
+  if section.settings.video != blank
+    # Liquid exposes one MP4 rendition (plus HLS, which needs a player library)
+    assign video_source = section.settings.video.sources | where: 'mime_type', 'video/mp4' | first
+    assign video_src = video_source.url
+  endif
+  assign poster_src = ''
+  if section.settings.poster != blank
+    assign poster_src = section.settings.poster | image_url: width: 1920
+  endif
+  assign overlay = section.settings.overlay | divided_by: 100.0
+-%}
+<div class="cm-page--contact-page">
+  <section class="cmv2-chero" style="--chero-overlay: {{ overlay }};">
+    {%- if video_src != blank or poster_src != blank -%}
+      <div class="cmv2-chero__media" aria-hidden="true">
+        <video
+          playsinline
+          muted
+          loop
+          preload="none"
+          data-cm-lazy-video
+          {% if poster_src != blank %}
+            poster="{{ poster_src }}"
+          {% endif %}
+        >
+          {%- if video_src != blank -%}
+            <source data-src="{{ video_src }}" type="video/mp4">
+          {%- endif -%}
+        </video>
+      </div>
+    {%- endif -%}
+
+    <div class="cmv2-container cmv2-chero__content">
+      <div class="cmv2-chero__row">
+        <div class="cmv2-chero__headline">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h1 class="cmv2-chero__title">{{ section.settings.heading }}</h1>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-chero__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <ul class="cmv2-chero__trust" role="list">
+        <li class="cmv2-chero__mark">
+          {%- if section.settings.mark != blank -%}
+            {{
+              section.settings.mark
+              | image_url: width: 416
+              | image_tag: width: 208, height: 108, alt: section.settings.mark.alt, loading: 'eager'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'cm-shopify-select-partner.png' | asset_url }}"
+              width="208"
+              height="108"
+              alt="Shopify Select Partner"
+            >
+          {%- endif -%}
+        </li>
+        {%- if section.settings.rating_score != blank -%}
+          <li class="cmv2-chero__stat cmv2-chero__rating">
+            <p class="cmv2-chero__score">
+              <span class="cmv2-chero__stat-value">{{ section.settings.rating_score | escape }}</span>
+              <span class="cmv2-chero__stat-label">{{ section.settings.rating_label | escape }}</span>
+            </p>
+            <span class="cmv2-chero__stars" role="img" aria-label="{{ section.settings.rating_score | escape }} out of 5 stars">
+              {%- for i in (1..5) -%}
+                <img src="{{ 'cm-icon-star-v2.svg' | asset_url }}" alt="" width="18" height="18">
+              {%- endfor -%}
+            </span>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.stat_value != blank -%}
+          <li class="cmv2-chero__stat">
+            <span class="cmv2-chero__stat-value">{{ section.settings.stat_value | escape }}</span>
+            <span class="cmv2-chero__stat-label">{{ section.settings.stat_label | escape }}</span>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Contact hero",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Contact Us"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Great things start with a conversation."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Tell us about your project and we'll get back to you within one business day. For urgent matters, WhatsApp us directly."
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Plays muted on a loop. Replaces the video URL below."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "default": "https://cdn.shopify.com/videos/c/vp/08b4dabf292049678c33409f849b1373/08b4dabf292049678c33409f849b1373.HD-720p-4.5Mbps-105240189.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster image",
+      "info": "Shown until the video plays, and instead of it when motion is reduced."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Dark overlay",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Trust row"
+    },
+    {
+      "type": "image_picker",
+      "id": "mark",
+      "label": "Partner mark",
+      "info": "Defaults to the Shopify Select Partner mark."
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating label",
+      "default": "Client's rating"
+    },
+    {
+      "type": "text",
+      "id": "stat_value",
+      "label": "Stat value",
+      "default": "150+"
+    },
+    {
+      "type": "text",
+      "id": "stat_label",
+      "label": "Stat label",
+      "default": "Projects delivered"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact hero"
+    }
+  ]
+}
+{% endschema %}

@@ -9,6 +9,20 @@
   assign arrow = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.5002 0H2.10004C1.74029 0 1.44833 0.291968 1.44833 0.651714C1.44833 1.01146 1.74029 1.30343 2.10004 1.30343H8.92652L0.190952 10.039C-0.0636507 10.2936 -0.0636507 10.7064 0.190952 10.961C0.445555 11.2156 0.858307 11.2156 1.11291 10.961L9.84848 2.22539V9.05187C9.84848 9.41161 10.1396 9.70358 10.5002 9.70358C10.8599 9.70358 11.1519 9.41161 11.1519 9.05187V0.651714C11.1519 0.291968 10.8599 0 10.5002 0Z" fill="white"/></svg>'
   assign project_types = section.settings.project_types | newline_to_br | split: '<br />'
   assign lead_sources = section.settings.lead_sources | newline_to_br | split: '<br />'
+  # Field names: the theme's own, or the ones the WordPress Contact Us page form posted (kept for that page)
+  if section.settings.field_names == 'contact_page'
+    assign f_name = 'contact[fullName]'
+    assign f_phone = 'contact[phoneNo]'
+    assign f_project = 'contact[projectType]'
+    assign f_source = 'contact[leadSource]'
+    assign f_message = 'contact[message]'
+  else
+    assign f_name = 'contact[name]'
+    assign f_phone = 'contact[phone]'
+    assign f_project = 'contact[Project type]'
+    assign f_source = 'contact[How did you find us]'
+    assign f_message = 'contact[body]'
+  endif
 -%}
 <section class="cmv2-contact" id="contact">
   <div class="cmv2-container cmv2-contact__inner">
@@ -54,11 +68,11 @@
         {%- endif -%}
         <div class="form-group">
           <label for="fullName">Full Name <span style="color: #e74c3c;">*</span></label>
-          <input type="text" id="fullName" name="contact[name]" autocomplete="name" placeholder="What's your name?" required value="{{ form.name }}">
+          <input type="text" id="fullName" name="{{ f_name }}" autocomplete="name" placeholder="What's your name?" required value="{{ form.name }}">
         </div>
         <div class="form-group">
           <label for="phoneNo">Phone No.</label>
-          <input type="tel" id="phoneNo" name="contact[phone]" autocomplete="tel" placeholder="What's your contact number?" pattern="[0-9+ \-]{7,15}" title="Phone number must be between 7 and 15 digits." value="{{ form.phone }}">
+          <input type="tel" id="phoneNo" name="{{ f_phone }}" autocomplete="tel" placeholder="What's your contact number?" pattern="[0-9+ \-]{7,15}" title="Phone number must be between 7 and 15 digits." value="{{ form.phone }}">
         </div>
         <div class="form-group">
           <label for="email">Email <span style="color: #e74c3c;">*</span></label>
@@ -66,7 +80,7 @@
         </div>
         <div class="form-group">
           <label for="projectType">Project type <span style="color: #e74c3c;">*</span></label>
-          <select id="projectType" name="contact[Project type]" required>
+          <select id="projectType" name="{{ f_project }}" required>
             <option value="" disabled selected>Select your project type</option>
             {%- for option in project_types -%}
               {%- assign option = option | strip -%}
@@ -76,7 +90,7 @@
         </div>
         <div class="form-group full-width">
           <label for="leadSource">How did you find us? <span style="color: #e74c3c;">*</span></label>
-          <select id="leadSource" name="contact[How did you find us]" required>
+          <select id="leadSource" name="{{ f_source }}" required>
             <option value="" disabled selected>Select an option</option>
             {%- for option in lead_sources -%}
               {%- assign option = option | strip -%}
@@ -86,7 +100,7 @@
         </div>
         <div class="form-group full-width">
           <label for="message">Message <span style="color: #e74c3c;">*</span></label>
-          <textarea id="message" name="contact[body]" placeholder="Please give as much detail as possible, and feel free to attach brief files below." rows="3" required>{{ form.body }}</textarea>
+          <textarea id="message" name="{{ f_message }}" placeholder="Please give as much detail as possible, and feel free to attach brief files below." rows="3" required>{{ form.body }}</textarea>
         </div>
         <div class="submit-wrapper form-footer full-width">
           <div class="button-container">
@@ -121,6 +135,7 @@
     { "type": "textarea", "id": "project_types", "label": "Project types", "info": "One per line.", "default": "Shopify Store\nCustomisation\nApp development\nGeneral Inquiry\nOthers" },
     { "type": "textarea", "id": "lead_sources", "label": "How did you find us options", "info": "One per line.", "default": "Google Search\nFrom Cartmade website directly\nLinkedin\nRecommended\nFacebook/Instagram\nShopify Website\nChatGPT/ AI Search\nOther" },
     { "type": "text", "id": "request_type", "label": "Request type", "info": "Hidden field, shown only in the notification email.", "default": "Contact Form" },
+    { "type": "select", "id": "field_names", "label": "Form field names", "options": [{ "value": "theme", "label": "Theme (name, phone, body)" }, { "value": "contact_page", "label": "Contact Us page (fullName, phoneNo, message)" }], "default": "theme", "info": "Changes how fields are labelled in the notification email." },
     { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Submit Message" },
     { "type": "text", "id": "success_text", "label": "Success message", "default": "Thanks, your message has been sent." },
     { "type": "textarea", "id": "footnote", "label": "Note under the button", "default": "We typically respond within a few hours during business hours.\nFor urgent queries, WhatsApp us directly." }

@@ -1,36 +1,149 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-portfolio-collection-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-services-hero",
+      "settings": {
+        "small_title": "Recent Works",
+        "heading": "Stores built. Brands grown.",
+        "text": "Browse our portfolio of Shopify stores designed, developed, and launched for brands across industries and markets worldwide.",
+        "row_align": "bottom",
+        "button_label": "Start a project",
+        "button_link": "/pages/contact-us",
+        "button_opens_audit": false,
+        "button_2_label": ""
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "6+",
+            "label": "Years of Shopify experience"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "label": "Projects delivered"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "5-star client reviews"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-portfolio-collection-02",
-      "settings": {}
+    "portfolio": {
+      "type": "cm-portfolio",
+      "settings": {
+        "layout": "listing",
+        "filter_by": "industry",
+        "small_title": "",
+        "heading": "Expertise Across Industries",
+        "text": "",
+        "featured_only": false,
+        "show_filters": true,
+        "filter_label": "Industries",
+        "all_label": "All",
+        "more_label": "Load More"
+      }
     },
-    "wp_03": {
-      "type": "cm-wp-page-portfolio-collection-03",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
+            "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
+            "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-portfolio-collection-04",
-      "settings": {}
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
+      }
     },
-    "wp_05": {
-      "type": "cm-wp-page-portfolio-collection-05",
-      "settings": {}
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "global",
+        "visible": 7,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
     },
-    "wp_06": {
-      "type": "cm-wp-page-portfolio-collection-06",
-      "settings": {}
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05",
-    "wp_06"
+    "hero",
+    "portfolio",
+    "reviews",
+    "testimonials",
+    "faq",
+    "contact"
   ]
 }

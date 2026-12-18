@@ -1,0 +1,141 @@
+{%- comment -%}
+  Free audit call to action (Figma: Contact › 03 Process, "Audit row"). Intro with a button that opens the free audit
+  popup, beside a card listing the audit areas as check tags. Side by side from 1024px.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-audit-cta.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign button_class = 'cmv2-btn cmv2-btn--dark'
+  if section.settings.button_opens_audit
+    assign button_class = 'cmv2-btn cmv2-btn--dark free-audit-btn'
+  endif
+  assign button_url = section.settings.button_link | default: '/pages/contact-us'
+-%}
+<div class="cm-page--contact-page">
+  <section
+    class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-audit"
+    aria-labelledby="cmv2-audit-title-{{ section.id }}"
+  >
+    <div class="cmv2-container cmv2-audit__row">
+      <div class="cmv2-audit__intro">
+        {%- if section.settings.small_title != blank -%}
+          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-h2" id="cmv2-audit-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="cmv2-audit__actions">
+            {% render 'cm-button',
+              label: section.settings.button_label,
+              url: button_url,
+              class: button_class,
+              icon: 'cm-v2-icon-arrow-up-right.svg'
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="cmv2-audit__card">
+          {%- if section.settings.card_title != blank -%}
+            <h3 class="cmv2-audit__card-title">{{ section.settings.card_title | escape }}</h3>
+          {%- endif -%}
+          <ul class="cmv2-audit__tags" role="list">
+            {%- for block in section.blocks -%}
+              <li class="cmv2-audit__tag" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Free audit call to action",
+  "class": "cm-scope",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Free Ecommerce Audit"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Unlock the full potential of your eCommerce store."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Our expert team will thoroughly analyse your website, identifying strengths and pinpointing areas for improvement."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Request free audit"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Followed when the popup is off or JavaScript is unavailable. Defaults to /pages/contact-us."
+    },
+    {
+      "type": "checkbox",
+      "id": "button_opens_audit",
+      "label": "Button opens the free audit form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Card title",
+      "default": "What we look at"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Audit area",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Website performance and speed"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free audit call to action",
+      "blocks": [
+        { "type": "tag", "settings": { "label": "Website performance and speed" } },
+        { "type": "tag", "settings": { "label": "User experience and design" } },
+        { "type": "tag", "settings": { "label": "Conversion rate optimisation" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

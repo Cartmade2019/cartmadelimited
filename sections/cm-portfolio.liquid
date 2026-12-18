@@ -1,6 +1,8 @@
 {%- comment -%}
   Home page portfolio (Figma: Home › 05 Portfolio). Projects come from Content > Metaobjects > Project.
   The "Services" tags are the categories of the projects shown and filter the cards in place.
+  Layout "Portfolio listing" (Figma: Portfolio › 02 Portfolio) centres the title over industry filters with an "All"
+  tag, shows every project and reveals them a page at a time with "Load More".
 {%- endcomment -%}
 {{ 'cm-v2-portfolio.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -11,9 +13,13 @@
   endif
   assign count = 0
   assign filter_pairs = ''
+  assign listing = false
+  if section.settings.layout == 'listing'
+    assign listing = true
+  endif
 -%}
 <div class="cm-page--home-page">
-  <section class="cmv2-section cmv2-portfolio" aria-labelledby="cmv2-portfolio-title-{{ section.id }}">
+  <section class="cmv2-section cmv2-portfolio{% if listing %} cmv2-portfolio--listing{% endif %}" aria-labelledby="cmv2-portfolio-title-{{ section.id }}">
     <cmv2-portfolio-filter class="cmv2-container cmv2-portfolio__inner">
       {%- capture cards -%}
         {%- for project in projects -%}
@@ -21,15 +27,22 @@
             {%- continue -%}
           {%- endif -%}
           {%- assign count = count | plus: 1 -%}
-          {%- if count > section.settings.limit -%}{%- break -%}{%- endif -%}
+          {%- if listing == false and count > section.settings.limit -%}{%- break -%}{%- endif -%}
           {%- liquid
             assign names = ''
             assign tags = ''
             for term in project.category.value
               assign names = names | append: term.name.value | append: ' & '
-              assign tags = tags | append: ' ' | append: term.system.handle
-              assign filter_pairs = filter_pairs | append: term.system.handle | append: '::' | append: term.name.value | append: '||'
+              if section.settings.filter_by == 'category'
+                assign tags = tags | append: ' ' | append: term.system.handle
+                assign filter_pairs = filter_pairs | append: term.system.handle | append: '::' | append: term.name.value | append: '||'
+              endif
             endfor
+            assign industry = project.industry.value
+            if section.settings.filter_by == 'industry' and industry != blank
+              assign tags = industry.system.handle
+              assign filter_pairs = filter_pairs | append: industry.system.handle | append: '::' | append: industry.name.value | append: '||'
+            endif
             assign names = names | remove_last: ' & '
             assign image = project.hero_image.value
           -%}
@@ -63,7 +76,12 @@
           </li>
         {%- endfor -%}
       {%- endcapture -%}
-      {%- assign filters = filter_pairs | split: '||' | uniq -%}
+      {%- liquid
+        assign filters = filter_pairs | split: '||' | uniq
+        if listing
+          assign filters = filters | sort
+        endif
+      -%}
 
       <div class="cmv2-portfolio__head">
         <div class="cmv2-portfolio__title-block">
@@ -77,10 +95,17 @@
 
         {%- if section.settings.show_filters and filters.size > 1 -%}
           <div class="cmv2-portfolio__filters" data-filter-controls hidden>
-            <p class="cmv2-portfolio__filters-label" id="cmv2-portfolio-filters-{{ section.id }}">
+            <p class="cmv2-portfolio__filters-label{% if listing %} visually-hidden{% endif %}" id="cmv2-portfolio-filters-{{ section.id }}">
               {{- section.settings.filter_label | escape -}}
             </p>
             <ul class="cmv2-portfolio__tags" role="list" aria-labelledby="cmv2-portfolio-filters-{{ section.id }}">
+              {%- if listing and section.settings.all_label != blank -%}
+                <li>
+                  <button type="button" class="cmv2-portfolio__tag" data-filter-value="" aria-pressed="true">
+                    {{- section.settings.all_label | escape -}}
+                  </button>
+                </li>
+              {%- endif -%}
               {%- for pair in filters -%}
                 {%- assign parts = pair | split: '::' -%}
                 <li>
@@ -107,7 +132,15 @@
         <p class="cmv2-lead">Add entries under Content &gt; Metaobjects &gt; Project to fill this section.</p>
       {%- endif -%}
 
-      {%- if section.settings.button_label != blank -%}
+      {%- if listing -%}
+        {%- if count > 0 and section.settings.more_label != blank -%}
+          <div class="cmv2-portfolio__cta" data-load-more-wrap hidden>
+            <button type="button" class="cmv2-btn cmv2-btn--outline cmv2-portfolio__more" data-load-more>
+              {{- section.settings.more_label | escape -}}
+            </button>
+          </div>
+        {%- endif -%}
+      {%- elsif section.settings.button_label != blank -%}
         <div class="cmv2-portfolio__cta">
           {% render 'cm-button',
             label: section.settings.button_label,
@@ -130,30 +163,77 @@
           if (this.ready) return;
           this.ready = true;
           this.grid = this.querySelector('[data-filter-grid]');
-          this.buttons = [...this.querySelectorAll('[data-filter-value]')];
-          if (!this.grid || !this.buttons.length) return;
+          if (!this.grid) return;
           this.cards = [...this.grid.children];
+          this.value = '';
           this.status = this.querySelector('[data-filter-status]');
-          this.querySelector('[data-filter-controls]')?.removeAttribute('hidden');
-          this.buttons.forEach((button) => button.addEventListener('click', () => this.apply(button)));
+          this.buttons = [...this.querySelectorAll('[data-filter-value]')];
+          if (this.buttons.length) {
+            this.querySelector('[data-filter-controls]')?.removeAttribute('hidden');
+            this.buttons.forEach((button) => button.addEventListener('click', () => this.apply(button)));
+          }
+
+          /* Listing layout: show a page of cards (as many as the Figma frame for the width), "Load More" adds a page */
+          this.more = this.querySelector('[data-load-more]');
+          if (this.more) {
+            this.limit = this.pageSize();
+            this.more.addEventListener('click', () => this.loadMore());
+            this.render();
+          }
         }
 
-        /* Pressing the active tag again clears the filter. Matching cards move to the front so the
-           per-breakpoint card limit and the staggered column keep working on what is shown. */
+        pageSize() {
+          const steps = [
+            [1920, 12],
+            [1024, 9],
+            [768, 8],
+          ];
+          const step = steps.find(([width]) => window.matchMedia(`(min-width: ${width}px)`).matches);
+          return step ? step[1] : 7;
+        }
+
+        matches(card) {
+          return !this.value || (card.dataset.filterTags || '').split(' ').includes(this.value);
+        }
+
+        /* Pressing the active tag again clears the filter (an "All" tag has an empty value). Matching cards move to
+           the front so the per-breakpoint card limit and the staggered column keep working on what is shown. */
         apply(button) {
           const value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.filterValue;
-          this.buttons.forEach((other) => other.setAttribute('aria-pressed', String(Boolean(value) && other === button)));
+          this.value = value;
+          this.buttons.forEach((other) =>
+            other.setAttribute('aria-pressed', String(value ? other === button : other.dataset.filterValue === ''))
+          );
           const shown = [];
           const hidden = [];
-          this.cards.forEach((card) => {
-            const match = !value || (card.dataset.filterTags || '').split(' ').includes(value);
-            card.hidden = !match;
-            (match ? shown : hidden).push(card);
-          });
+          this.cards.forEach((card) => (this.matches(card) ? shown : hidden).push(card));
           this.grid.append(...shown, ...hidden);
+          if (this.more) {
+            this.limit = this.pageSize();
+            this.render();
+          } else {
+            this.cards.forEach((card) => (card.hidden = !this.matches(card)));
+          }
           if (this.status) {
             this.status.textContent = value ? `${shown.length} ${shown.length === 1 ? 'project' : 'projects'}` : '';
           }
+        }
+
+        render() {
+          let index = 0;
+          [...this.grid.children].forEach((card) => {
+            const match = this.matches(card);
+            card.hidden = !match || index >= this.limit;
+            if (match) index += 1;
+          });
+          this.more.closest('[data-load-more-wrap]').hidden = index <= this.limit;
+        }
+
+        loadMore() {
+          const first = [...this.grid.children].filter((card) => this.matches(card))[this.limit];
+          this.limit += this.pageSize();
+          this.render();
+          first?.querySelector('a')?.focus({ preventScroll: true });
         }
       }
     );
@@ -165,15 +245,19 @@
   "name": "Portfolio",
   "class": "cm-scope",
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "home", "label": "Home page" }, { "value": "listing", "label": "Portfolio listing" }], "default": "home", "info": "Portfolio listing shows every project with an \"All\" filter and a load more button." },
+    { "type": "select", "id": "filter_by", "label": "Filter by", "options": [{ "value": "category", "label": "Service (category)" }, { "value": "industry", "label": "Industry" }], "default": "category" },
     { "type": "text", "id": "small_title", "label": "Small title", "default": "portfolio" },
     { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Stores we’ve built. Results we’ve delivered." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "A selection of stores we’ve designed, built and launched for brands across industries and markets." },
     { "type": "metaobject_list", "id": "projects", "metaobject_type": "project", "limit": 50, "label": "Projects", "info": "Pick and order projects. Leave empty to use all (or featured) projects." },
     { "type": "checkbox", "id": "featured_only", "default": false, "label": "Only featured projects", "info": "Applies when no projects are picked." },
-    { "type": "range", "id": "limit", "min": 3, "max": 12, "step": 1, "default": 8, "label": "Maximum projects", "info": "Phones show the first 3, tablets and laptops the first 6, screens 1920px and wider the first 8." },
-    { "type": "checkbox", "id": "show_filters", "default": true, "label": "Show service filters", "info": "Buttons built from the categories of the projects shown. Hidden on phones." },
+    { "type": "range", "id": "limit", "min": 3, "max": 12, "step": 1, "default": 8, "label": "Maximum projects", "info": "Home page layout. Phones show the first 3, tablets and laptops the first 6, screens 1920px and wider the first 8." },
+    { "type": "checkbox", "id": "show_filters", "default": true, "label": "Show filters", "info": "Buttons built from the categories or industries of the projects shown. Hidden on phones in the home page layout." },
     { "type": "text", "id": "filter_label", "label": "Filters label", "default": "Services" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all case studies" },
+    { "type": "text", "id": "all_label", "label": "All filter label", "info": "Portfolio listing layout.", "default": "All" },
+    { "type": "text", "id": "more_label", "label": "Load more label", "info": "Portfolio listing layout.", "default": "Load More" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Home page layout.", "default": "View all case studies" },
     { "type": "url", "id": "button_link", "label": "Button link" }
   ],
   "presets": [{ "name": "Portfolio" }]

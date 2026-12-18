@@ -1,0 +1,205 @@
+{%- comment -%}
+  Office locations (Figma: Contact › 02 Offices). Section header, then one card per office: map pin, city, company,
+  address, registration numbers and phone / email links. Two columns from 1024px.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-offices.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--contact-page">
+  <section
+    class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-offices"
+    aria-labelledby="cmv2-offices-title-{{ section.id }}"
+  >
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-svc-head">
+        <div class="cmv2-svc-head__main">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2" id="cmv2-offices-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-svc-head__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-offices__grid" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign phone_link = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+              assign has_reg = false
+              if block.settings.company_reg != blank or block.settings.vat_reg != blank
+                assign has_reg = true
+              endif
+            -%}
+            <li class="cmv2-offices__card" {{ block.shopify_attributes }}>
+              <img
+                src="{{ 'cm-v2-icon-map-pin.svg' | asset_url }}"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+                class="cmv2-offices__pin"
+              >
+              <div class="cmv2-offices__title">
+                <h3 class="cmv2-offices__city">{{ block.settings.city | escape }}</h3>
+                {%- if block.settings.company != blank -%}
+                  <p class="cmv2-offices__company">{{ block.settings.company | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.address != blank -%}
+                <p class="cmv2-offices__address">{{ block.settings.address | escape | newline_to_br }}</p>
+              {%- endif -%}
+              {%- if has_reg -%}
+                <hr class="cmv2-offices__divider">
+                <dl class="cmv2-offices__reg">
+                  {%- if block.settings.company_reg != blank -%}
+                    <div>
+                      <dt>{{ block.settings.company_reg_label | escape }}</dt>
+                      <dd>{{ block.settings.company_reg | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.vat_reg != blank -%}
+                    <div>
+                      <dt>{{ block.settings.vat_reg_label | escape }}</dt>
+                      <dd>{{ block.settings.vat_reg | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                </dl>
+              {%- endif -%}
+              {%- if block.settings.phone != blank or block.settings.email != blank -%}
+                <ul class="cmv2-offices__contact" role="list">
+                  {%- if block.settings.phone != blank -%}
+                    <li>
+                      <a href="tel:{{ phone_link }}">
+                        <img src="{{ 'cm-v2-icon-phone.svg' | asset_url }}" alt="" width="22" height="22" loading="lazy">
+                        <span class="visually-hidden">Phone: </span>
+                        {{- block.settings.phone | escape -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.email != blank -%}
+                    <li>
+                      <a href="mailto:{{ block.settings.email | escape }}">
+                        <img src="{{ 'cm-v2-icon-mail.svg' | asset_url }}" alt="" width="22" height="22" loading="lazy">
+                        <span class="visually-hidden">Email: </span>
+                        {{- block.settings.email | escape -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Office locations",
+  "class": "cm-scope",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Our offices"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Two offices, one team."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Client services from London, design and development from Kathmandu, working together on every project."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "mosaic",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "grey", "label": "Light grey" },
+        { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "office",
+      "name": "Office",
+      "settings": [
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City",
+          "default": "London"
+        },
+        {
+          "type": "text",
+          "id": "company",
+          "label": "Company",
+          "default": "Cartmade Limited"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "default": "5th Floor 167-169 Great Portland St, London W1W 5PF"
+        },
+        {
+          "type": "text",
+          "id": "company_reg_label",
+          "label": "Company registration label",
+          "default": "Company Reg No"
+        },
+        {
+          "type": "text",
+          "id": "company_reg",
+          "label": "Company registration number"
+        },
+        {
+          "type": "text",
+          "id": "vat_reg_label",
+          "label": "VAT registration label",
+          "default": "VAT Reg No"
+        },
+        {
+          "type": "text",
+          "id": "vat_reg",
+          "label": "VAT registration number"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Office locations",
+      "blocks": [
+        {
+          "type": "office"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,13 +1,19 @@
 {%- comment -%}
-  Services listing hero (Figma: Services › 01 Hero). The About hero's dark gradient, a headline beside an intro with
+  Services listing hero (Figma: Services › 01 Hero), also the Portfolio listing hero (Figma: Portfolio › 01 Hero). The About hero's dark gradient, a headline beside an intro with
   two buttons, then a row of stats.
 {%- endcomment -%}
 {{ 'cm-v2-services-hero.css' | asset_url | stylesheet_tag }}
-{%- assign arrow = 'cm-v2-icon-arrow-up-right.svg' -%}
+{%- liquid
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+  assign primary_class = 'cmv2-btn'
+  if section.settings.button_opens_audit
+    assign primary_class = 'cmv2-btn free-audit-btn'
+  endif
+-%}
 <div class="cm-page--service-page">
   <section class="cmv2-shero">
     <div class="cmv2-container cmv2-shero__content">
-      <div class="cmv2-shero__row">
+      <div class="cmv2-shero__row cmv2-shero__row--{{ section.settings.row_align }}">
         <div class="cmv2-shero__headline">
           {%- if section.settings.small_title != blank -%}
             <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
@@ -22,7 +28,7 @@
             {% render 'cm-button',
               label: section.settings.button_label,
               url: section.settings.button_link,
-              class: 'cmv2-btn free-audit-btn',
+              class: primary_class,
               icon: arrow
             %}
             {% render 'cm-button',
@@ -75,6 +81,17 @@
       "default": "Whether you're starting from scratch, scaling an existing store or looking for ongoing expertise, we have a service for every stage of your journey."
     },
     {
+      "type": "select",
+      "id": "row_align",
+      "label": "Headline and intro alignment",
+      "info": "From 1024px to 1919px wide.",
+      "options": [
+        { "value": "default", "label": "Standard" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "default"
+    },
+    {
       "type": "header",
       "content": "Buttons"
     },
@@ -82,13 +99,19 @@
       "type": "text",
       "id": "button_label",
       "label": "Primary button label",
-      "info": "Opens the free audit form.",
       "default": "Get a free store audit"
     },
     {
       "type": "url",
       "id": "button_link",
       "label": "Primary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_opens_audit",
+      "label": "Primary button opens the free audit form",
+      "info": "Turn off to follow the primary button link instead.",
+      "default": true
     },
     {
       "type": "text",

@@ -1,11 +1,176 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-contact-us-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-contact-hero",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day. For urgent matters, WhatsApp us directly.",
+        "overlay": 60,
+        "mark": "shopify://shop_images/cm-shopify-select-partner.png",
+        "rating_score": "4.9",
+        "rating_label": "Client's rating",
+        "stat_value": "150+",
+        "stat_label": "Projects delivered"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day.",
+        "field_names": "contact_page"
+      }
+    },
+    "offices": {
+      "type": "cm-offices",
+      "settings": {
+        "small_title": "Our offices",
+        "heading": "Two offices, one team.",
+        "text": "Client services from London, design and development from Kathmandu, working together on every project.",
+        "background": "mosaic"
+      },
+      "blocks": {
+        "london": {
+          "type": "office",
+          "settings": {
+            "city": "London",
+            "company": "Cartmade Limited",
+            "address": "5th Floor 167-169 Great Portland St, London W1W 5PF",
+            "company_reg_label": "Company Reg No",
+            "company_reg": "15811181",
+            "vat_reg_label": "VAT Reg No",
+            "vat_reg": "507038903",
+            "phone": "(+44) 07585 579353",
+            "email": "suman@cartmade.com"
+          }
+        },
+        "kathmandu": {
+          "type": "office",
+          "settings": {
+            "city": "Kathmandu",
+            "company": "Cartmade eCommerce Pvt. Ltd",
+            "address": "Sanepa - 02, Lalitpur Nepal",
+            "company_reg_label": "Company Reg No",
+            "company_reg": "217397/75/076",
+            "vat_reg_label": "VAT Reg No",
+            "vat_reg": "609557662",
+            "phone": "(+977) 9843309042",
+            "email": "info@cartmade.com"
+          }
+        }
+      },
+      "block_order": [
+        "london",
+        "kathmandu"
+      ]
+    },
+    "audit": {
+      "type": "cm-audit-cta",
+      "settings": {
+        "small_title": "Free Ecommerce Audit",
+        "heading": "Unlock the full potential of your eCommerce store.",
+        "text": "Our expert team will thoroughly analyse your website, identifying strengths and pinpointing areas for improvement.",
+        "button_label": "Request free audit",
+        "button_opens_audit": true,
+        "card_title": "What we look at",
+        "background": "white"
+      },
+      "blocks": {
+        "area_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Website performance and speed"
+          }
+        },
+        "area_2": {
+          "type": "tag",
+          "settings": {
+            "label": "User experience and design"
+          }
+        },
+        "area_3": {
+          "type": "tag",
+          "settings": {
+            "label": "Customisation"
+          }
+        },
+        "area_4": {
+          "type": "tag",
+          "settings": {
+            "label": "Conversion rate optimisation"
+          }
+        },
+        "area_5": {
+          "type": "tag",
+          "settings": {
+            "label": "SEO and organic traffic"
+          }
+        },
+        "area_6": {
+          "type": "tag",
+          "settings": {
+            "label": "Paid advertising and ROI"
+          }
+        },
+        "area_7": {
+          "type": "tag",
+          "settings": {
+            "label": "Cart abandonment analysis"
+          }
+        },
+        "area_8": {
+          "type": "tag",
+          "settings": {
+            "label": "Product page effectiveness"
+          }
+        },
+        "area_9": {
+          "type": "tag",
+          "settings": {
+            "label": "Mobile responsiveness"
+          }
+        },
+        "area_10": {
+          "type": "tag",
+          "settings": {
+            "label": "Security and compliance"
+          }
+        },
+        "area_11": {
+          "type": "tag",
+          "settings": {
+            "label": "Digital marketing strategy"
+          }
+        },
+        "area_12": {
+          "type": "tag",
+          "settings": {
+            "label": "Email marketing"
+          }
+        }
+      },
+      "block_order": [
+        "area_1",
+        "area_2",
+        "area_3",
+        "area_4",
+        "area_5",
+        "area_6",
+        "area_7",
+        "area_8",
+        "area_9",
+        "area_10",
+        "area_11",
+        "area_12"
+      ]
     }
   },
   "order": [
-    "wp_01"
+    "hero",
+    "contact",
+    "offices",
+    "audit"
   ]
 }

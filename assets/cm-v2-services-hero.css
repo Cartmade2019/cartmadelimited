@@ -307,3 +307,18 @@
     line-height: 1.6;
   }
 }
+
+/* ---------- Portfolio listing variant (Figma: Portfolio › 01 Hero) ---------- */
+/* A single button keeps its own width where the services page stretches two stacked ones */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cm-scope .cmv2-shero__ctas .common-button.cmv2-btn:only-child a {
+    width: auto;
+  }
+}
+
+/* Headline and intro share a bottom edge from 1024 up to the 1920 frame */
+@media (min-width: 1024px) and (max-width: 1919px) {
+  .cm-scope .cmv2-shero__row--bottom {
+    align-items: flex-end;
+  }
+}
