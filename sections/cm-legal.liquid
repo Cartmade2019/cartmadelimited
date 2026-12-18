@@ -1,0 +1,490 @@
+{%- comment -%}
+  Legal page (Figma: Privacy Policy / Cookie Policy › 01 Hero + 02 Policy content). The dark hero of the other v2
+  pages with a breadcrumb, headline, intro and pills, then an "On this page" menu beside the policy text.
+  Blocks run in order: each "Policy section" starts a new part with an H2 and adds a link to the menu (anchor from
+  its title); the blocks after it (subheading, text, table, cookie service, consent settings, card) belong to it.
+  The menu is a sticky card from 1024px, a card above the text at 768px and a sticky jump menu on phones; the link
+  of the part in view is marked with aria-current.
+{%- endcomment -%}
+{{ 'cm-v2-legal.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign parts = section.blocks | where: 'type', 'section'
+  assign toc_title = section.settings.toc_title | default: 'On this page'
+-%}
+<div class="cm-page--legal-page">
+  <section class="cmv2-legal-hero cmv2-legal-hero--{{ section.settings.hero_align }}">
+    <div class="cmv2-container cmv2-legal-hero__content">
+      {%- if section.settings.breadcrumb_home != blank or section.settings.breadcrumb_current != blank -%}
+        <nav class="cmv2-legal-hero__crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            {%- if section.settings.breadcrumb_home != blank -%}
+              <li><a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home | escape }}</a></li>
+            {%- endif -%}
+            {%- if section.settings.breadcrumb_current != blank -%}
+              <li aria-current="page">{{ section.settings.breadcrumb_current | escape }}</li>
+            {%- endif -%}
+          </ol>
+        </nav>
+      {%- endif -%}
+      <h1 class="cmv2-legal-hero__title">{{ section.settings.heading | default: page.title }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="cmv2-legal-hero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.pill_1 != blank or section.settings.pill_2 != blank -%}
+        <ul class="cmv2-legal-hero__pills" role="list">
+          {%- if section.settings.pill_1 != blank -%}
+            <li class="cmv2-legal-hero__pill">{{ section.settings.pill_1 | escape }}</li>
+          {%- endif -%}
+          {%- if section.settings.pill_2 != blank -%}
+            <li class="cmv2-legal-hero__pill">{{ section.settings.pill_2 | escape }}</li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="cmv2-legal" aria-label="{{ section.settings.heading | default: page.title | strip_html | escape }}">
+    <div class="cmv2-container">
+      <div class="cmv2-legal__layout{% if parts.size == 0 %} cmv2-legal__layout--no-toc{% endif %}">
+        {%- if parts.size > 0 -%}
+          <nav class="cmv2-legal__toc" aria-label="{{ toc_title | escape }}" data-legal-toc>
+            <button
+              type="button"
+              class="cmv2-legal__toc-toggle"
+              aria-expanded="false"
+              aria-controls="LegalToc-{{ section.id }}"
+            >
+              <span class="cmv2-legal__toc-label">{{ toc_title | escape }}</span>
+              <span class="cmv2-legal__toc-current" data-legal-current>{{ parts.first.settings.title | escape }}</span>
+              <svg class="cmv2-legal__toc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cmv2-legal__toc-panel" id="LegalToc-{{ section.id }}">
+              <p class="cmv2-legal__toc-title">{{ toc_title | escape }}</p>
+              <ol class="cmv2-legal__toc-links" role="list">
+                {%- for block in parts -%}
+                  {%- assign anchor = block.settings.anchor | default: block.settings.title | handleize -%}
+                  <li>
+                    <a class="cmv2-legal__toc-link" href="#{{ anchor }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                      {{- block.settings.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </div>
+          </nav>
+        {%- endif -%}
+
+        <div class="cmv2-legal__article">
+          {%- comment -%}
+            One part per "Policy section" block, holding the blocks up to the next one. Blocks before the first
+            policy section get a part without a heading.
+          {%- endcomment -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'section' and forloop.first == false -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              if block.type == 'section'
+                assign anchor = block.settings.anchor | default: block.settings.title | handleize
+                assign start = forloop.index
+              else
+                assign anchor = ''
+                assign start = 0
+              endif
+            -%}
+            <section
+              class="cmv2-legal__part"
+              {% if anchor != blank %}
+                id="{{ anchor }}" aria-labelledby="{{ anchor }}-title" {{ block.shopify_attributes }}
+              {% endif %}
+            >
+              {%- if anchor != blank -%}
+                <h2 class="cmv2-legal__h2" id="{{ anchor }}-title">{{ block.settings.title | escape }}</h2>
+                {%- if block.settings.text != blank -%}
+                  <div class="cmv2-legal__rte">{{ block.settings.text }}</div>
+                {%- endif -%}
+              {%- endif -%}
+              {%- for child in section.blocks offset: start -%}
+                {%- if child.type == 'section' -%}{%- break -%}{%- endif -%}
+                {% render 'cm-legal-block', block: child, labels: section.settings %}
+              {%- endfor -%}
+            </section>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+
+    /* "On this page": mark the part in view, and open/close the jump menu on phones */
+    const nav = root.querySelector('[data-legal-toc]');
+    if (nav) {
+      const toggle = nav.querySelector('.cmv2-legal__toc-toggle');
+      const current = nav.querySelector('[data-legal-current]');
+      const links = [...nav.querySelectorAll('.cmv2-legal__toc-link')];
+      const parts = links
+        .map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
+        .filter(([, part]) => part);
+      const setOpen = (open) => {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open);
+      };
+      nav.setAttribute('data-ready', '');
+      toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+      links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', (event) => {
+        if (!nav.contains(event.target)) setOpen(false);
+      });
+      nav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      let active = null;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const line = Math.min(200, window.innerHeight * 0.35);
+        let link = parts.length ? parts[0][0] : null;
+        parts.forEach(([candidate, part]) => {
+          if (part.getBoundingClientRect().top <= line) link = candidate;
+        });
+        if (!link || link === active) return;
+        active = link;
+        links.forEach((other) => other.toggleAttribute('aria-current', other === link));
+        link.setAttribute('aria-current', 'true');
+        current.textContent = link.textContent;
+      };
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      update();
+    }
+
+    /* Consent settings: read and change the visitor's choices through Shopify's Customer Privacy API */
+    const consent = root.querySelector('[data-legal-consent]');
+    if (consent && window.Shopify && typeof window.Shopify.loadFeatures === 'function') {
+      const switches = [...consent.querySelectorAll('[data-consent]')];
+      const sync = () => {
+        const api = window.Shopify.customerPrivacy;
+        if (!api) return;
+        const given = api.currentVisitorConsent ? api.currentVisitorConsent() : {};
+        switches.forEach((input) => {
+          input.checked = given[input.dataset.consent] === 'yes';
+          input.disabled = false;
+        });
+      };
+      window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], (error) => {
+        if (error) return;
+        sync();
+        switches.forEach((input) =>
+          input.addEventListener('change', () => {
+            const choice = {};
+            switches.forEach((other) => (choice[other.dataset.consent] = other.checked));
+            window.Shopify.customerPrivacy.setTrackingConsent(choice, sync);
+          })
+        );
+      });
+      document.addEventListener('visitorConsentCollected', sync);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Legal page",
+  "class": "cm-scope",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home",
+      "label": "Breadcrumb home label",
+      "default": "Home"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_current",
+      "label": "Breadcrumb current label",
+      "default": "Legal"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave empty to use the page title.",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "pill_1",
+      "label": "Pill 1",
+      "default": "Last updated: 10/8/2026"
+    },
+    {
+      "type": "text",
+      "id": "pill_2",
+      "label": "Pill 2"
+    },
+    {
+      "type": "select",
+      "id": "hero_align",
+      "label": "Hero alignment",
+      "info": "Centred applies from 1280px wide.",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centred" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Policy"
+    },
+    {
+      "type": "text",
+      "id": "toc_title",
+      "label": "Menu title",
+      "default": "On this page"
+    },
+    {
+      "type": "header",
+      "content": "Cookie services",
+      "info": "Labels used by the cookie service blocks."
+    },
+    {
+      "type": "text",
+      "id": "usage_label",
+      "label": "Usage label",
+      "default": "Usage"
+    },
+    {
+      "type": "text",
+      "id": "sharing_label",
+      "label": "Sharing label",
+      "default": "Sharing data"
+    },
+    {
+      "type": "text",
+      "id": "cookie_col_1",
+      "label": "Cookie table column 1",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "cookie_col_2",
+      "label": "Cookie table column 2",
+      "default": "Expiration"
+    },
+    {
+      "type": "text",
+      "id": "cookie_col_3",
+      "label": "Cookie table column 3",
+      "default": "Function"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "section",
+      "name": "Policy section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Who we are"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor",
+          "info": "Optional link name for the menu, for example who-we-are. Made from the title when empty."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Text",
+          "default": "Subheading"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "small", "label": "Small note" }
+          ],
+          "default": "body"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Table",
+      "settings": [
+        {
+          "type": "text",
+          "id": "headings",
+          "label": "Column headings",
+          "info": "Separate columns with |",
+          "default": "Purpose | Lawful basis"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Rows",
+          "info": "One row per line, columns separated with |",
+          "default": "Purpose | Lawful basis"
+        }
+      ]
+    },
+    {
+      "type": "cookie_service",
+      "name": "Cookie service",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Service",
+          "default": "Service"
+        },
+        {
+          "type": "text",
+          "id": "categories",
+          "label": "Categories",
+          "info": "Separate with commas.",
+          "default": "Functional"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "usage",
+          "label": "Usage"
+        },
+        {
+          "type": "richtext",
+          "id": "sharing",
+          "label": "Sharing data"
+        },
+        {
+          "type": "textarea",
+          "id": "cookies",
+          "label": "Cookies",
+          "info": "A line starting with # starts a purpose table (for example # Functional). Then one cookie per line: name | expiration | function.",
+          "default": "# Functional\ncookie_name | 1 year | Function"
+        }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "Consent settings",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Switches for the visitor's cookie choices, saved through Shopify's customer privacy settings."
+        },
+        {
+          "type": "text",
+          "id": "functional_label",
+          "label": "Functional label",
+          "default": "Functional"
+        },
+        {
+          "type": "text",
+          "id": "always_active_label",
+          "label": "Always active label",
+          "default": "Always active"
+        },
+        {
+          "type": "text",
+          "id": "preferences_label",
+          "label": "Preferences label",
+          "default": "Preferences"
+        },
+        {
+          "type": "text",
+          "id": "statistics_label",
+          "label": "Statistics label",
+          "default": "Statistics"
+        },
+        {
+          "type": "text",
+          "id": "marketing_label",
+          "label": "Marketing label",
+          "default": "Marketing"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cartmade Limited"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Legal page"
+    }
+  ]
+}
+{% endschema %}

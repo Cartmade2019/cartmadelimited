@@ -1,16 +1,147 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-privacy-policy-01",
-      "settings": {}
+    "legal": {
+      "type": "cm-legal",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "title": "Who we are",
+            "text": "<p>Cartmade Limited is the controller of the personal information described in this policy.</p><ul><li>Company: Cartmade Limited, registered in England and Wales, company number 15811181</li><li>Address: 5th Floor, 167-169 Great Portland St, London W1W 5PF, United Kingdom</li><li>Email for privacy questions: <a href=\"mailto:info@cartmade.com\">info@cartmade.com</a></li></ul><p>Cartmade works with its group company Cartmade eCommerce Pvt. Ltd in Kathmandu, Nepal, whose team helps deliver our services. See “International transfers” below.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "title": "What information we collect"
+          }
+        },
+        "subheading_1": {
+          "type": "subheading",
+          "settings": {
+            "title": "Information you give us"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>When you fill in one of our enquiry, audit or consultation forms, we collect the details you enter, which may include:</p><ul><li>your name, email address and phone or WhatsApp number</li><li>your company name and website address</li><li>details about your project, store, goals, budget or timeline, and any message you write to us</li></ul><p>When you use our accessibility (ADA) scanner, we collect the website and sitemap address you enter and your email address, so we can run the scan and send you the report. If you then ask us to reach out, we use these details to contact you.</p><p>When you email or call us, we collect the information you choose to share.</p>",
+            "size": "body"
+          }
+        },
+        "subheading_2": {
+          "type": "subheading",
+          "settings": {
+            "title": "Information collected automatically"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li><strong>Technical and security data:</strong> your IP address, browser and device type, and the pages you request. Our hosting, security and content delivery providers process this to deliver the website and protect it from attacks.</li><li><strong>Analytics and advertising data (only with your consent):</strong> if you accept statistics or marketing cookies in our cookie banner, we use tools such as Google Analytics and Google Ads to understand how visitors use the site and how well our advertising works. These tools use cookies and similar technologies. You can change your choice at any time; see our <a href=\"/pages/cookie-policy\">Cookie Policy</a>.</li></ul>",
+            "size": "body"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "title": "How and why we use your information"
+          }
+        },
+        "table_1": {
+          "type": "table",
+          "settings": {
+            "headings": "Purpose | Lawful basis under UK GDPR",
+            "rows": "Replying to your enquiry, preparing an audit, proposal or quote, and arranging calls | Taking steps at your request before entering into a contract; our legitimate interest in responding to business enquiries\nProviding our services if you become a client, including project management | Performance of a contract\nRunning and securing the website, preventing spam and fraud | Our legitimate interest in keeping the website available and secure\nWebsite analytics (Google Analytics) | Your consent, given through the cookie banner\nMeasuring and improving our advertising (Google Ads, and other advertising platforms we use) | Your consent, given through the cookie banner\nKeeping records for accounting, tax and legal purposes | Legal obligation"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We do not sell your personal information, and we do not make decisions about you based solely on automated processing.</p>",
+            "size": "body"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "title": "Who we share your information with",
+            "text": "<p>We share personal information only with service providers who help us run our business, and only as far as they need it. They act on our instructions. The main ones are:</p><ul><li><strong>ClickUp</strong> (project and lead management): form submissions are stored as tasks so our team can respond.</li><li><strong>Email providers</strong>: form submissions are also emailed to our team. [Zoho Mail]</li><li><strong>Web hosting provider</strong>: hosts the website and its data. [HostGator]</li><li><strong>Cloudflare</strong>: content delivery and security for the website.</li><li><strong>Wordfence (Defiant Inc.)</strong>: website security and firewall.</li><li><strong>Google</strong>: Google Analytics, Google Ads and Google Tag Manager, only if you consent.</li><li><strong>Other advertising platforms</strong>: [OpenAI Ads conversion tracking; only with marketing consent]</li><li><strong>Our group company</strong> Cartmade eCommerce Pvt. Ltd (Nepal), whose team works on enquiries and client projects.</li></ul><p>We may also share information if the law requires it, or to protect our rights, property or safety.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "Your rights",
+            "text": "<p>Under UK data protection law you have the right to:</p><ul><li>ask for a copy of the personal information we hold about you</li><li>ask us to correct information that is wrong or incomplete</li><li>ask us to delete your information</li><li>ask us to restrict how we use your information, or object to our use of it</li><li>ask us to transfer your information to you or another organisation</li><li>withdraw your consent at any time, where we rely on consent (for cookies, use the cookie settings link on our website)</li></ul><p>To use any of these rights, email <a href=\"mailto:info@cartmade.com\">info@cartmade.com</a>. We will reply within one month. There is normally no charge.</p>"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "Complaints",
+            "text": "<p>If you have a concern about how we handle your information, please contact us first, and we will try to resolve it. You also have the right to complain to the Information Commissioner’s Office (ICO), the UK data protection regulator: <a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\">ico.org.uk/make-a-complaint</a>, phone 0303 123 1113.</p>"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "Cookies",
+            "text": "<p>We use cookies and similar technologies. Non-essential cookies (statistics and marketing) are only set if you accept them in our cookie banner. For details of each cookie and how to change your choice, see our <a href=\"/pages/cookie-policy\">Cookie Policy</a>.</p>"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "Children",
+            "text": "<p>Our website and services are aimed at businesses and are not directed at children. We do not knowingly collect information from children.</p>"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Changes to this policy",
+            "text": "<p>We may update this policy from time to time. The “Last updated” date at the top shows when it was last changed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "subheading_1",
+        "text_1",
+        "subheading_2",
+        "text_2",
+        "section_3",
+        "table_1",
+        "text_3",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9"
+      ],
+      "settings": {
+        "breadcrumb_home": "Home",
+        "breadcrumb_current": "Legal",
+        "heading": "Privacy Policy",
+        "text": "This privacy policy explains how Cartmade Limited (“Cartmade”, “we”, “us”) collects and uses personal information when you visit cartmade.com or contact us through it. We are committed to handling your information in line with the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations (PECR).",
+        "pill_1": "Last updated: 10/8/2026",
+        "hero_align": "center"
+      }
     },
-    "wp_02": {
-      "type": "cm-wp-page-privacy-policy-02",
-      "settings": {}
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02"
+    "legal",
+    "contact"
   ]
 }

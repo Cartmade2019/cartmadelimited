@@ -1,16 +1,333 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-cookie-policy-01",
-      "settings": {}
+    "legal": {
+      "type": "cm-legal",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "title": "1. Introduction",
+            "text": "<p>Our website, <a href=\"/\">https://cartmade.com</a> (hereinafter: \"the website\") uses cookies and other related technologies (for convenience all technologies are referred to as \"cookies\"). Cookies are also placed by third parties we have engaged. In the document below we inform you about the use of cookies on our website.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "title": "2. What are cookies?",
+            "text": "<p>A cookie is a small simple file that is sent along with pages of this website and stored by your browser on the hard drive of your computer or another device. The information stored therein may be returned to our servers or to the servers of the relevant third parties during a subsequent visit.</p>"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "title": "3. What are scripts?",
+            "text": "<p>A script is a piece of program code that is used to make our website function properly and interactively. This code is executed on our server or on your device.</p>"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "title": "4. What is a web beacon?",
+            "text": "<p>A web beacon (or a pixel tag) is a small, invisible piece of text or image on a website that is used to monitor traffic on a website. In order to do this, various data about you is stored using web beacons.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "5. Cookies"
+          }
+        },
+        "subheading_1": {
+          "type": "subheading",
+          "settings": {
+            "title": "5.1 Technical or functional cookies"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Some cookies ensure that certain parts of the website work properly and that your user preferences remain known. By placing functional cookies, we make it easier for you to visit our website. This way, you do not need to repeatedly enter the same information when visiting our website and, for example, the items remain in your shopping cart until you have paid. We may place these cookies without your consent.</p>",
+            "size": "body"
+          }
+        },
+        "subheading_2": {
+          "type": "subheading",
+          "settings": {
+            "title": "5.2 Statistics cookies"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We use statistics cookies to optimize the website experience for our users. With these statistics cookies we get insights in the usage of our website. We ask your permission to place statistics cookies.</p>",
+            "size": "body"
+          }
+        },
+        "subheading_3": {
+          "type": "subheading",
+          "settings": {
+            "title": "5.3 Advertising cookies"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>On this website we use advertising cookies, enabling us to gain insights into the campaign results. This happens based on a profile we create based on your behaviour on <a href=\"/\">https://cartmade.com</a>. With these cookies you, as website visitor, are linked to a unique ID but these cookies will not profile your behaviour and interests to serve personalized ads.</p><p>Because these cookies are marked as tracking cookies, we ask your permission to place these.</p>",
+            "size": "body"
+          }
+        },
+        "subheading_4": {
+          "type": "subheading",
+          "settings": {
+            "title": "5.4 Marketing/Tracking cookies"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Marketing/Tracking cookies are cookies or any other form of local storage, used to create user profiles to display advertising or to track the user on this website or across several websites for similar marketing purposes.</p>",
+            "size": "body"
+          }
+        },
+        "subheading_5": {
+          "type": "subheading",
+          "settings": {
+            "title": "5.5 Social media"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>On our website, we have included content from LinkedIn and Instagram to promote web pages (e.g. “like”, “pin”) or share (e.g. “tweet”) on social networks like LinkedIn and Instagram. This content is embedded with code derived from LinkedIn and Instagram and places cookies. This content might store and process certain information for personalized advertising.</p><p>LinkedIn and Instagram are located in the United States.</p>",
+            "size": "body"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "6. Placed cookies"
+          }
+        },
+        "cookie_service_1": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Wordfence",
+            "categories": "Functional",
+            "open": true,
+            "usage": "<p>We use Wordfence for security and fraud prevention. <a href=\"https://cookiedatabase.org/service/wordfence/\" target=\"_blank\">Read more about Wordfence</a></p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://www.wordfence.com/privacy-policy/\" target=\"_blank\">Wordfence Privacy Statement</a>.</p>",
+            "cookies": "# Functional\nwf-scan-issue-expanded-* | session | Provide the identification of trusted web traffic\nwfwaf-authcookie* | 1 day | Read to determine if the user is logged in"
+          }
+        },
+        "cookie_service_2": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Google Ads",
+            "categories": "Marketing",
+            "open": false,
+            "usage": "<p>We use Google Ads for advertising.</p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://policies.google.com/privacy\" target=\"_blank\">Google Ads Privacy Statement</a>.</p>",
+            "cookies": "# Marketing\n_gcl_ls | — | Stores ad click information to measure conversions\n_gcl_au | 3 months | —"
+          }
+        },
+        "cookie_service_3": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "WordPress",
+            "categories": "Functional",
+            "open": false,
+            "usage": "<p>We use WordPress for website development. <a href=\"https://cookiedatabase.org/service/wordpress/\" target=\"_blank\">Read more about WordPress</a></p>",
+            "sharing": "<p>This data is not shared with third parties.</p>",
+            "cookies": "# Functional\nwpEmojiSettingsSupports | session | Store browser details\nwp-settings-* | persistent | Store user preferences\nwordpress_logged_in_* | persistent | Store logged in users"
+          }
+        },
+        "cookie_service_4": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Complianz",
+            "categories": "Functional",
+            "open": false,
+            "usage": "<p>We use Complianz for cookie consent management. <a href=\"https://cookiedatabase.org/service/complianz/\" target=\"_blank\">Read more about Complianz</a></p>",
+            "sharing": "<p>This data is not shared with third parties. For more information, please read the <a href=\"https://complianz.io/legal/privacy-statement/\" target=\"_blank\">Complianz Privacy Statement</a>.</p>",
+            "cookies": "# Functional\ncmplz_banner-status | 365 days | Store if the cookie banner has been dismissed\ncmplz_functional | 365 days | Store cookie consent preferences\ncmplz_statistics | 365 days | Store cookie consent preferences\ncmplz_preferences | 365 days | Store cookie consent preferences\ncmplz_marketing | 365 days | Store cookie consent preferences"
+          }
+        },
+        "cookie_service_5": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Google Analytics",
+            "categories": "Statistics",
+            "open": false,
+            "usage": "<p>We use Google Analytics for website statistics. <a href=\"https://cookiedatabase.org/service/google-analytics/\" target=\"_blank\">Read more about Google Analytics</a></p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Google Analytics Privacy Statement</a>.</p>",
+            "cookies": "# Statistics\n_ga | 2 years | Store and count pageviews\n_ga_* | 1 year | Store and count pageviews"
+          }
+        },
+        "cookie_service_6": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "LiteSpeed",
+            "categories": "Functional",
+            "open": false,
+            "usage": "<p>We use LiteSpeed for website hosting. <a href=\"https://cookiedatabase.org/service/litespeed/\" target=\"_blank\">Read more about LiteSpeed</a></p>",
+            "sharing": "<p>This data is not shared with third parties.</p>",
+            "cookies": "# Functional\n_lscache_vary | 2 days | Provide the prevention of cached pages"
+          }
+        },
+        "cookie_service_7": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "LinkedIn",
+            "categories": "Functional, Marketing, Statistics, Preferences",
+            "open": false,
+            "usage": "<p>We use LinkedIn for display of recent social posts and/or social share buttons. <a href=\"https://cookiedatabase.org/service/linkedin/\" target=\"_blank\">Read more about LinkedIn</a></p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://www.linkedin.com/legal/privacy-policy\" target=\"_blank\">LinkedIn Privacy Statement</a>.</p>",
+            "cookies": "# Functional\nsdsc | session | Provide load balancing functionality\nli_gc | 6 months | Store cookie consent preferences\nBizographicsOptOut | 10 years | Store privacy preferences\n# Marketing\nlms_ads | 30 days | Store and track visits across websites\n_guid | 90 days | Store and track a visitor's identity\nli-oatml | 1 month | Provide ad delivery or retargeting\nli_sugr | 90 days | Store and track a visitor's identity\nUserMatchHistory | 30 days | Provide ad delivery or retargeting\n# Statistics\nlms_analytics | 30 days | Store and track a visitor's identity\nAnalyticsSyncHistory | 30 days | Store and track visits across websites\n# Preferences\nli_alerts | 1 year | Store if a message has been shown\nbcookie | 1 year | Store browser details\nlidc | 1 day | Provide load balancing functionality\nbscookie | 1 year | Store logged in users"
+          }
+        },
+        "cookie_service_8": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "OpenAI Ads",
+            "categories": "Marketing",
+            "open": false,
+            "usage": "<p>We use OpenAI Ads for advertising.</p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://openai.com/policies/privacy-policy/\" target=\"_blank\">OpenAI Ads Privacy Statement</a>.</p>",
+            "cookies": "# Marketing\n__oaiq_consent | 1 month | Stores the visitor's consent choice for OpenAI ads measurement\n__obref | 1 year | Identifies the browser to measure OpenAI ad clicks and conversions"
+          }
+        },
+        "cookie_service_9": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Apollo.io",
+            "categories": "Marketing",
+            "open": false,
+            "usage": "<p>We use Apollo.io for advertising.</p>",
+            "sharing": "<p>For more information, please read the <a href=\"https://www.apollo.io/privacy-policy\" target=\"_blank\">Apollo.io Privacy Statement</a>.</p>",
+            "cookies": "# Marketing\nNew cookie 47 | 30 minutes | —\n# Purpose pending investigation\nNew cookie 48 | — | —"
+          }
+        },
+        "cookie_service_10": {
+          "type": "cookie_service",
+          "settings": {
+            "name": "Miscellaneous",
+            "categories": "Purpose pending investigation",
+            "open": false,
+            "usage": "<p>—</p>",
+            "sharing": "<p>Sharing of data is pending investigation</p>",
+            "cookies": "# Purpose pending investigation\nsmush_autosave_has_saved_once | — | —\nsmush_read_notification_ids | — | —\nwp-settings-6 | — | —\nwp-settings-time-6 | — | —\nlitespeed_qc_hide_banner | — | —\nwp-settings-time-1 | — | —\nfpestid | — | —\nhubspotutk | — | —\n_clck | — | —\nwordpress_test_cookie | — | —\nwp-autosave-1 | — | —\nPHPSESSID | — | —\nlog-settings | — | —\nroundcube_cookies | — | —\ncmplz_policy_id | 365 days | —\ncmplz_consented_services | 365 days | —\nwp_lang | — | —"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "7. Consent",
+            "text": "<p>When you visit our website for the first time, we will show you a pop-up with an explanation about cookies. As soon as you click on \"Save preferences\", you consent to us using the categories of cookies and plug-ins you selected in the pop-up, as described in this Cookie Policy. You can disable the use of cookies via your browser, but please note that our website may no longer work properly.</p>"
+          }
+        },
+        "subheading_6": {
+          "type": "subheading",
+          "settings": {
+            "title": "7.1 Manage your consent settings"
+          }
+        },
+        "consent_1": {
+          "type": "consent",
+          "settings": {}
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "8. Enabling/disabling and deleting cookies",
+            "text": "<p>You can use your internet browser to automatically or manually delete cookies. You can also specify that certain cookies may not be placed. Another option is to change the settings of your internet browser so that you receive a message each time a cookie is placed. For more information about these options, please refer to the instructions in the Help section of your browser.</p><p>Please note that our website may not work properly if all cookies are disabled. If you do delete the cookies in your browser, they will be placed again after your consent when you visit our website again.</p>"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "9. Your rights with respect to personal data",
+            "text": "<p>You have the following rights with respect to your personal data:</p><ul><li>You have the right to know why your personal data is needed, what will happen to it, and how long it will be retained for.</li><li>Right of access: You have the right to access your personal data that is known to us.</li><li>Right to rectification: you have the right to supplement, correct, have deleted or blocked your personal data whenever you wish.</li><li>If you give us your consent to process your data, you have the right to revoke that consent and to have your personal data deleted.</li><li>Right to transfer your data: you have the right to request all your personal data from the controller and transfer it in its entirety to another controller.</li><li>Right to object: you may object to the processing of your data. We comply with this, unless there are justified grounds for processing.</li></ul><p>To exercise these rights, please contact us. Please refer to the contact details at the bottom of this Cookie Policy. If you have a complaint about how we handle your data, we would like to hear from you, but you also have the right to submit a complaint to the supervisory authority (the Information Commissioner's Office (ICO)).</p>"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "10. Contact details",
+            "text": "<p>For questions and/or comments about our Cookie Policy and this statement, please contact us by using the following contact details:</p>"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Cartmade Limited",
+            "text": "<p>5th Floor, 167-169 Great Portland St, London W1W 5PF</p><p>United Kingdom</p><p>Website: <a href=\"/\">https://cartmade.com</a></p><p>Email: <a href=\"mailto:info@cartmade.com\">info@cartmade.com</a></p>"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This Cookie Policy was synchronised with <a href=\"https://cookiedatabase.org/\" target=\"_blank\">cookiedatabase.org</a> on November 16, 2026.</p>",
+            "size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "subheading_1",
+        "text_1",
+        "subheading_2",
+        "text_2",
+        "subheading_3",
+        "text_3",
+        "subheading_4",
+        "text_4",
+        "subheading_5",
+        "text_5",
+        "section_6",
+        "cookie_service_1",
+        "cookie_service_2",
+        "cookie_service_3",
+        "cookie_service_4",
+        "cookie_service_5",
+        "cookie_service_6",
+        "cookie_service_7",
+        "cookie_service_8",
+        "cookie_service_9",
+        "cookie_service_10",
+        "section_7",
+        "subheading_6",
+        "consent_1",
+        "section_8",
+        "section_9",
+        "section_10",
+        "card_1",
+        "text_6"
+      ],
+      "settings": {
+        "breadcrumb_home": "Home",
+        "breadcrumb_current": "Legal",
+        "heading": "Cookie Policy (UK)",
+        "text": "This Cookie Policy was last updated on November 4, 2026 and applies to citizens and legal permanent residents of the United Kingdom.",
+        "pill_1": "Last updated: November 4, 2026",
+        "pill_2": "Applies to UK residents",
+        "hero_align": "left"
+      }
     },
-    "wp_02": {
-      "type": "cm-wp-page-cookie-policy-02",
-      "settings": {}
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02"
+    "legal",
+    "contact"
   ]
 }

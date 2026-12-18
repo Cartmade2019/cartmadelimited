@@ -1,0 +1,167 @@
+{%- comment -%}
+  One content block of the Legal page section (sections/cm-legal.liquid), rendered inside its policy part.
+  Accepts:
+  - block: the block (subheading, text, table, cookie_service, consent or card)
+  - labels: section.settings of cm-legal (usage/sharing labels and cookie table headings)
+{%- endcomment -%}
+{%- case block.type -%}
+  {%- when 'subheading' -%}
+    <h3 class="cmv2-legal__h3" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</h3>
+
+  {%- when 'text' -%}
+    <div class="cmv2-legal__rte cmv2-legal__rte--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+      {{- block.settings.text -}}
+    </div>
+
+  {%- when 'table' -%}
+    {%- assign headings = block.settings.headings | split: '|' -%}
+    {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+    <div class="cmv2-legal__table-wrap" {{ block.shopify_attributes }}>
+      <table class="cmv2-legal__table">
+        <thead>
+          <tr>
+            {%- for heading in headings -%}
+              <th scope="col">{{ heading | strip | escape }}</th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in rows -%}
+            {%- assign line = row | strip -%}
+            {%- if line == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign cells = line | split: '|' -%}
+            <tr>
+              {%- for cell in cells -%}
+                {%- assign i = forloop.index0 -%}
+                <td>
+                  {%- if headings[i] != blank -%}
+                    <span class="cmv2-legal__cell-label" aria-hidden="true">{{ headings[i] | strip | escape }}</span>
+                  {%- endif -%}
+                  {{- cell | strip | escape -}}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+  {%- when 'cookie_service' -%}
+    {%- liquid
+      assign categories = block.settings.categories | split: ','
+      assign lines = block.settings.cookies | strip | newline_to_br | split: '<br />'
+      assign col_1 = labels.cookie_col_1 | escape
+      assign col_2 = labels.cookie_col_2 | escape
+      assign col_3 = labels.cookie_col_3 | escape
+    -%}
+    <details class="cmv2-legal__svc"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+      <summary class="cmv2-legal__svc-head">
+        <span class="cmv2-legal__svc-heading">
+          <h3 class="cmv2-legal__svc-name">{{ block.settings.name | escape }}</h3>
+          {%- for category in categories -%}
+            {%- assign tag = category | strip -%}
+            {%- if tag != blank -%}
+              <span class="cmv2-legal__tag">{{ tag | escape }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+        <span class="cmv2-legal__svc-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="cmv2-legal__svc-panel">
+        <div class="cmv2-legal__svc-info">
+          <div>
+            <p class="cmv2-legal__svc-label">{{ labels.usage_label | escape }}</p>
+            <div class="cmv2-legal__svc-text">{{ block.settings.usage | default: '<p>—</p>' }}</div>
+          </div>
+          <div>
+            <p class="cmv2-legal__svc-label">{{ labels.sharing_label | escape }}</p>
+            <div class="cmv2-legal__svc-text">{{ block.settings.sharing | default: '<p>—</p>' }}</div>
+          </div>
+        </div>
+
+        {%- comment -%} A "# Purpose" line starts a table; rows before the first one get a table without a title {%- endcomment -%}
+        {%- for raw_line in lines -%}
+          {%- assign line = raw_line | strip -%}
+          {%- assign first_char = line | slice: 0 -%}
+          {%- if first_char != '#' and forloop.first == false -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            if first_char == '#'
+              assign start = forloop.index
+            else
+              assign start = 0
+            endif
+          -%}
+          <div class="cmv2-legal__purpose">
+            {%- if first_char == '#' -%}
+              <p class="cmv2-legal__purpose-title">{{ line | remove_first: '#' | strip | escape }}</p>
+            {%- endif -%}
+            <table class="cmv2-legal__cookies">
+              <thead>
+                <tr>
+                  <th scope="col">{{ col_1 }}</th>
+                  <th scope="col">{{ col_2 }}</th>
+                  <th scope="col">{{ col_3 }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for raw_row in lines offset: start -%}
+                  {%- assign row = raw_row | strip -%}
+                  {%- assign row_first = row | slice: 0 -%}
+                  {%- if row_first == '#' -%}{%- break -%}{%- endif -%}
+                  {%- if row == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign cells = row | split: '|' -%}
+                  <tr>
+                    <td class="cmv2-legal__cookie-name">{{ cells[0] | strip | default: '—' | escape }}</td>
+                    <td>
+                      <span class="cmv2-legal__cell-label" aria-hidden="true">{{ col_2 }}: </span>
+                      {{- cells[1] | strip | default: '—' | escape -}}
+                    </td>
+                    <td>
+                      <span class="cmv2-legal__cell-label" aria-hidden="true">{{ col_3 }}: </span>
+                      {{- cells[2] | strip | default: '—' | escape -}}
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- endfor -%}
+      </div>
+    </details>
+
+  {%- when 'consent' -%}
+    {%- liquid
+      assign keys = 'preferences,analytics,marketing' | split: ','
+      assign names = block.settings.preferences_label | append: '|' | append: block.settings.statistics_label | append: '|' | append: block.settings.marketing_label | split: '|'
+    -%}
+    <div class="cmv2-legal__consent" data-legal-consent {{ block.shopify_attributes }}>
+      <div class="cmv2-legal__consent-row">
+        <label class="cmv2-legal__consent-name" for="Consent-{{ block.id }}-functional">
+          {{- block.settings.functional_label | escape -}}
+        </label>
+        <span class="cmv2-legal__consent-note">{{ block.settings.always_active_label | escape }}</span>
+        <input type="checkbox" role="switch" class="cmv2-legal__switch" id="Consent-{{ block.id }}-functional" checked disabled>
+      </div>
+      {%- for key in keys -%}
+        <div class="cmv2-legal__consent-row">
+          <label class="cmv2-legal__consent-name" for="Consent-{{ block.id }}-{{ key }}">{{ names[forloop.index0] | escape }}</label>
+          <input
+            type="checkbox"
+            role="switch"
+            class="cmv2-legal__switch"
+            id="Consent-{{ block.id }}-{{ key }}"
+            data-consent="{{ key }}"
+            disabled
+          >
+        </div>
+      {%- endfor -%}
+    </div>
+
+  {%- when 'card' -%}
+    <div class="cmv2-legal__card" {{ block.shopify_attributes }}>
+      {%- if block.settings.title != blank -%}
+        <p class="cmv2-legal__card-title">{{ block.settings.title | escape }}</p>
+      {%- endif -%}
+      <div class="cmv2-legal__card-text">{{ block.settings.text }}</div>
+    </div>
+{%- endcase -%}
