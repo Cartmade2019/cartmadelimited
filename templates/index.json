@@ -488,6 +488,7 @@
       "blocks": {
         "review_1": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "client": "Strengthen our bodies",
             "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
@@ -500,6 +501,7 @@
         },
         "review_2": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "client": "GBRacing",
             "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
@@ -515,7 +517,6 @@
         "review_1",
         "review_2"
       ],
-      "disabled": true,
       "settings": {
         "small_title": "Client reviews",
         "heading": "Trusted by brands. Proven by reviews.",
