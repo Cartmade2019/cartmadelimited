@@ -1,26 +1,353 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-our-services-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-services-hero",
+      "settings": {
+        "small_title": "Our Services",
+        "heading": "The full stack of Shopify services",
+        "text": "Whether you're starting from scratch, scaling an existing store or looking for ongoing expertise, we have a service for every stage of your journey.",
+        "button_label": "Get a free store audit",
+        "button_link": "/pages/contact-us",
+        "button_2_label": "Talk to us",
+        "button_2_link": "/pages/contact-us"
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "6+",
+            "label": "Years of Shopify experience"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "150+",
+            "label": "Projects delivered"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "5-star client reviews"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-our-services-02",
-      "settings": {}
+    "services": {
+      "type": "cm-service-list",
+      "settings": {
+        "small_title": "What we do",
+        "heading": "Everything you need to grow.",
+        "text": "Our services are grouped by what you need right now. Filter by category or browse them all below.",
+        "all_label": "All services",
+        "open_category": 1,
+        "help_title": "Not sure which service you need?",
+        "help_text": "Tell us about your goals and we'll recommend the right fit.",
+        "help_link_label": "Talk to us",
+        "help_link": "/pages/contact-us"
+      },
+      "blocks": {
+        "cat_design_build": {
+          "type": "category",
+          "settings": {
+            "title": "Design & build",
+            "label": "Build",
+            "text": "New stores, apps and migrations, designed and built in-house from the ground up.",
+            "mosaic": "full",
+            "show_help": false
+          }
+        },
+        "service_store": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/online-store.jpg",
+            "title": "Online Store Design & Development",
+            "text": "Custom Shopify stores designed around your brand and built to convert, from discovery to launch.",
+            "deliverables": "Custom design in Figma · Theme development · Shopify Plus builds",
+            "link_label": "View details",
+            "link": "/pages/shopify-store-development"
+          }
+        },
+        "service_mobile": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/Mobile-App-Design-and-Development.png",
+            "title": "Mobile App Development",
+            "text": "Native iOS and Android apps, fully synced with your Shopify store, from design to app store launch.",
+            "deliverables": "Native iOS & Android · Loyalty & push notifications · Synced with Shopify",
+            "link_label": "View details",
+            "link": "/pages/shopify-mobile-app-development"
+          }
+        },
+        "service_app": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/Shopify-App-Development-111.png",
+            "title": "Shopify App Development",
+            "text": "Custom private and public Shopify apps for the features off-the-shelf apps can't provide.",
+            "deliverables": "Private apps · Public App Store apps · Integrations",
+            "link_label": "View details",
+            "link": "/pages/shopify-app-development"
+          }
+        },
+        "service_migration": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/migration.png",
+            "title": "Platform & Data Migration",
+            "text": "Move from WooCommerce, Magento, BigCommerce or Squarespace with your data and SEO rankings intact.",
+            "deliverables": "Products, customers & orders · SEO redirects preserved · Minimal disruption",
+            "link_label": "View details",
+            "link": "/pages/shopify-migration-agency"
+          }
+        },
+        "cat_optimise_grow": {
+          "type": "category",
+          "settings": {
+            "title": "Optimise & grow",
+            "label": "Grow",
+            "text": "Get found on Google, convert more of your visitors and make your store usable by everyone.",
+            "mosaic": "full",
+            "show_help": true
+          }
+        },
+        "service_seo": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/seo.png",
+            "title": "SEO for Shopify Stores",
+            "text": "Technical, on-page and content SEO to get your store found on Google and turn traffic into revenue.",
+            "deliverables": "One-off SEO audit · Monthly retainer · Free initial audit",
+            "link_label": "View details",
+            "link": "/pages/ecommerce-seo"
+          }
+        },
+        "service_cro": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/cro.png",
+            "title": "Conversion Rate Optimisation",
+            "text": "A data-led audit of your store's friction points, with fixes that lift add-to-cart and checkout rates.",
+            "deliverables": "CRO audit · UX & checkout fixes · Full redesigns",
+            "link_label": "View details",
+            "link": "/pages/cro-audit"
+          }
+        },
+        "service_accessibility": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/accessible.png",
+            "title": "Accessibility",
+            "text": "Build or remediate your store to WCAG 2.2 AA, so every customer can shop with confidence.",
+            "deliverables": "Accessibility audit · WCAG 2.2 AA remediation",
+            "link_label": "View details",
+            "link": "/pages/accessibility"
+          }
+        },
+        "cat_advice": {
+          "type": "category",
+          "settings": {
+            "title": "Advice & specialist",
+            "label": "Advise",
+            "text": "Expert guidance and specialist builds for brands with specific needs.",
+            "mosaic": "compact",
+            "show_help": false
+          }
+        },
+        "service_consulting": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/consulting.png",
+            "title": "eCommerce Consulting",
+            "text": "Independent expert guidance and a clear roadmap for launching, migrating or scaling your store.",
+            "deliverables": "Store audits · Shopify Plus advice · Growth roadmaps",
+            "link_label": "View details",
+            "link": "/pages/consulting"
+          }
+        },
+        "service_autoparts": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/auto-parts.jpg",
+            "title": "Auto Parts Stores",
+            "text": "Shopify builds and migrations for auto parts retailers, with AutoFit AI fitment search built in.",
+            "deliverables": "Fitment search · Builds & migrations · AutoFit AI",
+            "link_label": "View details",
+            "link": "/pages/autoparts-solution"
+          }
+        }
+      },
+      "block_order": [
+        "cat_design_build",
+        "service_store",
+        "service_mobile",
+        "service_app",
+        "service_migration",
+        "cat_optimise_grow",
+        "service_seo",
+        "service_cro",
+        "service_accessibility",
+        "cat_advice",
+        "service_consulting",
+        "service_autoparts"
+      ]
     },
-    "wp_03": {
-      "type": "cm-wp-page-our-services-03",
-      "settings": {}
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "How it works",
+        "heading": "Our process, from first conversation to launch.",
+        "text": "Every project follows a clear, structured process, so you always know what's happening, what's next, and what to expect."
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Discovery",
+            "text": "A briefing call to understand your brand, audience, competitors and goals."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Strategy & Estimation",
+            "text": "A clear scope, timeline and quote, plus a shared ClickUp board from day one."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Design",
+            "text": "Custom designs in Figma, shared for your feedback and sign-off before any build."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Development",
+            "text": "Our developers build your store, integrations and custom features."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Quality Assurance",
+            "text": "In-house testing across devices and browsers before you review the build."
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Launch & Support",
+            "text": "We go live after your sign-off, with 3 months of free post-launch support."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-our-services-04",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
+            "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
+            "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
+    },
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
+      }
+    },
+    "faq": {
+      "type": "cm-faq",
+      "settings": {
+        "small_title": "FAQs",
+        "heading": "Questions we get asked a lot.",
+        "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
+        "category": "global",
+        "visible": 7,
+        "more_label": "View all FAQs",
+        "less_label": "Show fewer FAQs",
+        "output_schema": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04"
+    "hero",
+    "services",
+    "process",
+    "reviews",
+    "testimonials",
+    "faq",
+    "contact"
   ]
 }

@@ -1,0 +1,131 @@
+{%- comment -%}
+  Services listing hero (Figma: Services › 01 Hero). The About hero's dark gradient, a headline beside an intro with
+  two buttons, then a row of stats.
+{%- endcomment -%}
+{{ 'cm-v2-services-hero.css' | asset_url | stylesheet_tag }}
+{%- assign arrow = 'cm-v2-icon-arrow-up-right.svg' -%}
+<div class="cm-page--service-page">
+  <section class="cmv2-shero">
+    <div class="cmv2-container cmv2-shero__content">
+      <div class="cmv2-shero__row">
+        <div class="cmv2-shero__headline">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h1 class="cmv2-shero__title">{{ section.settings.heading }}</h1>
+        </div>
+        <div class="cmv2-shero__intro">
+          {%- if section.settings.text != blank -%}
+            <p class="cmv2-shero__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+          <div class="cmv2-shero__ctas">
+            {% render 'cm-button',
+              label: section.settings.button_label,
+              url: section.settings.button_link,
+              class: 'cmv2-btn free-audit-btn',
+              icon: arrow
+            %}
+            {% render 'cm-button',
+              label: section.settings.button_2_label,
+              url: section.settings.button_2_link,
+              class: 'cmv2-btn cmv2-btn--outline-light',
+              icon: arrow
+            %}
+          </div>
+        </div>
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-shero__stats" role="list">
+          {%- for block in section.blocks -%}
+            <li class="cmv2-shero__stat" {{ block.shopify_attributes }}>
+              <p class="cmv2-shero__stat-value">{{ block.settings.value | escape }}</p>
+              <p class="cmv2-shero__stat-label">{{ block.settings.label | escape }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Services hero",
+  "class": "cm-scope",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Our Services"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Italic text shows in coral.",
+      "default": "The full stack of Shopify services"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Whether you're starting from scratch, scaling an existing store or looking for ongoing expertise, we have a service for every stage of your journey."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "info": "Opens the free audit form.",
+      "default": "Get a free store audit"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary button label",
+      "default": "Talk to us"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "150+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Projects delivered"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,364 @@
+{%- comment -%}
+  Services listing (Figma: Services › 02 Services). Blocks are read in order: each "Category" block starts a group and
+  the "Service" blocks after it belong to that group. Category chips filter the groups (radio inputs + CSS :has, no
+  JavaScript). On phones each group is an accordion; from 768px every group is open.
+{%- endcomment -%}
+{{ 'cm-v2-service-list.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # Services per category, in category order, and the total
+  assign counts = ''
+  assign count = 0
+  assign total = 0
+  assign category_total = 0
+  for block in section.blocks
+    if block.type == 'category'
+      if category_total > 0
+        assign counts = counts | append: count | append: ','
+      endif
+      assign category_total = category_total | plus: 1
+      assign count = 0
+    elsif category_total > 0
+      assign count = count | plus: 1
+      assign total = total | plus: 1
+    endif
+  endfor
+  if category_total > 0
+    assign counts = counts | append: count
+  endif
+  assign counts = counts | split: ','
+  assign filter_name = 'ServiceFilter-' | append: section.id
+-%}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-slist">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-slist__head">
+        <div class="cmv2-slist__intro">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-slist__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if category_total > 0 -%}
+        <div class="cmv2-slist__body">
+          {%- if category_total > 1 -%}
+            <fieldset class="cmv2-slist__filter">
+              <legend class="visually-hidden">Filter services by category</legend>
+              <input
+                class="cmv2-slist__radio visually-hidden"
+                type="radio"
+                name="{{ filter_name }}"
+                id="{{ filter_name }}-all"
+                value="all"
+                checked
+              >
+              <label class="cmv2-slist__chip" for="{{ filter_name }}-all">
+                {{- section.settings.all_label | default: 'All services' | escape }}
+                <span class="cmv2-slist__chip-count">{{ total }}</span>
+              </label>
+              {%- assign n = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'category' -%}
+                  {%- assign n = n | plus: 1 -%}
+                  <input
+                    class="cmv2-slist__radio visually-hidden"
+                    type="radio"
+                    name="{{ filter_name }}"
+                    id="{{ filter_name }}-{{ n }}"
+                    value="{{ n }}"
+                  >
+                  {%- assign ci = n | minus: 1 -%}
+                  <label class="cmv2-slist__chip" for="{{ filter_name }}-{{ n }}">
+                    {{- block.settings.title | escape }}
+                    <span class="cmv2-slist__chip-count">{{ counts[ci] | default: 0 }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </fieldset>
+          {%- endif -%}
+
+          <div class="cmv2-slist__cats" data-cm-accordion>
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'category' -%}
+                {%- liquid
+                  assign n = n | plus: 1
+                  assign is_open = false
+                  if n == section.settings.open_category
+                    assign is_open = true
+                  endif
+                  assign number = n | prepend: '0' | slice: -2, 2
+                  assign ci = n | minus: 1
+                  assign service_count = counts[ci] | default: 0 | plus: 0
+                -%}
+                <div class="cmv2-slist__cat" data-cat="{{ n }}" {{ block.shopify_attributes }}>
+                  {%- if block.settings.mosaic != 'none' -%}
+                    <span class="cmv2-slist__mosaic cmv2-slist__mosaic--{{ block.settings.mosaic }}" aria-hidden="true"></span>
+                  {%- endif -%}
+                  <div class="cmv2-slist__cat-intro">
+                    <h3 class="cmv2-slist__cat-heading" id="ServiceCatHeading-{{ block.id }}">
+                      <button
+                        class="cmv2-slist__toggle{% unless is_open %} collapsed{% endunless %}"
+                        type="button"
+                        data-cm-collapse
+                        aria-expanded="{{ is_open }}"
+                        aria-controls="ServiceCatPanel-{{ block.id }}"
+                      >
+                        <span class="cmv2-slist__meta" aria-hidden="true">
+                          <span>{{ number }}</span>
+                          <span class="cmv2-slist__dash"></span>
+                          <span>{{ block.settings.label | escape }}</span>
+                        </span>
+                        <span class="cmv2-slist__cat-title">{{ block.settings.title | escape }}</span>
+                        <span class="cmv2-slist__plus" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    {%- if block.settings.text != blank -%}
+                      <p class="cmv2-slist__cat-text">{{ block.settings.text | escape }}</p>
+                    {%- endif -%}
+                    <p class="cmv2-slist__count">
+                      {{- service_count }}
+                      {% if service_count == 1 %}service{% else %}services{% endif -%}
+                    </p>
+                  </div>
+                  <div
+                    id="ServiceCatPanel-{{ block.id }}"
+                    class="cmv2-slist__panel accordion-collapse collapse{% if is_open %} show{% endif %}"
+                    role="region"
+                    aria-labelledby="ServiceCatHeading-{{ block.id }}"
+                  >
+                    <ul class="cmv2-slist__grid" role="list">
+                      {%- for item in section.blocks offset: forloop.index -%}
+                        {%- if item.type == 'category' -%}
+                          {%- break -%}
+                        {%- endif -%}
+                        <li class="cmv2-slist__item" {{ item.shopify_attributes }}>
+                          <div class="cmv2-slist__thumb">
+                            {%- if item.settings.image != blank -%}
+                              {%- assign alt = item.settings.image.alt | default: item.settings.title -%}
+                              {{
+                                item.settings.image
+                                | image_url: width: 900
+                                | image_tag:
+                                  loading: 'lazy',
+                                  alt: alt,
+                                  widths: '300, 450, 600, 750, 900',
+                                  sizes: '(min-width: 1920px) 354px, (min-width: 1440px) 220px, (min-width: 1280px) 200px, (min-width: 768px) 45vw, 90vw'
+                              }}
+                            {%- else -%}
+                              {{ 'image' | placeholder_svg_tag }}
+                            {%- endif -%}
+                          </div>
+                          <div class="cmv2-slist__content">
+                            <h4 class="cmv2-slist__title">{{ item.settings.title | escape }}</h4>
+                            {%- if item.settings.text != blank -%}
+                              <p class="cmv2-slist__desc">{{ item.settings.text | escape }}</p>
+                            {%- endif -%}
+                            {%- if item.settings.deliverables != blank -%}
+                              <p class="cmv2-slist__caption">{{ item.settings.deliverables | escape }}</p>
+                            {%- endif -%}
+                            {%- if item.settings.link != blank -%}
+                              <a href="{{ item.settings.link }}" class="cmv2-slist__more">
+                                {{- item.settings.link_label | default: 'View details' | escape -}}
+                                <span class="visually-hidden">: {{ item.settings.title | escape }}</span>
+                              </a>
+                            {%- endif -%}
+                          </div>
+                        </li>
+                      {%- endfor -%}
+                      {%- if block.settings.show_help and section.settings.help_title != blank -%}
+                        <li class="cmv2-slist__item cmv2-slist__item--help">
+                          <div class="cmv2-slist__help">
+                            <div class="cmv2-slist__help-text">
+                              <p class="cmv2-slist__help-title">{{ section.settings.help_title | escape }}</p>
+                              {%- if section.settings.help_text != blank -%}
+                                <p class="cmv2-slist__help-sub">{{ section.settings.help_text | escape }}</p>
+                              {%- endif -%}
+                            </div>
+                            {%- if section.settings.help_link_label != blank -%}
+                              <a href="{{ section.settings.help_link | default: '/pages/contact-us' }}" class="cmv2-slist__help-link">
+                                {{- section.settings.help_link_label | escape -}}
+                              </a>
+                            {%- endif -%}
+                          </div>
+                        </li>
+                      {%- endif -%}
+                    </ul>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Service list",
+  "class": "cm-scope",
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "What we do"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything you need to grow."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Our services are grouped by what you need right now. Filter by category or browse them all below."
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "\"All\" filter label",
+      "default": "All services"
+    },
+    {
+      "type": "range",
+      "id": "open_category",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 1,
+      "label": "Category open by default on phones",
+      "info": "0 keeps all closed. From tablet width every category is open."
+    },
+    {
+      "type": "header",
+      "content": "Help card",
+      "info": "Shown at the end of categories that have \"Show help card\" ticked."
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "Title",
+      "default": "Not sure which service you need?"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Text",
+      "default": "Tell us about your goals and we'll recommend the right fit."
+    },
+    {
+      "type": "text",
+      "id": "help_link_label",
+      "label": "Link label",
+      "default": "Talk to us"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The services that follow this block, up to the next category, belong to it."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Design & build"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Short label",
+          "info": "Shown after the category number, for example \"01 — Build\".",
+          "default": "Build"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "mosaic",
+          "label": "Corner tiles",
+          "default": "full",
+          "options": [
+            { "value": "full", "label": "Large" },
+            { "value": "compact", "label": "Small" },
+            { "value": "none", "label": "None" }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_help",
+          "label": "Show help card",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "4:3, at least 720 × 540 px."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Service"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "deliverables",
+          "label": "Deliverables",
+          "info": "One short line, for example \"Custom design · Theme development · Shopify Plus\"."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "View details"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service list"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+{%- comment -%}
+  Numbered process steps on the logo-mosaic background (Figma: Services › 03 Process). A swipe slider with dots and
+  arrows on phones, a grid of cards from 768px.
+{%- endcomment -%}
+{{ 'cm-v2-process.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--service-page">
+  <section class="cmv2-section cmv2-process">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-process__head">
+        <div class="cmv2-process__intro">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-lead cmv2-process__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-process__slider" data-cm-slider>
+        <ol class="swiper-wrapper cmv2-process__track" role="list">
+          {%- for block in section.blocks -%}
+            <li class="swiper-slide cmv2-process__card" {{ block.shopify_attributes }}>
+              <span class="cmv2-process__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <div class="cmv2-process__body">
+                <h3 class="cmv2-process__title">{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.text != blank -%}
+                  <p class="cmv2-process__desc">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+
+        <div class="cmv2-slider-controls cmv2-process__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous step">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next step">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Process steps",
+  "class": "cm-scope",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "How it works"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our process, from first conversation to launch."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every project follows a clear, structured process, so you always know what's happening, what's next, and what to expect."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Step"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process steps"
+    }
+  ]
+}
+{% endschema %}
