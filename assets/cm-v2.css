@@ -206,20 +206,26 @@
 }
 
 .cm-scope .common-button.cmv2-btn--dark a,
-.cm-scope .cmv2-btn.cmv2-btn--dark {
+.cm-scope .common-button.cmv2-btn--dark button,
+.cm-scope a.cmv2-btn.cmv2-btn--dark,
+.cm-scope button.cmv2-btn.cmv2-btn--dark {
   background: #000;
   color: #fff;
 }
 
 .cm-scope .common-button.cmv2-btn--outline a,
-.cm-scope .cmv2-btn.cmv2-btn--outline {
+.cm-scope .common-button.cmv2-btn--outline button,
+.cm-scope a.cmv2-btn.cmv2-btn--outline,
+.cm-scope button.cmv2-btn.cmv2-btn--outline {
   background: transparent;
   border-color: var(--v2-heading);
   color: var(--v2-heading);
 }
 
 .cm-scope .common-button.cmv2-btn--outline-light a,
-.cm-scope .cmv2-btn.cmv2-btn--outline-light {
+.cm-scope .common-button.cmv2-btn--outline-light button,
+.cm-scope a.cmv2-btn.cmv2-btn--outline-light,
+.cm-scope button.cmv2-btn.cmv2-btn--outline-light {
   background: transparent;
   border-color: #fff;
   color: #fff;
