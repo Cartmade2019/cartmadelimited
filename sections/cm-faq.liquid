@@ -25,9 +25,10 @@
         {%- if section.settings.text != blank -%}
           <div class="cmv2-faq__text">{{ section.settings.text }}</div>
         {%- endif -%}
+        {%- assign contact_link = section.settings.button_link | default: '/pages/contact-us' -%}
         {% render 'cm-button',
           label: section.settings.button_label,
-          url: section.settings.button_link | default: '/pages/contact-us',
+          url: contact_link,
           class: 'cmv2-btn cmv2-btn--outline cmv2-faq__contact'
         %}
       </div>
