@@ -145,6 +145,9 @@
 
 .cm-scope .cmv2-lead p {
   margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 
 .cm-scope .cmv2-on-dark .cmv2-eyebrow,

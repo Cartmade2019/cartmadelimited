@@ -1,0 +1,259 @@
+/* About hero (Figma: About › 01 Hero). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-ahero {
+  --ah-top: 104px; /* navbar offset + content padding */
+  --ah-bottom: 40px;
+  --ah-gap: 32px; /* text row -> photos */
+  --ah-col-gap: 12px;
+  --ah-stack-gap: 12px;
+  --ah-radius: 16px;
+  position: relative;
+  padding-bottom: var(--ah-bottom);
+  /* Same gradient as the Home hero, so the glass navbar sits on the same dark top */
+  background: radial-gradient(
+    97.29% 148.35% at 50% -42.52%,
+    #061446 49.07%,
+    #04185f 68.8%,
+    #05257e 72.5%,
+    #06319c 76.2%,
+    #0c4acc 78.85%,
+    #1a59d1 80.95%,
+    #2968d6 83.06%,
+    #4585e0 87.26%,
+    #74a4e8 90.45%,
+    #a2c2f0 93.63%,
+    #d1e1f7 96.82%,
+    #fff 100%
+  );
+  color: #fff;
+}
+
+.cm-scope .cmv2-ahero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ah-gap);
+  padding-top: var(--ah-top);
+}
+
+/* ---------- Text row ---------- */
+.cm-scope .cmv2-ahero__row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cm-scope .cmv2-ahero__headline .cmv2-eyebrow {
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.cm-scope .cmv2-ahero__title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cm-scope .cmv2-ahero__title em,
+.cm-scope .cmv2-ahero__title i {
+  font-style: normal;
+  color: var(--v2-coral);
+}
+
+.cm-scope .cmv2-ahero__text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* ---------- Photos: full-bleed swipe slider on phones ---------- */
+.cm-scope .cmv2-ahero__gallery .swiper-wrapper {
+  --cm-slide-gap: 12px;
+  margin-inline: calc(-1 * var(--v2-gutter));
+  padding-inline: var(--v2-gutter);
+  scroll-padding-inline: var(--v2-gutter);
+}
+
+/* Columns only group the photos for the mosaic; on phones the photos are the slides */
+.cm-scope .cmv2-ahero__col {
+  display: contents;
+}
+
+.cm-scope .cmv2-ahero__gallery .swiper-slide.cmv2-ahero__photo {
+  flex: 0 0 240px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: var(--ah-radius);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cm-scope .cmv2-ahero__photo img,
+.cm-scope .cmv2-ahero__photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 768: five-column mosaic (1 / 2 / 1 / 2 / 1 photos per column) ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 148px;
+    --ah-bottom: 56px;
+    --ah-gap: 40px;
+    --ah-radius: 12px;
+  }
+
+  .cm-scope .cmv2-ahero__row {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-ahero__title {
+    font-size: 52px;
+    line-height: 1.15;
+  }
+
+  .cm-scope .cmv2-ahero__text {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-ahero__gallery .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--ah-col-gap);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+
+  .cm-scope .cmv2-ahero__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ah-stack-gap);
+    min-width: 0;
+  }
+
+  .cm-scope .cmv2-ahero__gallery .swiper-slide.cmv2-ahero__photo {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Ratios of the 1920 frame (312px columns), shared by every width */
+  .cm-scope .cmv2-ahero__photo--tall {
+    aspect-ratio: 312 / 666;
+  }
+
+  .cm-scope .cmv2-ahero__photo--mid {
+    aspect-ratio: 312 / 608;
+  }
+
+  .cm-scope .cmv2-ahero__photo--small {
+    aspect-ratio: 312 / 260;
+  }
+}
+
+/* ---------- 1024: headline and intro side by side ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 154px;
+    --ah-bottom: 60px;
+    --ah-col-gap: 20px;
+    --ah-stack-gap: 17px;
+    --ah-radius: 20px;
+  }
+
+  .cm-scope .cmv2-ahero__row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-ahero__headline {
+    flex: 0 1 548px;
+  }
+
+  .cm-scope .cmv2-ahero__text {
+    flex: 0 1 356px;
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 162px;
+    --ah-bottom: 80px;
+    --ah-gap: 48px;
+    --ah-col-gap: 28px;
+    --ah-stack-gap: 20px;
+  }
+
+  .cm-scope .cmv2-ahero__row {
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-ahero__headline {
+    flex-basis: 677px;
+  }
+
+  .cm-scope .cmv2-ahero__text {
+    flex-basis: 443px;
+  }
+
+  .cm-scope .cmv2-ahero__title {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 170px;
+    --ah-gap: 56px;
+    --ah-col-gap: 32px;
+    --ah-stack-gap: 23px;
+  }
+
+  .cm-scope .cmv2-ahero__row {
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-ahero__headline {
+    flex-basis: 761px;
+  }
+
+  .cm-scope .cmv2-ahero__text {
+    flex-basis: 495px;
+  }
+
+  .cm-scope .cmv2-ahero__title {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 183px;
+    --ah-bottom: 50px;
+    --ah-gap: 70px;
+    --ah-col-gap: 50px;
+    --ah-stack-gap: 30px;
+  }
+
+  .cm-scope .cmv2-ahero__headline {
+    flex-basis: 830px;
+  }
+
+  .cm-scope .cmv2-ahero__text {
+    flex-basis: 640px;
+  }
+
+  .cm-scope .cmv2-ahero__title {
+    font-size: 72px;
+  }
+}

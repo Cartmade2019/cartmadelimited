@@ -1,0 +1,231 @@
+/* About "our story" (Figma: About › 02 Our story). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-story {
+  --story-mosaic: 768px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--v2-surface-alt);
+}
+
+@media (max-width: 767px) {
+  .cm-scope .cmv2-story {
+    --v2-h2: 30px;
+  }
+}
+
+/* bg/logo-mosaic: the Home services tiles (32px tiles on phones and tablets, 1/24 of the width above) */
+.cm-scope .cmv2-story::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.48;
+  background: url('cm-v2-mosaic-top.svg') right top / var(--story-mosaic) auto no-repeat,
+    url('cm-v2-mosaic-bottom.svg') left bottom / var(--story-mosaic) auto no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Intro row ---------- */
+.cm-scope .cmv2-story__intro {
+  gap: 20px;
+}
+
+.cm-scope .cmv2-story__text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* cm-wp.css sets p { line-height: 1.4 }; keep the 1.6 of .cmv2-lead */
+.cm-scope .cmv2-story__text p {
+  line-height: inherit;
+}
+
+.cm-scope .cmv2-story__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cm-scope .cmv2-story__buttons .common-button.cmv2-btn a {
+  width: 100%;
+  height: 60px;
+  padding-inline: 28px;
+  font-size: 18px;
+}
+
+.cm-scope .cmv2-story__buttons .common-button.cmv2-btn img {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+}
+
+/* ---------- Proof bar ---------- */
+.cm-scope .cmv2-story__proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  align-items: start;
+  margin-top: var(--v2-stack);
+  padding: 40px 0;
+  border-block: 1px solid var(--v2-border);
+}
+
+.cm-scope .cmv2-story__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: center;
+}
+
+.cm-scope .cmv2-story__stat p {
+  margin: 0;
+}
+
+.cm-scope .cmv2-story__stat-value {
+  font-size: 30px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-story__stat-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-story__stat-sub {
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-story__divider {
+  display: none;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-story__intro {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-story__buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cm-scope .cmv2-story__buttons .common-button.cmv2-btn a {
+    width: auto;
+  }
+
+  .cm-scope .cmv2-story__proof {
+    gap: 32px 24px;
+  }
+
+  .cm-scope .cmv2-story__stat-value {
+    font-size: 32px;
+  }
+
+  .cm-scope .cmv2-story__stat-label {
+    font-size: 16px;
+  }
+}
+
+/* ---------- 1024: header and text side by side ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-story {
+    --story-mosaic: 100%;
+  }
+
+  .cm-scope .cmv2-story__intro {
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-story__header {
+    flex: 0 1 50%;
+  }
+
+  .cm-scope .cmv2-story__body {
+    flex: 0 1 432px;
+  }
+
+  .cm-scope .cmv2-story__stat-value {
+    font-size: 40px;
+  }
+}
+
+/* ---------- 1280: four stats in a row with dividers ---------- */
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-story__intro {
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-story__body {
+    flex-basis: 536px;
+  }
+
+  .cm-scope .cmv2-story__proof {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .cm-scope .cmv2-story__stat {
+    flex: 1 1 0;
+  }
+
+  .cm-scope .cmv2-story__divider {
+    display: block;
+    flex: none;
+    width: 1px;
+    height: 133px;
+    background: var(--v2-border);
+  }
+
+  .cm-scope .cmv2-story__stat-value {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-story__intro {
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-story__body {
+    flex-basis: 600px;
+  }
+
+  .cm-scope .cmv2-story__stat-value {
+    font-size: 48px;
+  }
+}
+
+/* 1920: stats hug their content and spread out, dividers sit midway between them */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-story__header {
+    flex-basis: 820px;
+  }
+
+  .cm-scope .cmv2-story__body {
+    flex-basis: 620px;
+  }
+
+  .cm-scope .cmv2-story__stat {
+    flex: none;
+  }
+
+  .cm-scope .cmv2-story__stat-value {
+    font-size: 50px;
+    line-height: 1;
+  }
+}

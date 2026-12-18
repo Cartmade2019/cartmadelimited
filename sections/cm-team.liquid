@@ -1,0 +1,128 @@
+{%- comment -%} Team grid (Figma: About › 03 Team): centred header and portrait cards with name and role. {%- endcomment -%}
+{{ 'cm-v2-team.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--about-us-page">
+  <section
+    class="cmv2-team cmv2-section"
+    {% if section.settings.anchor != blank %}
+      id="{{ section.settings.anchor | escape }}"
+    {% endif %}
+  >
+    <div class="cmv2-container">
+      {%- if section.settings.heading != blank or section.settings.text != blank -%}
+        <div class="cmv2-team__header">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="cmv2-team__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-team__grid" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign alt = block.settings.image.alt | default: block.settings.name -%}
+            <li class="cmv2-team__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 700
+                  | image_tag:
+                    loading: 'lazy',
+                    alt: alt,
+                    class: 'cmv2-team__photo',
+                    widths: '340, 500, 700',
+                    sizes: '(min-width: 1920px) 327px, (min-width: 1024px) 24vw, (min-width: 768px) 30vw, 50vw'
+                }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'cmv2-team__photo' }}
+              {%- endif -%}
+              <div class="cmv2-team__info">
+                {%- if block.settings.name != blank -%}
+                  <h3 class="cmv2-team__name">{{ block.settings.name | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.role != blank -%}
+                  <p class="cmv2-team__role">{{ block.settings.role | escape }}</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Team",
+  "class": "cm-scope",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet the team."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "The people who will actually work on your project - experienced, dedicated, and genuinely invested in your success."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID",
+      "info": "Links to this section with #anchor-id.",
+      "default": "teamMembers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "Team member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Team member"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Shopify Developer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Team",
+      "blocks": [
+        {
+          "type": "member"
+        },
+        {
+          "type": "member"
+        },
+        {
+          "type": "member"
+        },
+        {
+          "type": "member"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

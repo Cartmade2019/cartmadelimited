@@ -1,31 +1,617 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-about-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-about-hero",
+      "settings": {
+        "small_title": "Who we are",
+        "heading": "A team as invested in your growth as you are.",
+        "text": "A Shopify Select Partner agency built on craft, clear communication, and a genuine commitment to the brands we work with.",
+        "autoplay": true
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Cartmade-team-work.png",
+            "alt": "Cartmade team discussing a project"
+          }
+        },
+        "photo_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/table-tennis-opti.webp",
+            "alt": "A team member playing table tennis"
+          }
+        },
+        "photo_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Cartmade-autopart.png",
+            "alt": "Auto parts store project"
+          }
+        },
+        "photo_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/aboou-image.jpg",
+            "alt": "Person working at a desk"
+          }
+        },
+        "photo_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cartmade-fun.jpg",
+            "alt": "Team playing pool"
+          }
+        },
+        "photo_6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/meet.png",
+            "alt": "Team meeting"
+          }
+        },
+        "photo_7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Cartmadedevs-opti.webp",
+            "alt": "Two developers sharing a sofa"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7"
+      ]
     },
-    "wp_02": {
-      "type": "cm-wp-page-about-02",
-      "settings": {}
+    "story": {
+      "type": "cm-about-story",
+      "settings": {
+        "small_title": "About Cartmade",
+        "heading": "Built on trust. Driven by results.",
+        "text": "<p>Founded in 2019, Cartmade has grown from a small development team into a full-service eCommerce agency trusted by 150+ businesses across the globe, from early-stage startups to established enterprises.</p><p>As a Shopify Select Partner, every service we offer is handled by our own in-house team, with consistent quality and clear communication from start to finish.</p><p>Our clients come back to us and recommend us because we treat their business with the same care we'd give our own.</p>",
+        "button_1_label": "Meet the team",
+        "button_1_link": "/pages/about#teamMembers",
+        "button_2_label": "View our work",
+        "button_2_link": "/pages/portfolio-collection",
+        "stat_1_value": "2019",
+        "stat_1_label": "Founded in London",
+        "stat_1_sub": "Cartmade Ltd · Co. No. 15811181",
+        "stat_2_value": "150+",
+        "stat_2_label": "Shopify stores launched",
+        "stat_2_sub": "UK, US, Europe & Australia",
+        "stat_3_value": "20+",
+        "stat_3_label": "In-house specialists",
+        "stat_3_sub": "Design, development & growth",
+        "stat_4_value": "4.9/5",
+        "stat_4_label": "Average client rating",
+        "stat_4_sub": "58 verified reviews"
+      }
     },
-    "wp_03": {
-      "type": "cm-wp-page-about-03",
-      "settings": {}
+    "team": {
+      "type": "cm-team",
+      "settings": {
+        "heading": "Meet the team.",
+        "text": "The people who will actually work on your project - experienced, dedicated, and genuinely invested in your success.",
+        "anchor": "teamMembers"
+      },
+      "blocks": {
+        "member_1": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Suman-KCBusiness-Owner.png",
+            "name": "Suman KC",
+            "role": "Business Owner"
+          }
+        },
+        "member_2": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Tim-Morris.png",
+            "name": "Tim Morris",
+            "role": "Director"
+          }
+        },
+        "member_3": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/PreetiChhetri.png",
+            "name": "Preeti Chhetri",
+            "role": "Project Manager"
+          }
+        },
+        "member_4": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Bhuwan-KC.png",
+            "name": "Bhuwan K.C.",
+            "role": "Project Manager"
+          }
+        },
+        "member_5": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Sujata-Adhikari.png",
+            "name": "Sujata Adhikari",
+            "role": "HR Manager"
+          }
+        },
+        "member_6": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Bipul-Roy.png",
+            "name": "Bipul Roy",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_7": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Rohit-Shrestha.png",
+            "name": "Rohit Shrestha",
+            "role": "Web Designer"
+          }
+        },
+        "member_8": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Aakriti-Bhandari.png",
+            "name": "Aakriti Bhandari",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_9": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Kailash-Gangai.png",
+            "name": "Kailash Gangai",
+            "role": "Web & App Developer"
+          }
+        },
+        "member_10": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Prachanda-Rana.png",
+            "name": "Prachanda Rana",
+            "role": "Shopify App Developer"
+          }
+        },
+        "member_11": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Srijan-lama.png",
+            "name": "Srijan Lama",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_12": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Rajan-Silwal.png",
+            "name": "Rajan Silwal",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_13": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Rachana-Regmi.png",
+            "name": "Rachana Regmi",
+            "role": "Web Developer"
+          }
+        },
+        "member_14": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Bibek-Upadhayaya.png",
+            "name": "Bibek Upadhayaya",
+            "role": "UI/UX Designer"
+          }
+        },
+        "member_15": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Anoj-K-C.png",
+            "name": "Anoj K C",
+            "role": "Web Developer"
+          }
+        },
+        "member_16": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Bishow-Lamichhane.png",
+            "name": "Bishow Lamichhane",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_17": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Rohan-Khatiwada.png",
+            "name": "Rohan Khatiwada",
+            "role": "Shopify Developer"
+          }
+        },
+        "member_18": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Sweety-Parajuli.png",
+            "name": "Sweety Parajuli",
+            "role": "SEO Specialist"
+          }
+        },
+        "member_19": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/sandesh-WHITE-TEES.png",
+            "name": "Sandesh Thapa",
+            "role": "Web Developer"
+          }
+        },
+        "member_20": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Suraj-Kandel.png",
+            "name": "Suraj Kandel",
+            "role": "Web Developer"
+          }
+        },
+        "member_21": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/Navin-Khanal.png",
+            "name": "Nabin Khanal",
+            "role": "Web Developer"
+          }
+        },
+        "member_22": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/nasla.png",
+            "name": "Nasla Manandhar",
+            "role": "Quality Assurance"
+          }
+        }
+      },
+      "block_order": [
+        "member_1",
+        "member_2",
+        "member_3",
+        "member_4",
+        "member_5",
+        "member_6",
+        "member_7",
+        "member_8",
+        "member_9",
+        "member_10",
+        "member_11",
+        "member_12",
+        "member_13",
+        "member_14",
+        "member_15",
+        "member_16",
+        "member_17",
+        "member_18",
+        "member_19",
+        "member_20",
+        "member_21",
+        "member_22"
+      ]
     },
-    "wp_04": {
-      "type": "cm-wp-page-about-04",
-      "settings": {}
+    "clients": {
+      "type": "cm-clients",
+      "settings": {
+        "small_title": "Featured clients",
+        "heading": "Trusted by ambitious brands worldwide.",
+        "text": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
+      },
+      "blocks": {
+        "top_1": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Dukeshil",
+            "image": "shopify://shop_images/cm-wp-dukeshil-155x50.png"
+          }
+        },
+        "top_2": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Frkl",
+            "image": "shopify://shop_images/cm-wp-frkl-white-logo-109x50.png"
+          }
+        },
+        "top_3": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Chewy",
+            "image": "shopify://shop_images/cm-wp-chewy-white-logo-125x75.png"
+          }
+        },
+        "top_4": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Manly",
+            "image": "shopify://shop_images/cm-wp-manly-white-logo-242x75.png"
+          }
+        },
+        "top_5": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Camellia",
+            "image": "shopify://shop_images/cm-wp-camellia-157x50.png"
+          }
+        },
+        "top_6": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Sob",
+            "image": "shopify://shop_images/cm-wp-sob-white-logo-135x50.png"
+          }
+        },
+        "top_7": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Saltrock",
+            "image": "shopify://shop_images/cm-wp-saltrock-white-logo-167x29.png"
+          }
+        },
+        "top_8": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Stanray",
+            "image": "shopify://shop_images/cm-wp-stanray-white-logo-117x50.png"
+          }
+        },
+        "top_9": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Solargarden",
+            "image": "shopify://shop_images/cm-wp-solargarden-white-logo-155x29.png"
+          }
+        },
+        "top_10": {
+          "type": "logo_top",
+          "settings": {
+            "name": "Imperial",
+            "image": "shopify://shop_images/cm-wp-imperial-white-logo-113x65.png"
+          }
+        },
+        "bottom_1": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Signal",
+            "image": "shopify://shop_images/cm-wp-signal-white-logo-167x38.png"
+          }
+        },
+        "bottom_2": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Gb Racing",
+            "image": "shopify://shop_images/cm-wp-gb-racing-white-logo-170x80.png"
+          }
+        },
+        "bottom_3": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Torque Monsta",
+            "image": "shopify://shop_images/cm-wp-torque-monsta-white-logo-67x50.png"
+          }
+        },
+        "bottom_4": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Wheyhey",
+            "image": "shopify://shop_images/cm-wp-wheyhey-white-logo-123x50.png"
+          }
+        },
+        "bottom_5": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Aue White",
+            "image": "shopify://shop_images/cm-wp-aue-white-808x309.png"
+          }
+        },
+        "bottom_6": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Little Bird",
+            "image": "shopify://shop_images/cm-wp-little-bird-white-logo-89x50.png"
+          }
+        },
+        "bottom_7": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Choi Clergy",
+            "image": "shopify://shop_images/cm-wp-choi-clergy-white-logo-93x50.png"
+          }
+        },
+        "bottom_8": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Bcp",
+            "image": "shopify://shop_images/cm-wp-bcp-white-logo-90x50.png"
+          }
+        },
+        "bottom_9": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Carpanel",
+            "image": "shopify://shop_images/cm-wp-carpanel-white-logo-255x60.png"
+          }
+        },
+        "bottom_10": {
+          "type": "logo_bottom",
+          "settings": {
+            "name": "Hdp",
+            "image": "shopify://shop_images/cm-wp-hdp-white-logo-131x50.png"
+          }
+        }
+      },
+      "block_order": [
+        "top_1",
+        "top_2",
+        "top_3",
+        "top_4",
+        "top_5",
+        "top_6",
+        "top_7",
+        "top_8",
+        "top_9",
+        "top_10",
+        "bottom_1",
+        "bottom_2",
+        "bottom_3",
+        "bottom_4",
+        "bottom_5",
+        "bottom_6",
+        "bottom_7",
+        "bottom_8",
+        "bottom_9",
+        "bottom_10"
+      ]
     },
-    "wp_05": {
-      "type": "cm-wp-page-about-05",
-      "settings": {}
+    "reviews": {
+      "type": "cm-reviews",
+      "settings": {
+        "small_title": "Client reviews",
+        "heading": "Trusted by brands. Proven by reviews.",
+        "button_label": "Read all reviews",
+        "button_link": "/pages/cartmade-shopify-partners-reviews",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "rating_score": "4.9",
+        "rating_text": "from 58 verified reviews"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "client": "Strengthen our bodies",
+            "rating": 5,
+            "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
+            "author": "Luke Siegel",
+            "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
+            "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "client": "GBRacing",
+            "rating": 5,
+            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "author": "Tim Banks",
+            "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
+            "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ]
+    },
+    "testimonials": {
+      "type": "cm-testimonial-slider",
+      "settings": {
+        "small_title": "testimonials",
+        "heading": "Trusted by brands.\nProven by reviews.",
+        "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
+        "limit": 20,
+        "link": "/pages/cartmade-shopify-partners-reviews",
+        "autoplay": true,
+        "video_label": "Hear from our client",
+        "video": "shopify://files/videos/cm-wp-cartmade-video-testimonial-1.mp4",
+        "client_image": "shopify://shop_images/cm-client-1.webp",
+        "dark": true,
+        "show_heading": false
+      }
+    },
+    "why_us": {
+      "type": "cm-why-us",
+      "settings": {
+        "small_title": "Connect. Launch. Grow.",
+        "heading": "Why brands keep coming back to Cartmade.",
+        "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results."
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Trusted worldwide",
+            "content": "150+ businesses across the UK, US, Australia, and beyond have trusted us to build and grow their stores.",
+            "icon": "shopify://shop_images/cm-wp-world-79x81.svg",
+            "icon_name": "globe"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Everything in one place",
+            "content": "From eCommerce consulting and store development to mobile apps, SEO, and ongoing support - everything your brand needs in one place.",
+            "icon": "shopify://shop_images/cm-wp-service-61x60.svg",
+            "icon_name": "layers"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Shopify Select Partner",
+            "content": "As a certified Shopify Select Partner, we bring verified expertise and direct access to Shopify's latest tools and features.",
+            "icon": "shopify://shop_images/cm-wp-shopify-72x79.svg",
+            "icon_name": "badge-check"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "title": "100% in-house",
+            "content": "Every project is handled by our own team. No handoffs, no miscommunication, just consistent quality from start to finish.",
+            "icon": "shopify://shop_images/cm-wp-development-72x72.svg",
+            "icon_name": "users-round"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "title": "Fair, fixed pricing",
+            "content": "World-class Shopify development at competitive rates without compromising on quality, speed, or communication.",
+            "icon": "shopify://shop_images/cm-wp-dollar-39x68.svg",
+            "icon_name": "receipt-text"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5"
+      ]
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and we'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01",
-    "wp_02",
-    "wp_03",
-    "wp_04",
-    "wp_05"
+    "hero",
+    "story",
+    "team",
+    "clients",
+    "reviews",
+    "testimonials",
+    "why_us",
+    "contact"
   ]
 }

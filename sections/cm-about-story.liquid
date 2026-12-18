@@ -1,0 +1,210 @@
+{%- comment -%}
+  About page "our story" (Figma: About › 02 Our story): logo-mosaic background, intro row and a four-stat proof bar.
+{%- endcomment -%}
+{{ 'cm-v2-about-story.css' | asset_url | stylesheet_tag }}
+{%- assign arrow = 'cm-v2-icon-arrow-up-right.svg' -%}
+<div class="cm-page--about-us-page">
+  <section class="cmv2-story cmv2-section">
+    <div class="cmv2-container">
+      <div class="cmv2-head cmv2-story__intro">
+        <div class="cmv2-story__header">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
+        </div>
+        <div class="cmv2-story__body">
+          {%- if section.settings.text != blank -%}
+            <div class="cmv2-lead cmv2-story__text">{{ section.settings.text }}</div>
+          {%- endif -%}
+          <div class="cmv2-story__buttons">
+            {% render 'cm-button',
+              label: section.settings.button_1_label,
+              url: section.settings.button_1_link,
+              class: 'cmv2-btn cmv2-btn--dark',
+              icon: arrow
+            %}
+            {% render 'cm-button',
+              label: section.settings.button_2_label,
+              url: section.settings.button_2_link,
+              class: 'cmv2-btn cmv2-btn--outline',
+              icon: arrow
+            %}
+          </div>
+        </div>
+      </div>
+
+      {%- liquid
+        assign has_stats = false
+        assign first_stat_done = false
+        for i in (1..4)
+          assign value_key = 'stat_' | append: i | append: '_value'
+          if section.settings[value_key] != blank
+            assign has_stats = true
+          endif
+        endfor
+      -%}
+      {%- if has_stats -%}
+        <div class="cmv2-story__proof">
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign value_key = 'stat_' | append: i | append: '_value'
+              assign label_key = 'stat_' | append: i | append: '_label'
+              assign sub_key = 'stat_' | append: i | append: '_sub'
+            -%}
+            {%- if section.settings[value_key] != blank -%}
+              {%- unless first_stat_done -%}
+                {%- assign first_stat_done = true -%}
+              {%- else -%}
+                <span class="cmv2-story__divider" aria-hidden="true"></span>
+              {%- endunless -%}
+              <div class="cmv2-story__stat">
+                <p class="cmv2-story__stat-value">{{ section.settings[value_key] | escape }}</p>
+                <p class="cmv2-story__stat-label">
+                  <span>{{ section.settings[label_key] | escape }}</span>
+                  {%- if section.settings[sub_key] != blank -%}
+                    <span class="cmv2-story__stat-sub">{{ section.settings[sub_key] | escape }}</span>
+                  {%- endif -%}
+                </p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "About story",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "About Cartmade"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built on trust. Driven by results."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Founded in 2019, Cartmade has grown from a small development team into a full-service eCommerce agency trusted by 150+ businesses across the globe, from early-stage startups to established enterprises.</p><p>As a Shopify Select Partner, every service we offer is handled by our own in-house team, with consistent quality and clear communication from start to finish.</p><p>Our clients come back to us and recommend us because we treat their business with the same care we'd give our own.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "First button label",
+      "default": "Meet the team"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "default": "View our work"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Stats"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a value empty to hide that stat."
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 value",
+      "default": "2019"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Founded in London"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_sub",
+      "label": "Stat 1 detail",
+      "default": "Cartmade Ltd · Co. No. 15811181"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 value",
+      "default": "150+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Shopify stores launched"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_sub",
+      "label": "Stat 2 detail",
+      "default": "UK, US, Europe & Australia"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 value",
+      "default": "20+"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "In-house specialists"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_sub",
+      "label": "Stat 3 detail",
+      "default": "Design, development & growth"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_value",
+      "label": "Stat 4 value",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 label",
+      "default": "Average client rating"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_sub",
+      "label": "Stat 4 detail",
+      "default": "58 verified reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About story"
+    }
+  ]
+}
+{% endschema %}

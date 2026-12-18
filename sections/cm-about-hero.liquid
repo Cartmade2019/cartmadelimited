@@ -1,0 +1,129 @@
+{%- comment -%}
+  About page hero (Figma: About › 01 Hero). Dark gradient like the Home hero, so the glass navbar reads the same.
+  Photos: a swipeable slider on phones, a five-column mosaic from 768px. The mosaic places the first seven
+  photos as 1 / 2 / 1 / 2 / 1 per column.
+{%- endcomment -%}
+{{ 'cm-v2-about-hero.css' | asset_url | stylesheet_tag }}
+<div class="cm-page--about-us-page">
+  <section class="cmv2-ahero">
+    <div class="cmv2-container cmv2-ahero__content">
+      <div class="cmv2-ahero__row">
+        <div class="cmv2-ahero__headline">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h1 class="cmv2-ahero__title">{{ section.settings.heading }}</h1>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="cmv2-ahero__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div
+          class="cmv2-ahero__gallery"
+          data-cm-slider
+          {% if section.settings.autoplay %}
+            data-cm-autoplay="3000"
+          {% endif %}
+        >
+          <div class="swiper-wrapper" tabindex="0" role="group" aria-label="Life at Cartmade">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign i = forloop.index
+                case i
+                  when 1, 7
+                    assign shape = 'tall'
+                  when 4
+                    assign shape = 'mid'
+                  else
+                    assign shape = 'small'
+                endcase
+                assign alt = block.settings.alt | default: block.settings.image.alt
+              -%}
+              {%- if i == 1 or i == 2 or i == 4 or i == 5 or i == 7 -%}
+                <div class="cmv2-ahero__col">
+              {%- endif -%}
+              <div class="swiper-slide cmv2-ahero__photo cmv2-ahero__photo--{{ shape }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1000
+                    | image_tag:
+                      loading: 'eager',
+                      alt: alt,
+                      widths: '360, 500, 700, 1000',
+                      sizes: '(min-width: 1920px) 312px, (min-width: 768px) 18vw, 240px'
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+              {%- if i == 1 or i == 3 or i == 4 or i == 6 or i == 7 or forloop.last -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "About hero",
+  "class": "cm-scope",
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "label": "Small title",
+      "default": "Who we are"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Italic text shows in coral.",
+      "default": "A team as invested in your growth as you are."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "A Shopify Select Partner agency built on craft, clear communication, and a genuine commitment to the brands we work with."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay the photo slider on phones",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About hero"
+    }
+  ]
+}
+{% endschema %}
