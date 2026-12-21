@@ -11,7 +11,13 @@
   "sections": {
     "main": {
       "type": "main-404",
-      "settings": {}
+      "settings": {
+        "heading": "Page not found",
+        "text": "The page you're looking for has moved or doesn't exist. Head back home or tell us what you need.",
+        "button_label": "Back to home",
+        "button_2_label": "Contact us",
+        "button_2_link": "/pages/contact-us"
+      }
     }
   },
   "order": [
