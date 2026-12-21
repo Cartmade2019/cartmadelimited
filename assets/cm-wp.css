@@ -267,13 +267,13 @@
 .cm-scope .common-button a:hover,.cm-scope .common-button button:hover{transform: scale(1.02);}
 .cm-scope .common-button.outlined-btn a,.cm-scope .common-button.outlined-btn button{outline: 1px solid #454343;}
 .cm-scope .common-button.black-btn a,.cm-scope .common-button.black-btn button{background-color: #000; color: #fff !important;}
-.cm-scope .common-button.black-btn a img,.cm-scope .common-button.black-btn button img{filter: invert(1);}
-.cm-scope .common-button.black-btn.no-invert img{filter: none;}
+.cm-scope .common-button.black-btn a :is(img, svg),.cm-scope .common-button.black-btn button :is(img, svg){filter: invert(1);}
+.cm-scope .common-button.black-btn.no-invert :is(img, svg){filter: none;}
 .cm-scope .common-button.blackish-btn a,.cm-scope .common-button.blackish-btn button{background-color: #161616; color: #fff !important;}
 .cm-scope .common-button.grey-btn a,.cm-scope .common-button.grey-btn button{background-color: #F0F0F0; color: #000;}
-.cm-scope .common-button.grey-btn a img,.cm-scope .common-button.grey-btn button img{transform: rotate(45deg);}
+.cm-scope .common-button.grey-btn a :is(img, svg),.cm-scope .common-button.grey-btn button :is(img, svg){transform: rotate(45deg);}
 .cm-scope .common-button.small-padding a,.cm-scope .common-button.small-padding button{padding: 10px 20px 10px 10px;}
-@media all and (max-width: 1399px){.cm-scope .common-button img{width: 10px;}}
+@media all and (max-width: 1399px){.cm-scope .common-button :is(img, svg){width: 10px;}}
 .cm-scope .rotate--90{rotate: -90deg;}
 .cm-scope a{color: #333333;}
 .cm-scope .min-h-100-vh{min-height: 100vh;}
@@ -367,8 +367,8 @@
 @media (min-width: 1200px){.cm-scope .max-w-700{max-width: 700px;}.cm-scope .max-w-lg-722{max-width: 722px;}}
 @media (min-width: 576px){.cm-scope .text-sm-18{font-size: 18px;}}
 @media (min-width: 1400px){.cm-scope .text-xxl-18{font-size: 18px;}}
-.cm-scope .common-button a img{width: 15px; height: 15px; max-width: 15px; max-height: 15px;}
-.cm-scope .common-button img{width: 15px; height: 15px; max-width: 15px; max-height: 15px;}
+.cm-scope .common-button a :is(img, svg){width: 15px; height: 15px; max-width: 15px; max-height: 15px;}
+.cm-scope .common-button :is(img, svg){width: 15px; height: 15px; max-width: 15px; max-height: 15px;}
 @media (max-width: 1399px){.cm-scope .mw-1465{max-width: var(--main-container-width);}}
 .cm-scope .main-title{max-width: 830px;}
 .cm-scope .play-btn-image{max-width: 14px; max-height: 19px;}
@@ -434,8 +434,8 @@
 @media all and (max-width: 979px){.cm-scope .cm-page--home-page .banner-section{padding-top: 79px;}}
 @media all and (max-width: 979px){.cm-scope .cm-page--home-page .banner-section .gap-5{gap: 20px !important;}}
 .cm-scope .cm-page--home-page .banner-section .rating-item .star-icon{animation: gentleGlow 2s ease-in-out infinite alternate; transition: all 0.3s ease;}
-.cm-scope .cm-page--home-page .banner-section .rating-item .star-icon img{width: 29px; height: 28px;}
-@media all and (max-width: 979px){.cm-scope .cm-page--home-page .banner-section .rating-item .star-icon img{width: 20px; height: 19px;}}
+.cm-scope .cm-page--home-page .banner-section .rating-item .star-icon :is(img, svg){width: 29px; height: 28px;}
+@media all and (max-width: 979px){.cm-scope .cm-page--home-page .banner-section .rating-item .star-icon :is(img, svg){width: 20px; height: 19px;}}
 @keyframes gentleGlow{0% { filter: brightness(1) drop-shadow(0 0 2px rgba(255, 215, 0, 0.3)); transform: scale(1); }
 100% { filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)); transform: scale(1.05); }}
 .cm-scope .cm-page--home-page .banner-section .rating-item .star-icon:nth-child(1){animation-delay: 0s;}
@@ -778,7 +778,7 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .contact-section .contact-detail-inner .single-contact-item:not(:last-of-type){margin-bottom: 35px; border-bottom: 1px solid #d9d9d9; display: inline-block; padding-bottom: 35px;}
 .cm-scope .contact-section .contact-info{opacity: 0.6;}
 .cm-scope .contact-section .contact-info:hover{opacity: 1; transition: 0.2s ease opacity;}
-@media (max-width: 767px){.cm-scope .contact-section .contact-icon{width: 25px; height: auto;}.cm-scope .contact-section .contact-icon img{width: 100%; display: block;}}
+@media (max-width: 767px){.cm-scope .contact-section .contact-icon{width: 25px; height: auto;}.cm-scope .contact-section .contact-icon :is(img, svg){width: 100%; display: block;}}
 @media (max-width: 575px){.cm-scope .contact-section .custom-container{max-width: 100%; padding-bottom: 0 !important;}.cm-scope .contact-section .contact-wrapper .common-item:first-child{padding-left: 20px; padding-right: 20px;}.cm-scope .contact-section .custom-form{border-radius: 0; border: 0;}}
 .cm-scope .contact-section-v2 .main-title .h1{font-weight: 400;}
 @media (min-width: 1400px){.cm-scope .contact-section-v2 .main-title .h1{font-size: 64px; line-height: 74px; letter-spacing: -0.04em;}}

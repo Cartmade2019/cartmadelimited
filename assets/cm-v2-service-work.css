@@ -132,7 +132,7 @@
   font-size: 16px;
 }
 
-.cm-scope .cmv2-swork__link img {
+.cm-scope .cmv2-swork__link :is(img, svg) {
   width: 18px;
   height: 18px;
 }

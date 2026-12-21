@@ -196,8 +196,8 @@
   transform: scale(1.02);
 }
 
-.cm-scope .common-button.cmv2-btn img,
-.cm-scope .cmv2-btn img {
+.cm-scope .common-button.cmv2-btn :is(img, svg),
+.cm-scope .cmv2-btn :is(img, svg) {
   flex: none;
   width: 15px;
   height: 15px;
@@ -231,10 +231,10 @@
   color: #fff;
 }
 
-.cm-scope .common-button.cmv2-btn--dark img,
-.cm-scope .common-button.cmv2-btn--outline-light img,
-.cm-scope .cmv2-btn--dark img,
-.cm-scope .cmv2-btn--outline-light img {
+.cm-scope .common-button.cmv2-btn--dark :is(img, svg),
+.cm-scope .common-button.cmv2-btn--outline-light :is(img, svg),
+.cm-scope .cmv2-btn--dark :is(img, svg),
+.cm-scope .cmv2-btn--outline-light :is(img, svg) {
   filter: invert(1);
 }
 
@@ -265,7 +265,7 @@
   gap: 2px;
 }
 
-.cm-scope .cmv2-stars img {
+.cm-scope .cmv2-stars :is(img, svg) {
   width: 18px;
   height: 18px;
 }
@@ -399,7 +399,7 @@
   font-weight: 400;
 }
 
-.cm-scope.cm-header-section .navbar .common-button a img {
+.cm-scope.cm-header-section .navbar .common-button a :is(img, svg) {
   width: 15px;
 }
 

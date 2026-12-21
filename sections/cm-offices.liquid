@@ -33,14 +33,7 @@
               endif
             -%}
             <li class="cmv2-offices__card" {{ block.shopify_attributes }}>
-              <img
-                src="{{ 'cm-v2-icon-map-pin.svg' | asset_url }}"
-                alt=""
-                width="56"
-                height="56"
-                loading="lazy"
-                class="cmv2-offices__pin"
-              >
+              {% render 'cm-svg', name: 'cm-v2-icon-map-pin.svg', width: 56, class: 'cmv2-offices__pin' %}
               <div class="cmv2-offices__title">
                 <h3 class="cmv2-offices__city">{{ block.settings.city | escape }}</h3>
                 {%- if block.settings.company != blank -%}
@@ -72,7 +65,7 @@
                   {%- if block.settings.phone != blank -%}
                     <li>
                       <a href="tel:{{ phone_link }}">
-                        <img src="{{ 'cm-v2-icon-phone.svg' | asset_url }}" alt="" width="22" height="22" loading="lazy">
+                        {% render 'cm-svg', name: 'cm-v2-icon-phone.svg', width: 22 %}
                         <span class="visually-hidden">Phone: </span>
                         {{- block.settings.phone | escape -}}
                       </a>
@@ -81,7 +74,7 @@
                   {%- if block.settings.email != blank -%}
                     <li>
                       <a href="mailto:{{ block.settings.email | escape }}">
-                        <img src="{{ 'cm-v2-icon-mail.svg' | asset_url }}" alt="" width="22" height="22" loading="lazy">
+                        {% render 'cm-svg', name: 'cm-v2-icon-mail.svg', width: 22 %}
                         <span class="visually-hidden">Email: </span>
                         {{- block.settings.email | escape -}}
                       </a>

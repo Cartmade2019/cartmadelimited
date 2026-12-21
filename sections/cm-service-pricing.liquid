@@ -162,13 +162,13 @@
               <ul class="cmv2-sprice__band-details" role="list">
                 {%- if block.settings.detail_1 != blank -%}
                   <li>
-                    <img src="{{ 'cm-v2-icon-calendar.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+                    {% render 'cm-svg', name: 'cm-v2-icon-calendar.svg', width: 18 %}
                     {{- block.settings.detail_1 | escape -}}
                   </li>
                 {%- endif -%}
                 {%- if block.settings.detail_2 != blank -%}
                   <li>
-                    <img src="{{ 'cm-v2-icon-message-square.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+                    {% render 'cm-svg', name: 'cm-v2-icon-message-square.svg', width: 18 %}
                     {{- block.settings.detail_2 | escape -}}
                   </li>
                 {%- endif -%}

@@ -1,8 +1,8 @@
 {%- comment -%} Home page hero (Figma: Home › 01 Hero). {%- endcomment -%}
 {{ 'cm-v2-hero.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
-  assign star = 'cm-icon-star-v2.svg' | asset_url
+  assign arrow = 'cm-icon-arrowUp.svg'
+  assign star = 'cm-icon-star-v2.svg'
 -%}
 <div class="cm-page--home-page">
   <section class="cmv2-hero">
@@ -36,7 +36,7 @@
             {%- endif -%}
             <span class="cmv2-hero__rating">
               <span class="cmv2-stars" role="img" aria-label="Rated 5 out of 5">
-                {%- for i in (1..5) -%}<img src="{{ star }}" alt="" width="18" height="18">{%- endfor -%}
+                {%- for i in (1..5) -%}{% render 'cm-svg', name: star, width: 18 %}{%- endfor -%}
               </span>
               <span class="cmv2-hero__rating-line">
                 <span>{{ section.settings.rating_score | escape }}</span>
@@ -94,7 +94,7 @@
           {%- if section.settings.case_label != blank and section.settings.case_link != blank -%}
             <a class="cmv2-hero__case" href="{{ section.settings.case_link }}">
               {{- section.settings.case_label | escape -}}
-              <img src="{{ arrow }}" alt="" width="15" height="15">
+              {% render 'cm-svg', name: arrow, width: 15 %}
             </a>
           {%- endif -%}
         </div>

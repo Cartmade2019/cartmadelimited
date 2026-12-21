@@ -30,7 +30,7 @@
 
   assign author_position = article.metafields.custom.author_position.value
   assign author_link = article.metafields.custom.author_link.value
-  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+  assign arrow = 'cm-icon-arrowUp.svg'
 
   assign older = blog.next_article
   assign newer = blog.previous_article
@@ -160,7 +160,7 @@
               <div class="common-button">
                 <a href="{{ section.settings.cta_link | default: '/pages/contact-us' }}">
                   {{ section.settings.cta_label | escape }}
-                  <img src="{{ arrow }}" alt="" width="12" height="12">
+                  {% render 'cm-svg', name: arrow, width: 12 %}
                 </a>
               </div>
             {%- endif -%}

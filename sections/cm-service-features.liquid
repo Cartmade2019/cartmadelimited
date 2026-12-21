@@ -63,13 +63,8 @@
             {%- capture icon_markup -%}
               {%- if block.settings.icon_name != blank -%}
                 <span class="cmv2-sfeat__icon">
-                  <img
-                    src="{{ 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' | asset_url }}"
-                    alt=""
-                    width="56"
-                    height="56"
-                    loading="lazy"
-                  >
+                  {%- assign icon_file = 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' -%}
+                  {% render 'cm-svg', name: icon_file, width: 56 %}
                 </span>
               {%- elsif block.settings.icon != blank -%}
                 <span class="cmv2-sfeat__icon">

@@ -218,7 +218,7 @@
   color: var(--v2-on-dark);
 }
 
-.cm-scope .cmv2-sprice__band-details img {
+.cm-scope .cmv2-sprice__band-details :is(img, svg) {
   flex: none;
   width: 18px;
   height: 18px;

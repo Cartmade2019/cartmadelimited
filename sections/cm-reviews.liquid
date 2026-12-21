@@ -5,8 +5,8 @@
 {%- endcomment -%}
 {{ 'cm-v2-reviews.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign star = 'cm-icon-star-v2.svg' | asset_url
-  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+  assign star = 'cm-icon-star-v2.svg'
+  assign arrow = 'cm-icon-arrowUp.svg'
 -%}
 <div class="cm-page--home-page">
   <section class="cmv2-reviews cmv2-on-dark" id="review-section">
@@ -26,7 +26,7 @@
             <p class="cmv2-reviews__score">{{ section.settings.rating_score | escape }}</p>
             <div class="cmv2-reviews__badge-text">
               <span class="cmv2-stars" role="img" aria-label="Rated {{ section.settings.rating_score | escape }} out of 5">
-                {%- for i in (1..5) -%}<img src="{{ star }}" alt="" width="18" height="18">{%- endfor -%}
+                {%- for i in (1..5) -%}{% render 'cm-svg', name: star, width: 18 %}{%- endfor -%}
               </span>
               {%- if section.settings.rating_text != blank -%}
                 <p class="cmv2-reviews__count">{{ section.settings.rating_text | escape }}</p>
@@ -34,7 +34,7 @@
               {%- if section.settings.button_label != blank -%}
                 <a class="cmv2-reviews__all" href="{{ section.settings.button_link | default: '#' }}">
                   {{- section.settings.button_label | escape -}}
-                  <img src="{{ arrow }}" alt="" width="13" height="13">
+                  {% render 'cm-svg', name: arrow, width: 13 %}
                 </a>
               {%- endif -%}
             </div>
@@ -42,36 +42,53 @@
         {%- endif -%}
       </div>
 
-      {%- if section.blocks.size > 0 -%}
-        <div class="cmv2-reviews__featured">
+      {%- liquid
+        assign st = section.settings
+        assign show_breakdown = false
+        if st.show_breakdown and st.overall_score != blank
+          assign show_breakdown = true
+        endif
+      -%}
+      {%- if section.blocks.size > 0 or show_breakdown -%}
+        <div class="cmv2-reviews__featured{% if show_breakdown %} has-breakdown{% endif %}">
           {%- for block in section.blocks -%}
             {%- liquid
               assign b = block.settings
               assign image = b.back_image | default: b.front_image
             -%}
-            <article class="cmv2-review" {{ block.shopify_attributes }}>
-              <div class="cmv2-review__media">
-                {%- if image != blank -%}
+            <article class="cmv2-review{% if forloop.first %} cmv2-review--lead{% endif %}" {{ block.shopify_attributes }}>
+              {%- if forloop.first and image != blank -%}
+                <div class="cmv2-review__media">
                   {{
                     image
                     | image_url: width: 1400
                     | image_tag:
                       widths: '400, 700, 1000, 1400',
-                      sizes: '(min-width: 1024px) 320px, 100vw',
+                      sizes: '(min-width: 1920px) 360px, (min-width: 1024px) 1px, 100vw',
                       loading: 'lazy',
                       alt: image.alt
                   }}
-                {%- endif -%}
-              </div>
-              <div class="cmv2-review__body">
-                <div class="cmv2-review__top">
-                  <span class="cmv2-stars" role="img" aria-label="Rated {{ b.rating }} out of 5">
-                    {%- for i in (1..5) -%}
-                      <img src="{{ star }}" alt="" width="18" height="18"{% if i > b.rating %} class="is-empty"{% endif %}>
-                    {%- endfor -%}
-                  </span>
-                  <blockquote class="cmv2-review__quote">{{ b.text }}</blockquote>
                 </div>
+              {%- endif -%}
+              <div class="cmv2-review__body">
+                <span class="cmv2-stars" role="img" aria-label="Rated {{ b.rating }} out of 5">
+                  {%- for i in (1..5) -%}
+                    {%- liquid
+                      assign star_class = ''
+                      if i > b.rating
+                        assign star_class = 'is-empty'
+                      endif
+                    -%}
+                    {% render 'cm-svg', name: star, width: 18, class: star_class %}
+                  {%- endfor -%}
+                </span>
+                <blockquote class="cmv2-review__quote" id="ReviewQuote-{{ block.id }}">{{ b.text }}</blockquote>
+                {%- if forloop.first -%}
+                  <button type="button" class="cmv2-review__more" aria-expanded="false" aria-controls="ReviewQuote-{{ block.id }}" hidden>
+                    <span data-more>Read more</span><span data-less hidden>Show less</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                {%- endif -%}
                 <div class="cmv2-review__person">
                   {%- if b.company_image != blank -%}
                     {{
@@ -83,12 +100,76 @@
                   <div>
                     {%- if b.author != blank -%}<p class="cmv2-review__name">{{ b.author | escape }}</p>{%- endif -%}
                     {%- if b.client != blank -%}<p class="cmv2-review__company">{{ b.client | escape }}</p>{%- endif -%}
+                    {%- if b.date != blank -%}<p class="cmv2-review__date">{{ b.date | escape }}</p>{%- endif -%}
                   </div>
                 </div>
               </div>
             </article>
           {%- endfor -%}
+
+          {%- if show_breakdown -%}
+            <div class="cmv2-rating">
+              <p class="cmv2-rating__score">
+                <span class="cmv2-rating__value">{{ st.overall_score | escape }}</span>
+                <span class="cmv2-rating__out">/ 5</span>
+                <span class="cmv2-stars" role="img" aria-label="Rated {{ st.overall_score | escape }} out of 5">
+                  {%- for i in (1..5) -%}{% render 'cm-svg', name: star, width: 18 %}{%- endfor -%}
+                </span>
+              </p>
+              {%- if st.overall_text != blank -%}
+                <p class="cmv2-rating__text">{{ st.overall_text | escape }}</p>
+              {%- endif -%}
+              <div class="cmv2-rating__bars">
+                {%- for n in (1..2) -%}
+                  {%- liquid
+                    assign label_key = 'score_' | append: n | append: '_label'
+                    assign value_key = 'score_' | append: n | append: '_value'
+                    assign label = st[label_key]
+                    assign value = st[value_key]
+                    assign pct = value | times: 20 | at_most: 100
+                  -%}
+                  {%- if label != blank and value != blank -%}
+                    <div class="cmv2-rating__bar">
+                      <p><span>{{ label | escape }}</span><strong>{{ value | escape }}</strong></p>
+                      <span class="cmv2-rating__track" aria-hidden="true"><span style="width: {{ pct }}%"></span></span>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if st.overall_note != blank -%}
+                <p class="cmv2-rating__note">{{ st.overall_note | escape }}</p>
+              {%- endif -%}
+              {%- if st.overall_link_label != blank -%}
+                <a class="cmv2-rating__link" href="{{ st.button_link | default: '#' }}">{{ st.overall_link_label | escape }} &rarr;</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
+        <script>
+          (() => {
+            const root = document.currentScript.closest('.cmv2-reviews');
+            const sync = () => {
+              root.querySelectorAll('.cmv2-review--lead').forEach((card) => {
+                const quote = card.querySelector('.cmv2-review__quote');
+                const button = card.querySelector('.cmv2-review__more');
+                if (!quote || !button || card.classList.contains('is-expanded')) return;
+                button.hidden = quote.scrollHeight <= quote.clientHeight + 2;
+              });
+            };
+            root.addEventListener('click', (event) => {
+              const button = event.target.closest('.cmv2-review__more');
+              if (!button) return;
+              const card = button.closest('.cmv2-review');
+              const open = card.classList.toggle('is-expanded');
+              button.setAttribute('aria-expanded', String(open));
+              button.querySelector('[data-more]').hidden = open;
+              button.querySelector('[data-less]').hidden = !open;
+            });
+            sync();
+            window.addEventListener('resize', sync, { passive: true });
+            if (document.fonts) document.fonts.ready.then(sync);
+          })();
+        </script>
       {%- endif -%}
     </div>
   </section>
@@ -145,6 +226,65 @@
       "type": "url",
       "id": "button_link",
       "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Rating breakdown card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breakdown",
+      "label": "Show rating breakdown card",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "overall_score",
+      "label": "Overall score",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "overall_text",
+      "label": "Text",
+      "default": "Overall rating from 58 verified reviews since December 2022"
+    },
+    {
+      "type": "text",
+      "id": "score_1_label",
+      "label": "Score 1 label",
+      "default": "Quality of work"
+    },
+    {
+      "type": "text",
+      "id": "score_1_value",
+      "label": "Score 1 value",
+      "default": "5.0"
+    },
+    {
+      "type": "text",
+      "id": "score_2_label",
+      "label": "Score 2 label",
+      "default": "Communication"
+    },
+    {
+      "type": "text",
+      "id": "score_2_value",
+      "label": "Score 2 value",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "overall_note",
+      "label": "Note",
+      "default": "Every review was left by a merchant on the Shopify Partners directory and is shown word for word."
+    },
+    {
+      "type": "text",
+      "id": "overall_link_label",
+      "label": "Link label",
+      "default": "Read all 58 reviews",
+      "info": "Uses the badge link."
     }
   ],
   "blocks": [
@@ -192,6 +332,12 @@
           "type": "text",
           "id": "author",
           "label": "Author"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "info": "For example: March 26, 2026"
         }
       ]
     }

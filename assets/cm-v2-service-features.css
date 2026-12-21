@@ -53,7 +53,7 @@
   height: var(--sf-icon);
 }
 
-.cm-scope .cmv2-sfeat__icon img {
+.cm-scope .cmv2-sfeat__icon :is(img, svg) {
   display: block;
   width: 100%;
   height: 100%;

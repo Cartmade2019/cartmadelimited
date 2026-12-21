@@ -1,0 +1,30 @@
+{% doc %}
+  Inlines a theme SVG icon: no extra request, and the markup is styled like any other element.
+  Decorative by default (hidden from screen readers). Pass a label when the icon carries meaning on its own.
+  The icon files keep only their viewBox, so the size given here sets the rendered size; CSS can still override it.
+
+  @param {string} name - Asset file name, for example 'cm-icon-star-v2.svg'.
+  @param {number} [width] - Width in px.
+  @param {number} [height] - Height in px. Defaults to width.
+  @param {string} [class] - Classes on the <svg>.
+  @param {string} [label] - Accessible name. Makes the icon role="img" instead of hiding it.
+
+  @example
+  {% render 'cm-svg', name: 'cm-icon-star-v2.svg', width: 18 %}
+{% enddoc %}
+{%- liquid
+  if label != blank
+    assign svg_label = label | escape
+    assign svg_open = '<svg role="img" aria-label="' | append: svg_label | append: '"'
+  else
+    assign svg_open = '<svg aria-hidden="true" focusable="false"'
+  endif
+  if width != blank
+    assign svg_height = height | default: width
+    assign svg_open = svg_open | append: ' width="' | append: width | append: '" height="' | append: svg_height | append: '"'
+  endif
+  if class != blank
+    assign svg_open = svg_open | append: ' class="' | append: class | append: '"'
+  endif
+-%}
+{{- name | inline_asset_content | replace_first: '<svg', svg_open -}}

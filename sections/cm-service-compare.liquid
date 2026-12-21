@@ -72,23 +72,9 @@
                     <td{% if i == highlight %} class="is-highlight"{% endif %}>
                       {%- case token -%}
                         {%- when 'yes', '✓', 'included' -%}
-                          <img
-                            class="cmv2-scompare__icon"
-                            src="{{ 'cm-v2-icon-circle-check.svg' | asset_url }}"
-                            alt="Included"
-                            width="22"
-                            height="22"
-                            loading="lazy"
-                          >
+                          {% render 'cm-svg', name: 'cm-v2-icon-circle-check.svg', width: 22, class: 'cmv2-scompare__icon', label: 'Included' %}
                         {%- when 'no', '-', '—', '✕', 'not included' -%}
-                          <img
-                            class="cmv2-scompare__icon cmv2-scompare__icon--no"
-                            src="{{ 'cm-v2-icon-circle-x.svg' | asset_url }}"
-                            alt="Not included"
-                            width="20"
-                            height="20"
-                            loading="lazy"
-                          >
+                          {% render 'cm-svg', name: 'cm-v2-icon-circle-x.svg', width: 20, class: 'cmv2-scompare__icon cmv2-scompare__icon--no', label: 'Not included' %}
                         {%- else -%}
                           {{- value | escape | newline_to_br -}}
                       {%- endcase -%}

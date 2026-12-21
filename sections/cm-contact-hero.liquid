@@ -75,7 +75,7 @@
             </p>
             <span class="cmv2-chero__stars" role="img" aria-label="{{ section.settings.rating_score | escape }} out of 5 stars">
               {%- for i in (1..5) -%}
-                <img src="{{ 'cm-icon-star-v2.svg' | asset_url }}" alt="" width="18" height="18">
+                {% render 'cm-svg', name: 'cm-icon-star-v2.svg', width: 18 %}
               {%- endfor -%}
             </span>
           </li>

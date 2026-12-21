@@ -615,7 +615,8 @@
         "button_link": "/pages/cartmade-shopify-partners-reviews",
         "text": "Real reviews from real clients, verified and published on the Shopify Partners Directory.",
         "rating_score": "4.9",
-        "rating_text": "from 58 verified reviews"
+        "rating_text": "from 58 verified reviews",
+        "show_breakdown": true
       },
       "blocks": {
         "review_1": {
@@ -627,7 +628,8 @@
             "author": "Luke Siegel",
             "back_image": "shopify://shop_images/cm-wp-image1-1-547x620.png",
             "front_image": "shopify://shop_images/cm-wp-image2-2-378x413.png",
-            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png"
+            "company_image": "shopify://shop_images/cm-wp-logo-sob-1-80x80.png",
+            "date": "March 26, 2026"
           }
         },
         "review_2": {
@@ -639,7 +641,8 @@
             "author": "Tim Banks",
             "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
             "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
-            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png"
+            "company_image": "shopify://shop_images/cm-wp-gb-80x80.png",
+            "date": "January 9, 2026"
           }
         }
       },

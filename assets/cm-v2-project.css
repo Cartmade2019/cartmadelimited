@@ -27,7 +27,7 @@
   font-size: 18px;
 }
 
-.cm-scope .cm-page--project-page .common-button.cmv2-btn img {
+.cm-scope .cm-page--project-page .common-button.cmv2-btn :is(img, svg) {
   width: 20px;
   height: 20px;
   max-width: 20px;
@@ -238,7 +238,7 @@
   overflow: hidden;
   border-radius: var(--cs-banner-radius);
   aspect-ratio: 1312 / 774;
-  background: rgba(255, 255, 255, 0.08);
+  /* No fill: banners are transparent device mockups that sit straight on the hero */
 }
 
 .cm-scope .cmv2-cs-hero__banner img {
@@ -540,7 +540,7 @@
   gap: 12px;
 }
 
-.cm-scope .cmv2-cs-review__stars img {
+.cm-scope .cmv2-cs-review__stars :is(img, svg) {
   display: block;
   width: 18px;
   height: 18px;
@@ -610,7 +610,7 @@
     gap: 12px;
   }
 
-  .cm-scope .cmv2-cs-review__stars img {
+  .cm-scope .cmv2-cs-review__stars :is(img, svg) {
     width: 25px;
     height: 25px;
   }
@@ -1169,7 +1169,7 @@
   flex-direction: column;
 }
 
-.cm-scope .cmv2-cs-nav__back a img {
+.cm-scope .cmv2-cs-nav__back a :is(img, svg) {
   order: -1;
 }
 

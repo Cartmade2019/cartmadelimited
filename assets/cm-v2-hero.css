@@ -196,7 +196,7 @@
   text-decoration: none;
 }
 
-.cm-scope .cmv2-hero__case img {
+.cm-scope .cmv2-hero__case :is(img, svg) {
   width: 15px;
   height: 15px;
 }

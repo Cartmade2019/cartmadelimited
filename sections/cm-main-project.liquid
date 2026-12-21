@@ -25,7 +25,7 @@
   assign img_sizes = '(min-width: 1920px) 1760px, (min-width: 1440px) 1312px, calc(100vw - 80px)'
   assign outcome_icons = 'sparkles,compass,shield-check' | split: ','
   assign platform = specs.platform | default: section.settings.platform
-  assign star = 'cm-icon-star-v2.svg' | asset_url
+  assign star = 'cm-icon-star-v2.svg'
 -%}
 
 <div class="cm-page--project-page">
@@ -46,7 +46,7 @@
           <div class="cmv2-cs-hero__cta common-button cmv2-btn">
             <a href="{{ project.site_url.value }}" target="_blank" rel="noopener noreferrer">
               {{- section.settings.site_label | escape -}}
-              <img src="{{ arrow | asset_url }}" alt="" width="20" height="20">
+              {% render 'cm-svg', name: arrow, width: 20 %}
               <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </div>
@@ -133,14 +133,8 @@
             {%- for item in result_list -%}
               {%- assign icon_index = forloop.index0 | modulo: 3 -%}
               <li class="cmv2-cs-card cmv2-cs-results__card">
-                <img
-                  src="{{ 'cm-v2-icon-' | append: outcome_icons[icon_index] | append: '.svg' | asset_url }}"
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  class="cmv2-cs-results__icon"
-                >
+                {%- assign icon_file = 'cm-v2-icon-' | append: outcome_icons[icon_index] | append: '.svg' -%}
+                {% render 'cm-svg', name: icon_file, width: 56, class: 'cmv2-cs-results__icon' %}
                 <div class="cmv2-cs-results__text">
                   {%- if item.title != blank -%}
                     <h3 class="cmv2-cs-card__title">{{ item.title | strip | append: '§' | remove: ':§' | remove: '§' | escape }}</h3>
@@ -245,7 +239,7 @@
           <div class="cmv2-cs-review__rating">
             <span class="cmv2-cs-review__stars" role="img" aria-label="5 out of 5 stars">
               {%- for i in (1..5) -%}
-                <img src="{{ star }}" alt="" width="25" height="25">
+                {% render 'cm-svg', name: star, width: 25 %}
               {%- endfor -%}
             </span>
             {%- if section.settings.rating_label != blank -%}
@@ -524,7 +518,7 @@
     <div class="cmv2-container cmv2-cs-nav__row">
       <div class="common-button cmv2-btn cmv2-btn--outline cmv2-cs-nav__back">
         <a href="{{ section.settings.back_link | default: '/pages/portfolio-collection' }}">
-          <img src="{{ 'cm-v2-icon-arrow-left.svg' | asset_url }}" alt="" width="20" height="20">
+          {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 20 %}
           {{- section.settings.back_label | escape -}}
         </a>
       </div>
@@ -539,7 +533,7 @@
             <a href="{{ next.system.url }}">
               {{- section.settings.next_button_label | escape -}}
               <span class="visually-hidden">: {{ next.title.value | escape }}</span>
-              <img src="{{ 'cm-v2-icon-arrow-right.svg' | asset_url }}" alt="" width="20" height="20">
+              {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 20 %}
             </a>
           </div>
         </div>

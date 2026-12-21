@@ -34,8 +34,8 @@
   flex: none;
 }
 
-.cm-scope .cmv2-expertise__all img,
-.cm-scope .cmv2-expertise__explore img {
+.cm-scope .cmv2-expertise__all :is(img, svg),
+.cm-scope .cmv2-expertise__explore :is(img, svg) {
   flex: none;
   width: 20px;
   height: 20px;
@@ -84,7 +84,7 @@
   height: var(--exp-icon);
 }
 
-.cm-scope .cmv2-expertise__icon img {
+.cm-scope .cmv2-expertise__icon :is(img, svg) {
   display: block;
   width: 100%;
   height: 100%;
@@ -177,7 +177,7 @@
   color: var(--v2-brand);
 }
 
-.cm-scope .cmv2-expertise__tag img {
+.cm-scope .cmv2-expertise__tag :is(img, svg) {
   flex: none;
   width: 16px;
   height: 16px;
@@ -210,7 +210,7 @@
   color: #fff;
 }
 
-.cm-scope .cmv2-expertise__explore:hover img {
+.cm-scope .cmv2-expertise__explore:hover :is(img, svg) {
   filter: invert(1);
 }
 
@@ -253,7 +253,7 @@
     font-size: 18px;
   }
 
-  .cm-scope .cmv2-expertise__tag img {
+  .cm-scope .cmv2-expertise__tag :is(img, svg) {
     width: 20px;
     height: 20px;
   }

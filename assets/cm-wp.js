@@ -182,7 +182,7 @@
       toggle.dataset.cmReady = 'true';
       const container = toggle.closest('[data-cm-more-scope]') || root;
       const label = toggle.querySelector('.btn-text');
-      const icon = toggle.querySelector('img');
+      const icon = toggle.querySelector('svg, img');
 
       toggle.addEventListener('click', (event) => {
         event.preventDefault();

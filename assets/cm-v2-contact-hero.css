@@ -126,7 +126,7 @@
   gap: var(--ch-star-gap);
 }
 
-.cm-scope .cmv2-chero__stars img {
+.cm-scope .cmv2-chero__stars :is(img, svg) {
   display: block;
   width: var(--ch-star);
   height: var(--ch-star);

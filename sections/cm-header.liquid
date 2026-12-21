@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- liquid
   assign menu = section.settings.menu
-  assign arrow = 'cm-icon-arrowUp.svg' | asset_url
+  assign arrow = 'cm-icon-arrowUp.svg'
 -%}
 <div class="cm-header">
   <nav class="navbar" aria-label="Main">
@@ -57,7 +57,7 @@
                       <div class="common-button">
                         <a href="{{ section.settings.mega_link | default: '/pages/contact-us' }}">
                           {{- section.settings.mega_label | escape }}
-                          <img src="{{ arrow }}" alt="" width="15" height="15">
+                          {% render 'cm-svg', name: arrow, width: 15 %}
                         </a>
                       </div>
                     </div>
@@ -91,7 +91,7 @@
   <div class="mobile-navigation-wrapper" id="MobileNav-{{ section.id }}">
     <div class="flex justify-end">
       <div class="close-icon" role="button" tabindex="0" aria-label="Close menu">
-        <img src="{{ 'cm-icon-cross.svg' | asset_url }}" alt="" width="24" height="24">
+        {% render 'cm-svg', name: 'cm-icon-cross.svg', width: 24 %}
       </div>
     </div>
     {%- if menu != blank -%}

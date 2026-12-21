@@ -118,7 +118,7 @@
   text-decoration: underline;
 }
 
-.cm-scope .cmv2-offices__contact img {
+.cm-scope .cmv2-offices__contact :is(img, svg) {
   flex: none;
   width: 22px;
   height: 22px;

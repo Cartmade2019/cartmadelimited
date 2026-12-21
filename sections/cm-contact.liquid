@@ -38,7 +38,7 @@
         {%- if email != blank -%}
           <li class="cmv2-contact__item">
             <span class="cmv2-contact__label">
-              <img src="{{ 'cm-icon-mail.svg' | asset_url }}" alt="" width="33" height="27" class="cmv2-contact__icon">
+              {% render 'cm-svg', name: 'cm-icon-mail.svg', width: 33, height: 27, class: 'cmv2-contact__icon' %}
               {{- section.settings.email_label | escape -}}
             </span>
             <a href="mailto:{{ email }}" class="cmv2-contact__value">{{ email | escape }}</a>
@@ -47,7 +47,7 @@
         {%- if section.settings.phone_display != blank -%}
           <li class="cmv2-contact__item">
             <span class="cmv2-contact__label">
-              <img src="{{ 'cm-icon-whatsapp.svg' | asset_url }}" alt="" width="32" height="32" class="cmv2-contact__icon">
+              {% render 'cm-svg', name: 'cm-icon-whatsapp.svg', width: 32, class: 'cmv2-contact__icon' %}
               {{- section.settings.phone_label | escape -}}
             </span>
             <a href="tel:{{ phone_link }}" class="cmv2-contact__value">{{ section.settings.phone_display | escape }}</a>

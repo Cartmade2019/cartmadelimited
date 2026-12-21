@@ -90,7 +90,7 @@
             data-less-label="{{ section.settings.less_label | escape }}"
           >
             <span class="btn-text">{{ section.settings.more_label | escape }}</span>
-            <img src="{{ 'cm-icon-arrowUp.svg' | asset_url }}" style="transition: transform 0.3s;" alt="" width="15" height="15">
+            {% render 'cm-svg', name: 'cm-icon-arrowUp.svg', width: 15, class: 'cmv2-faq__more-icon' %}
           </a>
         {%- elsif shown == 0 -%}
           <p class="cmv2-faq__empty">No FAQs found.</p>

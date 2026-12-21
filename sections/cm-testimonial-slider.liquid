@@ -10,9 +10,9 @@
   else
     assign testimonials = metaobjects.testimonial.values
   endif
-  assign star = 'cm-icon-star-v2.svg' | asset_url
-  assign play = 'cm-icon-play.svg' | asset_url
-  assign cross = 'cm-icon-cross.svg' | asset_url
+  assign star = 'cm-icon-star-v2.svg'
+  assign play = 'cm-icon-play.svg'
+  assign cross = 'cm-icon-cross.svg'
   if section.settings.client_image != blank
     assign client_image = section.settings.client_image | image_url: width: 96
   else
@@ -52,7 +52,7 @@
                   <button type="button" data-cm-dialog-open="{{ dialog_id }}" aria-haspopup="dialog">
                     <div class="client-circle-image"><img src="{{ client_image }}" alt="" width="48" height="48"></div>
                     {{ section.settings.video_label | escape }}
-                    <img src="{{ play }}" class="play-btn-image" alt="" width="24" height="24">
+                    {% render 'cm-svg', name: play, width: 24, class: 'play-btn-image' %}
                   </button>
                 </div>
               {%- endif -%}
@@ -80,7 +80,13 @@
             <a class="cmv2-tcard" href="{{ link | default: '#' }}">
               <span class="cmv2-tcard__stars" role="img" aria-label="Rated {{ rating }} out of 5">
                 {%- for i in (1..5) -%}
-                  <img src="{{ star }}" alt="" width="20" height="20"{% if i > rating %} class="is-empty"{% endif %}>
+                  {%- liquid
+                    assign star_class = ''
+                    if i > rating
+                      assign star_class = 'is-empty'
+                    endif
+                  -%}
+                  {% render 'cm-svg', name: star, width: 20, class: star_class %}
                 {%- endfor -%}
               </span>
               <span class="cmv2-tcard__client">
@@ -126,7 +132,7 @@
   {%- if has_video and section.settings.show_heading -%}
     <dialog class="cm-video-dialog" id="{{ dialog_id }}" aria-label="{{ section.settings.video_label | escape }}">
       <button type="button" class="cm-video-dialog__close" data-cm-dialog-close aria-label="Close">
-        <img src="{{ cross }}" alt="" width="16" height="16">
+        {% render 'cm-svg', name: cross, width: 16 %}
       </button>
       {{ section.settings.video | video_tag: controls: true, playsinline: true, loop: true, preload: 'none' }}
     </dialog>

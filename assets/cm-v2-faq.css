@@ -239,3 +239,7 @@
     font-size: 24px;
   }
 }
+
+.cm-scope .cmv2-faq__more-icon {
+  transition: transform 0.3s;
+}

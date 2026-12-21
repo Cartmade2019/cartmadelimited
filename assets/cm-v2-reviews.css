@@ -179,7 +179,7 @@
   text-decoration: underline;
 }
 
-.cm-scope .cmv2-reviews__all img {
+.cm-scope .cmv2-reviews__all :is(img, svg) {
   width: 13px;
   height: 13px;
   filter: invert(1);
@@ -244,19 +244,26 @@
   }
 }
 
-/* ---------- Featured review cards ---------- */
+/* ---------- Featured reviews + rating breakdown (Figma 608:26711) ----------
+   390: lead card (photo on top, clamped text, Read more) then the second review; breakdown hidden.
+   768: lead card full width (clamped), then second review + breakdown side by side.
+   1024: lead card without photo and with the full text; second review 428 / breakdown 492.
+   1280+: lead card left (677), second review and breakdown stacked right (467). 1920: photo returns on the right. */
 .cm-scope .cmv2-reviews__featured {
-  --media-w: 203px;
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-review,
+.cm-scope .cmv2-rating {
+  border-radius: 20px;
 }
 
 .cm-scope .cmv2-review {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 12px;
   background: #fff;
   color: var(--v2-body);
 }
@@ -278,22 +285,34 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 20px;
+  min-width: 0;
+  padding: 24px;
 }
 
-.cm-scope .cmv2-review .cmv2-stars img.is-empty,
-.cm-scope .cmv2-tcard__stars img.is-empty {
+.cm-scope .cmv2-review .cmv2-stars :is(img, svg),
+.cm-scope .cmv2-rating .cmv2-stars :is(img, svg) {
+  width: 18px;
+  height: 18px;
+}
+
+.cm-scope .cmv2-rating .cmv2-stars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.cm-scope .cmv2-review .cmv2-stars :is(img, svg).is-empty,
+.cm-scope .cmv2-tcard__stars :is(img, svg).is-empty {
   opacity: 0.25;
 }
 
 .cm-scope .cmv2-review__quote {
+  --quote-lines: 6;
   margin: 20px 0 0;
   padding: 0;
   border: 0;
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.65;
   color: var(--v2-body);
 }
 
@@ -302,21 +321,63 @@
 }
 
 .cm-scope .cmv2-review__quote p + p {
-  margin-top: 0.75em;
+  margin-top: 0.7em;
 }
 
-.cm-scope .cmv2-review__quote > :first-child::before {
-  content: '\201C';
+/* Lead card text is clamped until "Read more" is pressed (below 1024 only) */
+.cm-scope .cmv2-review--lead .cmv2-review__quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--quote-lines);
+  line-clamp: var(--quote-lines);
+  overflow: hidden;
 }
 
-.cm-scope .cmv2-review__quote > :last-child::after {
-  content: '\201D';
+.cm-scope .cmv2-review--lead.is-expanded .cmv2-review__quote {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.cm-scope .cmv2-review__more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--v2-brand);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.cm-scope .cmv2-review__more[hidden],
+.cm-scope .cmv2-review__more [hidden] {
+  display: none;
+}
+
+.cm-scope .cmv2-review--lead.is-expanded .cmv2-review__more svg {
+  transform: rotate(180deg);
 }
 
 .cm-scope .cmv2-review__person {
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-top: 24px;
+}
+
+/* The lead card closes with a divider above the author */
+.cm-scope .cmv2-review--lead .cmv2-review__person {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--v2-border);
 }
 
 .cm-scope .cmv2-review__logo {
@@ -324,117 +385,261 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .cm-scope .cmv2-review__name,
-.cm-scope .cmv2-review__company {
+.cm-scope .cmv2-review__company,
+.cm-scope .cmv2-review__date {
   margin: 0;
-  font-size: 16px;
   line-height: 1.5;
 }
 
 .cm-scope .cmv2-review__name {
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--v2-heading);
 }
 
 .cm-scope .cmv2-review__company {
-  letter-spacing: 0.015em;
+  font-size: 16px;
   color: var(--v2-body);
+}
+
+.cm-scope .cmv2-review__date {
+  font-size: 14px;
+  color: var(--v2-muted);
+}
+
+/* Rating breakdown card */
+.cm-scope .cmv2-rating {
+  display: none;
+  flex-direction: column;
+  --rating-space: 14px;
+  padding: 28px;
+  background: #f6f6f6;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-rating__score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.cm-scope .cmv2-rating__value {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-rating__out {
+  font-size: 18px;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-rating__text {
+  margin: var(--rating-space) 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cm-scope .cmv2-rating__bars {
+  display: grid;
+  gap: 14px;
+  margin-top: var(--rating-space);
+}
+
+.cm-scope .cmv2-rating__bar p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cm-scope .cmv2-rating__bar strong {
+  font-weight: 600;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-rating__track {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(12, 74, 204, 0.15);
+  overflow: hidden;
+}
+
+.cm-scope .cmv2-rating__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--v2-brand);
+}
+
+.cm-scope .cmv2-rating__note {
+  margin: var(--rating-space) 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-rating__link {
+  align-self: flex-start;
+  margin-top: var(--rating-space);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v2-brand);
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-rating__link:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 768px) {
   .cm-scope .cmv2-reviews__featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .cm-scope .cmv2-review {
+  .cm-scope .cmv2-review--lead {
+    grid-column: 1 / -1;
+  }
+
+  /* Without the breakdown card a lone second review keeps the full width */
+  .cm-scope .cmv2-reviews__featured:not(.has-breakdown) .cmv2-review:not(.cmv2-review--lead):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope .cmv2-review,
+  .cm-scope .cmv2-rating {
     border-radius: 24px;
   }
 
-  .cm-scope .cmv2-review__media {
-    height: 476px;
+  .cm-scope .cmv2-rating {
+    display: flex;
   }
 
-  .cm-scope .cmv2-review__body {
-    padding: 32px 32px 40px;
+  .cm-scope .cmv2-review__media {
+    height: 240px;
   }
 
   .cm-scope .cmv2-review__quote {
-    font-size: 22px;
+    --quote-lines: 5;
+    font-size: 16px;
+  }
+
+  .cm-scope .cmv2-review__body {
+    padding: 28px;
+  }
+
+  .cm-scope .cmv2-review--lead .cmv2-review__body {
+    padding: 32px;
   }
 }
 
 @media (min-width: 1024px) {
+  /* Second review 428 / breakdown 492 */
   .cm-scope .cmv2-reviews__featured {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 428fr) minmax(0, 492fr);
     gap: 24px;
   }
 
-  .cm-scope .cmv2-review {
-    flex-direction: row;
-    border-radius: 60px 0 0 0;
+  /* Full text, no photo */
+  .cm-scope .cmv2-review--lead .cmv2-review__quote {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    overflow: visible;
   }
 
-  /* First, third... card: image on the right, rounded top-right corner */
-  .cm-scope .cmv2-review:nth-child(odd) {
-    flex-direction: row-reverse;
-    border-radius: 0 60px 0 0;
+  .cm-scope .cmv2-review__more {
+    display: none;
   }
 
   .cm-scope .cmv2-review__media {
-    width: var(--media-w);
-    height: auto;
+    display: none;
   }
 
-  .cm-scope .cmv2-review__body {
-    min-width: 0;
-    gap: 20px;
-    padding: 20px;
+  .cm-scope .cmv2-review__body,
+  .cm-scope .cmv2-review--lead .cmv2-review__body,
+  .cm-scope .cmv2-rating {
+    padding: 32px;
   }
 
-  .cm-scope .cmv2-review__quote {
-    font-size: 16px;
+  .cm-scope .cmv2-rating {
+    --rating-space: 18px;
+  }
+
+  .cm-scope .cmv2-rating__value {
+    font-size: 48px;
+  }
+
+  .cm-scope .cmv2-review__person {
+    margin-top: auto;
+    padding-top: 24px;
   }
 }
 
 @media (min-width: 1280px) {
   .cm-scope .cmv2-reviews__featured {
-    --media-w: 270px;
+    grid-template-columns: minmax(0, 677fr) minmax(0, 467fr);
   }
 
-  .cm-scope .cmv2-review__body {
-    gap: 24px;
-    padding: 40px 24px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .cm-scope .cmv2-reviews__featured {
-    --media-w: 280px;
+  .cm-scope .cmv2-review--lead {
+    grid-column: 1;
+    grid-row: span 2;
   }
 
-  .cm-scope .cmv2-review__body {
-    padding: 24px;
+  .cm-scope .cmv2-reviews__featured:not(.has-breakdown) .cmv2-review--lead {
+    grid-row: span 1;
   }
 
-  .cm-scope .cmv2-review__quote {
-    font-size: 20px;
+  /* A single review (e.g. Autoparts) keeps the full width */
+  .cm-scope .cmv2-review--lead:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope .cmv2-review--lead .cmv2-review__person {
+    margin-top: auto;
+  }
+
+  /* Score bars sit side by side */
+  .cm-scope .cmv2-rating__bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
 @media (min-width: 1920px) {
   .cm-scope .cmv2-reviews__featured {
-    --media-w: 320px;
+    grid-template-columns: minmax(0, 1040fr) minmax(0, 696fr);
   }
 
-  .cm-scope .cmv2-review__body {
+  /* Photo returns on the right of the lead card */
+  .cm-scope .cmv2-review--lead {
+    flex-direction: row-reverse;
+  }
+
+  .cm-scope .cmv2-review--lead .cmv2-review__media {
+    display: block;
+    width: 360px;
+    height: auto;
+  }
+
+  .cm-scope .cmv2-review__body,
+  .cm-scope .cmv2-review--lead .cmv2-review__body {
     padding: 40px;
   }
 
-  .cm-scope .cmv2-review__quote {
-    font-size: 24px;
+  .cm-scope .cmv2-rating {
+    padding: 28px 32px;
   }
 }
 
@@ -501,7 +706,7 @@
   margin-bottom: 24px;
 }
 
-.cm-scope .cmv2-tcard__stars img {
+.cm-scope .cmv2-tcard__stars :is(img, svg) {
   width: 20px;
   height: 20px;
 }

@@ -4,7 +4,7 @@
   @param {string} label - Button text.
   @param {string} [url] - Link target. Defaults to '#'.
   @param {string} [class] - Extra classes on the wrapper, for example 'black-btn' or 'grey-btn free-audit-btn'.
-  @param {string} [icon] - Asset file name of the icon. Defaults to 'cm-icon-arrowUp.svg'.
+  @param {string} [icon] - Asset file name of the SVG icon, inlined. Defaults to 'cm-icon-arrowUp.svg'.
 
   @example
   {% render 'cm-button', label: 'View All Portfolio', url: '/pages/portfolio-collection', class: 'black-btn' %}
@@ -13,7 +13,8 @@
   <div class="common-button {{ class }}">
     <a href="{{ url | default: '#' }}">
       {{- label | escape -}}
-      <img src="{{ icon | default: 'cm-icon-arrowUp.svg' | asset_url }}" alt="" width="15" height="15">
+      {%- assign icon_file = icon | default: 'cm-icon-arrowUp.svg' -%}
+      {% render 'cm-svg', name: icon_file, width: 15 %}
     </a>
   </div>
 {%- endif -%}

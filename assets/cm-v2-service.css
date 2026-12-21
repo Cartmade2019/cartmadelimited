@@ -221,7 +221,7 @@
   font-size: 18px;
 }
 
-.cm-scope .cmv2-svc-actions .common-button.cmv2-btn img {
+.cm-scope .cmv2-svc-actions .common-button.cmv2-btn :is(img, svg) {
   width: 20px;
   height: 20px;
   max-width: 20px;

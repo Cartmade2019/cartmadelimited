@@ -30,14 +30,7 @@
           <ul class="cmv2-swhy__reasons" role="list">
             {%- for block in reasons -%}
               <li class="cmv2-swhy__reason" {{ block.shopify_attributes }}>
-                <img
-                  class="cmv2-swhy__icon"
-                  src="{{ 'cm-v2-icon-circle-check.svg' | asset_url }}"
-                  alt=""
-                  width="28"
-                  height="28"
-                  loading="lazy"
-                >
+                {% render 'cm-svg', name: 'cm-v2-icon-circle-check.svg', width: 28, class: 'cmv2-swhy__icon' %}
                 <div>
                   <h3 class="cmv2-swhy__title">{{ block.settings.title | escape }}</h3>
                   {%- if block.settings.text != blank -%}
@@ -68,7 +61,7 @@
                   <p class="cmv2-swhy__stars">
                     <span class="cmv2-stars" role="img" aria-label="Rated {{ block.settings.value | escape }} out of 5">
                       {%- for i in (1..5) -%}
-                        <img src="{{ 'cm-icon-star-v2.svg' | asset_url }}" alt="" width="24" height="24" loading="lazy">
+                        {% render 'cm-svg', name: 'cm-icon-star-v2.svg', width: 24 %}
                       {%- endfor -%}
                     </span>
                     {%- if block.settings.label != blank %}

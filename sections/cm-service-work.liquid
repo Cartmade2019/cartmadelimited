@@ -9,7 +9,7 @@
 {%- liquid
   assign card_style = section.settings.card_style | default: 'card'
   assign layout = section.settings.layout | default: 'grid'
-  assign link_icon = 'cm-v2-icon-arrow-right.svg' | asset_url
+  assign link_icon = 'cm-v2-icon-arrow-right.svg'
 -%}
 <div class="cm-page--service-page">
   <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-swork cmv2-swork--{{ layout }} cmv2-swork--{{ card_style }}">
@@ -68,7 +68,7 @@
                     {%- if block.settings.link != blank and block.settings.link_label != blank -%}
                       <a class="cmv2-link cmv2-swork__link" href="{{ block.settings.link }}">
                         {{- block.settings.link_label | escape -}}
-                        <img src="{{ link_icon }}" alt="" width="18" height="18" loading="lazy">
+                        {% render 'cm-svg', name: link_icon, width: 18 %}
                       </a>
                     {%- endif -%}
                   </div>
@@ -112,7 +112,7 @@
                       {%- if block.settings.link != blank and block.settings.link_label != blank -%}
                         <a class="cmv2-link cmv2-swork__link" href="{{ block.settings.link }}">
                           {{- block.settings.link_label | escape -}}
-                          <img src="{{ link_icon }}" alt="" width="18" height="18" loading="lazy">
+                          {% render 'cm-svg', name: link_icon, width: 18 %}
                         </a>
                       {%- endif -%}
                     </div>
