@@ -26,6 +26,11 @@
 }
 
 /* ---------- Header ---------- */
+/* Figma: 18px under the eyebrow (cm-wp.css `p:last-of-type` would zero it) */
+.cm-scope .cmv2-expertise .cmv2-eyebrow {
+  margin-bottom: 18px;
+}
+
 .cm-scope .cmv2-expertise__intro {
   max-width: 860px;
 }
@@ -222,7 +227,12 @@
     --exp-pad: 24px;
     --exp-radius: 20px;
     --exp-icon: 44px;
-    --exp-explore-gap: 20px;
+    --exp-explore-gap: 16px;
+  }
+
+  /* Figma 768: every card is the same height */
+  .cm-scope .cmv2-expertise__grid {
+    grid-auto-rows: 1fr;
   }
 
   .cm-scope .cmv2-expertise__toggle {
@@ -232,7 +242,7 @@
 
   .cm-scope .cmv2-expertise__title,
   .cm-scope .cmv2-expertise__toggle[aria-expanded='true'] .cmv2-expertise__title {
-    font-size: var(--v2-card-title);
+    font-size: 20px; /* Figma 768: 20px beside the icon; --v2-card-title from 1024 */
     line-height: 1.3;
   }
 
@@ -271,12 +281,21 @@
     --exp-pad: 20px;
     --exp-radius: 24px;
     --exp-icon: 56px;
-    --exp-explore-gap: 24px;
+    --exp-explore-gap: 20px;
     --exp-mosaic: 100%;
   }
 
   .cm-scope .cmv2-expertise__intro {
     max-width: 732px;
+  }
+
+  .cm-scope .cmv2-expertise__grid {
+    grid-auto-rows: auto;
+  }
+
+  .cm-scope .cmv2-expertise__title,
+  .cm-scope .cmv2-expertise__toggle[aria-expanded='true'] .cmv2-expertise__title {
+    font-size: var(--v2-card-title);
   }
 
   .cm-scope .cmv2-expertise__toggle {
@@ -304,16 +323,28 @@
   .cm-scope .cmv2-expertise {
     --exp-cols: 3;
     --exp-pad: 24px;
+    --exp-explore-gap: 24px;
   }
 
   .cm-scope .cmv2-expertise__intro {
     max-width: 860px;
+  }
+
+  /* Figma 1280: title and text keep to 293px of the 325px card body */
+  .cm-scope .cmv2-expertise__title,
+  .cm-scope .cmv2-expertise__text {
+    max-width: 293px;
   }
 }
 
 @media (min-width: 1440px) {
   .cm-scope .cmv2-expertise {
     --exp-pad: 40px;
+  }
+
+  .cm-scope .cmv2-expertise__title,
+  .cm-scope .cmv2-expertise__text {
+    max-width: none;
   }
 }
 

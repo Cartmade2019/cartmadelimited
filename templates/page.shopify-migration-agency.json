@@ -3,6 +3,7 @@
     "hero": {
       "type": "cm-service-hero",
       "settings": {
+        "stats_center_phone": true,
         "breadcrumb_label": "Services",
         "breadcrumb_link": "/pages/our-services",
         "breadcrumb_current": "Platform & Data Migration",
@@ -12,7 +13,8 @@
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "image": "shopify://shop_images/Migration-bannerimage.png"
+        "image": "shopify://shop_images/Migration-bannerimage.png",
+        "image_small_asset": "cm-v2-migration-hero-stacked.webp"
       },
       "blocks": {
         "stat_1": {
@@ -155,6 +157,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "database-backup",
+            "logo_from": "woocommerce",
             "title": "WooCommerce → Shopify",
             "text": "Off WordPress and onto a platform that doesn't need constant plugin maintenance, with custom fields, categories and order history carried across."
           }
@@ -163,6 +166,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "database-backup",
+            "logo_from": "magento",
             "title": "Magento → Shopify",
             "text": "The complex ones: configurable products, attribute sets, customer groups and tiered pricing mapped carefully into Shopify's structure."
           }
@@ -171,6 +175,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "database-backup",
+            "logo_from": "bigcommerce",
             "title": "BigCommerce → Shopify",
             "text": "Catalogue, customers, orders and content moved intact, with your URL structure translated into a clean, redirect-mapped Shopify equivalent."
           }
@@ -179,6 +184,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "database-backup",
+            "logo_from": "wix",
             "title": "Wix → Shopify",
             "text": "For brands that outgrew a website builder and need real ecommerce: products, customers and content rebuilt on a platform that scales."
           }
@@ -187,6 +193,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "database-backup",
+            "logo_from": "squarespace",
             "title": "Squarespace → Shopify",
             "text": "Keep the look you've built if you want it: we can carry your design language across while moving the commerce onto Shopify."
           }
@@ -195,6 +202,7 @@
           "type": "feature",
           "settings": {
             "icon_name": "code-xml",
+            "logo_from": "custom-code",
             "title": "Custom platform → Shopify",
             "text": "Bespoke or legacy system with no export tool? We work directly from your database, CSVs or API and write the migration scripts from scratch."
           }
@@ -215,8 +223,8 @@
         "small_title": "What gets migrated",
         "heading": "Your whole store, not just the product list.",
         "text": "Most cheap migrations move products and stop there. Order history, customer accounts and redirects are where the real business value sits, and where the real work is.",
-        "background": "white",
-        "columns": "3",
+        "background": "grey",
+        "columns": "3-wide",
         "card_style": "rich",
         "mobile_layout": "slider",
         "note": "Not sure what's possible with your data? Send us the details and we'll tell you straight.",
@@ -230,7 +238,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "shopping-cart",
+            "icon_name": "mig-package",
             "title": "Products & variants",
             "text": "The full catalogue, including the variant structures that generic importers usually flatten or break.",
             "list": "All variants, options & combinations\nSKUs, barcodes, pricing & compare-at\nInventory levels & locations\nImages, alt text & galleries\nCategories → collections\nCustom fields → metafields"
@@ -239,7 +247,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "users-round",
+            "icon_name": "mig-user",
             "title": "Customers & accounts",
             "text": "Your customer base moves with you, so returning buyers still recognise their own account.",
             "list": "Customer records & contact details\nMultiple saved addresses\nTags, groups & segments\nMarketing consent preserved\nLoyalty & wholesale tiers mapped\nAccount activation handled properly"
@@ -248,7 +256,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "receipt-text",
+            "icon_name": "mig-file-lines",
             "title": "Order history",
             "text": "Past orders carried across, so support, reporting, and customer lifetime value don't reset to zero on launch day.",
             "list": "Historical orders & line items\nOrder status & fulfilment records\nTransactions & refund history\nShipping & billing addresses\nOrders linked to customer records\nReporting continuity from day one"
@@ -257,7 +265,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "globe",
+            "icon_name": "mig-link-2",
             "title": "URLs & 301 redirects",
             "text": "Every old URL is mapped to its new home, so the rankings and backlinks you've spent years earning keep working.",
             "list": "Full URL map, old → new\n301 redirects for every page\nCanonical tags configured\nMeta titles & descriptions carried over\nSitemap & Search Console transfer\nStructured data rebuilt"
@@ -266,7 +274,7 @@
         "feature_5": {
           "type": "feature",
           "settings": {
-            "icon_name": "layers",
+            "icon_name": "mig-content-pages",
             "title": "Content & pages",
             "text": "The pages that support the sale come too, not just the catalogue.",
             "list": "Blog posts, authors & tags\nStatic & policy pages\nNavigation & menu structure\nMedia library & assets\nProduct reviews (where exportable)\nMulti-language content"
@@ -275,7 +283,7 @@
         "feature_6": {
           "type": "feature",
           "settings": {
-            "icon_name": "plug",
+            "icon_name": "mig-code",
             "title": "Apps & integrations",
             "text": "Your operational stack is rebuilt on the Shopify side, so nothing goes dark when you switch.",
             "list": "Email & SMS (Klaviyo and others)\nReviews platforms\nSubscriptions & recurring orders\nERP, CRM & 3PL connections\nShipping & fulfilment tools\nAnalytics & tracking re-implemented"
@@ -353,7 +361,7 @@
         "small_title": "Your design, your call",
         "heading": "Keep the look you have, or use the move to upgrade it.",
         "text": "A migration doesn't have to mean a redesign, and a redesign doesn't have to wait for one. Both routes are on the table, and we'll tell you honestly which makes more sense for your brand.",
-        "background": "white",
+        "background": "grey",
         "columns": "2",
         "card_style": "rich",
         "mobile_layout": "stack",
@@ -396,7 +404,7 @@
         "heading": "How we migrate a store, step by step.",
         "text": "Migrations go wrong when people start moving data before they understand it. We investigate first, script second, and verify everything before anything goes live.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
@@ -468,7 +476,7 @@
         "small_title": "Why our migrations hold up",
         "heading": "Custom scripts. Failsafes at every step.",
         "text": "Off-the-shelf migration apps work fine for simple stores. They quietly fail on complex catalogues, unusual variant structures and large order histories, which is where our approach is different.",
-        "background": "white",
+        "background": "grey",
         "columns": "4",
         "card_style": "feature",
         "mobile_layout": "stack",
@@ -523,6 +531,7 @@
     "why": {
       "type": "cm-service-why",
       "settings": {
+        "panel_spacing": "roomy",
         "small_title": "Why Cartmade",
         "heading": "Migrations at a scale most agencies avoid.",
         "text": "",
@@ -670,6 +679,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -687,7 +697,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

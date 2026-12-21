@@ -47,7 +47,6 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: var(--au-pad);
-  border: 1px solid var(--v2-border);
   border-radius: 24px;
   background: #fff;
   box-shadow: var(--v2-card-shadow);
@@ -71,14 +70,14 @@
   list-style: none;
 }
 
-/* Check tag (Figma "Tag / …"): check icon + blue label on a light grey pill */
+/* Check tag (Figma "Tag / …"): check icon + blue label on a soft blue pill */
 .cm-scope .cmv2-audit__tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 12px 4px 8px;
   border-radius: 999px;
-  background: var(--v2-surface-alt);
+  background: var(--v2-brand-soft);
   font-size: 16px;
   line-height: 1.5;
   color: var(--v2-brand);

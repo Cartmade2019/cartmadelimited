@@ -3,6 +3,7 @@
     "hero": {
       "type": "cm-service-hero",
       "settings": {
+        "stats_tablet": "grid",
         "breadcrumb_label": "Services",
         "breadcrumb_link": "/pages/our-services",
         "breadcrumb_current": "Online Store Development",
@@ -520,7 +521,7 @@
         "small_title": "What's included",
         "heading": "From first sketch to live store, one team, end to end.",
         "text": "Whether you're launching from scratch, redesigning an underperforming store, or moving to Shopify from another platform, everything is handled in-house.",
-        "background": "white"
+        "background": "grey"
       },
       "blocks": {
         "feature_1": {
@@ -588,7 +589,7 @@
         "heading": "Our process, from first conversation to launch.",
         "text": "A clear, structured path so you always know what's happening, what's next, and what to expect.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "footnote": "<p>Typical timeline: a standard store takes <strong>3–4 weeks</strong>; complex builds with custom features or migrations run <strong>8–12 weeks</strong>. You'll have a clear timeline agreed before any work begins.</p>",
         "button_label": "Get my free consultation",
         "button_target": "contact"
@@ -1080,6 +1081,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -1097,7 +1099,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

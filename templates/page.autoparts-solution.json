@@ -129,7 +129,7 @@
         "small_title": "Everything we do",
         "heading": "Full-Stack Auto Parts Shopify Expertise",
         "text": "From brand-new builds to complex migrations and fitment system installs, we handle every layer of an auto parts store, inside and out.",
-        "background": "white",
+        "background": "grey",
         "columns": "3",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -214,7 +214,12 @@
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "button_align": "center"
+        "button_align": "center",
+        "media_asset": "cm-v2-autoparts-technology-panel.webp",
+        "media_alt": "AutoFit AI vehicle lookup: registration number or make, model and year",
+        "media_below": "tablet",
+        "media_height": 892,
+        "media_max": 848
       },
       "blocks": {
         "feature_1": {
@@ -281,7 +286,7 @@
         "small_title": "Fitment data expertise",
         "heading": "We're the Fitment Specialists.",
         "text": "Moving platforms is only half the job. Auto parts stores live or die by fitment data accuracy. We've migrated millions of SKUs and fitment records without a single data loss or fitment gap.",
-        "background": "white",
+        "background": "grey",
         "columns": "2",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -290,7 +295,12 @@
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "button_align": "center"
+        "button_align": "center",
+        "media_asset": "cm-v2-autoparts-fitment-panel.webp",
+        "media_alt": "Fitment migration progress: 750k SKUs migrated, 80% complete",
+        "media_below": "tablet",
+        "media_height": 960,
+        "media_max": 848
       },
       "blocks": {
         "feature_1": {
@@ -436,7 +446,7 @@
         "small_title": "Why we're the best",
         "heading": "Deeper Auto Parts Expertise. Better Shopify Results.",
         "text": "Auto parts is one of our core specialties. We've built 20+ auto parts stores and created our own fitment app, AutoFit AI. We understand the fitment data, large catalogs and buying questions that come with selling parts online.",
-        "background": "white",
+        "background": "grey",
         "columns": "2",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -445,7 +455,12 @@
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "button_align": "left"
+        "button_align": "left",
+        "media_asset": "cm-v2-autoparts-best-panel.webp",
+        "media_alt": "What every auto parts build includes",
+        "media_below": "phone",
+        "media_height": 856,
+        "media_max": 654
       },
       "blocks": {
         "feature_1": {
@@ -578,6 +593,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -595,7 +611,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

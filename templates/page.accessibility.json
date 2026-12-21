@@ -3,6 +3,8 @@
     "hero": {
       "type": "cm-service-hero",
       "settings": {
+        "stats_center_phone": true,
+        "stats_phone": "grid",
         "breadcrumb_label": "Services",
         "breadcrumb_link": "/pages/our-services",
         "breadcrumb_current": "Accessibility",
@@ -115,7 +117,7 @@
         "small_title": "Services",
         "heading": "Three Ways We Make Your Store Accessible",
         "text": "Whether you're starting from scratch or fixing an existing store, we have a service that fits where you are right now.",
-        "background": "white",
+        "background": "grey",
         "columns": "3",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -200,13 +202,18 @@
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "button_align": "center"
+        "button_align": "center",
+        "media_asset": "cm-v2-a11y-audit-preview.webp",
+        "media_alt": "Live audit preview listing WCAG issues found on a Shopify store",
+        "media_below": "laptop",
+        "media_height": 1220,
+        "media_max": 848
       },
       "blocks": {
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "pen-tool",
+            "icon_name": "contrast",
             "title": "Colour Contrast",
             "text": "Text that fails the 4.5:1 contrast ratio, typically grey-on-white or light text over images. Affects 300M+ colour-blind users."
           }
@@ -214,7 +221,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "blocks",
+            "icon_name": "keyboard",
             "title": "Keyboard Navigation",
             "text": "Menus, dropdowns, modals, and cart drawers that trap focus or are completely unreachable without a mouse."
           }
@@ -222,7 +229,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "layers",
+            "icon_name": "image-off",
             "title": "Missing Alt Text",
             "text": "Product images, banners, and icons with empty or auto-generated alt attributes that mean nothing to screen reader users."
           }
@@ -230,7 +237,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "receipt-text",
+            "icon_name": "text-cursor-input",
             "title": "Form Accessibility",
             "text": "Checkout and contact forms without proper labels, missing error descriptions, and fields that don't associate errors with inputs."
           }
@@ -238,7 +245,7 @@
         "feature_5": {
           "type": "feature",
           "settings": {
-            "icon_name": "compass",
+            "icon_name": "focus",
             "title": "Focus Indicators",
             "text": "Removed or invisible :focus styles making it impossible for keyboard users to know which element is currently active."
           }
@@ -246,7 +253,7 @@
         "feature_6": {
           "type": "feature",
           "settings": {
-            "icon_name": "smartphone",
+            "icon_name": "mouse-pointer-click",
             "title": "Touch Target Size",
             "text": "Buttons and links under 44×44px, a WCAG 2.2 AA requirement, especially common on mobile navigation and product option selectors."
           }
@@ -254,7 +261,7 @@
         "feature_7": {
           "type": "feature",
           "settings": {
-            "icon_name": "code-xml",
+            "icon_name": "heading",
             "title": "Heading Structure",
             "text": "Skipped heading levels and decorative headings that break screen reader document structure and page navigation."
           }
@@ -262,7 +269,7 @@
         "feature_8": {
           "type": "feature",
           "settings": {
-            "icon_name": "rocket",
+            "icon_name": "pause-circle",
             "title": "Motion & Animation",
             "text": "Auto-playing carousels and parallax effects without a prefers-reduced-motion override, triggering vestibular disorders."
           }
@@ -286,7 +293,7 @@
         "heading": "From Audit to Fully Compliant Store",
         "text": "A clear four-step process that takes you from current state to WCAG 2.2 AA compliance with zero disruption to your live store.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "4",
         "mobile_layout": "stack",
         "footnote": "",
@@ -426,7 +433,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

@@ -4,6 +4,8 @@
   Button targets accept a section key of this page (for example "pricing" or "contact"), an #anchor or a URL.
   Optional image under the stats, flush with the hero's foot: full width, or centred when its height reaches the cap
   (Mobile App, Accessibility, CRO and Consulting heroes).
+  An optional phones-and-tablets image (a theme asset) replaces it below 1024px, for heroes whose Figma layout
+  stacks the artwork there (Migration: the two panels one above the other).
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-hero.css' | asset_url | stylesheet_tag }}
@@ -83,7 +85,19 @@
       {%- endif -%}
 
       {%- if stats.size > 0 -%}
-        <ul class="cmv2-svhero__stats" role="list">
+        {%- liquid
+          assign stats_class = 'cmv2-svhero__stats'
+          if section.settings.stats_phone == 'grid' or section.settings.stats_phone == 'auto' and stats.size > 3
+            assign stats_class = stats_class | append: ' cmv2-svhero__stats--phone-grid'
+          endif
+          if section.settings.stats_center_phone
+            assign stats_class = stats_class | append: ' cmv2-svhero__stats--phone-center'
+          endif
+          if section.settings.stats_tablet == 'grid'
+            assign stats_class = stats_class | append: ' cmv2-svhero__stats--tablet-grid'
+          endif
+        -%}
+        <ul class="{{ stats_class }}" role="list">
           {%- for block in stats -%}
             <li class="cmv2-svhero__stat" {{ block.shopify_attributes }}>
               <p class="cmv2-svhero__stat-value">{{ block.settings.value | escape }}</p>
@@ -95,8 +109,19 @@
 
       {%- if section.settings.image != blank -%}
         {%- assign media_ratio = section.settings.image.aspect_ratio | default: 2 -%}
-        <div class="cmv2-svhero__media" style="--svh-ratio: {{ media_ratio }};">
-          {%- render 'cm-image', image: section.settings.image, width: 2400, loading: 'eager' -%}
+        {%- assign small_asset = section.settings.image_small_asset | strip -%}
+        <div
+          class="cmv2-svhero__media{% if small_asset != blank %} cmv2-svhero__media--small{% endif %}"
+          style="--svh-ratio: {{ media_ratio }};"
+        >
+          {%- if small_asset != blank -%}
+            <picture>
+              <source media="(max-width: 1023px)" srcset="{{ small_asset | asset_url }}">
+              {%- render 'cm-image', image: section.settings.image, width: 2400, loading: 'eager' -%}
+            </picture>
+          {%- else -%}
+            {%- render 'cm-image', image: section.settings.image, width: 2400, loading: 'eager' -%}
+          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -153,6 +178,42 @@
       "id": "image",
       "label": "Image",
       "info": "Optional, shown under the stats."
+    },
+    {
+      "type": "text",
+      "id": "image_small_asset",
+      "label": "Phone and tablet image (theme asset)",
+      "info": "Optional file name in the theme's assets, shown instead of the image below 1024px."
+    },
+    {
+      "type": "header",
+      "content": "Stats"
+    },
+    {
+      "type": "select",
+      "id": "stats_phone",
+      "label": "Phone layout",
+      "options": [
+        { "value": "auto", "label": "Automatic (one row up to 3 stats)" },
+        { "value": "grid", "label": "Two columns" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "checkbox",
+      "id": "stats_center_phone",
+      "label": "Centre stats on phones",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "stats_tablet",
+      "label": "Tablet layout",
+      "options": [
+        { "value": "row", "label": "One centred row" },
+        { "value": "grid", "label": "Two columns" }
+      ],
+      "default": "row"
     },
     {
       "type": "header",

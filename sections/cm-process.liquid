@@ -4,6 +4,8 @@
   Optional, for the service detail pages (Figma: Service – … › 06 Process): dotted eyebrow, plain background, a note
   at the foot of each step and a footnote row with a button under the cards (the button centres when there is no
   footnote), four columns from 1280px, and stacked cards instead of the slider on phones.
+  Background "Navy" is the service-page design (Figma: Service – … › Process / How it works): navy section, light grey
+  cards with blue step numbers, plain notes, grey footnote and a white button.
 {%- endcomment -%}
 {%- if section.settings.eyebrow_dot -%}
   {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
@@ -28,7 +30,7 @@
   endif
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}{{ modifiers }}">
+  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}{{ modifiers }}{% if background == 'navy' %} cmv2-on-dark{% endif %}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-process__head">
         <div class="cmv2-process__intro">
@@ -137,7 +139,8 @@
       "options": [
         { "value": "mosaic", "label": "Light grey with tile mosaic" },
         { "value": "grey", "label": "Light grey" },
-        { "value": "white", "label": "White" }
+        { "value": "white", "label": "White" },
+        { "value": "navy", "label": "Navy (service pages)" }
       ]
     },
     {

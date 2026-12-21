@@ -316,12 +316,14 @@
   color: var(--v2-body);
 }
 
+/* line-height: inherit beats the legacy ".cm-scope p { line-height: 1.4 }" in cm-wp.css */
 .cm-scope .cmv2-review__quote p {
   margin: 0;
+  line-height: inherit;
 }
 
 .cm-scope .cmv2-review__quote p + p {
-  margin-top: 0.7em;
+  margin-top: 14px;
 }
 
 /* Lead card text is clamped until "Read more" is pressed (below 1024 only) */

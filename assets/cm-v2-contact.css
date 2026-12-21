@@ -2,15 +2,10 @@
 .cm-scope .cmv2-contact {
   --contact-pt: 40px;
   --contact-pb: 0px;
-  background: radial-gradient(
-    123.58% 188.44% at 50% -42.52%,
-    #000 36.05%,
-    #04185f 64.09%,
-    #06319c 73.42%,
-    #0c4acc 80.31%,
-    #4585e0 86.54%,
-    #fff 93.65%
-  );
+  /* Figma fill: blue linear gradient with a soft glow from the left edge */
+  background:
+    radial-gradient(62.5% 41.7% at -12.5% 58.3%, rgba(110, 155, 255, 0.25), rgba(110, 155, 255, 0)),
+    linear-gradient(180deg, #0b2466 0%, #103a9e 55%, #1f5bd6 100%);
   color: #fff;
 }
 
@@ -33,12 +28,13 @@
 .cm-scope .cmv2-contact__title {
   margin: 10px 0 0;
   color: #fff;
+  text-wrap: balance;
 }
 
 .cm-scope .cmv2-contact__text {
   margin: 35px 0 0;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 400;
   color: #fff;
   opacity: 0.6;
@@ -72,6 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 24px;
+  min-height: 31px;
   color: #fff;
 }
 
@@ -87,6 +84,10 @@
   text-decoration: none;
   opacity: 0.6;
   transition: opacity 0.2s ease;
+}
+
+.cm-scope .cmv2-contact__item:first-child .cmv2-contact__value {
+  font-size: 24px;
 }
 
 .cm-scope .cmv2-contact__value:hover,
@@ -144,6 +145,10 @@
   color: #111;
 }
 
+.cm-scope .cmv2-contact__card.custom-form .form-group:has(textarea) {
+  padding-bottom: 6px;
+}
+
 .cm-scope .cmv2-contact__card.custom-form .form-group:has(textarea) label {
   margin-bottom: 8px;
 }
@@ -170,7 +175,7 @@
 
 .cm-scope .cmv2-contact__card.custom-form textarea {
   height: 67px;
-  resize: vertical;
+  resize: none;
 }
 
 .cm-scope .cmv2-contact__card.custom-form input:focus,
@@ -209,7 +214,7 @@
   height: 52px;
   margin: 0;
   padding: 16px 50px;
-  border-radius: 50px;
+  border-radius: 24px;
   background: #000;
   color: #fff;
   font-size: 16px;
@@ -249,7 +254,12 @@
   }
 
   .cm-scope .cmv2-contact__text {
-    font-size: 18px;
+    line-height: 28px;
+  }
+
+  /* Keep the designed line break (the legacy stylesheet hides <br> in paragraphs below 980px) */
+  .cm-scope .cmv2-contact__text br {
+    display: inline;
   }
 
   .cm-scope .cmv2-contact__details {
@@ -270,8 +280,7 @@
 
   .cm-scope .cmv2-contact__card.custom-form {
     margin-inline: 0;
-    padding: 36px 28px;
-    border: 4px solid #bebebe;
+    padding: 40px 32px;
     border-radius: 24px;
   }
 
@@ -312,6 +321,11 @@
     width: auto;
     height: 66px;
     padding-inline: 36px;
+    border-radius: 50px;
+  }
+
+  .cm-scope .cmv2-contact__card.custom-form .button-container {
+    min-height: 132px;
   }
 }
 
@@ -331,6 +345,10 @@
   .cm-scope .cmv2-contact__eyebrow {
     font-size: 18px;
     line-height: 1.3;
+  }
+
+  .cm-scope .cmv2-contact__text {
+    line-height: 1.6;
   }
 
   .cm-scope .cmv2-contact__details {
@@ -353,16 +371,13 @@
 
   .cm-scope .cmv2-contact__card.custom-form {
     padding: 40px;
+    border: 4px solid #bebebe;
     border-radius: 30px;
   }
 
   .cm-scope .cmv2-contact__card.custom-form form {
     column-gap: 15px;
     row-gap: 20px;
-  }
-
-  .cm-scope .cmv2-contact__card.custom-form textarea {
-    height: 93px;
   }
 
   .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
@@ -387,10 +402,6 @@
   .cm-scope .cmv2-contact__card-title {
     font-size: 32px;
     line-height: 39px;
-  }
-
-  .cm-scope .cmv2-contact__card.custom-form textarea {
-    height: 73px;
   }
 
   .cm-scope .cmv2-contact__card.custom-form button.pill-btn {

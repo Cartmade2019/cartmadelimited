@@ -122,8 +122,14 @@
   font-size: var(--v2-eyebrow);
   line-height: 1.3;
   font-weight: 400;
-  text-transform: none;
+  text-transform: lowercase; /* Figma shows every eyebrow in lower case */
   color: var(--v2-heading);
+}
+
+/* The legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" (cm-wp.css) strips this gap when the
+   eyebrow is the only <p> above its heading; restore it in the block-layout headers */
+.cm-scope :is(.cmv2-reviews__title, .cmv2-faq__intro, .cmv2-portfolio__title-block) > .cmv2-eyebrow {
+  margin-bottom: 18px;
 }
 
 .cm-scope .cmv2-h2,

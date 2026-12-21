@@ -39,6 +39,18 @@
   }
 }
 
+/* 768: the store image is 480px wide and centred, the results panel full width right under it */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cm-scope .cmv2-scases__case {
+    gap: 0;
+  }
+
+  .cm-scope .cmv2-scases__store {
+    width: min(480px, 100%);
+    margin-inline: auto;
+  }
+}
+
 @media (min-width: 1024px) {
   .cm-scope .cmv2-scases__list {
     gap: 56px;

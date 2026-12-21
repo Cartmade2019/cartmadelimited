@@ -30,6 +30,7 @@
 /* ---------- CTA + "Let's talk" ---------- */
 .cm-scope .cmv2-footer .common-button.cmv2-btn a {
   height: 50px;
+  font-size: 16px;
 }
 
 .cm-scope .cmv2-footer__talk {
@@ -62,6 +63,7 @@
 }
 
 .cm-scope .cmv2-footer__office {
+  padding-bottom: 12px; /* Figma office sections end 12px below the VAT line (390 / 768) */
   font-size: 16px;
   line-height: 22px;
   color: var(--footer-muted);
@@ -111,6 +113,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   row-gap: 20px;
+  padding-bottom: 20px;
 }
 
 /* Phones: two columns, the arrow sits 16px after the label (Figma 390) */
@@ -137,7 +140,7 @@
 .cm-scope .cmv2-footer__menu-arrow {
   flex: none;
   font-size: 24px;
-  line-height: 1.2;
+  line-height: 27px;
   opacity: 0.8;
 }
 
@@ -232,6 +235,7 @@
 
   .cm-scope .cmv2-footer .common-button.cmv2-btn a {
     height: 52px;
+    font-size: 18px;
   }
 
   .cm-scope .cmv2-footer__talk {
@@ -256,7 +260,6 @@
   }
 
   .cm-scope .cmv2-footer__menu a {
-    justify-content: space-between;
     padding: 12px 0;
     font-size: 24px;
     line-height: 29px;
@@ -300,6 +303,14 @@
   .cm-scope .cmv2-footer__cta {
     display: block;
     align-self: start;
+  }
+
+  .cm-scope .cmv2-footer__office {
+    padding-bottom: 0;
+  }
+
+  .cm-scope .cmv2-footer__menu a {
+    justify-content: space-between;
   }
 
   .cm-scope .cmv2-footer__talk {
@@ -397,6 +408,14 @@
   .cm-scope .cmv2-footer {
     --footer-y: 75px;
     --footer-gap: 40px;
+  }
+
+  .cm-scope .cmv2-footer__bottom {
+    padding-top: 17px;
+  }
+
+  .cm-scope .cmv2-footer__legal {
+    margin-top: 14px;
   }
 
   .cm-scope .cmv2-footer__social {

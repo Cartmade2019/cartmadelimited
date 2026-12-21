@@ -154,7 +154,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "shopping-cart",
+            "icon_name": "",
             "title": "Add-to-cart rate",
             "text": "Clearer product pages, stronger calls to action, and fewer reasons to hesitate before adding to cart."
           }
@@ -162,7 +162,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "receipt-text",
+            "icon_name": "",
             "title": "Checkout completion",
             "text": "Fewer drop-offs at the final step by stripping friction out of your cart and checkout flow."
           }
@@ -170,7 +170,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "layers",
+            "icon_name": "",
             "title": "Average order value",
             "text": "Bigger baskets through smarter merchandising, bundles, and well-placed upsells that feel helpful, not pushy."
           }
@@ -178,7 +178,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "users-round",
+            "icon_name": "",
             "title": "Repeat purchase rate",
             "text": "A smoother, more trustworthy experience that brings customers back for a second and third order."
           }
@@ -197,7 +197,7 @@
         "small_title": "What we audit",
         "heading": "A top-to-bottom look at what's costing you sales.",
         "text": "We review every stage of your store the way a customer experiences it, then map each drop-off, friction point and missed opportunity, backed by data and real user behaviour.",
-        "background": "white",
+        "background": "grey",
         "columns": "3",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -330,7 +330,7 @@
         "heading": "From audit to uplift, step by step.",
         "text": "A clear path from \"where are we losing sales?\" to a store that converts better, at whatever pace suits you.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
@@ -393,6 +393,7 @@
     "why": {
       "type": "cm-service-why",
       "settings": {
+        "panel_spacing": "roomy",
         "small_title": "Why Cartmade",
         "heading": "We don't just spot problems. We fix them.",
         "text": "",
@@ -479,6 +480,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Before you book.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -496,7 +498,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

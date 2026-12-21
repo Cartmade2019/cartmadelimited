@@ -3,7 +3,9 @@
   then icon + title + text cards in three columns (two from 768px). On phones the cards become an accordion with the
   first one open. Generic for "What we build", "What we audit", "What you get" and similar lists.
   Optional: 2 or 4 columns, "Card / Rich" cards (icon beside the title + check list), accordion cards on every screen
-  (SEO › Methodology), a swipe slider or stacked cards on phones, and a note + buttons row under the cards.
+  (SEO › Methodology), a swipe slider or stacked cards on phones, a media panel (Accessibility › What We Fix,
+  Autoparts › Our Own Technology) under the cards on small screens and beside them from 1920px, and a note + buttons
+  row under the cards.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-features.css' | asset_url | stylesheet_tag }}
@@ -32,6 +34,12 @@
     assign is_slider = true
     assign modifiers = modifiers | append: ' cmv2-sfeat--slider'
   endif
+  assign media_asset = section.settings.media_asset | strip
+  assign has_media = false
+  if section.settings.media_image != blank or media_asset != blank
+    assign has_media = true
+    assign modifiers = modifiers | append: ' cmv2-sfeat--media cmv2-sfeat--media-' | append: section.settings.media_below
+  endif
 -%}
 <div class="cm-page--service-page">
   <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sfeat{{ modifiers }}">
@@ -49,6 +57,7 @@
       </div>
     </div>
 
+    <div class="cmv2-sfeat__body">
     <div class="{% if is_slider %}cmv2-svc-slider cmv2-sfeat__slider{% else %}cmv2-container{% endif %}"{% if is_slider %} data-cm-slider{% endif %}>
 
       {%- if section.blocks.size > 0 -%}
@@ -61,7 +70,30 @@
         >
           {%- for block in section.blocks -%}
             {%- capture icon_markup -%}
-              {%- if block.settings.icon_name != blank -%}
+              {%- if block.settings.logo_from != blank -%}
+                {%- liquid
+                  assign logo_file = 'cm-v2-logo-' | append: block.settings.logo_from | append: '.svg'
+                  case block.settings.logo_from
+                    when 'woocommerce'
+                      assign logo_w = 30
+                      assign logo_h = 19
+                    when 'wix'
+                      assign logo_w = 38
+                      assign logo_h = 16
+                    when 'custom-code'
+                      assign logo_w = 28
+                      assign logo_h = 28
+                    else
+                      assign logo_w = 30
+                      assign logo_h = 30
+                  endcase
+                -%}
+                <span class="cmv2-sfeat__pair">
+                  <span class="cmv2-sfeat__tile">{% render 'cm-svg', name: logo_file, width: logo_w, height: logo_h %}</span>
+                  <span class="cmv2-sfeat__pair-arrow">{% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 20 %}</span>
+                  <span class="cmv2-sfeat__tile">{% render 'cm-svg', name: 'cm-v2-logo-shopify.svg', width: 30 %}</span>
+                </span>
+              {%- elsif block.settings.icon_name != blank -%}
                 <span class="cmv2-sfeat__icon">
                   {%- assign icon_file = 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' -%}
                   {% render 'cm-svg', name: icon_file, width: 56 %}
@@ -149,6 +181,25 @@
       {%- endif -%}
     </div>
 
+    {%- if has_media -%}
+      <div class="cmv2-container cmv2-sfeat__media-wrap">
+        <div class="cmv2-sfeat__media" style="--sf-media-max: {{ section.settings.media_max }}px;">
+          {%- if section.settings.media_image != blank -%}
+            {% render 'cm-image', image: section.settings.media_image, width: 1700, alt: section.settings.media_alt %}
+          {%- else -%}
+            <img
+              src="{{ media_asset | asset_url }}"
+              alt="{{ section.settings.media_alt | escape }}"
+              width="{{ section.settings.media_max }}"
+              height="{{ section.settings.media_height | default: section.settings.media_max }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    </div>
+
     {%- if section.settings.note != blank or section.settings.button_label != blank or section.settings.button_2_label != blank -%}
     <div class="cmv2-container">
       {% render 'cm-service-actions',
@@ -211,6 +262,7 @@
       "options": [
         { "value": "2", "label": "2" },
         { "value": "3", "label": "3" },
+        { "value": "3-wide", "label": "3 (2 below 1280px)" },
         { "value": "4", "label": "4 (2 below 1280px)" }
       ]
     },
@@ -235,6 +287,50 @@
         { "value": "accordion", "label": "Accordion" },
         { "value": "slider", "label": "Swipe slider" },
         { "value": "stack", "label": "Stacked cards" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Media panel"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "media_asset",
+      "label": "Theme asset file",
+      "info": "Used when no image is picked, for example cm-v2-a11y-audit-preview.webp."
+    },
+    {
+      "type": "text",
+      "id": "media_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "number",
+      "id": "media_max",
+      "label": "Largest width (px)",
+      "default": 848
+    },
+    {
+      "type": "number",
+      "id": "media_height",
+      "label": "Theme image height (px)",
+      "info": "Height of the theme image at its largest width, so the page doesn't jump while it loads."
+    },
+    {
+      "type": "select",
+      "id": "media_below",
+      "label": "Below the cards on",
+      "default": "phone",
+      "info": "Hidden from the next size up to 1919px; beside the cards from 1920px.",
+      "options": [
+        { "value": "phone", "label": "Phones" },
+        { "value": "tablet", "label": "Phones and tablets (below 1024px)" },
+        { "value": "laptop", "label": "Phones, tablets and small laptops (below 1280px)" }
       ]
     },
     {
@@ -285,6 +381,22 @@
       "settings": [
         {
           "type": "select",
+          "id": "logo_from",
+          "label": "Migration logos",
+          "info": "Shows the platform logo, an arrow and the Shopify logo above the title instead of the icon.",
+          "default": "",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "woocommerce", "label": "WooCommerce" },
+            { "value": "magento", "label": "Magento" },
+            { "value": "bigcommerce", "label": "BigCommerce" },
+            { "value": "wix", "label": "Wix" },
+            { "value": "squarespace", "label": "Squarespace" },
+            { "value": "custom-code", "label": "Custom platform" }
+          ]
+        },
+        {
+          "type": "select",
           "id": "icon_name",
           "label": "Theme icon",
           "default": "badge-check",
@@ -296,17 +408,31 @@
             { "value": "circle-check", "label": "Circle check" },
             { "value": "code-xml", "label": "Code" },
             { "value": "compass", "label": "Compass" },
+            { "value": "contrast", "label": "Contrast" },
             { "value": "database-backup", "label": "Database" },
+            { "value": "focus", "label": "Focus" },
             { "value": "globe", "label": "Globe" },
+            { "value": "heading", "label": "Heading" },
             { "value": "headset", "label": "Headset" },
+            { "value": "image-off", "label": "Image off" },
+            { "value": "keyboard", "label": "Keyboard" },
             { "value": "layers", "label": "Layers" },
             { "value": "message-square", "label": "Message" },
+            { "value": "mig-code", "label": "Code brackets (migration)" },
+            { "value": "mig-content-pages", "label": "Page layout (migration)" },
+            { "value": "mig-file-lines", "label": "File (migration)" },
+            { "value": "mig-link-2", "label": "Link (migration)" },
+            { "value": "mig-package", "label": "Package (migration)" },
+            { "value": "mig-user", "label": "User (migration)" },
+            { "value": "mouse-pointer-click", "label": "Mouse pointer click" },
+            { "value": "pause-circle", "label": "Pause circle" },
             { "value": "pen-tool", "label": "Pen tool" },
             { "value": "plug", "label": "Plug" },
             { "value": "receipt-text", "label": "Receipt" },
             { "value": "rocket", "label": "Rocket" },
             { "value": "shopping-cart", "label": "Shopping cart" },
             { "value": "smartphone", "label": "Smartphone" },
+            { "value": "text-cursor-input", "label": "Text cursor input" },
             { "value": "users-round", "label": "Team" }
           ]
         },

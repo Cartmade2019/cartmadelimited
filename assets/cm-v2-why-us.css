@@ -9,6 +9,11 @@
 }
 
 /* ---------- Header ---------- */
+/* Figma: 18px under the eyebrow (cm-wp.css `p:last-of-type` would zero it) */
+.cm-scope .cmv2-why .cmv2-eyebrow {
+  margin-bottom: 18px;
+}
+
 .cm-scope .cmv2-why__text {
   margin: 0;
 }
@@ -102,12 +107,21 @@
     align-items: flex-start;
   }
 
+  /* 3 + 2 rows: six tracks, the first three cards of each five span two, the last two span three */
   .cm-scope .cmv2-why__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cm-scope .cmv2-why__card {
+    grid-column: span 2;
+  }
+
+  .cm-scope .cmv2-why__card:nth-child(5n + 4),
+  .cm-scope .cmv2-why__card:nth-child(5n + 5) {
+    grid-column: span 3;
   }
 }
 
-/* 3 + 2 rows: six tracks, the first three cards of each five span two, the last two span three */
 @media (min-width: 1280px) {
   .cm-scope .cmv2-why {
     --why-pad: 24px;
@@ -120,19 +134,6 @@
 
   .cm-scope .cmv2-why__text {
     max-width: 502px;
-  }
-
-  .cm-scope .cmv2-why__grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .cm-scope .cmv2-why__card {
-    grid-column: span 2;
-  }
-
-  .cm-scope .cmv2-why__card:nth-child(5n + 4),
-  .cm-scope .cmv2-why__card:nth-child(5n + 5) {
-    grid-column: span 3;
   }
 }
 

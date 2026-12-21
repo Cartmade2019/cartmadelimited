@@ -528,7 +528,7 @@
         "heading": "From free audit to ranking results.",
         "text": "A clear, structured process so you always know what is happening, what is coming next, and what results to expect.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "4",
         "mobile_layout": "stack",
         "footnote": "",
@@ -575,6 +575,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -592,7 +593,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

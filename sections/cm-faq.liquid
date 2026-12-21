@@ -1,6 +1,8 @@
 {%- comment -%}
   Home page FAQ (Figma: Home › 08 FAQ): intro + "Contact us" button left, accordion right from 1024px.
   First item open, "Load More" after the visible count.
+  Style "Compact" is the service-page FAQ (Figma: Service – … › FAQ): plain +/− icons, no rule above the first
+  question, a 48px outline button and its own column widths and type scale.
   FAQs come from Content > Metaobjects > FAQ, filtered by an FAQ category handle (WP used "global").
 {%- endcomment -%}
 {{ 'cm-v2-faq.css' | asset_url | stylesheet_tag }}
@@ -15,7 +17,7 @@
   endif
 -%}
 <div class="cm-page--home-page">
-  <section class="cmv2-faq">
+  <section class="cmv2-faq{% if section.settings.style == 'compact' %} cmv2-faq--compact{% endif %}">
     <div class="cmv2-container cmv2-faq__grid">
       <div class="cmv2-faq__intro">
         {%- if section.settings.small_title != blank -%}
@@ -141,6 +143,16 @@
   "name": "FAQ accordion",
   "class": "cm-scope",
   "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "default", "label": "Standard (home page)" },
+        { "value": "compact", "label": "Compact (service pages)" }
+      ],
+      "default": "default"
+    },
     { "type": "text", "id": "small_title", "label": "Small title", "default": "FAQs" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions we get asked a lot." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>" },

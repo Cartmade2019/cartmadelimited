@@ -1,10 +1,11 @@
-/* Service feature cards (Figma: Service – Online Store Development › 05 What's included).
-   Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. Phones: accordion. 768: 2 columns. 1024 up: 3 columns. */
+/* Service feature cards (Figma: Card / Feature, 42px icon beside the title, on every service page).
+   Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. 768: 2 columns. 1024 up: 3 columns. */
 .cm-scope .cmv2-sfeat {
-  --sf-pad: 20px;
-  --sf-radius: 16px;
+  --sf-pad: 24px;
+  --sf-radius: 24px;
   --sf-icon: 42px;
   --sf-gap: 12px;
+  --sf-text: 16px;
 }
 
 .cm-scope .cmv2-sfeat__grid {
@@ -25,6 +26,7 @@
 .cm-scope .cmv2-svc--grey .cmv2-sfeat__card,
 .cm-scope .cmv2-svc--mosaic .cmv2-sfeat__card {
   background: #fff;
+  box-shadow: 0 12px 32px rgba(13, 26, 64, 0.08);
 }
 
 .cm-scope .cmv2-sfeat__heading {
@@ -36,7 +38,7 @@
 .cm-scope .cmv2-sfeat__toggle {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
   padding: 0;
   border: 0;
@@ -58,6 +60,13 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Theme icons sit on a 24px grid drawn at 80% of the icon box (Figma icon-service/*) */
+.cm-scope .cmv2-sfeat__icon svg {
+  width: 80%;
+  height: 80%;
+  margin: 10%;
 }
 
 .cm-scope .cmv2-sfeat__title {
@@ -108,7 +117,7 @@
 .cm-scope .cmv2-sfeat__text {
   margin: 0;
   padding-top: 16px;
-  font-size: 16px;
+  font-size: var(--sf-text);
   line-height: 1.6;
   color: var(--v2-body);
 }
@@ -116,9 +125,9 @@
 /* ---------- 768: cards, every panel open ---------- */
 @media (min-width: 768px) {
   .cm-scope .cmv2-sfeat {
-    --sf-pad: 24px;
-    --sf-icon: 48px;
+    --sf-pad: 28px;
     --sf-gap: 16px;
+    --sf-text: 18px;
   }
 
   .cm-scope .cmv2-sfeat__grid {
@@ -126,9 +135,6 @@
   }
 
   .cm-scope .cmv2-sfeat__toggle {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
     pointer-events: none;
     cursor: default;
   }
@@ -143,10 +149,6 @@
     height: auto !important;
   }
 
-  .cm-scope .cmv2-sfeat__text {
-    padding-top: 8px;
-    line-height: 1.5;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -161,21 +163,14 @@
 
 @media (min-width: 1280px) {
   .cm-scope .cmv2-sfeat {
+    --sf-pad: 32px;
     --sf-gap: 24px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .cm-scope .cmv2-sfeat {
-    --sf-icon: 51px;
   }
 }
 
 @media (min-width: 1920px) {
   .cm-scope .cmv2-sfeat {
-    --sf-pad: 32px;
-    --sf-radius: 24px;
-    --sf-icon: 56px;
+    --sf-pad: 40px;
   }
 }
 
@@ -189,8 +184,7 @@
 
 .cm-scope .cmv2-sfeat__head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
 }
 
@@ -199,9 +193,42 @@
   font-weight: 400;
 }
 
-.cm-scope .cmv2-sfeat--open .cmv2-sfeat__text {
-  padding-top: 8px;
+/* Migration logo pair (Figma: Logo pair / X → Shopify): above the title, beside it from 1440px */
+@media (max-width: 1439px) {
+  .cm-scope .cmv2-sfeat__head:has(.cmv2-sfeat__pair) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
+.cm-scope .cmv2-sfeat__pair {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.cm-scope .cmv2-sfeat__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  border: 1px solid var(--v2-border);
+  border-radius: 16px;
+}
+
+.cm-scope .cmv2-sfeat__pair-arrow {
+  display: flex;
+}
+
+.cm-scope .cmv2-sfeat__pair-arrow path {
+  stroke: #6c757d;
+  stroke-width: 1.67;
+}
+
+
 
 .cm-scope .cmv2-sfeat__list {
   display: flex;
@@ -212,15 +239,20 @@
   list-style: none;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--v2-heading);
+  color: var(--v2-body);
 }
 
-/* Card / Rich: icon beside the title */
-.cm-scope .cmv2-sfeat--rich .cmv2-sfeat__head {
-  flex-direction: row;
-  align-items: center;
+/* List item / Check: plain green tick */
+.cm-scope .cmv2-sfeat__list .cmv2-svc-check {
+  --svc-check-color: #10c08b;
 }
 
+.cm-scope .cmv2-sfeat__list .cmv2-svc-check::before {
+  -webkit-mask-image: url('cm-v2-icon-check.svg');
+  mask-image: url('cm-v2-icon-check.svg');
+}
+
+/* Card / Rich: icon beside the title, text and check list 20px apart */
 .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__text {
   padding-top: 20px;
 }
@@ -240,20 +272,13 @@
 }
 
 @media (min-width: 768px) {
-  .cm-scope .cmv2-sfeat--open .cmv2-sfeat__head {
-    gap: 20px;
-  }
-
-  .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__head {
-    gap: 16px;
-  }
-
   .cm-scope .cmv2-sfeat--rich .cmv2-sfeat__card {
     padding: 32px;
   }
 
-  .cm-scope .cmv2-sfeat__list {
-    font-size: 16px;
+  /* An odd last card fills the row in two-column grids (Autoparts › Why We're The Best) */
+  .cm-scope .cmv2-sfeat--cols-2 .cmv2-sfeat__card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .cm-scope .cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
@@ -303,7 +328,9 @@
   .cm-scope .cmv2-sfeat--cols-2 .cmv2-sfeat__grid,
   .cm-scope .cmv2-sfeat--cols-4 .cmv2-sfeat__grid,
   .cm-scope .cmv2-sfeat--cols-2.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track,
-  .cm-scope .cmv2-sfeat--cols-4.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+  .cm-scope .cmv2-sfeat--cols-4.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track,
+  .cm-scope .cmv2-sfeat--cols-3-wide .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--cols-3-wide.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -313,6 +340,11 @@
 }
 
 @media (min-width: 1280px) {
+  .cm-scope .cmv2-sfeat--cols-3-wide .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--cols-3-wide.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .cm-scope .cmv2-sfeat--cols-4 .cmv2-sfeat__grid,
   .cm-scope .cmv2-sfeat--cols-4.cmv2-sfeat--slider .cmv2-sfeat__slider .swiper-wrapper.cmv2-svc-track {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -324,7 +356,75 @@
     padding: 40px;
   }
 
-  .cm-scope .cmv2-sfeat__list {
-    font-size: 18px;
+}
+
+/* ---------- Media panel: under the cards on small screens, beside them from 1920px ---------- */
+.cm-scope .cmv2-sfeat__media-wrap {
+  margin-top: 32px;
+}
+
+.cm-scope .cmv2-sfeat__media {
+  max-width: var(--sf-media-max, 848px);
+  margin-inline: auto;
+}
+
+.cm-scope .cmv2-sfeat__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-sfeat__media {
+    max-width: min(560px, var(--sf-media-max, 848px));
+  }
+
+  .cm-scope .cmv2-sfeat--media-phone .cmv2-sfeat__media-wrap {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-sfeat--media-tablet .cmv2-sfeat__media-wrap {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-sfeat--media-laptop .cmv2-sfeat__media-wrap {
+    display: none;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+    align-items: center;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin: var(--v2-stack) auto 0;
+    padding-inline: var(--v2-gutter);
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body > :is(.cmv2-container, .cmv2-svc-slider) {
+    max-width: none;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .swiper-wrapper.cmv2-svc-track {
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .cmv2-sfeat__media-wrap {
+    display: block;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__media {
+    max-width: var(--sf-media-max, 848px);
   }
 }

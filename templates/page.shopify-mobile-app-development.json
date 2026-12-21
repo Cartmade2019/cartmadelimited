@@ -130,7 +130,7 @@
         "small_title": "Why a mobile app",
         "heading": "Your mobile site is doing a job an app does better.",
         "text": "A responsive store is great for getting found. An app is how you keep customers: direct access to the people who already love your brand, without paying for the click twice.",
-        "background": "white",
+        "background": "grey",
         "columns": "4",
         "card_style": "feature",
         "mobile_layout": "stack",
@@ -400,7 +400,7 @@
         "heading": "From first call to live on both stores.",
         "text": "A clear, structured process so you always know what's happening, what's next, and what to expect.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
@@ -463,6 +463,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "Questions, answered",
         "heading": "Before you book a call.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -480,7 +481,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },

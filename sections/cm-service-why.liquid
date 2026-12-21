@@ -43,7 +43,7 @@
         {%- endif -%}
 
         {%- if stats.size > 0 -%}
-          <ul class="cmv2-swhy__panel" role="list">
+          <ul class="cmv2-swhy__panel{% if section.settings.panel_spacing == 'roomy' %} cmv2-swhy__panel--roomy{% endif %}" role="list">
             {%- if section.settings.mark != blank -%}
               <li class="cmv2-swhy__stat cmv2-swhy__mark">
                 {%- render 'cm-image', image: section.settings.mark, width: 416 -%}
@@ -122,6 +122,16 @@
         { "value": "white", "label": "White" },
         { "value": "grey", "label": "Light grey" },
         { "value": "mosaic", "label": "Light grey with tile mosaic" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "panel_spacing",
+      "label": "Stats panel spacing on wide screens",
+      "default": "compact",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "roomy", "label": "Roomy (larger figures, more space)" }
       ]
     },
     {

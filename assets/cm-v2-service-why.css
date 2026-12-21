@@ -36,6 +36,11 @@
   height: 28px;
 }
 
+.cm-scope .cmv2-swhy__icon :is(circle, path) {
+  stroke: #10c08b;
+  stroke-width: 2;
+}
+
 .cm-scope .cmv2-swhy__title {
   margin: 0;
   font-size: var(--v2-card-title);
@@ -52,7 +57,7 @@
   color: var(--v2-body);
 }
 
-/* ---------- Stats panel: navy with brand tiles in two corners ---------- */
+/* ---------- Stats panel: brand gradient with tiles in two corners ---------- */
 .cm-scope .cmv2-swhy__panel {
   display: flex;
   flex-direction: column;
@@ -62,7 +67,8 @@
   overflow: hidden;
   border-radius: 24px;
   background: url('cm-v2-pattern-top.svg') right top / 372px auto no-repeat,
-    url('cm-v2-pattern-bottom.svg') left bottom / 248px auto no-repeat, #061446;
+    url('cm-v2-pattern-bottom.svg') left bottom / 248px auto no-repeat,
+    linear-gradient(119.58deg, #04185f 0%, #06319c 50%, var(--v2-brand) 100%);
   list-style: none;
   color: #fff;
 }
@@ -187,6 +193,16 @@
     --sw-pad: 56px;
     --sw-value: 44px;
     --sw-stat-gap: 46px;
+  }
+
+  /* "Roomy" panel setting: larger figures, more space between stats */
+  .cm-scope .cmv2-swhy__panel--roomy {
+    --sw-value: 50px;
+    --sw-stat-gap: 66px;
+  }
+
+  .cm-scope .cmv2-swhy__panel--roomy .cmv2-swhy__value {
+    line-height: 1;
   }
 
   .cm-scope .cmv2-swhy__body {

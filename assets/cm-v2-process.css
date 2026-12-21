@@ -341,3 +341,200 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ======================================================================
+   Navy background (Figma: Service – … › 06 Process / How it works).
+   Light grey cards with blue numbers, plain notes, grey footnote, white button.
+   The white background (Figma: Mobile App › 04 What We Build) shares the card style.
+   ====================================================================== */
+.cm-scope :is(.cmv2-process--navy, .cmv2-process--white) {
+  --pc-pad: 24px;
+  --pc-radius: 24px;
+  --pc-num: 20px;
+  --pc-title: 20px;
+  --pc-num-gap: 16px;
+}
+
+.cm-scope .cmv2-process--navy {
+  background: #061446;
+}
+
+.cm-scope .cmv2-process--navy::before {
+  display: none;
+}
+
+.cm-scope .cmv2-process--navy .cmv2-svc-eyebrow::before {
+  background: #fff;
+}
+
+.cm-scope .cmv2-process--navy .cmv2-process__text {
+  color: #fff;
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__card,
+.cm-scope .cmv2-process--navy .cmv2-process__card {
+  border: 0;
+  background: var(--v2-surface-alt);
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__num,
+.cm-scope .cmv2-process--navy .cmv2-process__num {
+  letter-spacing: -0.005em;
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__body,
+.cm-scope .cmv2-process--navy .cmv2-process__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__title,
+.cm-scope .cmv2-process--navy .cmv2-process__title {
+  font-size: var(--pc-title);
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__desc,
+.cm-scope .cmv2-process--navy .cmv2-process__desc {
+  margin: 0;
+}
+
+.cm-scope .cmv2-process--white .cmv2-process__note,
+.cm-scope .cmv2-process--navy .cmv2-process__note {
+  padding-top: 0;
+  border-top: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-process--navy .cmv2-process__footnote,
+.cm-scope .cmv2-process--navy .cmv2-process__footnote p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--v2-on-dark);
+}
+
+.cm-scope .cmv2-process--navy .cmv2-process__footnote strong {
+  color: inherit;
+}
+
+.cm-scope .cmv2-process--navy .cmv2-process__cta.common-button.cmv2-btn a {
+  border-color: #fff;
+  background: #fff;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-process--navy .cmv2-process__cta.common-button.cmv2-btn :is(img, svg) {
+  filter: none;
+}
+
+@media (min-width: 768px) {
+  .cm-scope :is(.cmv2-process--navy, .cmv2-process--white) {
+    --pc-pad: 28px;
+    --pc-num: 22px;
+    --pc-title: 22px;
+  }
+
+  .cm-scope :is(.cmv2-process--navy, .cmv2-process--white) .cmv2-process__note {
+    font-size: 14px;
+  }
+
+  .cm-scope .cmv2-process--navy .cmv2-process__footnote,
+  .cm-scope .cmv2-process--navy .cmv2-process__footnote p {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-process--navy .cmv2-process__slider .swiper-wrapper.cmv2-process__track,
+  .cm-scope .cmv2-process--white .cmv2-process__slider .swiper-wrapper.cmv2-process__track {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope :is(.cmv2-process--navy, .cmv2-process--white) {
+    --pc-pad: 32px;
+    --pc-num: 24px;
+    --pc-title: 24px;
+  }
+
+  .cm-scope .cmv2-process--navy .cmv2-process__slider .swiper-wrapper.cmv2-process__track,
+  .cm-scope .cmv2-process--white .cmv2-process__slider .swiper-wrapper.cmv2-process__track {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope :is(.cmv2-process--navy, .cmv2-process--white) {
+    --pc-pad: 40px;
+  }
+
+  .cm-scope .cmv2-process--navy .cmv2-process__intro {
+    flex-basis: 900px;
+  }
+
+  .cm-scope .cmv2-process--navy .cmv2-process__text {
+    flex-basis: 640px;
+  }
+
+  .cm-scope .cmv2-process--navy .cmv2-process__footnote,
+  .cm-scope .cmv2-process--navy .cmv2-process__footnote p {
+    font-size: 18px;
+  }
+}
+
+/* ======================================================================
+   Tile mosaic (Figma: Services › 03 Process): white section behind the tiles, white cards with a border and the
+   card shadow, blue step numbers, and each frame's card height.
+   ====================================================================== */
+.cm-scope .cmv2-process--mosaic {
+  --pc-min-h: 209px;
+  --pc-radius: 24px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-process--mosaic .cmv2-process__card {
+  min-height: var(--pc-min-h);
+  box-shadow: 0 12px 32px rgba(13, 26, 64, 0.08);
+}
+
+.cm-scope .cmv2-process--mosaic .cmv2-process__num {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--v2-brand);
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-process--mosaic {
+    --pc-min-h: 242px;
+    --pc-radius: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-process--mosaic {
+    --pc-min-h: 250px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-process--mosaic {
+    --pc-min-h: 254px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-process--mosaic {
+    --pc-min-h: 228px;
+    --pc-num: 34px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-process--mosaic {
+    --pc-min-h: 264px;
+  }
+}

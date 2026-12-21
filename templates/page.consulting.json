@@ -154,7 +154,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "pen-tool",
+            "icon_name": "",
             "title": "\"Should we redesign or fix what we have?\"",
             "text": "A rebuild is a big cheque. Sometimes it's the right call, and sometimes a handful of targeted fixes gets you most of the way there."
           }
@@ -162,7 +162,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "database-backup",
+            "icon_name": "",
             "title": "\"Our platform is holding us back. Is it?\"",
             "text": "Replatforming solves real problems and creates new ones. It's worth knowing which camp your store is actually in before you commit."
           }
@@ -170,7 +170,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "receipt-text",
+            "icon_name": "",
             "title": "\"We're spending more on ads for the same sales.\"",
             "text": "Rising acquisition costs are often a conversion problem wearing a marketing costume. The fix usually isn't a bigger budget."
           }
@@ -178,7 +178,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "smartphone",
+            "icon_name": "",
             "title": "\"Do we need an app? Everyone says we do.\"",
             "text": "Apps are powerful for the right brand at the right stage, and a costly distraction for everyone else. It depends on your repeat rate."
           }
@@ -197,7 +197,7 @@
         "small_title": "What we advise on",
         "heading": "The full picture, not one service dressed as strategy.",
         "text": "Because we design, build, migrate, develop apps and optimise stores ourselves, we can weigh every option properly, including the ones that cost you less.",
-        "background": "white",
+        "background": "grey",
         "columns": "4",
         "card_style": "feature",
         "mobile_layout": "slider",
@@ -306,7 +306,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "message-square",
+            "icon_name": "",
             "title": "We'll talk you out of things",
             "text": "If a redesign, an app or a migration won't earn its cost yet, we'll say so and explain what to do instead, even when it's a smaller job for us."
           }
@@ -314,7 +314,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "compass",
+            "icon_name": "",
             "title": "Advice you can act on alone",
             "text": "Your roadmap is yours. Take it to your in-house team, another agency, or nobody at all. There's no obligation attached to it."
           }
@@ -322,7 +322,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "badge-check",
+            "icon_name": "",
             "title": "Grounded in real builds",
             "text": "Our recommendations come from 150+ stores actually shipped: timelines, costs and trade-offs we've lived through, not theory."
           }
@@ -341,7 +341,7 @@
         "heading": "From first call to a clear plan.",
         "text": "Four simple steps. The first two are free, and there's no obligation at any point.",
         "eyebrow_dot": true,
-        "background": "white",
+        "background": "navy",
         "columns": "4",
         "mobile_layout": "stack",
         "footnote": "",
@@ -434,6 +434,7 @@
     "why": {
       "type": "cm-service-why",
       "settings": {
+        "panel_spacing": "roomy",
         "small_title": "Why take our advice",
         "heading": "Consultants who still build.",
         "text": "",
@@ -529,6 +530,7 @@
     "faq": {
       "type": "cm-faq",
       "settings": {
+        "style": "compact",
         "small_title": "FAQs",
         "heading": "Before you book.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
@@ -546,7 +548,7 @@
       "settings": {
         "small_title": "Contact Us",
         "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and we'll get back to you within one business day."
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
       }
     }
   },
