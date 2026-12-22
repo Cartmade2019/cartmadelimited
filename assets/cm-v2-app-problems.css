@@ -1,0 +1,259 @@
+/* Product detail › problem → solution cards (Figma: Product – AutoFit AI › 05 Problems AutoFit AI solves;
+   frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-aprob {
+  padding-block: var(--v2-section-y);
+  background: #fff;
+}
+
+.cm-scope .cmv2-aprob__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-aprob__slider .swiper-wrapper.cmv2-aprob__grid {
+  --cm-slide-gap: 12px;
+  margin: 0;
+  padding: 0 var(--v2-gutter) 24px;
+  scroll-padding-inline: var(--v2-gutter);
+  list-style: none;
+}
+
+.cm-scope .cmv2-aprob__slider .swiper-slide.cmv2-aprob__card {
+  flex: 0 0 300px;
+  height: auto;
+}
+
+.cm-scope .cmv2-aprob__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(13, 26, 64, 0.08);
+}
+
+.cm-scope .cmv2-aprob__problem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 20px 24px;
+  background: #fff4f2;
+}
+
+.cm-scope .cmv2-aprob__solution {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px 20px 24px;
+}
+
+.cm-scope p.cmv2-aprob__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cm-scope .cmv2-aprob__label--red {
+  color: #d64545;
+}
+
+.cm-scope .cmv2-aprob__label--blue {
+  color: #0c4acc;
+}
+
+.cm-scope .cmv2-aprob__title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cm-scope .cmv2-aprob__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 3.6px;
+  stroke: #6c757d;
+}
+
+.cm-scope h3.cmv2-aprob__title {
+  flex: 1 1 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-aprob__problem-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #5b4a48;
+}
+
+.cm-scope .cmv2-aprob__arrow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 -18px 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #0c4acc;
+}
+
+.cm-scope p.cmv2-aprob__solution-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #333;
+}
+
+.cm-scope p.cmv2-aprob__pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 13px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef3ff;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0c4acc;
+}
+
+.cm-scope p.cmv2-aprob__pill::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0c4acc;
+}
+
+.cm-scope .cmv2-aprob__actions {
+  margin-top: var(--v2-stack);
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-aprob__slider .swiper-wrapper.cmv2-aprob__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    padding-bottom: 0;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-aprob__controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-aprob__problem {
+    padding: 28px 32px 24px;
+  }
+
+  .cm-scope .cmv2-aprob__solution {
+    padding: 34px 32px 28px;
+  }
+
+  .cm-scope .cmv2-aprob__arrow {
+    margin-left: 32px;
+  }
+
+  .cm-scope .cmv2-aprob__icon {
+    width: 42px;
+    height: 42px;
+    padding: 4.2px;
+  }
+
+  .cm-scope h3.cmv2-aprob__title {
+    font-size: 24px;
+  }
+
+  .cm-scope p.cmv2-aprob__problem-text {
+    font-size: 16px;
+  }
+
+  .cm-scope p.cmv2-aprob__solution-text {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-aprob__slider .swiper-wrapper.cmv2-aprob__grid {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-aprob__slider .swiper-wrapper.cmv2-aprob__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-aprob .cmv2-app-head {
+    --head-title: 767px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-aprob .cmv2-app-head {
+    --head-title: 1000px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cm-scope .cmv2-aprob__icon {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-aprob--wide-head .cmv2-app-head {
+    --head-title: 832px;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-aprob--wide-head .cmv2-app-head {
+    --head-title: 569px;
+    align-items: flex-end;
+  }
+
+  .cm-scope .cmv2-aprob--three-1024 .cmv2-aprob__slider .swiper-wrapper.cmv2-aprob__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-aprob--wide-head .cmv2-app-head {
+    --head-title: 702px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-aprob--wide-head .cmv2-app-head {
+    --head-title: 832px;
+  }
+}

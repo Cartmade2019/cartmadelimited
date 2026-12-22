@@ -1,0 +1,379 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cm-app-lead",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "24/7",
+            "label": "Every question answered, even at 11pm"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "3 ways",
+            "label": "to search: text, photo or voice"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "1 chat",
+            "label": "from first question to checkout"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "settings": {
+        "badge_icon_asset": "cm-v2-wise24-icon.png",
+        "badge": "AI shopping assistant for Shopify",
+        "heading": "Turn shopper questions into orders, 24/7.",
+        "text": "A sales assistant, not a support bot. Wise24 helps shoppers find the right product by text, photo or voice, answers their questions instantly, and takes them to checkout – on every page of your store.",
+        "note": "Built for Shopify stores selling apparel, beauty, jewellery, electronics, supplements and food & drink – any catalogue, in your shoppers' own words.",
+        "button_1_label": "Start 14-day free trial",
+        "button_1_link": "https://apps.shopify.com/wise24",
+        "button_2_label": "See it on a live store",
+        "button_2_link": "https://wise24.ai",
+        "small_print": "No code  ·  Free plan available  ·  14-day free trial on paid plans",
+        "media_asset": "cm-v2-wise24-hero.webp",
+        "media_width": 1456,
+        "media_height": 1018,
+        "media_alt": "Wise24 chat on a Shopify store answering “I need a dress for a summer wedding, under £60” with matching dresses"
+      }
+    },
+    "features": {
+      "type": "cm-app-showcase",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "size": "wide",
+            "icon": "cm-v2-icon-compass.svg",
+            "title": "Product discovery in chat",
+            "tag": "Discover",
+            "text": "Shoppers say what they need in their own words and see matching products with live prices and stock – chat on one side, results on the other.",
+            "shoppers": "No filters to learn: \"a gift under £50\" returns real products, not a page of near-misses.",
+            "store": "Visitors who would have bounced off search find something to buy.",
+            "pill": "Live prices and stock",
+            "hint": "Try: “a gift under £50”",
+            "image_asset": "cm-v2-wise24-feature-wide.webp",
+            "image_width": 1498,
+            "image_height": 884,
+            "image_alt": "Wise24 product discovery: the chat beside a grid of matching products"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-smartphone.svg",
+            "title": "Photo, voice or text",
+            "tag": "Discover",
+            "text": "A photo of the dress they saw, a voice note on the bus or a typed sentence – all three find the product.",
+            "shoppers": "They don't need the right words; the photo or their own voice is enough.",
+            "store": "Mobile shoppers who hate typing still reach the product page.",
+            "pill": "Three ways to search",
+            "hint": "Try: upload a photo",
+            "image_asset": "cm-v2-wise24-feature-photo.webp",
+            "image_width": 663,
+            "image_height": 518,
+            "image_alt": "Searching the store with a photo in Wise24"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-layers.svg",
+            "title": "Bundles and wishlist",
+            "tag": "Sell more",
+            "text": "Wise24 assembles a complete set on the spot and adds it in one step, or saves picks to a wishlist for later.",
+            "shoppers": "A whole starter kit or dinner menu in one tap, and a place to come back to.",
+            "store": "Multi-item orders instead of one, and a reason to return.",
+            "pill": "One-step bundle add",
+            "hint": "Try: “build me a starter kit”",
+            "image_asset": "cm-v2-wise24-feature-bundles.webp",
+            "image_width": 663,
+            "image_height": 518,
+            "image_alt": "A bundle built by Wise24, ready to add to the cart"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-arrow-right-left.svg",
+            "title": "Shipping, returns and order status",
+            "tag": "Support",
+            "text": "Delivery dates, return rules and \"where is my order?\" answered in the same chat, from your own policy pages.",
+            "shoppers": "A straight answer before they buy, and no waiting on a ticket after.",
+            "store": "Fewer tickets for your team and fewer checkouts lost to delivery doubts.",
+            "pill": "Answers without a ticket",
+            "hint": "Try: “where is my order?”",
+            "image_asset": "cm-v2-wise24-feature-orders.webp",
+            "image_width": 663,
+            "image_height": 518,
+            "image_alt": "Wise24 answering an order status question"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-trending-up.svg",
+            "title": "Cross-sell and upsell",
+            "tag": "Sell more",
+            "text": "Suggests the items that complete a purchase and says why they fit – \"stone linen goes with sky blue\".",
+            "shoppers": "Advice that feels like a good shop assistant, not a pop-up.",
+            "store": "Bigger baskets without discounting.",
+            "pill": "Helpful, not pushy",
+            "hint": "Try: “what goes with this?”"
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-shopping-cart.svg",
+            "title": "Add to cart from chat",
+            "tag": "Sell more",
+            "text": "Shoppers add items without leaving the conversation; the cart updates in place.",
+            "shoppers": "Interest to cart in one tap, no hunting for the right variant.",
+            "store": "Fewer steps between \"I like it\" and the order.",
+            "pill": "Fewer clicks to order",
+            "hint": "Try: “add it to my cart”"
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "size": "third",
+            "icon": "cm-v2-icon-arrow-right-left.svg",
+            "title": "Side-by-side comparison",
+            "tag": "Discover",
+            "text": "Two or three options lined up with price, match score and stock, so the choice is obvious.",
+            "shoppers": "Decide in seconds instead of opening five tabs.",
+            "store": "Hesitation that used to end in a closed tab ends in a purchase.",
+            "pill": "Clear choices",
+            "hint": "Try: “compare these two”"
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "size": "half",
+            "icon": "cm-v2-icon-filter.svg",
+            "title": "Guided finder and smart filters",
+            "tag": "Discover",
+            "text": "Asks a few questions – skin type, occasion, budget – and narrows the whole catalogue to what fits.",
+            "shoppers": "Three questions, not 300 products.",
+            "store": "Large catalogues convert like curated ones.",
+            "pill": "Faster to the right product",
+            "hint": "Try: “help me choose”"
+          }
+        },
+        "feature_9": {
+          "type": "feature",
+          "settings": {
+            "size": "half",
+            "icon": "cm-v2-icon-chart-column.svg",
+            "title": "Analytics that show the payoff",
+            "tag": "Insights",
+            "text": "Shows conversations, AI-assisted revenue and what shoppers ask for that you don't sell yet.",
+            "shoppers": "Answers keep improving as you fill the gaps shoppers reveal.",
+            "store": "You see exactly what the chat earns and what to stock next.",
+            "pill": "See what the chat sells"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8",
+        "feature_9"
+      ],
+      "settings": {
+        "anchor": "features",
+        "eyebrow": "Features",
+        "heading": "Everything a good sales assistant does, in one chat.",
+        "intro": "Every feature is here to turn one more hesitating shopper into an order. Here is what each one does for them – and for you.",
+        "filters": "Discover\nSell more\nSupport\nInsights",
+        "all_label": "All features",
+        "live_note": "Previews built from your catalogue",
+        "link_label": "See it in action",
+        "link": "https://wise24.ai",
+        "badge_link": "https://apps.shopify.com/wise24",
+        "button_label": "View demo store",
+        "button_link": "https://wise24.ai"
+      }
+    },
+    "problems": {
+      "type": "cm-app-problems",
+      "blocks": {
+        "problem_1": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-pause-circle.svg",
+            "title": "\"Does it come in my size? Is it in stock?\"",
+            "problem": "Questions pile up on the product page at 11pm, nobody answers, and the tab closes. Unanswered means unsold.",
+            "solution": "Wise24 answers instantly from your live catalogue – sizes, stock, materials, delivery – and shows the products that match, so the shopper keeps going instead of leaving.",
+            "pill": "Instant answers, 24/7"
+          }
+        },
+        "problem_2": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-layers.svg",
+            "title": "Too many options, no one to help choose",
+            "problem": "A 300-product catalogue is a wall. Shoppers scroll, hesitate between two near-identical items and give up.",
+            "solution": "A guided finder asks a few questions – skin type, occasion, budget – and narrows the store to what fits. Torn between two? Wise24 lines them up side by side.",
+            "pill": "Guided finder + comparison"
+          }
+        },
+        "problem_3": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-bot.svg",
+            "title": "Your chat waits to be asked, then links an article",
+            "problem": "Support bots are built to deflect tickets: no product suggestions, no reasons, and they stop short of the cart.",
+            "solution": "Wise24 is a shopping chat. It finds the right product, explains why it fits, suggests what goes with it and takes the shopper to checkout – inside one conversation.",
+            "pill": "Sales chat, not support chat"
+          }
+        },
+        "problem_4": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-shopping-cart.svg",
+            "title": "Baskets stay small",
+            "problem": "Nobody suggests the matching trousers, the serum that pairs, or the wine for the lamb – so one item is all they buy.",
+            "solution": "Cross-sell, \"complete the look\" and one-tap bundles, each explained rather than pushed. Bigger baskets that feel like good advice.",
+            "pill": "Cross-sell & bundles"
+          }
+        },
+        "problem_5": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-smartphone.svg",
+            "title": "Shoppers can't describe what they want",
+            "problem": "They have a photo of it, or they're on a phone where typing a precise search is slow – so they don't.",
+            "solution": "Shoppers search with a photo, their voice or a plain sentence. Wise24 matches it to your catalogue and keeps the results next to the chat.",
+            "pill": "Photo, voice & text search"
+          }
+        },
+        "problem_6": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-chart-column.svg",
+            "title": "Stale answers, and no idea what the chat earns",
+            "problem": "Prices change, items sell out, and most chat tools keep quoting last month – with no proof they sold anything.",
+            "solution": "Prices, stock and discounts come straight from Shopify, so answers stay right as your store changes. Analytics show conversations, AI-assisted revenue and what shoppers ask for that you don't sell yet.",
+            "pill": "Live data + analytics"
+          }
+        }
+      },
+      "block_order": [
+        "problem_1",
+        "problem_2",
+        "problem_3",
+        "problem_4",
+        "problem_5",
+        "problem_6"
+      ],
+      "settings": {
+        "anchor": "problems",
+        "head_style": "wide",
+        "eyebrow": "the problem",
+        "heading": "Why shoppers leave without buying – and how Wise24 keeps them",
+        "intro": "Most storefronts answer nothing. A support bot answers late, with a link. Wise24 answers like your best sales assistant – on every page, in every language your shoppers type.",
+        "problem_label": "The problem",
+        "solution_label": "How Wise24 solves it",
+        "button_1_label": "Install – 14 days free trial",
+        "button_1_link": "https://apps.shopify.com/wise24",
+        "button_2_label": "See it on the demo store",
+        "button_2_link": "https://wise24.ai",
+        "three_up_1024": true
+      }
+    },
+    "more": {
+      "type": "cm-app-more",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-autofit.png",
+            "logo_width": 120,
+            "logo_height": 40,
+            "tag": "Shopify app",
+            "name": "AutoFit AI",
+            "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
+            "link_label": "autofitai.app",
+            "link": "/pages/autofit-ai"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-pim.png",
+            "logo_width": 128,
+            "logo_height": 40,
+            "tag": "Product information platform",
+            "name": "PIM Plus",
+            "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
+            "link_label": "pimplus.com",
+            "link": "/pages/pim-plus"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-marketwise.png",
+            "logo_width": 48,
+            "logo_height": 48,
+            "tag": "Shopify app",
+            "name": "MarketWise: Merchandiser",
+            "text": "Merchandise each Shopify Market separately: collection sorting, product labels, free-shipping bars and back-in-stock alerts.",
+            "link_label": "Shopify App Store",
+            "link": "/pages/marketwise-merchandiser"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "eyebrow": "more from cartmade",
+        "heading": "Other products we build",
+        "intro": "Apps and platforms designed, built and supported by the same team.",
+        "head_style": "wide"
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "problems",
+    "more",
+    "contact"
+  ]
+}

@@ -1,0 +1,174 @@
+{%- comment -%}
+  Product detail hero (Figma: Product page › Product – AutoFit AI / MarketWise › 01 Hero).
+  App icon + name, intro, label/value fields, rating, two buttons; product visual (optionally a video link)
+  on the right from 1024px; optional full-width logo marquee under it.
+{%- endcomment -%}
+{{ 'cm-v2-app-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign logos = section.blocks | where: 'type', 'logo'
+-%}
+<section class="cmv2-ahero cmv2-light-top" aria-labelledby="cmv2-ahero-{{ section.id }}">
+  <div class="cmv2-container cmv2-ahero__body">
+    <div class="cmv2-ahero__copy">
+      <div class="cmv2-ahero__app">
+        {%- if s.icon != blank -%}
+          {{ s.icon | image_url: width: 130 | image_tag: class: 'cmv2-ahero__icon', width: 65, height: 65, alt: '' }}
+        {%- elsif s.icon_asset != blank -%}
+          <img class="cmv2-ahero__icon" src="{{ s.icon_asset | asset_url }}" width="65" height="65" alt="">
+        {%- endif -%}
+        <h1 class="cmv2-ahero__name" id="cmv2-ahero-{{ section.id }}">{{ s.name | escape }}</h1>
+      </div>
+      <hr class="cmv2-ahero__rule">
+      {%- if s.text != blank -%}
+        <p class="cmv2-ahero__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+      {%- assign fields = s.fields | newline_to_br | split: '<br />' -%}
+      {%- for line in fields -%}
+        {%- assign parts = line | strip | split: '|' -%}
+        {%- if parts.size > 1 -%}
+          <div class="cmv2-ahero__field">
+            <p class="cmv2-ahero__label">{{ parts[0] | strip | escape }}</p>
+            <p class="cmv2-ahero__value">{{ parts[1] | strip | escape }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if s.rating != blank -%}
+        <div class="cmv2-ahero__field">
+          <p class="cmv2-ahero__label">{{ s.rating_label | escape }}</p>
+          <p class="cmv2-ahero__value cmv2-ahero__value--rating">
+            {{ s.rating | escape }}
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m10 1.7 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 15l-5.2 2.7 1-5.8L1.6 7.8l5.8-.8L10 1.7Z" fill="#161616"/>
+            </svg>
+            {%- if s.rating_count != blank -%}
+              <span>( {{ s.rating_count | escape }} )</span>
+            {%- endif -%}
+          </p>
+        </div>
+      {%- endif -%}
+      <div class="cmv2-ahero__actions">
+        {%- for i in (1..2) -%}
+          {%- liquid
+            assign label_key = 'button_' | append: i | append: '_label'
+            assign link_key = 'button_' | append: i | append: '_link'
+            assign label = s[label_key]
+            assign link = s[link_key]
+          -%}
+          {%- if label != blank -%}
+            <a
+              class="cmv2-ahero__btn cmv2-ahero__btn--{% if i == 1 %}dark{% else %}outline{% endif %}"
+              href="{{ link | default: '#' }}"
+              {% if link contains '://' %}
+                target="_blank" rel="noopener"
+              {% endif %}
+            >
+              {{- label | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if s.media != blank or s.media_asset != blank -%}
+      <div class="cmv2-ahero__visual">
+        {%- if s.video_url != blank -%}
+          <a class="cmv2-ahero__media" href="{{ s.video_url }}" target="_blank" rel="noopener">
+            <span class="visually-hidden">{{ s.video_label | escape }}</span>
+        {%- else -%}
+          <div class="cmv2-ahero__media">
+        {%- endif -%}
+        {%- if s.media != blank -%}
+          {{ s.media | image_url: width: 2100 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1920px) 1050px, (min-width: 1024px) 50vw, 100vw', alt: s.media_alt }}
+        {%- else -%}
+          <img
+            src="{{ s.media_asset | asset_url }}"
+            width="{{ s.media_width }}"
+            height="{{ s.media_height }}"
+            alt="{{ s.media_alt | escape }}"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+        {%- if s.video_url != blank -%}
+          <span class="cmv2-ahero__play" aria-hidden="true">
+            <svg width="20" height="23" viewBox="0 0 20 23"><path d="M20 11.4 0 22.8V0l20 11.4Z" fill="#fff"/></svg>
+          </span>
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if logos.size > 0 -%}
+    <div class="cmv2-ahero__brands">
+      {%- if s.brands_label != blank -%}
+        <p class="cmv2-ahero__brands-label">{{ s.brands_label | escape }}</p>
+      {%- endif -%}
+      <div class="cmv2-ahero__marquee">
+        {%- for pass in (1..2) -%}
+          <ul class="cmv2-ahero__track"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+            {%- for block in logos -%}
+              <li class="cmv2-ahero__brand" style="--w: {{ block.settings.width }}; --h: {{ block.settings.height }};" {{ block.shopify_attributes }}>
+                {%- assign alt = block.settings.alt -%}
+                {%- if pass == 2 -%}{%- assign alt = '' -%}{%- endif -%}
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: alt }}
+                {%- elsif block.settings.image_asset != blank -%}
+                  <img src="{{ block.settings.image_asset | asset_url }}" width="{{ block.settings.width | times: 2 }}" height="{{ block.settings.height | times: 2 }}" alt="{{ alt | escape }}" loading="lazy">
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "App hero",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "image_picker", "id": "icon", "label": "App icon" },
+    { "type": "text", "id": "icon_asset", "label": "App icon theme asset (fallback)", "info": "e.g. cm-v2-autofit-icon.png" },
+    { "type": "text", "id": "name", "label": "App name (page heading)", "default": "App name" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "textarea", "id": "fields", "label": "Fields", "info": "One per line: Label | Value" },
+    { "type": "text", "id": "rating_label", "label": "Rating label", "default": "Rating" },
+    { "type": "text", "id": "rating", "label": "Rating value", "info": "Leave empty to hide" },
+    { "type": "text", "id": "rating_count", "label": "Rating count" },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label" },
+    { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+    { "type": "header", "content": "Visual" },
+    { "type": "image_picker", "id": "media", "label": "Image" },
+    { "type": "text", "id": "media_asset", "label": "Image theme asset (fallback)" },
+    { "type": "number", "id": "media_width", "label": "Asset width", "default": 1280 },
+    { "type": "number", "id": "media_height", "label": "Asset height", "default": 720 },
+    { "type": "text", "id": "media_alt", "label": "Image alt text" },
+    { "type": "url", "id": "video_url", "label": "Video link", "info": "Adds a play button and opens the video" },
+    { "type": "text", "id": "video_label", "label": "Video link text (screen readers)", "default": "Watch the video" },
+    { "type": "header", "content": "Logo marquee" },
+    { "type": "text", "id": "brands_label", "label": "Label" }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "image_asset", "label": "Logo theme asset (fallback)" },
+        { "type": "text", "id": "alt", "label": "Brand name" },
+        { "type": "number", "id": "width", "label": "Width at 1440px", "default": 120 },
+        { "type": "number", "id": "height", "label": "Height at 1440px", "default": 36 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App hero" }]
+}
+{% endschema %}

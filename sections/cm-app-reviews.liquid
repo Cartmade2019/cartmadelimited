@@ -1,0 +1,145 @@
+{%- comment -%}
+  Product detail › App Store reviews (Figma: Product – AutoFit AI › 04 Merchant reviews).
+  Dark rating summary + featured reviews, then the shorter reviews in a row.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-reviews.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-arev-' | append: section.id
+  assign rest_count = 0
+  for block in section.blocks
+    unless block.settings.featured
+      assign rest_count = rest_count | plus: 1
+    endunless
+  endfor
+  assign total = 0
+  assign rows = s.breakdown | newline_to_br | split: '<br />'
+  for row in rows
+    assign parts = row | split: '|'
+    if parts.size > 1
+      assign n = parts[1] | strip | plus: 0
+      assign total = total | plus: n
+    endif
+  endfor
+-%}
+{%- capture stars -%}
+  {%- for i in (1..5) -%}
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1.7 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 15l-5.2 2.7 1-5.8L1.6 7.8l5.8-.8L10 1.7Z"/></svg>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section
+  class="cmv2-arev"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container">
+    {% render 'cm-app-head', eyebrow: s.eyebrow, heading: s.heading, intro: s.intro, id: head_id %}
+
+    <div class="cmv2-arev__top">
+      <div class="cmv2-arev__summary">
+        <div class="cmv2-arev__score-row">
+          <p class="cmv2-arev__score">
+            {{- s.rating | escape -}}
+            <span>/ {{ s.count | escape }}</span>
+          </p>
+          {%- if s.button_label != blank -%}
+            <a class="cmv2-arev__all cmv2-arev__all--top" href="{{ s.button_link }}" target="_blank" rel="noopener">
+              {{- s.button_label | escape -}}
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4.4 10.6 10.6 4.4M5.3 4.4h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+        <div class="cmv2-arev__stars cmv2-arev__stars--lg" role="img" aria-label="{{ s.rating | escape }} out of 5 stars">{{ stars }}</div>
+        {%- if s.summary != blank -%}
+          <p class="cmv2-arev__summary-text">{{ s.summary | escape }}</p>
+        {%- endif -%}
+        <ul class="cmv2-arev__bars" role="list">
+          {%- for row in rows -%}
+            {%- assign parts = row | split: '|' -%}
+            {%- if parts.size > 1 -%}
+              {%- liquid
+                assign n = parts[1] | strip | plus: 0
+                assign pct = 0
+                if total > 0
+                  assign pct = n | times: 100.0 | divided_by: total
+                endif
+              -%}
+              <li>
+                <span class="cmv2-arev__bar-label">{{ parts[0] | strip | escape }}★</span>
+                <span class="cmv2-arev__track"><span style="width: max({{ pct }}%, {% if n > 0 %}8px{% else %}0px{% endif %});"></span></span>
+                <span class="cmv2-arev__bar-count">{{ n }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if s.button_label != blank -%}
+          <a class="cmv2-arev__all cmv2-arev__all--bottom" href="{{ s.button_link }}" target="_blank" rel="noopener">
+            {{- s.button_label | escape -}}
+            <svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4.4 10.6 10.6 4.4M5.3 4.4h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <ul class="cmv2-arev__featured" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.featured -%}
+            {% render 'cm-app-review', block: block, stars: stars, verified: s.verified_label %}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    {%- if rest_count > 0 -%}
+      <ul class="cmv2-arev__more" role="list">
+        {%- for block in section.blocks -%}
+          {%- unless block.settings.featured -%}
+            {% render 'cm-app-review', block: block, stars: stars, verified: s.verified_label %}
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App reviews",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)", "default": "reviews" },
+    { "type": "text", "id": "eyebrow", "label": "Small title", "default": "merchant reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What merchants say" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "header", "content": "Rating summary" },
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.7" },
+    { "type": "text", "id": "count", "label": "Review count", "default": "7" },
+    { "type": "text", "id": "summary", "label": "Summary text" },
+    { "type": "textarea", "id": "breakdown", "label": "Breakdown", "info": "One per line: stars | count", "default": "5 | 6\n4 | 0\n3 | 0\n2 | 0\n1 | 1" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read all reviews on the App Store" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "verified_label", "label": "Verified badge", "default": "Verified · Shopify App Store" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "checkbox", "id": "featured", "label": "Featured (next to the summary)", "default": false },
+        { "type": "textarea", "id": "quote", "label": "Review" },
+        { "type": "image_picker", "id": "logo", "label": "Store logo" },
+        { "type": "text", "id": "logo_asset", "label": "Store logo theme asset (fallback)" },
+        { "type": "text", "id": "initial", "label": "Letter shown when there is no logo" },
+        { "type": "text", "id": "name", "label": "Store name" },
+        { "type": "text", "id": "meta", "label": "Country and usage" },
+        { "type": "text", "id": "date", "label": "Date" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App reviews" }]
+}
+{% endschema %}

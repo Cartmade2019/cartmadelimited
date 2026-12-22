@@ -1,11 +1,355 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-our-products-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-products-hero",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-autofit.svg",
+            "tile_bg": "linear-gradient(150.11deg, #2563eb 13.869%, #3b82f6 54.015%, #60a5fa 86.861%)",
+            "status": "Live · 50+ stores",
+            "status_tone": "green",
+            "name": "AutoFit AI",
+            "text": "Vehicle fitment for auto parts stores - YMM, VIN and registration search, with an AI parts assistant.",
+            "link_label": "See the product",
+            "link": "#autofit"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-wise24.svg",
+            "tile_bg": "linear-gradient(150.11deg, #52a960 13.869%, #3a86e9 86.861%)",
+            "status": "Just launched",
+            "status_tone": "violet",
+            "name": "Wise24",
+            "text": "An AI shopping assistant that answers from your live catalogue - find, compare, bundle and buy in chat.",
+            "link_label": "See the product",
+            "link": "#wise24"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-pim.svg",
+            "tile_bg": "#0d423e",
+            "status": "Just launched",
+            "status_tone": "teal",
+            "name": "PIM Plus",
+            "text": "Product information management for any niche - supplier feeds in, Shopify stores and marketplaces out.",
+            "link_label": "See the product",
+            "link": "#pim-plus"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-bound.svg",
+            "tile_bg": "#b6e551",
+            "status": "Done for you",
+            "status_tone": "amber",
+            "name": "Cartmade Bound",
+            "text": "Done-for-you B2B outbound - market research, AI website audits and personalised emails that book meetings.",
+            "link_label": "See the service",
+            "link": "#cartmade-bound"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-marketwise.png",
+            "tile_bg": "transparent",
+            "status": "Free plan",
+            "status_tone": "green",
+            "name": "MarketWise Merchandiser",
+            "text": "Multi-market merchandising for Shopify - bestsellers, labels, free-shipping bars and stock alerts per market.",
+            "link_label": "See the product",
+            "link": "#marketwise"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "small_title": "our products",
+        "heading": "We don't just build stores. We build\nthe software that runs them.",
+        "highlight": "software that runs them.",
+        "text": "Five products, designed, engineered and supported by our own team - born out of problems we kept hitting while building Shopify stores for merchants, and now used by stores around the world.",
+        "button_label": "Explore our products",
+        "button_link": "#autofit",
+        "button_2_label": "Talk to our team",
+        "button_2_link": "#contact"
+      }
+    },
+    "autofit": {
+      "type": "cm-product-showcase",
+      "settings": {
+        "anchor": "autofit",
+        "background": "grey",
+        "media_side": "right",
+        "logo_asset": "cm-v2-prod-logo-autofit.svg",
+        "tile_bg": "linear-gradient(150.11deg, #2563eb 13.869%, #3b82f6 54.015%, #60a5fa 86.861%)",
+        "name": "AutoFit AI",
+        "tagline": "Year Make Model · Shopify App Store",
+        "badge": "Live",
+        "badge_tone": "green",
+        "heading": "Every auto parts shopper asks one question first: will it fit?",
+        "text": "AutoFit AI answers it everywhere on the store. Shoppers search by Year/Make/Model, VIN or registration plate, see a clear fits-or-doesn't verdict on every product page, and save their vehicles so every return visit starts with the right car.",
+        "features": "Year / Make / Model search for headers, collections and search pages\nRegistration and VIN lookup across UK, US, CA, AU and EU plates\nFitment verification and compatible-vehicle tables on product pages\nMy Garage - saved vehicles for returning shoppers\nAI Parts Assistant: find, compare, buy and track orders in chat\nRevenue attribution and catalogue coverage analytics",
+        "check_color": "#3b82f6",
+        "facts": "Merchants | 50+ stores\nApp Store | ★ 4.7 rated\nFrom | $19.99/mo\nSetup | Under 5 min",
+        "facts_wrap": false,
+        "button_label": "Install - 14-day free trial",
+        "button_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "button_2_label": "Visit autofitai.app",
+        "button_2_link": "https://autofitai.app",
+        "details_label": "View details",
+        "media_asset": "cm-v2-prod-media-autofit.webp",
+        "media_alt": "AutoFit AI: complete search by Year, Make and Model",
+        "media_width": 1456,
+        "media_height": 820,
+        "media_fit": "fill",
+        "media_bg": "#e8effe",
+        "media_radius": 14
+      }
+    },
+    "wise24": {
+      "type": "cm-product-showcase",
+      "settings": {
+        "anchor": "wise24",
+        "background": "white",
+        "media_side": "left",
+        "logo_asset": "cm-v2-prod-logo-wise24.svg",
+        "tile_bg": "linear-gradient(150.11deg, #52a960 13.869%, #3a86e9 86.861%)",
+        "name": "Wise24",
+        "tagline": "AI Shopping Assistant · Shopify App Store",
+        "badge": "Just launched",
+        "badge_tone": "violet",
+        "heading": "An AI shopping assistant that answers from your live catalogue.",
+        "text": "Shoppers describe what they're after in their own words - by text, voice or photo - and Wise24 finds it, compares options, builds bundles and adds to cart, all inside the chat. Prices, stock and discounts come live from Shopify, so it never recommends something you can't sell.",
+        "features": "Natural-language product search with live prices and inventory\nSearch by photo, voice or text - however the shopper prefers\nSide-by-side product comparison and instant bundles\nAdd to cart and check out without leaving the conversation\nAnswers shipping, returns and order questions from your policies\nAnalytics: conversations, AI-assisted revenue, and demand for products you don't stock",
+        "check_color": "#8b5cf6",
+        "facts": "Launched | Oct 2026\nBuilt for | Every niche\nFrom | $19.99/mo\nTrial | 14 days free",
+        "facts_wrap": false,
+        "button_label": "Install - 14-day free trial",
+        "button_link": "https://apps.shopify.com/wise24",
+        "button_2_label": "Visit wise24.ai",
+        "button_2_link": "https://wise24.ai",
+        "button_3_label": "Try the demo store",
+        "button_3_link": "https://wise24-wnjumf36.myshopify.com",
+        "details_label": "View details",
+        "media_asset": "cm-v2-prod-media-wise24.webp",
+        "media_alt": "Wise24 chat answering a shopper looking for a summer wedding dress",
+        "media_width": 1456,
+        "media_height": 1030,
+        "media_fit": "framed",
+        "media_bg": "#e7f5ee",
+        "media_radius": 20
+      }
+    },
+    "pim": {
+      "type": "cm-product-showcase",
+      "settings": {
+        "anchor": "pim-plus",
+        "background": "grey",
+        "media_side": "right",
+        "logo_asset": "cm-v2-prod-logo-pim.svg",
+        "tile_bg": "#0d423e",
+        "name": "PIM Plus",
+        "tagline": "Product information management",
+        "badge": "Just launched",
+        "badge_tone": "teal",
+        "heading": "One source of truth for catalogues that live across a dozen systems.",
+        "text": "Sellers pull data from multiple suppliers and push it to multiple stores and marketplaces - and the catalogue drifts out of sync almost immediately. PIM Plus is the layer in between: supplier feeds in, clean normalised product data out to your Shopify stores and eBay, with inventory syncing both ways. Built for any niche.",
+        "features": "Sync product data from your suppliers and distributors\nNormalise, deduplicate and enrich in one central catalogue\nPublish to Shopify and eBay, with more channels planned\nTwo-way inventory sync so stock stays accurate everywhere\nOrder management across connected channels\nEngineered for millions of records with daily processing",
+        "check_color": "#0d423e",
+        "facts": "Status | Just launched\nBuilt for | Any niche\nChannels | Shopify · eBay\nAccess | Book a demo",
+        "facts_wrap": false,
+        "button_label": "See how it works",
+        "button_link": "/pages/pim-plus",
+        "button_2_label": "Book a demo",
+        "button_2_link": "/pages/pim-plus#contact",
+        "details_label": "View details",
+        "details_link": "/pages/pim-plus",
+        "media_asset": "cm-v2-prod-media-pim.webp",
+        "media_alt": "PIM Plus imports supplier feeds, enriches them and delivers to every channel",
+        "media_width": 1456,
+        "media_height": 1028,
+        "media_fit": "framed",
+        "media_bg": "#f2f6f4",
+        "media_radius": 20
+      }
+    },
+    "bound": {
+      "type": "cm-product-showcase",
+      "settings": {
+        "anchor": "cartmade-bound",
+        "background": "white",
+        "media_side": "left",
+        "logo_asset": "cm-v2-prod-logo-bound.svg",
+        "tile_bg": "#b6e551",
+        "name": "Cartmade Bound",
+        "tagline": "Done-for-you B2B outbound · Run by our team",
+        "badge": "Service",
+        "badge_tone": "amber",
+        "heading": "A predictable pipeline of meetings with the right decision-makers.",
+        "text": "Cartmade Bound is our done-for-you outbound service. A dedicated team runs your whole cold outreach engine, from market research to booked conversations, and every prospect gets a real, AI-powered audit of their own website - so your outreach opens with genuine insight instead of a generic pitch.",
+        "features": "Niche and ideal customer profile research, market mapping and lead scoring\nVerified decision-makers - the people who actually decide\nAn AI-powered audit of every prospect's website: SEO, speed, UX, checkout and more\nPersonalised, multi-touch sequences, including LinkedIn\nBrand-safe sending with deliverability set-up and monitoring\nDaily optimisation and clear reporting, with warm leads passed straight to you",
+        "check_color": "#d97706",
+        "facts": "Type | Done-for-you service\nBuilt for | B2B companies\nProven on | Our own pipeline\nStart with | A strategy call",
+        "facts_wrap": true,
+        "button_label": "See how it works",
+        "button_link": "/pages/cartmade-bound",
+        "button_2_label": "Book a strategy call",
+        "button_2_link": "/pages/cartmade-bound#contact",
+        "details_label": "View details",
+        "details_link": "/pages/cartmade-bound",
+        "media_asset": "cm-v2-prod-media-bound.webp",
+        "media_alt": "Cartmade Outbound sign-in screen: every lead, on one road",
+        "media_width": 1456,
+        "media_height": 820,
+        "media_fit": "framed",
+        "media_bg": "#161311",
+        "media_radius": 14
+      }
+    },
+    "marketwise": {
+      "type": "cm-product-showcase",
+      "settings": {
+        "anchor": "marketwise",
+        "background": "grey",
+        "media_side": "right",
+        "logo_asset": "cm-v2-prod-logo-marketwise.png",
+        "tile_bg": "transparent",
+        "name": "MarketWise Merchandiser",
+        "tagline": "Multi-market merchandising · Shopify App Store",
+        "badge": "Free plan",
+        "badge_tone": "green",
+        "heading": "One store, many markets - each one merchandised for its own shoppers.",
+        "text": "Selling across Shopify Markets usually means one storefront for everyone. MarketWise tailors it to each market: collections sorted by that market's bestsellers, labels based on its pricing, free-shipping thresholds per market, and back-in-stock alerts tied to the stock at the location that serves the shopper.",
+        "features": "Market-specific collection sorting by local bestsellers, newest or manual order\nBestseller lookback periods set per market\nDynamic product labels from market pricing, market sales and free-shipping eligibility\nFree shipping progress bar with a different threshold per market\nBack-in-stock emails based on each fulfilment location's inventory\nCustomisable emails with your own sending domain",
+        "check_color": "#b0128c",
+        "facts": "Built for | Multi-market stores\nStarter | Free · 2 markets\nPaid from | $49/mo\nMarkets | Up to unlimited",
+        "facts_wrap": true,
+        "button_label": "Visit MarketWise",
+        "button_link": "https://marketwise.cartmade.com/",
+        "button_2_label": "View on the App Store",
+        "button_2_link": "https://apps.shopify.com/marketwise-merchandiser",
+        "details_label": "View product details",
+        "media_asset": "cm-v2-prod-media-marketwise.webp",
+        "media_alt": "MarketWise features: collection sorting, back-in-stock alerts, product labels and free-shipping bar by market",
+        "media_width": 1456,
+        "media_height": 1028,
+        "media_fit": "framed",
+        "media_bg": "#f6e9f3",
+        "media_radius": 20
+      }
+    },
+    "compare": {
+      "type": "cm-product-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-autofit.png",
+            "logo_width": 96,
+            "logo_height": 20,
+            "name": "AutoFit AI",
+            "type": "Shopify app",
+            "platform": "Shopify App Store",
+            "best_for": "Auto parts stores",
+            "pricing": "From $19.99/month"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-wise24.png",
+            "logo_width": 58,
+            "logo_height": 26,
+            "name": "Wise24",
+            "type": "AI shopping assistant",
+            "platform": "Shopify App Store",
+            "best_for": "Any Shopify store",
+            "pricing": "Free plan · paid from $19.99/month"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-pim.png",
+            "logo_width": 76,
+            "logo_height": 24,
+            "name": "PIM Plus",
+            "type": "Product information platform",
+            "platform": "Web platform",
+            "best_for": "Brands, distributors, retailers",
+            "pricing": "Pricing on request"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "logo_asset": "cm-v2-prod-mark-outbound.svg",
+            "logo_width": 28,
+            "logo_height": 28,
+            "name": "Cartmade Outbound",
+            "type": "Lead pipeline tool",
+            "platform": "Web app (invite-only)",
+            "best_for": "Sales and outreach teams",
+            "pricing": "Invite-only"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-marketwise.png",
+            "logo_width": 28,
+            "logo_height": 28,
+            "name": "MarketWise: Merchandiser",
+            "type": "Shopify app",
+            "platform": "Shopify App Store",
+            "best_for": "Stores selling in several markets",
+            "pricing": "Free plan · paid from $49/month"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "small_title": "compare",
+        "heading": "Every product at a glance",
+        "text": "What each product is, where it runs and who it suits, so you can find the right one quickly."
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01"
+    "hero",
+    "autofit",
+    "wise24",
+    "pim",
+    "bound",
+    "marketwise",
+    "compare",
+    "contact"
   ]
 }

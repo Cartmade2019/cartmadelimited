@@ -1,0 +1,191 @@
+/* Product detail › setup steps (Figma: Product – AutoFit AI › 03 Merchant setup; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-asteps {
+  padding-block: var(--v2-section-y);
+  background: #fff;
+}
+
+.cm-scope .cmv2-asteps--grey {
+  background: #f8f8f8;
+}
+
+.cm-scope ol.cmv2-asteps__list {
+  display: grid;
+  gap: 12px;
+  margin: var(--v2-stack) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope li.cmv2-asteps__step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 41, 0.06);
+}
+
+.cm-scope .cmv2-asteps--white li.cmv2-asteps__step {
+  box-shadow: 0 12px 32px rgba(15, 23, 41, 0.06), 0 0 0 1px rgba(15, 23, 41, 0.02);
+}
+
+.cm-scope .cmv2-asteps__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cm-scope .cmv2-asteps__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  border-radius: 24px;
+  background: #0c4acc;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cm-scope .cmv2-asteps__icon {
+  width: 42px;
+  height: 42px;
+  padding: 4.2px;
+  stroke: #6c757d;
+}
+
+.cm-scope h3.cmv2-asteps__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-asteps__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #333;
+}
+
+.cm-scope p.cmv2-asteps__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e7e7e7;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #6c757d;
+}
+
+.cm-scope p.cmv2-asteps__note svg {
+  flex: none;
+}
+
+.cm-scope .cmv2-asteps__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope p.cmv2-asteps__help {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  color: #6c757d;
+}
+
+@media (min-width: 768px) {
+  .cm-scope ol.cmv2-asteps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .cm-scope li.cmv2-asteps__step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope h3.cmv2-asteps__title {
+    font-size: 22px;
+  }
+
+  .cm-scope p.cmv2-asteps__text {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-asteps__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cm-scope p.cmv2-asteps__help {
+    text-align: left;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope ol.cmv2-asteps__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cm-scope li.cmv2-asteps__step:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .cm-scope h3.cmv2-asteps__title {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope ol.cmv2-asteps__list {
+    gap: 24px;
+  }
+
+  .cm-scope li.cmv2-asteps__step {
+    padding: 36px;
+  }
+
+  .cm-scope h3.cmv2-asteps__title {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-asteps .cmv2-app-head__title {
+    flex-basis: auto;
+  }
+
+  .cm-scope .cmv2-asteps__actions {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .cm-scope .cmv2-asteps .cmv2-app-head {
+    --head-title: 528px;
+    align-items: flex-start;
+  }
+}
+
+/* Figma keeps a 1px spacer (plus a second 20px gap) between the text and the note */
+.cm-scope p.cmv2-asteps__text {
+  margin-bottom: 21px;
+}
+
+@media (max-width: 767px) {
+  .cm-scope p.cmv2-asteps__help {
+    text-align: left;
+  }
+}

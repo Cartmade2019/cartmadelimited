@@ -1,0 +1,21 @@
+{% doc %}
+  Section header shared by the product detail sections (Figma: Product page › … › Section header):
+  blue-dot eyebrow and heading on the left, intro on the right from 1024px. Styles live in cm-v2-app.css.
+
+  @param {string} [eyebrow] - Small title.
+  @param {string} heading - Section heading (h2).
+  @param {string} [intro] - Intro text.
+  @param {string} [id] - Heading id, for aria-labelledby.
+  @param {string} [class] - Extra classes on the wrapper.
+{% enddoc %}
+<div class="cmv2-app-head {{ class }}">
+  <div class="cmv2-app-head__title">
+    {%- if eyebrow != blank -%}
+      <p class="cmv2-app-head__eyebrow">{{ eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="cmv2-app-head__h2"{% if id != blank %} id="{{ id }}"{% endif %}>{{ heading | escape }}</h2>
+  </div>
+  {%- if intro != blank -%}
+    <p class="cmv2-app-head__intro">{{ intro | escape }}</p>
+  {%- endif -%}
+</div>

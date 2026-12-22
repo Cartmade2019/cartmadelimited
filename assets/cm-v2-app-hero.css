@@ -1,0 +1,385 @@
+/* Product detail hero (Figma: Product – AutoFit AI › 01 Hero (product); frames 390 / 768 / 1024 / 1280 / 1440 / 1920).
+   The floating header sits over the top padding. */
+.cm-scope .cmv2-ahero {
+  --ah-top: 110px;
+  --ah-bottom: 19px;
+  --ah-mq: 0.45; /* logo scale against the 1440 frame (Figma 390 shrinks to 0.27; kept legible) */
+  padding: var(--ah-top) 0 var(--ah-bottom);
+  background: #fff;
+  overflow: hidden;
+}
+
+.cm-scope .cmv2-ahero__body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cm-scope .cmv2-ahero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.cm-scope .cmv2-ahero__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.cm-scope .cmv2-ahero__icon {
+  display: block;
+  flex: none;
+  width: 65px;
+  height: 65px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cm-scope h1.cmv2-ahero__name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: #161616;
+}
+
+.cm-scope hr.cmv2-ahero__rule {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: #e2e2e2;
+}
+
+.cm-scope p.cmv2-ahero__text,
+.cm-scope p.cmv2-ahero__label,
+.cm-scope p.cmv2-ahero__value {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.cm-scope .cmv2-ahero__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cm-scope p.cmv2-ahero__label {
+  font-weight: 700;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-ahero__value--rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #161616;
+}
+
+.cm-scope .cmv2-ahero__actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.cm-scope a.cmv2-ahero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px 15px 28px;
+  border: 1px solid #161616;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cm-scope a.cmv2-ahero__btn--dark {
+  flex: 1 1 0;
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-ahero__btn--outline {
+  flex: 0 0 170px;
+  color: #161616;
+}
+
+.cm-scope a.cmv2-ahero__btn--dark:hover {
+  background: #333;
+}
+
+.cm-scope a.cmv2-ahero__btn--outline:hover {
+  background: #161616;
+  color: #fff;
+}
+
+/* ---------- Visual ---------- */
+.cm-scope .cmv2-ahero__visual {
+  margin-inline: calc(var(--v2-gutter) * -1); /* Figma 390: full bleed */
+}
+
+.cm-scope .cmv2-ahero__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0e44ab;
+}
+
+.cm-scope .cmv2-ahero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-scope .cmv2-ahero__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 10%; /* Figma: 72.8 x 51.6 on a 728px player */
+  aspect-ratio: 72.8 / 51.6;
+  padding-left: 0.4%;
+  border-radius: 12px;
+  background: #f03;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s;
+}
+
+.cm-scope .cmv2-ahero__play svg {
+  width: 27%;
+  height: auto;
+}
+
+.cm-scope a.cmv2-ahero__media:hover .cmv2-ahero__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* ---------- Logo marquee ---------- */
+.cm-scope .cmv2-ahero__brands {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.cm-scope p.cmv2-ahero__brands-label {
+  margin: 0 0 calc(12.7px * var(--ah-mq));
+  font-family: Inter, system-ui, sans-serif;
+  font-size: max(9px, calc(10.5px * var(--ah-mq)));
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: 0.0857em;
+  text-transform: uppercase;
+  color: #55637d;
+}
+
+.cm-scope .cmv2-ahero__marquee {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: calc(51px * var(--ah-mq));
+}
+
+.cm-scope .cmv2-ahero__marquee::before,
+.cm-scope .cmv2-ahero__marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: calc(165px * var(--ah-mq));
+  pointer-events: none;
+}
+
+.cm-scope .cmv2-ahero__marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #fafbfb, rgba(250, 251, 251, 0));
+}
+
+.cm-scope .cmv2-ahero__marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #fafbfb, rgba(250, 251, 251, 0));
+}
+
+.cm-scope ul.cmv2-ahero__track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(44.2px * var(--ah-mq));
+  margin: 0;
+  padding: 0 calc(44.2px * var(--ah-mq)) 0 0;
+  list-style: none;
+  animation: cmv2-ahero-marquee 50s linear infinite;
+}
+
+.cm-scope li.cmv2-ahero__brand {
+  flex: none;
+  width: calc(var(--w) * 1px * var(--ah-mq));
+  height: calc(var(--h) * 1px * var(--ah-mq));
+}
+
+.cm-scope li.cmv2-ahero__brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes cmv2-ahero-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-scope ul.cmv2-ahero__track {
+    animation: none;
+  }
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 140px;
+    --ah-bottom: 26px;
+    --ah-mq: 0.533;
+  }
+
+  .cm-scope .cmv2-ahero__body {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-ahero__app {
+    flex-wrap: nowrap;
+  }
+
+  .cm-scope h1.cmv2-ahero__name {
+    font-size: 22px;
+  }
+
+  .cm-scope p.cmv2-ahero__text,
+  .cm-scope p.cmv2-ahero__label,
+  .cm-scope p.cmv2-ahero__value {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .cm-scope a.cmv2-ahero__btn {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .cm-scope a.cmv2-ahero__btn--dark {
+    flex: none;
+  }
+
+  .cm-scope a.cmv2-ahero__btn--outline {
+    flex: 0 0 184px;
+    justify-content: flex-start;
+  }
+
+  .cm-scope .cmv2-ahero__visual {
+    margin-inline: 0;
+  }
+
+  .cm-scope .cmv2-ahero__media {
+    border-radius: 15px;
+  }
+
+  .cm-scope .cmv2-ahero__brands {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- 1024: copy left, visual right ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ahero {
+    --ah-bottom: 28px;
+    --ah-mq: 0.711;
+  }
+
+  .cm-scope .cmv2-ahero__body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cm-scope .cmv2-ahero__copy {
+    flex: 0 1 407px;
+  }
+
+  .cm-scope .cmv2-ahero__visual {
+    flex: 0 1 497px;
+  }
+
+  .cm-scope .cmv2-ahero__media {
+    border-radius: 15.167px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-ahero {
+    --ah-bottom: 38px;
+    --ah-mq: 0.889;
+  }
+
+  .cm-scope .cmv2-ahero__copy {
+    flex-basis: 470px;
+  }
+
+  .cm-scope .cmv2-ahero__visual {
+    flex-basis: 650px;
+  }
+
+  .cm-scope h1.cmv2-ahero__name {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-ahero {
+    --ah-mq: 1;
+  }
+
+  .cm-scope .cmv2-ahero__copy {
+    flex-basis: 528px;
+  }
+
+  .cm-scope .cmv2-ahero__visual {
+    flex-basis: 728px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-ahero {
+    --ah-top: 135px;
+    --ah-bottom: 60px;
+    --ah-mq: 1.333;
+  }
+
+  .cm-scope .cmv2-ahero__body {
+    min-height: 643px;
+    padding-right: 75px;
+  }
+
+  .cm-scope .cmv2-ahero__copy {
+    flex-basis: 491px;
+  }
+
+  .cm-scope .cmv2-ahero__visual {
+    flex-basis: 1050px;
+  }
+}

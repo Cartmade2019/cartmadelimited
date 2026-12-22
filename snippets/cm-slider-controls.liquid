@@ -1,0 +1,22 @@
+{% doc %}
+  Dots + prev/next buttons for a [data-cm-slider] (cm-wp.js). Styled by .cmv2-slider-controls in cm-v2.css.
+
+  @param {string} [label] - What one slide is, for the button names. Default 'slide'.
+  @param {string} [class] - Extra classes.
+{% enddoc %}
+{%- assign slide_label = label | default: 'slide' -%}
+<div class="cmv2-slider-controls {{ class }}">
+  <div data-cm-dots></div>
+  <div class="cmv2-slider-controls__arrows">
+    <button type="button" data-cm-prev aria-label="Previous {{ slide_label | escape }}">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" data-cm-next aria-label="Next {{ slide_label | escape }}">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>

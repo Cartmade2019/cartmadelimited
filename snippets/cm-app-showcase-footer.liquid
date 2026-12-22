@@ -1,0 +1,21 @@
+{% doc %}
+  Footer row of a cm-app-showcase card: "See it in action" link and the "Try:" hint.
+
+  @param {object} b - The feature block's settings.
+  @param {object} s - The section's settings.
+{% enddoc %}
+{%- assign url = b.link | default: s.link -%}
+{%- if s.link_label != blank or b.hint != blank -%}
+  <div class="cmv2-ashow__foot">
+    {%- if s.link_label != blank and url != blank -%}
+      <a class="cmv2-ashow__link" href="{{ url }}"{% if url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+        {{- s.link_label | escape -}}
+        <span class="visually-hidden"> – {{ b.title | escape }}</span>
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 16 %}
+      </a>
+    {%- endif -%}
+    {%- if b.hint != blank -%}
+      <p class="cmv2-ashow__hint">{{ b.hint | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,210 @@
+/* Shared pieces of the product detail pages (Figma: Product page › Product – AutoFit AI / Wise24 / PIM Plus /
+   MarketWise / Cartmade Bound): section header and pill buttons. Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+
+/* ---------- Section header ---------- */
+.cm-scope .cmv2-app-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-app-head__title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cm-scope p.cmv2-app-head__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  text-transform: lowercase;
+  color: #161616;
+}
+
+.cm-scope .cmv2-app-head__eyebrow::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0c4acc;
+}
+
+.cm-scope .cmv2-app-head--plain .cmv2-app-head__eyebrow::before {
+  display: none;
+}
+
+.cm-scope h2.cmv2-app-head__h2 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-app-head__intro {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.cm-scope .cmv2-on-dark :is(p.cmv2-app-head__eyebrow, h2.cmv2-app-head__h2, p.cmv2-app-head__intro) {
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-app-head {
+    gap: 20px;
+  }
+
+  .cm-scope p.cmv2-app-head__eyebrow,
+  .cm-scope p.cmv2-app-head__intro {
+    font-size: 20px;
+  }
+
+  .cm-scope h2.cmv2-app-head__h2 {
+    font-size: 52px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-app-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-app-head__title {
+    flex: 0 1 var(--head-title, 504px);
+  }
+
+  .cm-scope p.cmv2-app-head__intro {
+    flex: 0 1 var(--head-intro, 375px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-app-head {
+    --head-title: 626px;
+    --head-intro: 466px;
+  }
+
+  .cm-scope h2.cmv2-app-head__h2 {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-app-head {
+    --head-title: 618px;
+    --head-intro: 480px;
+    align-items: center;
+  }
+
+  .cm-scope h2.cmv2-app-head__h2 {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-app-head {
+    --head-title: 1000px;
+  }
+
+  .cm-scope h2.cmv2-app-head__h2 {
+    line-height: 1.1;
+  }
+}
+
+/* ---------- Pill buttons ---------- */
+.cm-scope .cmv2-app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cm-scope a.cmv2-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18.5px;
+  min-height: 52px;
+  padding: 14px 24px 14px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cm-scope a.cmv2-app-btn--dark {
+  background: #000;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-app-btn--dark:hover {
+  background: #333;
+}
+
+.cm-scope a.cmv2-app-btn--outline {
+  border-color: #161616;
+  color: #161616;
+}
+
+.cm-scope a.cmv2-app-btn--outline:hover {
+  background: #161616;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-app-btn--light {
+  background: #fff;
+  color: #161616;
+}
+
+.cm-scope a.cmv2-app-btn--light:hover {
+  background: #e9e9e9;
+}
+
+.cm-scope a.cmv2-app-btn--outline-light {
+  border-color: #fff;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-app-btn--outline-light:hover {
+  background: #fff;
+  color: #161616;
+}
+
+.cm-scope .cmv2-app-btn__arrow {
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .cm-scope .cmv2-app-actions--stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  /* Figma phones: full-width 54px buttons, label left and arrow right */
+  .cm-scope .cmv2-app-actions--stack a.cmv2-app-btn,
+  .cm-scope .cmv2-asteps__actions a.cmv2-app-btn {
+    justify-content: space-between;
+    min-height: 54px;
+  }
+
+  .cm-scope a.cmv2-app-btn {
+    font-size: 16px;
+  }
+}

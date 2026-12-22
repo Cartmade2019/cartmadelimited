@@ -1,0 +1,38 @@
+{% doc %}
+  One App Store review card for cm-app-reviews.
+
+  @param {object} block - The review block.
+  @param {string} stars - Five star SVGs.
+  @param {string} verified - Verified badge text.
+{% enddoc %}
+{%- assign b = block.settings -%}
+<li class="cmv2-arev__card" {{ block.shopify_attributes }}>
+  <div class="cmv2-arev__card-head">
+    <div class="cmv2-arev__stars" role="img" aria-label="5 out of 5 stars">{{ stars }}</div>
+    {%- if verified != blank -%}
+      <span class="cmv2-arev__verified">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {{- verified | escape -}}
+      </span>
+    {%- endif -%}
+  </div>
+  <blockquote class="cmv2-arev__quote"><p>“{{ b.quote | escape }}”</p></blockquote>
+  <div class="cmv2-arev__who">
+    <span class="cmv2-arev__logo{% if b.logo == blank and b.logo_asset == blank %} cmv2-arev__logo--initial{% endif %}">
+      {%- if b.logo != blank -%}
+        {{ b.logo | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+      {%- elsif b.logo_asset != blank -%}
+        <img src="{{ b.logo_asset | asset_url }}" alt="" loading="lazy" width="120" height="28">
+      {%- else -%}
+        {{- b.initial | default: b.name | slice: 0 | escape -}}
+      {%- endif -%}
+    </span>
+    <p class="cmv2-arev__name">
+      {{- b.name | escape -}}
+      {%- if b.meta != blank -%}<span>{{ b.meta | escape }}</span>{%- endif -%}
+    </p>
+    {%- if b.date != blank -%}
+      <p class="cmv2-arev__date">{{ b.date | escape }}</p>
+    {%- endif -%}
+  </div>
+</li>

@@ -1,0 +1,748 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cm-app-hero",
+      "blocks": {
+        "logo_01": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-01.png",
+            "alt": "BOP Automotive",
+            "width": 82,
+            "height": 41
+          }
+        },
+        "logo_02": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-02.png",
+            "alt": "Majestic Car Mats",
+            "width": 67,
+            "height": 38
+          }
+        },
+        "logo_03": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-03.png",
+            "alt": "Custom Dynamics",
+            "width": 58,
+            "height": 39
+          }
+        },
+        "logo_04": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-04.png",
+            "alt": "Brand",
+            "width": 52,
+            "height": 36
+          }
+        },
+        "logo_05": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-05.png",
+            "alt": "Standard Auto Part",
+            "width": 192,
+            "height": 34
+          }
+        },
+        "logo_06": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-06.png",
+            "alt": "Brand",
+            "width": 45,
+            "height": 45
+          }
+        },
+        "logo_07": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-07.png",
+            "alt": "Axess Online Shop",
+            "width": 129,
+            "height": 33
+          }
+        },
+        "logo_08": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-08.png",
+            "alt": "Corsa Components",
+            "width": 153,
+            "height": 19
+          }
+        },
+        "logo_09": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-09.png",
+            "alt": "HSP",
+            "width": 109,
+            "height": 30
+          }
+        },
+        "logo_10": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-10.png",
+            "alt": "Guaranteed Auto Parts",
+            "width": 127,
+            "height": 33
+          }
+        },
+        "logo_11": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-11.png",
+            "alt": "OnlyXpedition",
+            "width": 146,
+            "height": 33
+          }
+        },
+        "logo_12": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-12.png",
+            "alt": "West End Outdoors",
+            "width": 76,
+            "height": 51
+          }
+        },
+        "logo_13": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-13.png",
+            "alt": "LCWRGS",
+            "width": 116,
+            "height": 39
+          }
+        },
+        "logo_14": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-14.png",
+            "alt": "Hooroo",
+            "width": 154,
+            "height": 25
+          }
+        },
+        "logo_15": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-15.png",
+            "alt": "Bavmods",
+            "width": 139,
+            "height": 42
+          }
+        },
+        "logo_16": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-16.png",
+            "alt": "Krovor",
+            "width": 76,
+            "height": 51
+          }
+        },
+        "logo_17": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-17.png",
+            "alt": "Autra'Go",
+            "width": 124,
+            "height": 36
+          }
+        },
+        "logo_18": {
+          "type": "logo",
+          "settings": {
+            "image_asset": "cm-v2-autofit-brand-18.png",
+            "alt": "Custom Vette Parts",
+            "width": 76,
+            "height": 51
+          }
+        }
+      },
+      "block_order": [
+        "logo_01",
+        "logo_02",
+        "logo_03",
+        "logo_04",
+        "logo_05",
+        "logo_06",
+        "logo_07",
+        "logo_08",
+        "logo_09",
+        "logo_10",
+        "logo_11",
+        "logo_12",
+        "logo_13",
+        "logo_14",
+        "logo_15",
+        "logo_16",
+        "logo_17",
+        "logo_18"
+      ],
+      "settings": {
+        "icon_asset": "cm-v2-autofit-icon.png",
+        "name": "AutoFit AI – Year Make Model",
+        "text": "AutoFit AI is a Shopify app for auto parts stores. Shoppers can search by Year, Make and Model, VIN or registration number (VRN), get personalised recommendations from the AI Parts Assistant and verify compatibility before they buy.",
+        "fields": "Pricing | From $19.99/month. Free trial available.",
+        "rating_label": "Rating",
+        "rating": "4.7",
+        "rating_count": "7",
+        "button_1_label": "Install on Shopify",
+        "button_1_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "button_2_label": "View demo store",
+        "button_2_link": "https://autofitai.app",
+        "media_asset": "cm-v2-autofit-video.webp",
+        "media_width": 1280,
+        "media_height": 720,
+        "media_alt": "AutoFit AI: only parts that fit. Year, make, model search and an AI parts assistant for Shopify.",
+        "video_url": "https://www.youtube.com/watch?v=ZoQpf6DqMuo",
+        "video_label": "Watch the AutoFit AI video on YouTube",
+        "brands_label": "Trusted by world-class auto parts brands"
+      }
+    },
+    "features": {
+      "type": "cm-app-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-filter.svg",
+            "number": "01",
+            "badge": "",
+            "title": "Show all compatible vehicles",
+            "subtitle": "Shoppers see only the parts that fit – in three clicks.",
+            "text": "Three dropdowns in your header, collections and search page filter the whole catalogue to one vehicle.",
+            "shoppers": "No more scrolling past parts for other cars – every result on the page fits theirs.",
+            "store": "Higher add-to-cart rates and fewer \"does this fit?\" emails, with no code to add.",
+            "tags": "Header, Collections, Search page",
+            "image_alt": "Year / Make / Model search widget with make, model and year dropdowns",
+            "image_asset": "cm-v2-autofit-feature-1.webp"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-car.svg",
+            "number": "02",
+            "badge": "",
+            "title": "Look up a VIN or registration number",
+            "subtitle": "Customers who don't know their model still find the right part.",
+            "text": "One plate or VIN input identifies the exact vehicle; those who prefer dropdowns can still pick year, make and model.",
+            "shoppers": "Type the plate, get the car – no engine codes or trim levels to look up first.",
+            "store": "Works for UK, US, CA, AU and EU plates, so one setup serves every market you sell to.",
+            "tags": "UK · US · CA · AU · EU & more, Plate, VIN decode",
+            "image_alt": "Registration plate and VIN lookup widget with country flags",
+            "image_asset": "cm-v2-autofit-feature-2.webp"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-badge-check.svg",
+            "number": "03",
+            "badge": "",
+            "title": "Check the fit on the product page",
+            "subtitle": "A clear \"fits your car\" answer before anyone pays.",
+            "text": "Every product page checks the part against the shopper's saved vehicle and shows fits or doesn't fit.",
+            "shoppers": "Buy with confidence instead of opening forums and tabs to double-check.",
+            "store": "Wrong-part returns – 30–40% of auto parts returns – drop, and so do refund and restocking costs.",
+            "tags": "Product page, Fits / doesn't fit",
+            "image_alt": "Product page showing a 'This part fits your vehicle' confirmation",
+            "image_asset": "cm-v2-autofit-feature-3.webp"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-table.svg",
+            "number": "04",
+            "badge": "",
+            "title": "Show all compatible vehicles",
+            "subtitle": "One part, many models – shoppers see at a glance if theirs is covered.",
+            "text": "A searchable, sortable list of every vehicle a part fits, right on the product page.",
+            "shoppers": "Find their make and year in seconds, even when a part covers dozens of applications.",
+            "store": "Universal and multi-fit parts sell without a wall of text or a support ticket.",
+            "tags": "Product page, Sortable list",
+            "image_alt": "Compatible vehicles table with year, make, model and engine columns",
+            "image_asset": "cm-v2-autofit-feature-4.webp"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-warehouse.svg",
+            "number": "05",
+            "badge": "",
+            "title": "Save vehicles in My Garage",
+            "subtitle": "Repeat customers start where they left off.",
+            "text": "A slide-out garage saves each shopper's vehicles and lets them switch between the cars they own.",
+            "shoppers": "Come back next month and the right car is already selected – no re-entering details.",
+            "store": "Smoother repeat orders and a store that remembers the household's whole fleet.",
+            "tags": "Saved vehicles, Returning shoppers",
+            "image_alt": "My Garage panel listing saved vehicles",
+            "image_asset": "cm-v2-autofit-feature-5.webp"
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "cm-v2-icon-bot.svg",
+            "number": "06",
+            "badge": "NEW",
+            "title": "Ask the AI Parts Assistant",
+            "subtitle": "A parts expert on every page, answering in plain words, 24/7.",
+            "text": "Shoppers describe what they need; the assistant confirms their car, shows only parts that fit, and takes them to checkout and order tracking inside the chat.",
+            "shoppers": "\"Brakes squeal, what do I need?\" gets a real answer at 11pm, not a reply the next morning.",
+            "store": "Sales close in the chat while your team spends less time on fitment questions.",
+            "tags": "Floating bar, All pages",
+            "image_alt": "AI Parts Assistant chat on desktop and mobile",
+            "image_asset": "cm-v2-autofit-feature-6.webp"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ],
+      "settings": {
+        "anchor": "features",
+        "eyebrow": "storefront features",
+        "heading": "What AutoFit AI adds to your Shopify store",
+        "intro": "Ready-made storefront widgets that help customers find, check and save the parts that fit – no coding required.",
+        "shoppers_label": "For shoppers",
+        "store_label": "For your store",
+        "button_1_label": "Install – 14 days free trial",
+        "button_1_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "button_2_label": "See it on the demo store",
+        "button_2_link": "https://autofitai.app"
+      }
+    },
+    "setup": {
+      "type": "cm-app-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "cm-v2-icon-rocket.svg",
+            "title": "Install AutoFit AI",
+            "text": "Add the app from the Shopify App Store. It installs as a theme app embed, so nothing in your theme code changes.",
+            "note": "2 minutes · Shopify App Store"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "cm-v2-icon-file-spreadsheet.svg",
+            "title": "Match your parts to vehicles",
+            "text": "Upload a CSV file of fitment data, or add vehicle details to each part manually from the AutoFit dashboard.",
+            "note": "CSV import or manual · Year, Make, Model"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "cm-v2-icon-layout-template.svg",
+            "title": "Choose and test your widgets",
+            "text": "Add a vehicle selector and a product-page fit check. Try a part you know fits and one you know doesn’t.",
+            "note": "Vehicle selector · Fit check · My Garage"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "anchor": "setup",
+        "background": "white",
+        "eyebrow": "merchant setup",
+        "heading": "Set up vehicle search in Shopify",
+        "intro": "Three steps from install to a working fit check. Most stores are live in under five minutes, with no code and no theme changes.",
+        "button_1_label": "View setup guide",
+        "button_1_link": "https://autofitai.app",
+        "button_2_label": "Install from the Shopify App Store",
+        "button_2_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "note": "Need a hand? Our team imports your first fitment file for free."
+      }
+    },
+    "reviews": {
+      "type": "cm-app-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "featured": true,
+            "quote": "Excellent app and even better customer support. AutoFit has been a great addition to our Shopify store and gives us exactly the vehicle fitment functionality we were looking for, including Year/Make/Model, VIN, license plate lookup, saved vehicles, search results, and product-level fitment. What really impressed me was the support. Bishow was extremely responsive, helpful, and willing to work through the details with us. Highly recommend AutoFit to any automotive Shopify store looking for a professional vehicle fitment solution.",
+            "logo_asset": "cm-v2-autofit-review-fortclad.png",
+            "initial": "",
+            "name": "Fortclad Auto",
+            "meta": "United States · new to the app",
+            "date": "September 4, 2026"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "featured": true,
+            "quote": "AutoFit AI has been a fantastic addition to our Shopify store. The Year/Make/Model filter works flawlessly and has made it significantly easier for our customers to find the exact products they need. Since installing it, we’ve seen a smoother shopping experience and better product discovery, which has positively impacted our business. I also want to specifically highlight the outstanding support from Bipul. Overall, this app delivers real value, both in functionality and customer support.",
+            "logo_asset": "cm-v2-autofit-review-majestic.png",
+            "initial": "",
+            "name": "Majestic Car Mats ®",
+            "meta": "United States · 2 months using the app",
+            "date": "February 26, 2026"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "featured": false,
+            "quote": "Great plugin & hats off to the support team.",
+            "logo_asset": "cm-v2-autofit-review-axess.png",
+            "initial": "",
+            "name": "Axess Online Shop",
+            "meta": "Mauritius · 20 days using the app",
+            "date": "August 3, 2026"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "featured": false,
+            "quote": "Great look up app.",
+            "logo_asset": "cm-v2-autofit-review-carpanels.png",
+            "initial": "",
+            "name": "Carpanelsdirect",
+            "meta": "United Kingdom · 4 months using the app",
+            "date": "February 9, 2026"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "featured": false,
+            "quote": "Great support and the app works as expected. Recommended! Thank you.",
+            "logo_asset": "",
+            "initial": "P",
+            "name": "PrimeDrive",
+            "meta": "United Kingdom · 3 days using the app",
+            "date": "January 10, 2026"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "anchor": "reviews",
+        "eyebrow": "merchant reviews",
+        "heading": "What auto parts stores say about AutoFit AI",
+        "intro": "Verified reviews from the Shopify App Store. Merchants mention the fitment accuracy, the Year / Make / Model filter and the support team by name.",
+        "rating": "4.7",
+        "count": "7",
+        "summary": "Overall rating from 7 reviews on the Shopify App Store",
+        "breakdown": "5 | 6\n4 | 0\n3 | 0\n2 | 0\n1 | 1",
+        "button_label": "Read all reviews on the App Store",
+        "button_link": "https://apps.shopify.com/autofit-ai-year-make-model/reviews",
+        "verified_label": "Verified · Shopify App Store"
+      }
+    },
+    "problems": {
+      "type": "cm-app-problems",
+      "blocks": {
+        "problem_1": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-shopping-cart.svg",
+            "title": "\"Will this fit my car?\"",
+            "problem": "Shoppers hesitate at the product page, open a tab to check, and never come back. Unsure means unsold.",
+            "solution": "Year / Make / Model search narrows the whole store to their vehicle, and every product page shows a clear fits / doesn't-fit answer before checkout.",
+            "pill": "Fitment verification"
+          }
+        },
+        "problem_2": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-arrow-right-left.svg",
+            "title": "Wrong-part returns eat the margin",
+            "problem": "30–40% of auto parts returns are fitment errors – refunds, return postage and restocking on every one.",
+            "solution": "Parts are verified against the shopper's exact vehicle before they buy, so the wrong part is never ordered in the first place.",
+            "pill": "Verified fitment"
+          }
+        },
+        "problem_3": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-bot.svg",
+            "title": "Fit questions pile up in support",
+            "problem": "Email and chat fill with \"does this fit a 2015 Caddy?\", and sales wait on your team's answers.",
+            "solution": "The AI Parts Assistant answers fit questions in plain words, 24/7, on every page – and lets shoppers buy without leaving the chat.",
+            "pill": "AI Parts Assistant"
+          }
+        },
+        "problem_4": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-car.svg",
+            "title": "Shoppers don't know their make and model",
+            "problem": "Engine codes, trims and model years stop many customers before they even start searching.",
+            "solution": "One plate input decodes a UK, US, CA, AU or EU registration or a VIN in seconds, so the vehicle is identified without a dropdown marathon.",
+            "pill": "Registration & VIN lookup"
+          }
+        },
+        "problem_5": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-history.svg",
+            "title": "Returning customers start from scratch",
+            "problem": "Every repeat visit means re-entering the same vehicle – friction that costs repeat orders.",
+            "solution": "My Garage saves each shopper's vehicles, so their next visit opens with the right car already selected.",
+            "pill": "My Garage"
+          }
+        },
+        "problem_6": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-file-spreadsheet.svg",
+            "title": "Fitment data lives in spreadsheets",
+            "problem": "Applications sit in CSVs and distributor files that never make it to the storefront.",
+            "solution": "Bulk CSV upload or manual entry puts that data to work store-wide, from homepage to checkout – no code, live in under five minutes.",
+            "pill": "CSV import"
+          }
+        }
+      },
+      "block_order": [
+        "problem_1",
+        "problem_2",
+        "problem_3",
+        "problem_4",
+        "problem_5",
+        "problem_6"
+      ],
+      "settings": {
+        "anchor": "problems",
+        "eyebrow": "problems autofit ai solves",
+        "heading": "Why shoppers leave without the part – and how AutoFit AI makes every part a sure fit",
+        "intro": "Fitment doubt is the biggest leak in an auto parts store. AutoFit AI closes it at every step: it identifies the vehicle, shows only parts that fit, confirms the match before checkout and answers the rest 24/7 – so the problems below stop costing you sales.",
+        "problem_label": "The problem",
+        "solution_label": "How AutoFit AI solves it",
+        "button_1_label": "Install – 14 days free trial",
+        "button_1_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "button_2_label": "See it on the demo store",
+        "button_2_link": "https://autofitai.app"
+      }
+    },
+    "use_cases": {
+      "type": "cm-app-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-globe.svg",
+            "title": "UK and EU stores: search by registration",
+            "text": "Shoppers type their plate and the vehicle is confirmed instantly – no need to know engine codes or trim levels before they can browse."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-gauge.svg",
+            "title": "US and Canadian stores: VIN decode",
+            "text": "A 17-character VIN resolves to the exact year, make and model, so fitment checks are right even across mid-year changes."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-store.svg",
+            "title": "Universal parts alongside fitted parts",
+            "text": "Tools, fluids and accessories keep selling normally while vehicle-specific parts get fitment search, verification and the compatible-vehicles table."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-database.svg",
+            "title": "Large catalogues with thousands of fitments",
+            "text": "Import fitment data by CSV or manage it in PIMPlus, then let AutoFit AI deliver it store-wide – from homepage search to checkout."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "anchor": "who-its-for",
+        "background": "grey",
+        "eyebrow": "who it is for",
+        "heading": "Built for the way auto parts stores actually sell",
+        "intro": "From plate lookup in the UK to VIN decode in the US, universal parts next to fitted ones and catalogues with thousands of applications – the same app covers every storefront.",
+        "columns_desktop": 2,
+        "columns_wide": 4
+      }
+    },
+    "faq": {
+      "type": "cm-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What data do I need?",
+            "answer": "<p>You’ll need to tell the app which vehicles each part fits. A VIN or registration number identifies a vehicle. Your catalogue provides the match between that vehicle and the part.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I sell universal products too?",
+            "answer": "<p>Yes. Tools, fluids and accessories keep selling normally, while vehicle-specific parts get fitment search, verification and the compatible-vehicles table.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can customers look up a registration number in my country?",
+            "answer": "<p>Registration and VIN lookup works for UK, US, CA, AU and EU plates, so one setup serves every market you sell to. Not sure about your market? Ask the AutoFit AI team and we’ll check it for you before you install.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need a developer?",
+            "answer": "<p>No. AutoFit AI installs as a theme app embed, so nothing in your theme code changes. Most stores are live in under five minutes.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What does the Starter plan include?",
+            "answer": "<p>Plans start from $19.99/month with a free trial. See the full plan comparison on the Shopify App Store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "style": "app",
+        "small_title": "questions before you install",
+        "heading": "Will AutoFit AI work with my catalogue?",
+        "text": "<p>Not sure about your market or your data? Ask the AutoFit AI team and we’ll check it for you before you install.</p>",
+        "button_label": "Compare plans on Shopify",
+        "button_link": "https://apps.shopify.com/autofit-ai-year-make-model#adp-pricing",
+        "visible": 10,
+        "output_schema": true
+      }
+    },
+    "cta": {
+      "type": "cm-app-cta",
+      "settings": {
+        "style": "blue",
+        "heading": "Ready to let customers shop by vehicle?",
+        "button_1_label": "Install on Shopify",
+        "button_1_link": "https://apps.shopify.com/autofit-ai-year-make-model",
+        "button_2_label": "View demo store",
+        "button_2_link": "https://autofitai.app",
+        "help_text": "Need help with your fitment data?",
+        "help_link_label": "Ask the AutoFit AI team",
+        "help_link": "#contact"
+      }
+    },
+    "more": {
+      "type": "cm-app-more",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-wise24.png",
+            "logo_width": 90,
+            "logo_height": 40,
+            "tag": "AI shopping assistant",
+            "name": "Wise24",
+            "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
+            "link_label": "wise24.ai",
+            "link": "/pages/wise24"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-pim.png",
+            "logo_width": 128,
+            "logo_height": 40,
+            "tag": "Product information platform",
+            "name": "PIM Plus",
+            "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
+            "link_label": "pimplus.com",
+            "link": "/pages/pim-plus"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-marketwise.png",
+            "logo_width": 48,
+            "logo_height": 48,
+            "tag": "Shopify app",
+            "name": "MarketWise: Merchandiser",
+            "text": "Merchandise each Shopify Market separately: collection sorting, product labels, free-shipping bars and back-in-stock alerts.",
+            "link_label": "Shopify App Store",
+            "link": "/pages/marketwise-merchandiser"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "eyebrow": "more from cartmade",
+        "heading": "Other products we build",
+        "intro": "Apps and platforms designed, built and supported by the same team."
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "setup",
+    "reviews",
+    "problems",
+    "use_cases",
+    "faq",
+    "cta",
+    "more",
+    "contact"
+  ]
+}

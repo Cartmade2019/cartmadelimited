@@ -1,0 +1,134 @@
+{%- comment -%}
+  Product detail › benefits rows (Figma: Product – PIM Plus › 04 What PIM Plus does for your business).
+  Header, then one card per capability: number + pill, title, text, a checklist and "for your team /
+  for your business" outcomes, beside a product panel. Panels are HTML (see .cmv2-apanel in
+  cm-v2-app-benefits.css) so they reflow on phones; an image can be used instead.
+  Copy and panel sit side by side from 1280px, alternating sides; they stack below that.
+  On phones the checklist and outcomes move below the panel, as in the 390 frame.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-benefits.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-abene-' | append: section.id
+-%}
+<section
+  class="cmv2-abene"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container">
+    {% render 'cm-app-head', eyebrow: s.eyebrow, heading: s.heading, intro: s.intro, id: head_id, class: 'cmv2-abene__head' %}
+
+    <ul class="cmv2-abene__rows" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="cmv2-abene__row{% if forloop.index0 == 1 or forloop.index0 == 3 or forloop.index0 == 5 %} cmv2-abene__row--flip{% endif %}" {{ block.shopify_attributes }}>
+          <div class="cmv2-abene__main">
+          <div class="cmv2-abene__copy">
+            <p class="cmv2-abene__top">
+              <span class="cmv2-abene__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              {%- if b.pill != blank -%}
+                <span class="cmv2-abene__pill">{{ b.pill | escape }}</span>
+              {%- endif -%}
+            </p>
+            <h3 class="cmv2-abene__title">{{ b.title | escape }}</h3>
+            {%- if b.text != blank -%}
+              <p class="cmv2-abene__text">{{ b.text | escape }}</p>
+            {%- endif -%}
+          </div>
+          <div class="cmv2-abene__details">
+            {%- if b.points != blank -%}
+              <ul class="cmv2-abene__points" role="list">
+                {%- assign points = b.points | newline_to_br | split: '<br />' -%}
+                {%- for point in points -%}
+                  {%- assign point_text = point | strip -%}
+                  {%- if point_text != blank -%}
+                    <li>{% render 'cm-svg', name: 'cm-v2-icon-check.svg', width: 16 %}<span>{{ point_text | escape }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if b.team != blank or b.business != blank -%}
+              <ul class="cmv2-abene__outcomes" role="list">
+                {%- if b.team != blank -%}
+                  <li class="cmv2-abene__outcome">
+                    <span class="cmv2-abene__tick" aria-hidden="true">{% render 'cm-svg', name: 'cm-v2-icon-check.svg', width: 12 %}</span>
+                    <span><strong>{{ s.team_label | escape }}</strong>{{ b.team | escape }}</span>
+                  </li>
+                {%- endif -%}
+                {%- if b.business != blank -%}
+                  <li class="cmv2-abene__outcome cmv2-abene__outcome--green">
+                    <span class="cmv2-abene__tick" aria-hidden="true">{% render 'cm-svg', name: 'cm-v2-icon-check.svg', width: 12 %}</span>
+                    <span><strong>{{ s.business_label | escape }}</strong>{{ b.business | escape }}</span>
+                  </li>
+                {%- endif -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          </div>
+          <div class="cmv2-abene__visual">
+            {%- if b.panel_html != blank -%}
+              {{ b.panel_html }}
+            {%- elsif b.image != blank -%}
+              {{ b.image | image_url: width: 1520 | image_tag: widths: '632, 948, 1264, 1520', sizes: '(min-width: 1280px) 45vw, 100vw', alt: b.image_alt, loading: 'lazy', class: 'cmv2-abene__img' }}
+            {%- elsif b.image_asset != blank -%}
+              <img class="cmv2-abene__img" src="{{ b.image_asset | asset_url }}" width="{{ b.image_width }}" height="{{ b.image_height }}" alt="{{ b.image_alt | escape }}" loading="lazy">
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if s.button_1_label != blank or s.button_2_label != blank -%}
+      <div class="cmv2-app-actions cmv2-app-actions--stack cmv2-abene__actions">
+        {% render 'cm-app-btn', label: s.button_1_label, url: s.button_1_link, style: 'dark', arrow: false %}
+        {% render 'cm-app-btn', label: s.button_2_label, url: s.button_2_link, style: 'outline', arrow: false %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App benefits rows",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small title", "default": "benefits, not just features" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "team_label", "label": "Team outcome label", "default": "For your team" },
+    { "type": "text", "id": "business_label", "label": "Business outcome label", "default": "For your business" },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label" },
+    { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Capability",
+      "settings": [
+        { "type": "text", "id": "pill", "label": "Pill" },
+        { "type": "textarea", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "points", "label": "Checklist", "info": "One per line" },
+        { "type": "textarea", "id": "team", "label": "For your team" },
+        { "type": "textarea", "id": "business", "label": "For your business" },
+        { "type": "header", "content": "Panel" },
+        { "type": "html", "id": "panel_html", "label": "Panel HTML", "info": "Uses the .cmv2-apanel classes. Leave empty to use an image." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Image theme asset (fallback)" },
+        { "type": "number", "id": "image_width", "label": "Image width", "default": 1264 },
+        { "type": "number", "id": "image_height", "label": "Image height", "default": 966 },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App benefits rows" }]
+}
+{% endschema %}

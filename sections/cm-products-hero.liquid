@@ -1,0 +1,229 @@
+{%- comment -%}
+  Products listing hero (Figma: Product page › Products listing › 01 Hero). Black page top with blue glows,
+  a centred headline whose last words carry a gradient, two buttons and a card per product.
+  Phones swipe through the cards (cm-wp.js [data-cm-slider]); from 768px they form a grid.
+{%- endcomment -%}
+{{ 'cm-v2-products-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign heading = section.settings.heading | escape | newline_to_br
+  assign highlight = section.settings.highlight | strip | escape
+  if highlight != blank
+    assign highlight_html = '<span class="cmv2-phero__grad">' | append: highlight | append: '</span>'
+    assign heading = heading | replace_first: highlight, highlight_html
+  endif
+-%}
+<div class="cm-page--products-page">
+  <section class="cmv2-phero cmv2-on-dark" aria-labelledby="cmv2-phero-title-{{ section.id }}">
+    <div class="cmv2-container cmv2-phero__intro">
+      {%- if section.settings.small_title != blank -%}
+        <p class="cmv2-phero__eyebrow">{{ section.settings.small_title | escape }}</p>
+      {%- endif -%}
+      <h1 class="cmv2-phero__title" id="cmv2-phero-title-{{ section.id }}">{{ heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="cmv2-phero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
+        <div class="cmv2-phero__actions">
+          {%- if section.settings.button_label != blank -%}
+            <a class="cmv2-phero__btn cmv2-phero__btn--light" href="{{ section.settings.button_link | default: '#products' }}">
+              {{- section.settings.button_label | escape -}}
+              <svg width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true" focusable="false">
+                <path d="M10.5 4.375v12.25M16.625 10.5 10.5 16.625 4.375 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a class="cmv2-phero__btn cmv2-phero__btn--ghost" href="{{ section.settings.button_2_link | default: '/pages/contact-us' }}">
+              {{- section.settings.button_2_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-phero__slider" data-cm-slider>
+        <ul class="swiper-wrapper cmv2-phero__cards" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign logo_asset = block.settings.logo_asset | strip -%}
+            <li class="swiper-slide cmv2-phero__card" {{ block.shopify_attributes }}>
+              <div class="cmv2-phero__card-top">
+                <span class="cmv2-phero__tile" style="background: {{ block.settings.tile_bg | default: '#2563eb' }};">
+                  {%- if block.settings.logo != blank -%}
+                    {% render 'cm-image', image: block.settings.logo, width: 120 %}
+                  {%- elsif logo_asset != blank -%}
+                    <img src="{{ logo_asset | asset_url }}" alt="" width="46" height="46" loading="lazy">
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.status != blank -%}
+                  <span class="cmv2-phero__status cmv2-phero__status--{{ block.settings.status_tone }}">
+                    {{- block.settings.status | escape -}}
+                  </span>
+                {%- endif -%}
+              </div>
+              <h2 class="cmv2-phero__name">{{ block.settings.name | escape }}</h2>
+              {%- if block.settings.text != blank -%}
+                <p class="cmv2-phero__card-text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <a class="cmv2-phero__card-link" href="{{ block.settings.link | default: '#' }}">
+                  {{- block.settings.link_label | escape -}}
+                  <span class="visually-hidden">: {{ block.settings.name | escape }}</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M3.5 8.5 8.5 3.5M8.5 8V3.5H4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cmv2-slider-controls cmv2-phero__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Products hero",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "default": "our products",
+      "label": "Small title"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "default": "We don't just build stores. We build\nthe software that runs them.",
+      "label": "Heading",
+      "info": "A new line starts a new line on wide screens."
+    },
+    {
+      "type": "text",
+      "id": "highlight",
+      "default": "software that runs them.",
+      "label": "Gradient words",
+      "info": "Words of the heading shown with the blue gradient."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "default": "Five products, designed, engineered and supported by our own team - born out of problems we kept hitting while building Shopify stores for merchants, and now used by stores around the world.",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Explore our products",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "default": "#products",
+      "label": "Button link",
+      "info": "#products scrolls to the first product."
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "default": "Talk to our team",
+      "label": "Second button label"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "logo_asset",
+          "label": "Theme asset logo",
+          "info": "Used when no logo is picked, for example cm-v2-prod-logo-autofit.svg."
+        },
+        {
+          "type": "text",
+          "id": "tile_bg",
+          "default": "#2563eb",
+          "label": "Logo tile background",
+          "info": "Any CSS colour or gradient."
+        },
+        {
+          "type": "text",
+          "id": "status",
+          "label": "Status"
+        },
+        {
+          "type": "select",
+          "id": "status_tone",
+          "label": "Status colour",
+          "default": "green",
+          "options": [
+            { "value": "green", "label": "Green" },
+            { "value": "violet", "label": "Violet" },
+            { "value": "teal", "label": "Teal" },
+            { "value": "amber", "label": "Amber" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "default": "Product",
+          "label": "Name"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "default": "See the product",
+          "label": "Link label"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "info": "A page URL, or #anchor of a product section on this page."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products hero"
+    }
+  ]
+}
+{% endschema %}

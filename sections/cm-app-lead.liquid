@@ -1,0 +1,165 @@
+{%- comment -%}
+  Product detail › light split hero (Figma: Product – Wise24 › 01 Brand hero).
+  App badge, H1, intro, a "who it's for" note, two buttons, a small print line and a stats row,
+  next to a product screenshot. Stacks below 1280px.
+  "Brand" style (Figma: Product – PIM Plus › 01 Brand hero) adds a breadcrumb, a logo, a category
+  tag and industry chips, with larger type and 60px buttons.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-lead.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="cmv2-alead cmv2-light-top{% if s.style == 'brand' %} cmv2-alead--brand{% endif %}"{% if s.accent != blank %} style="--alead-accent: {{ s.accent }};"{% endif %}>
+  <div class="cmv2-container cmv2-alead__inner">
+    <div class="cmv2-alead__copy">
+      {%- if s.crumb_current != blank -%}
+        <nav class="cmv2-alead__crumb" aria-label="Breadcrumb">
+          {%- if s.crumb_parent != blank -%}
+            <a href="{{ s.crumb_parent_link | default: '#' }}">{{ s.crumb_parent | escape }}</a>
+            <span aria-hidden="true">/</span>
+          {%- endif -%}
+          <span aria-current="page">{{ s.crumb_current | escape }}</span>
+        </nav>
+      {%- endif -%}
+      {%- if s.logo != blank -%}
+        <p class="cmv2-alead__logo">{{ s.logo | image_url: width: 492 | image_tag: height: 52, alt: s.logo_alt }}</p>
+      {%- elsif s.logo_asset != blank -%}
+        <p class="cmv2-alead__logo"><img src="{{ s.logo_asset | asset_url }}" width="{{ s.logo_width }}" height="{{ s.logo_height }}" alt="{{ s.logo_alt | escape }}"></p>
+      {%- endif -%}
+      {%- if s.category != blank -%}
+        <p class="cmv2-alead__category">{{ s.category | escape }}</p>
+      {%- endif -%}
+      {%- if s.badge != blank -%}
+        <p class="cmv2-alead__badge">
+          {%- if s.badge_icon != blank -%}
+            {{ s.badge_icon | image_url: width: 84 | image_tag: width: 28, height: 28, alt: '' }}
+          {%- elsif s.badge_icon_asset != blank -%}
+            <img src="{{ s.badge_icon_asset | asset_url }}" width="28" height="28" alt="">
+          {%- endif -%}
+          <span>{{ s.badge | escape }}</span>
+        </p>
+      {%- endif -%}
+      <h1 class="cmv2-alead__title">{{ s.heading | escape }}</h1>
+      {%- if s.text != blank -%}
+        <p class="cmv2-alead__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+      {%- if s.note != blank -%}
+        <p class="cmv2-alead__note">{{ s.note | escape }}</p>
+      {%- endif -%}
+      <div class="cmv2-alead__actions">
+        {%- if s.button_1_label != blank -%}
+          <a class="cmv2-alead__btn cmv2-alead__btn--dark" href="{{ s.button_1_link | default: '#' }}"{% if s.button_1_link contains '://' %} target="_blank" rel="noopener"{% endif %}><span>{{ s.button_1_label | escape }}</span>{% if s.button_arrows %}<svg class="cmv2-alead__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank -%}
+          <a class="cmv2-alead__btn cmv2-alead__btn--outline" href="{{ s.button_2_link | default: '#' }}"{% if s.button_2_link contains '://' %} target="_blank" rel="noopener"{% endif %}><span>{{ s.button_2_label | escape }}</span>{% if s.button_arrows %}<svg class="cmv2-alead__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.833 14.167 14.167 5.833M5.833 5.833h8.334v8.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+        {%- endif -%}
+      </div>
+      {%- if s.small_print != blank -%}
+        <p class="cmv2-alead__small">{{ s.small_print | escape }}</p>
+      {%- endif -%}
+      {%- if s.chips != blank -%}
+        <div class="cmv2-alead__chips">
+          {%- if s.chips_label != blank -%}
+            <p class="cmv2-alead__chips-label">{{ s.chips_label | escape }}</p>
+          {%- endif -%}
+          <ul role="list">
+            {%- assign chips = s.chips | newline_to_br | split: '<br />' -%}
+            {%- for chip in chips -%}
+              {%- assign chip_text = chip | strip -%}
+              {%- if chip_text != blank -%}
+                <li>{{ chip_text | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cmv2-alead__stats" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="cmv2-alead__stat-value">{{ block.settings.value | escape }}</span>
+              <span class="cmv2-alead__stat-label">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="cmv2-alead__visual">
+      {%- capture media -%}
+        {%- if s.media != blank -%}
+          {{ s.media | image_url: width: 2100 | image_tag: widths: '700, 1050, 1456, 2100', sizes: '(min-width: 1280px) 55vw, 100vw', alt: s.media_alt, fetchpriority: 'high' }}
+        {%- elsif s.media_asset != blank -%}
+          <img src="{{ s.media_asset | asset_url }}" width="{{ s.media_width }}" height="{{ s.media_height }}" alt="{{ s.media_alt | escape }}" fetchpriority="high">
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if s.media_link != blank -%}
+        <a href="{{ s.media_link }}"{% if s.media_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ media }}</a>
+      {%- else -%}
+        {{ media }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App hero (light)",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "default", "label": "App (badge and stats)" },
+        { "value": "brand", "label": "Brand (breadcrumb, logo and chips)" }
+      ],
+      "default": "default"
+    },
+    { "type": "color", "id": "accent", "label": "Accent colour (note bar)" },
+    { "type": "text", "id": "crumb_parent", "label": "Breadcrumb parent label" },
+    { "type": "url", "id": "crumb_parent_link", "label": "Breadcrumb parent link" },
+    { "type": "text", "id": "crumb_current", "label": "Breadcrumb current page" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "logo_asset", "label": "Logo theme asset (fallback)" },
+    { "type": "number", "id": "logo_width", "label": "Logo width", "default": 164 },
+    { "type": "number", "id": "logo_height", "label": "Logo height", "default": 52 },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt text" },
+    { "type": "text", "id": "category", "label": "Category tag" },
+    { "type": "image_picker", "id": "badge_icon", "label": "Badge icon" },
+    { "type": "text", "id": "badge_icon_asset", "label": "Badge icon theme asset (fallback)" },
+    { "type": "text", "id": "badge", "label": "Badge text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Turn shopper questions into orders, 24/7." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "note", "label": "Who it's for note" },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label" },
+    { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+    { "type": "checkbox", "id": "button_arrows", "label": "Show arrows on buttons", "default": false },
+    { "type": "text", "id": "small_print", "label": "Small print" },
+    { "type": "text", "id": "chips_label", "label": "Chips label" },
+    { "type": "textarea", "id": "chips", "label": "Chips", "info": "One per line" },
+    { "type": "header", "content": "Visual" },
+    { "type": "image_picker", "id": "media", "label": "Image" },
+    { "type": "text", "id": "media_asset", "label": "Image theme asset (fallback)" },
+    { "type": "number", "id": "media_width", "label": "Image width", "default": 1456 },
+    { "type": "number", "id": "media_height", "label": "Image height", "default": 1018 },
+    { "type": "text", "id": "media_alt", "label": "Image alt text" },
+    { "type": "url", "id": "media_link", "label": "Image link" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "24/7" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App hero (light)" }]
+}
+{% endschema %}

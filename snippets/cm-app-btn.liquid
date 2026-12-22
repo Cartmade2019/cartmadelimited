@@ -1,0 +1,33 @@
+{% doc %}
+  Pill button used across the product detail sections (Figma: Button / Install – 14 days free trial,
+  Button / See it on the demo store). External links open in a new tab. Styles live in cm-v2-app.css.
+
+  @param {string} label - Button text. Nothing renders when blank.
+  @param {string} [url] - Link.
+  @param {string} [style] - 'dark' (default), 'outline', 'light' or 'outline-light'.
+  @param {boolean} [arrow] - Show the up-right arrow. Default true.
+  @param {string} [class] - Extra classes.
+{% enddoc %}
+{%- if label != blank -%}
+  {%- liquid
+    assign btn_style = style | default: 'dark'
+    assign show_arrow = true
+    if arrow == false
+      assign show_arrow = false
+    endif
+  -%}
+  <a
+    class="cmv2-app-btn cmv2-app-btn--{{ btn_style }} {{ class }}"
+    href="{{ url | default: '#' }}"
+    {% if url contains '://' %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  >
+    <span>{{ label | escape }}</span>
+    {%- if show_arrow -%}
+      <svg class="cmv2-app-btn__arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" focusable="false">
+        <path d="M4.4 10.6 10.6 4.4M5.3 4.4h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    {%- endif -%}
+  </a>
+{%- endif -%}

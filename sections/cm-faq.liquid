@@ -10,14 +10,18 @@
   assign category = section.settings.category | strip
   assign visible = section.settings.visible
   assign shown = 0
-  if section.settings.faqs != blank
+  assign use_blocks = false
+  if section.blocks.size > 0
+    assign use_blocks = true
+    assign source = section.blocks
+  elsif section.settings.faqs != blank
     assign source = section.settings.faqs
   else
     assign source = metaobjects.faq.values
   endif
 -%}
 <div class="cm-page--home-page">
-  <section class="cmv2-faq{% if section.settings.style == 'compact' %} cmv2-faq--compact{% endif %}">
+  <section class="cmv2-faq{% if section.settings.style == 'compact' or section.settings.style == 'app' %} cmv2-faq--compact{% endif %}{% if section.settings.style == 'app' %} cmv2-faq--app{% endif %}">
     <div class="cmv2-container cmv2-faq__grid">
       <div class="cmv2-faq__intro">
         {%- if section.settings.small_title != blank -%}
@@ -39,7 +43,7 @@
           {%- for faq in source -%}
             {%- liquid
               assign include = true
-              if section.settings.faqs == blank and category != blank
+              if use_blocks == false and section.settings.faqs == blank and category != blank
                 assign include = false
                 for term in faq.category.value
                   if term.system.handle == category
@@ -52,6 +56,11 @@
                 continue
               endunless
               assign shown = shown | plus: 1
+              if use_blocks
+                assign q_text = faq.settings.question
+              else
+                assign q_text = faq.question.value
+              endif
               assign is_open = false
               if shown == 1
                 assign is_open = true
@@ -66,7 +75,7 @@
                   aria-expanded="{{ is_open }}"
                   aria-controls="FaqCollapse-{{ section.id }}-{{ shown }}"
                 >
-                  <span>{{ faq.question.value | escape }}</span>
+                  <span>{{ q_text | escape }}</span>
                   <span class="cmv2-faq__icon" aria-hidden="true"></span>
                 </button>
               </h3>
@@ -76,7 +85,9 @@
                 role="region"
                 aria-labelledby="FaqHeading-{{ section.id }}-{{ shown }}"
               >
-                <div class="cmv2-faq__answer">{{ faq.answer | metafield_tag }}</div>
+                <div class="cmv2-faq__answer">
+                  {%- if use_blocks -%}{{ faq.settings.answer }}{%- else -%}{{ faq.answer | metafield_tag }}{%- endif -%}
+                </div>
               </div>
             </div>
           {%- endfor -%}
@@ -112,7 +123,7 @@
         {%- for faq in source -%}
           {%- liquid
             assign include = true
-            if section.settings.faqs == blank and category != blank
+            if use_blocks == false and section.settings.faqs == blank and category != blank
               assign include = false
               for term in faq.category.value
                 if term.system.handle == category
@@ -125,12 +136,19 @@
               continue
             endunless
             assign count = count | plus: 1
+            if use_blocks
+              assign q_text = faq.settings.question
+              assign a_text = faq.settings.answer | strip_html
+            else
+              assign q_text = faq.question.value
+              assign a_text = faq.answer | metafield_text
+            endif
           -%}
           {%- if count > 1 -%},{%- endif -%}
           {
             "@type": "Question",
-            "name": {{ faq.question.value | json }},
-            "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer | metafield_text | json }} }
+            "name": {{ q_text | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ a_text | json }} }
           }
         {%- endfor -%}
       ]
@@ -149,7 +167,8 @@
       "label": "Style",
       "options": [
         { "value": "default", "label": "Standard (home page)" },
-        { "value": "compact", "label": "Compact (service pages)" }
+        { "value": "compact", "label": "Compact (service pages)" },
+        { "value": "app", "label": "Product page" }
       ],
       "default": "default"
     },
@@ -164,6 +183,16 @@
     { "type": "text", "id": "more_label", "label": "Load more label", "default": "View all FAQs" },
     { "type": "text", "id": "less_label", "label": "Load less label", "default": "Show fewer FAQs" },
     { "type": "checkbox", "id": "output_schema", "default": true, "label": "Add FAQ structured data" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
   ],
   "presets": [{ "name": "FAQ accordion" }]
 }

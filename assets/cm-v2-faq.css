@@ -401,3 +401,112 @@
     font-size: 18px;
   }
 }
+
+/* ======================================================================
+   Product page style (Figma: Product – AutoFit AI › 08 FAQ). Compact layout
+   with the product pages' 36–64px heading and 20–24px questions.
+   ====================================================================== */
+.cm-scope .cmv2-faq--app .cmv2-faq__grid {
+  gap: 32px;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-faq__intro {
+  gap: 24px;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-h2 {
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-faq__text {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-faq__toggle {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-faq__answer {
+  margin-top: -10px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cm-scope .cmv2-faq--app .cmv2-faq__answer > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-faq--app .cmv2-faq__grid {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-h2 {
+    font-size: 52px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-faq__text {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-faq__toggle {
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-faq__answer {
+    font-size: 17px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-faq--app .cmv2-faq__grid {
+    grid-template-columns: 407px minmax(0, 1fr);
+    column-gap: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-faq--app .cmv2-faq__grid {
+    grid-template-columns: 626px minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-h2 {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-faq--app .cmv2-faq__grid {
+    grid-template-columns: 528px minmax(0, 728px);
+    column-gap: 56px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-h2 {
+    font-size: 64px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-faq__toggle {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-faq--app .cmv2-faq__grid {
+    grid-template-columns: 760px minmax(0, 880px);
+    column-gap: 120px;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-h2 {
+    line-height: 1.1;
+  }
+
+  .cm-scope .cmv2-faq--app .cmv2-faq__text {
+    font-size: 22px;
+  }
+}

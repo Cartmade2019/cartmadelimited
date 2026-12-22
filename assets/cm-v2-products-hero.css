@@ -1,0 +1,406 @@
+/* Products listing hero (Figma: Product page › Products listing › 01 Hero).
+   Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. The header floats over the top of the hero. */
+.cm-scope .cmv2-phero {
+  --ph-top: 106px; /* Figma: eyebrow top */
+  --ph-gap: 24px;
+  --ph-bottom: 40px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ph-gap);
+  padding: var(--ph-top) 0 var(--ph-bottom);
+  overflow: hidden;
+  color: #fff;
+  /* Figma "bg/glows": two navy ellipses (1728 x 1627, centred on each edge, 45px down) and a
+     900px blue circle centred 20px from the top */
+  background:
+    radial-gradient(450px 450px at 50% 20px, rgba(69, 133, 224, 0.18), rgba(69, 133, 224, 0) 62%),
+    radial-gradient(864px 813.6px at 0 858.8px, rgba(1, 46, 151, 0.8), rgba(1, 46, 151, 0) 70%),
+    radial-gradient(864px 813.6px at 100% 858.8px, rgba(1, 46, 151, 0.8), rgba(1, 46, 151, 0) 70%),
+    #000;
+}
+
+.cm-scope .cmv2-phero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ph-gap);
+  text-align: center;
+}
+
+.cm-scope .cmv2-phero__eyebrow {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.cm-scope .cmv2-phero__title {
+  max-width: 1000px;
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+/* cm-wp.css hides heading line breaks below 1200px; Figma keeps this one at every width */
+.cm-scope .cmv2-phero__title br {
+  display: inline;
+}
+
+.cm-scope .cmv2-phero__grad {
+  background: linear-gradient(90deg, #fff 20%, #a9c6ff 52%, #4585e0 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cm-scope .cmv2-phero__text {
+  max-width: 820px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Buttons ---------- */
+.cm-scope .cmv2-phero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cm-scope .cmv2-phero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.cm-scope .cmv2-phero__btn:hover {
+  transform: scale(1.02);
+}
+
+.cm-scope .cmv2-phero__btn--light {
+  background: #fff;
+  color: #000;
+}
+
+.cm-scope .cmv2-phero__btn--ghost {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+/* Figma 390 drops the arrow so both buttons fit on one row */
+.cm-scope .cmv2-phero__btn svg {
+  display: none;
+  flex: none;
+}
+
+/* ---------- Cards: phone slider ---------- */
+.cm-scope .cmv2-phero__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cm-scope .cmv2-phero__slider .swiper-wrapper.cmv2-phero__cards {
+  --cm-slide-gap: 12px;
+  margin: 0;
+  padding: 0 var(--v2-gutter);
+  scroll-padding-inline: var(--v2-gutter);
+  list-style: none;
+}
+
+.cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card {
+  flex: 0 0 300px;
+}
+
+.cm-scope .cmv2-phero__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 23px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cm-scope .cmv2-phero__card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cm-scope .cmv2-phero__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.cm-scope .cmv2-phero__tile img {
+  display: block;
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+/* The MarketWise logo is a full tile image */
+.cm-scope .cmv2-phero__tile img[src*='marketwise'] {
+  width: 100%;
+  height: 100%;
+}
+
+.cm-scope .cmv2-phero__status {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 10.72px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cm-scope .cmv2-phero__status--green {
+  border-color: rgba(22, 185, 129, 0.3);
+  background: rgba(22, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.cm-scope .cmv2-phero__status--violet {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.18);
+  color: #c4b5fd;
+}
+
+.cm-scope .cmv2-phero__status--teal {
+  border-color: rgba(128, 221, 194, 0.35);
+  background: rgba(25, 134, 102, 0.2);
+  color: #80ddc2;
+}
+
+.cm-scope .cmv2-phero__status--amber {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+}
+
+.cm-scope .cmv2-phero__name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.cm-scope p.cmv2-phero__card-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.cm-scope .cmv2-phero__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.44px;
+  font-weight: 700;
+  line-height: normal;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-phero__card-link:hover {
+  text-decoration: underline;
+}
+
+.cm-scope .cmv2-phero__card-link svg {
+  flex: none;
+}
+
+/* ---------- 768: two-column grid, the fifth card centred ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-phero {
+    --ph-top: 220px;
+    --ph-gap: 32px;
+    --ph-bottom: 56px;
+  }
+
+  .cm-scope .cmv2-phero__eyebrow,
+  .cm-scope .cmv2-phero__text {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-phero__title {
+    font-size: 52px;
+  }
+
+  .cm-scope .cmv2-phero__actions {
+    width: auto;
+  }
+
+  .cm-scope .cmv2-phero__btn {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .cm-scope .cmv2-phero__btn--light {
+    padding: 0 28px 0 24px;
+  }
+
+  .cm-scope .cmv2-phero__btn--ghost {
+    padding: 0 31px;
+  }
+
+  .cm-scope .cmv2-phero__btn svg {
+    display: block;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-wrapper.cmv2-phero__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
+
+  .cm-scope .cmv2-phero__name {
+    font-size: 20px;
+  }
+
+  .cm-scope p.cmv2-phero__card-text {
+    font-size: 17px;
+    line-height: 24.5px;
+  }
+
+  .cm-scope .cmv2-phero__controls {
+    display: none;
+  }
+}
+
+/* ---------- 1024 / 1280: three cards, then two wider ones ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-phero {
+    --ph-top: 226px;
+    --ph-bottom: 60px;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-wrapper.cmv2-phero__cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card {
+    grid-column: span 2;
+    min-height: 264px; /* Figma 1024 / 1280: every card is 264px tall */
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card:nth-child(n + 4),
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card:last-child:nth-child(odd) {
+    grid-column: span 3;
+    justify-self: stretch;
+    width: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-phero {
+    --ph-bottom: 80px;
+  }
+
+  .cm-scope .cmv2-phero__title {
+    font-size: 60px;
+  }
+}
+
+/* ---------- 1440: one row of five ---------- */
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-phero__title {
+    font-size: 64px;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-wrapper.cmv2-phero__cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card,
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card:nth-child(n + 4),
+  .cm-scope .cmv2-phero__slider .swiper-slide.cmv2-phero__card:last-child:nth-child(odd) {
+    grid-column: auto;
+    min-height: 0;
+  }
+}
+
+/* ---------- 1920 ("Editions-style" hero): tighter stack, 16px card gaps ---------- */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-phero {
+    --ph-top: 150px;
+    --ph-bottom: 75px;
+    gap: 51px;
+  }
+
+  .cm-scope .cmv2-phero__intro {
+    gap: 0;
+  }
+
+  .cm-scope .cmv2-phero__eyebrow {
+    line-height: normal;
+  }
+
+  .cm-scope .cmv2-phero__title {
+    margin-top: 19px;
+    line-height: 1.2;
+  }
+
+  .cm-scope .cmv2-phero__text {
+    margin-top: 22px;
+  }
+
+  .cm-scope .cmv2-phero__actions {
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .cm-scope .cmv2-phero__slider .swiper-wrapper.cmv2-phero__cards {
+    gap: 16px;
+  }
+
+  .cm-scope .cmv2-phero__card {
+    padding: 21px;
+  }
+}

@@ -1,0 +1,185 @@
+{%- comment -%}
+  Products listing › "Every product at a glance" (Figma: Product page › Products listing › 03 At a glance).
+  A table from 768px; on phones every product becomes a swipeable card of label / value rows.
+{%- endcomment -%}
+{{ 'cm-v2-product-compare.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign columns = 'col_type,col_platform,col_best,col_pricing' | split: ','
+  assign fields = 'type,platform,best_for,pricing' | split: ','
+-%}
+<div class="cm-page--products-page">
+  <section class="cmv2-section cmv2-pcmp" aria-labelledby="cmv2-pcmp-title-{{ section.id }}">
+    <div class="cmv2-container cmv2-pcmp__head">
+      <div class="cmv2-pcmp__title-block">
+        {%- if s.small_title != blank -%}
+          <p class="cmv2-pcmp__eyebrow">{{ s.small_title | escape }}</p>
+        {%- endif -%}
+        <h2 class="cmv2-pcmp__title" id="cmv2-pcmp-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+      </div>
+      {%- if s.text != blank -%}
+        <p class="cmv2-pcmp__intro">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cmv2-pcmp__slider" data-cm-slider>
+        <div class="cmv2-container cmv2-pcmp__frame">
+          <table class="cmv2-pcmp__table">
+            <thead>
+              <tr>
+                <th scope="col">{{ s.col_product | escape }}</th>
+                {%- for column in columns -%}
+                  <th scope="col">{{ s[column] | escape }}</th>
+                {%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                {%- assign logo_asset = block.settings.logo_asset | strip -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">
+                    <span class="cmv2-pcmp__product">
+                      <span class="cmv2-pcmp__logo">
+                        {%- if block.settings.logo != blank -%}
+                          {% render 'cm-image', image: block.settings.logo, width: 240, alt: '' %}
+                        {%- elsif logo_asset != blank -%}
+                          <img
+                            src="{{ logo_asset | asset_url }}"
+                            alt=""
+                            width="{{ block.settings.logo_width }}"
+                            height="{{ block.settings.logo_height }}"
+                            style="--w: {{ block.settings.logo_width }}px;"
+                            loading="lazy"
+                          >
+                        {%- endif -%}
+                      </span>
+                      <span class="cmv2-pcmp__name">{{ block.settings.name | escape }}</span>
+                    </span>
+                  </th>
+                  {%- for field in fields -%}
+                    <td>{{ block.settings[field] | escape }}</td>
+                  {%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+
+        {%- comment -%} Phones: one card per product {%- endcomment -%}
+        <ul class="swiper-wrapper cmv2-pcmp__cards" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign logo_asset = block.settings.logo_asset | strip -%}
+            <li class="swiper-slide cmv2-pcmp__card">
+              <p class="cmv2-pcmp__product">
+                <span class="cmv2-pcmp__logo">
+                  {%- if block.settings.logo != blank -%}
+                    {% render 'cm-image', image: block.settings.logo, width: 240, alt: '' %}
+                  {%- elsif logo_asset != blank -%}
+                    <img
+                      src="{{ logo_asset | asset_url }}"
+                      alt=""
+                      width="{{ block.settings.logo_width }}"
+                      height="{{ block.settings.logo_height }}"
+                      style="--w: {{ block.settings.logo_width }}px;"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                </span>
+                <span class="cmv2-pcmp__name">{{ block.settings.name | escape }}</span>
+              </p>
+              <dl class="cmv2-pcmp__rows">
+                {%- for column in columns -%}
+                  {%- assign field = fields[forloop.index0] -%}
+                  <div>
+                    <dt>{{ s[column] | escape }}</dt>
+                    <dd>{{ block.settings[field] | escape }}</dd>
+                  </div>
+                {%- endfor -%}
+              </dl>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cmv2-slider-controls cmv2-pcmp__controls">
+          <div data-cm-dots></div>
+          <div class="cmv2-slider-controls__arrows">
+            <button type="button" data-cm-prev aria-label="Previous product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" data-cm-next aria-label="Next product">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Product comparison",
+  "class": "cm-scope",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_title",
+      "default": "compare",
+      "label": "Small title"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Every product at a glance",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "default": "What each product is, where it runs and who it suits, so you can find the right one quickly.",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Column headings"
+    },
+    { "type": "text", "id": "col_product", "default": "Product", "label": "Product" },
+    { "type": "text", "id": "col_type", "default": "Type", "label": "Type" },
+    { "type": "text", "id": "col_platform", "default": "Platform", "label": "Platform" },
+    { "type": "text", "id": "col_best", "default": "Best for", "label": "Best for" },
+    { "type": "text", "id": "col_pricing", "default": "Pricing", "label": "Pricing" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        {
+          "type": "text",
+          "id": "logo_asset",
+          "label": "Theme asset logo",
+          "info": "Used when no logo is picked, for example cm-v2-prod-wordmark-autofit.png."
+        },
+        { "type": "number", "id": "logo_width", "default": 96, "label": "Logo width (px)" },
+        { "type": "number", "id": "logo_height", "default": 28, "label": "Logo height (px)" },
+        { "type": "text", "id": "name", "default": "Product", "label": "Name" },
+        { "type": "text", "id": "type", "label": "Type" },
+        { "type": "text", "id": "platform", "label": "Platform" },
+        { "type": "text", "id": "best_for", "label": "Best for" },
+        { "type": "text", "id": "pricing", "label": "Pricing" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product comparison"
+    }
+  ]
+}
+{% endschema %}

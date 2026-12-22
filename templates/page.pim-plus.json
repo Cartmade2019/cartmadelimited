@@ -1,11 +1,288 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-pim-plus-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-app-lead",
+      "settings": {
+        "style": "brand",
+        "accent": "#198666",
+        "crumb_parent": "Products",
+        "crumb_parent_link": "/pages/our-products",
+        "crumb_current": "PIM Plus",
+        "logo_asset": "cm-v2-prod-wordmark-pim.png",
+        "logo_width": 165,
+        "logo_height": 52,
+        "logo_alt": "PIM Plus",
+        "category": "Product information platform",
+        "heading": "One source of truth for every product you sell.",
+        "text": "PIM Plus brings product data from every supplier and system into one catalog, enriches and validates it, and delivers channel-ready content to your storefronts, marketplaces, retailers and distributors.",
+        "note": "For catalog and eCommerce teams tired of supplier spreadsheets, re-keyed listings and channel rejections.",
+        "button_1_label": "Book a demo",
+        "button_1_link": "#contact",
+        "button_2_label": "Visit pimplus.com",
+        "button_2_link": "https://pimplus.com",
+        "button_arrows": true,
+        "chips_label": "Built for product-driven industries",
+        "chips": "Automotive\nFashion\nBeauty\nFood & beverage\nElectronics\nHome & living\nIndustrial & B2B",
+        "media_asset": "cm-v2-pim-hub.webp",
+        "media_width": 1210,
+        "media_height": 1303,
+        "media_alt": "PIM Plus imports supplier feeds, CSV files and your own catalog, enriches and validates them, and delivers to Shopify, eBay, Amazon and Walmart."
+      }
+    },
+    "challenge": {
+      "type": "cm-app-challenge",
+      "settings": {
+        "pill": "✳ The challenge",
+        "heading_muted": "Spreadsheets, supplier files and channel requirements shouldn’t live in ten different places.",
+        "heading": "PIM Plus turns them into one trusted catalog.",
+        "link_label": "See how PIM Plus solves it",
+        "link": "#benefits"
+      },
+      "blocks": {
+        "p1": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-database.svg",
+            "title": "Data in silos",
+            "problem": "Product data lives in spreadsheets, ERPs, supplier files and channel tools that never agree.",
+            "feature": "Central catalog",
+            "feature_link": "#benefits",
+            "solution": "One master record per product, with every attribute, spec, image and document side by side – the version everyone works from."
+          }
+        },
+        "p2": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-file-spreadsheet.svg",
+            "title": "Inconsistent supplier data",
+            "problem": "Every supplier sends a different structure, with missing attributes, images and specs.",
+            "feature": "Enrichment & validation",
+            "feature_link": "#benefits",
+            "solution": "Fields, units and categories are mapped to your model, gaps are filled once, and partner rules are checked before anything ships."
+          }
+        },
+        "p3": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-arrow-right-left.svg",
+            "title": "A format for every channel",
+            "problem": "Retailers, distributors and marketplaces each expect their own fields and files.",
+            "feature": "Partner syndication",
+            "feature_link": "#benefits",
+            "solution": "Each channel gets its own feed generated from the same record – CSV, XML, API or SFTP – and only changes are sent."
+          }
+        },
+        "p4": {
+          "type": "problem",
+          "settings": {
+            "icon": "cm-v2-icon-gauge.svg",
+            "title": "Slow, error-prone launches",
+            "problem": "Incomplete or inaccurate listings delay launches, trigger rejections and drive returns.",
+            "feature": "Data quality checks",
+            "feature_link": "#benefits",
+            "solution": "Readiness scores show exactly what is missing for each channel, so products go live right the first time."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "benefits": {
+      "type": "cm-app-benefits",
+      "settings": {
+        "anchor": "benefits",
+        "eyebrow": "benefits, not just features",
+        "heading": "One catalog, ready for every channel – and what that means for you",
+        "intro": "Each capability below is described the way your team will feel it: less re-keying, fewer rejections, faster launches. The numbers are illustrative.",
+        "button_1_label": "Book a demo",
+        "button_1_link": "#contact",
+        "button_2_label": "Explore the platform",
+        "button_2_link": "https://pimplus.com"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "pill": "Central catalog",
+            "title": "Every product, spec and asset in one place – found in seconds, not in spreadsheets.",
+            "text": "Manage large catalogs with variants, attributes, specifications, images and documents side by side.",
+            "points": "Millions of SKUs and variants without slowing down\nAttributes and specs structured by product type\nImages, videos and documents as managed assets",
+            "team": "Stop hunting across files: one search finds the record, the spec and the image.",
+            "business": "New ranges reach every channel from one approved source, so nothing goes out half-finished.",
+            "panel_html": "<div class=\"cmv2-apanel\"><p class=\"cmv2-apanel__label\">Catalog overview</p><div class=\"cmv2-apanel__stats\"><p class=\"cmv2-apanel__stat\"><strong>48,210</strong><span>Products</span></p><p class=\"cmv2-apanel__stat\"><strong>2.4M</strong><span>Attribute values</span></p><p class=\"cmv2-apanel__stat\"><strong>96,400</strong><span>Digital assets</span></p></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar\" aria-hidden=\"true\">A</span><p class=\"cmv2-apanel__row-text\"><strong>Apparel &amp; footwear</strong><span>8,420 products</span></p><span class=\"cmv2-apanel__status\">Complete</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar\" aria-hidden=\"true\">B</span><p class=\"cmv2-apanel__row-text\"><strong>Beauty &amp; personal care</strong><span>6,115 products</span></p><span class=\"cmv2-apanel__status\">Complete</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar\" aria-hidden=\"true\">P</span><p class=\"cmv2-apanel__row-text\"><strong>Auto parts</strong><span>4,930 products</span></p><span class=\"cmv2-apanel__status cmv2-apanel__status--warn\">98% complete</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar\" aria-hidden=\"true\">F</span><p class=\"cmv2-apanel__row-text\"><strong>Food &amp; beverage</strong><span>3,780 products</span></p><span class=\"cmv2-apanel__status cmv2-apanel__status--warn\">94% complete</span></div></div>"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "pill": "Channel listings",
+            "title": "One master record becomes a tailored listing on every channel.",
+            "text": "Publish each product with channel-specific titles, descriptions, images and categories, generated from one master record.",
+            "points": "Marketplace-ready attributes and categories\nVariants, sizes and colours mapped per channel\nChannel-specific titles, descriptions and SEO",
+            "team": "Write it once – no more re-keying titles and categories for each marketplace.",
+            "business": "Listings that meet each channel’s rules are accepted first time and rank better.",
+            "panel_html": "<div class=\"cmv2-apanel\"><div class=\"cmv2-apanel__records\"><div class=\"cmv2-apanel__record\"><p class=\"cmv2-apanel__record-label\">Master record</p><dl><div><dt>Title</dt><dd>TRL RUN SHOE M BLK 42 MESH</dd></div><div><dt>Description</dt><dd>Running shoe, mesh upper, rubber sole.</dd></div><div><dt>Images</dt><dd>2 images</dd></div><div><dt>Price</dt><dd>$38.40 cost</dd></div></dl></div><div class=\"cmv2-apanel__record cmv2-apanel__record--live\"><p class=\"cmv2-apanel__record-label\">Marketplace listing · live</p><dl><div><dt>Title</dt><dd>Men’s Lightweight Trail Running Shoe, Black</dd></div><div><dt>Description</dt><dd>Breathable mesh upper and grippy outsole for fast, stable miles on any trail.</dd></div><div><dt>Images</dt><dd>8 images · size chart</dd></div><div><dt>Price</dt><dd>$89.99 · rule +134%</dd></div></dl></div></div><p class=\"cmv2-apanel__note\"><svg viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1.75 4.67h10.5M9.33 1.75l2.92 2.92-2.92 2.92M12.25 9.33H1.75M4.67 12.25 1.75 9.33l2.92-2.91\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Generated from one record · also published to Shopify, eBay and 2 retailer feeds</p></div>"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "pill": "Pricing & inventory",
+            "title": "The right price and stock on every channel, without a spreadsheet.",
+            "text": "Set pricing logic once and keep retailer, distributor and marketplace prices and stock correct.",
+            "points": "Markups by brand, category or price band\nMAP compliance on every channel\nStock from several warehouses, with safety buffers",
+            "team": "Change a markup once and every channel follows automatically.",
+            "business": "No MAP breaches and no overselling from stale stock figures.",
+            "panel_html": "<div class=\"cmv2-apanel\"><p class=\"cmv2-apanel__label\">Pricing rules · all channels</p><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar cmv2-apanel__avatar--round\" aria-hidden=\"true\">1</span><p class=\"cmv2-apanel__row-text\"><strong>Markup by brand</strong><span>Footwear · +38%</span></p><span class=\"cmv2-apanel__status\">Active</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar cmv2-apanel__avatar--round\" aria-hidden=\"true\">2</span><p class=\"cmv2-apanel__row-text\"><strong>MAP protection</strong><span>Never below minimum advertised price</span></p><span class=\"cmv2-apanel__status\">Active</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar cmv2-apanel__avatar--round\" aria-hidden=\"true\">3</span><p class=\"cmv2-apanel__row-text\"><strong>Channel pricing</strong><span>Marketplace +6% vs storefront</span></p><span class=\"cmv2-apanel__status\">Active</span></div><div class=\"cmv2-apanel__row\"><span class=\"cmv2-apanel__avatar cmv2-apanel__avatar--round\" aria-hidden=\"true\">4</span><p class=\"cmv2-apanel__row-text\"><strong>Stock buffers</strong><span>3 warehouses · 2-unit safety buffer per channel</span></p><span class=\"cmv2-apanel__status\">Active</span></div><p class=\"cmv2-apanel__note\"><svg viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"m2.33 7.29 2.92 2.92 6.42-6.42\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>4 channels · 48,210 prices and stock levels in sync · last push 2 min ago</p></div>"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "why": {
+      "type": "cm-app-why",
+      "settings": {
+        "pill": "✳ Why PIM Plus",
+        "heading": "Built by product data specialists.",
+        "text": "PIM Plus is designed around how catalog teams in fashion, beauty, automotive, home and more really work, so every feature solves a problem you meet every day."
+      },
+      "blocks": {
+        "w1": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-shield-check.svg",
+            "title": "Your enrichment is protected",
+            "text": "Updates from suppliers and data providers never overwrite the content your team has improved – so work done once stays done."
+          }
+        },
+        "w2": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-gauge.svg",
+            "title": "Fast at any catalog size",
+            "text": "Large catalogs with millions of SKUs and attribute values stay quick to search, edit and export – no waiting on spreadsheets to load."
+          }
+        },
+        "w3": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-plug.svg",
+            "title": "Open and connected",
+            "text": "A full API and flexible import formats fit PIM Plus into the systems you already run, from ERP to storefront – no rip-and-replace."
+          }
+        },
+        "w4": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-graduation-cap.svg",
+            "title": "Guided onboarding",
+            "text": "We migrate your existing catalog and spreadsheets, and train your team to run it – you are live in weeks, not quarters."
+          }
+        },
+        "w5": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-history.svg",
+            "title": "Complete audit trail",
+            "text": "Every change to a product, price or attribute is logged with who made it and when – answers in seconds when a partner asks."
+          }
+        },
+        "w6": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-users.svg",
+            "title": "Support that knows product data",
+            "text": "Work with specialists who understand catalogs and data standards, not a generic help desk."
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6"
+      ]
+    },
+    "more": {
+      "type": "cm-app-more",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-autofit.png",
+            "logo_width": 120,
+            "logo_height": 40,
+            "tag": "Shopify app",
+            "name": "AutoFit AI",
+            "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
+            "link_label": "autofitai.app",
+            "link": "/pages/autofit-ai"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-wise24.png",
+            "logo_width": 90,
+            "logo_height": 40,
+            "tag": "AI shopping assistant",
+            "name": "Wise24",
+            "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
+            "link_label": "wise24.ai",
+            "link": "/pages/wise24"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-logo-marketwise.png",
+            "logo_width": 48,
+            "logo_height": 48,
+            "tag": "Shopify app",
+            "name": "MarketWise: Merchandiser",
+            "text": "Merchandise each Shopify Market separately: collection sorting, product labels, free-shipping bars and back-in-stock alerts.",
+            "link_label": "Shopify App Store",
+            "link": "/pages/marketwise-merchandiser"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "eyebrow": "more from cartmade",
+        "heading": "Other products we build",
+        "intro": "Apps and platforms designed, built and supported by the same team.",
+        "three_up_1024": true
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+      }
     }
   },
   "order": [
-    "wp_01"
+    "hero",
+    "challenge",
+    "benefits",
+    "why",
+    "more",
+    "contact"
   ]
 }

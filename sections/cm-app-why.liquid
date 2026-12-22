@@ -1,0 +1,69 @@
+{%- comment -%}
+  Product detail › why us (Figma: Product – PIM Plus › 05 Why PIM Plus).
+  Pill, heading and text on the left, a two-column grid of reason cards on the right.
+  Stacks below 1280px; the cards are one column on phones.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-challenge.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-why.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-awhy-' | append: section.id
+-%}
+<section
+  class="cmv2-awhy"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container cmv2-awhy__inner">
+    <div class="cmv2-awhy__intro">
+      {%- if s.pill != blank -%}
+        <p class="cmv2-mono-pill">{{ s.pill | escape }}</p>
+      {%- endif -%}
+      <h2 class="cmv2-awhy__title" id="{{ head_id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <p class="cmv2-awhy__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="cmv2-awhy__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="cmv2-awhy__card" {{ block.shopify_attributes }}>
+          {%- if b.icon != blank -%}
+            {% render 'cm-svg', name: b.icon, width: 42, class: 'cmv2-awhy__icon' %}
+          {%- endif -%}
+          <h3 class="cmv2-awhy__name">{{ b.title | escape }}</h3>
+          <p class="cmv2-awhy__desc">{{ b.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App why us",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)" },
+    { "type": "text", "id": "pill", "label": "Pill" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (theme asset)", "default": "cm-v2-icon-shield-check.svg" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App why us" }]
+}
+{% endschema %}

@@ -1,0 +1,477 @@
+/* Product detail › App Store reviews (Figma: Product – AutoFit AI › 04 Merchant reviews; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-arev {
+  padding-block: var(--v2-section-y);
+  background: #f8f8f8;
+}
+
+.cm-scope .cmv2-arev__top {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: var(--v2-stack);
+}
+
+/* ---------- Rating summary ---------- */
+.cm-scope .cmv2-arev__summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #161616;
+  color: #c9cfd6;
+}
+
+.cm-scope .cmv2-arev__score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cm-scope p.cmv2-arev__score {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0;
+  font-size: 40px;
+  line-height: 1;
+  color: #fff;
+}
+
+.cm-scope p.cmv2-arev__score span {
+  font-size: 20px;
+  line-height: 1.3;
+  color: #9aa3ae;
+}
+
+.cm-scope .cmv2-arev__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.cm-scope .cmv2-arev__stars svg {
+  width: 18px;
+  height: 18px;
+  fill: #f5a524;
+}
+
+.cm-scope .cmv2-arev__stars--lg svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cm-scope p.cmv2-arev__summary-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c9cfd6;
+}
+
+.cm-scope ul.cmv2-arev__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.cm-scope ul.cmv2-arev__bars li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.cm-scope .cmv2-arev__bar-label {
+  flex: 0 0 28px;
+}
+
+.cm-scope .cmv2-arev__bar-count {
+  flex: 0 0 20px;
+  text-align: right;
+}
+
+.cm-scope .cmv2-arev__track {
+  display: flex;
+  flex: 1 1 0;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cm-scope .cmv2-arev__track span {
+  border-radius: 4px;
+  background: #f5a524;
+}
+
+.cm-scope a.cmv2-arev__all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #161616;
+  transition: background-color 0.2s;
+}
+
+.cm-scope a.cmv2-arev__all:hover {
+  background: #e9e9e9;
+}
+
+.cm-scope a.cmv2-arev__all--top {
+  display: none;
+}
+
+/* ---------- Review cards ---------- */
+.cm-scope ul.cmv2-arev__featured,
+.cm-scope ul.cmv2-arev__more {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope ul.cmv2-arev__more {
+  gap: 16px;
+}
+
+/* Narrow review cards put the badge under the stars */
+.cm-scope ul.cmv2-arev__more .cmv2-arev__card-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cm-scope ul.cmv2-arev__more {
+  margin-top: 32px;
+}
+
+.cm-scope li.cmv2-arev__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #e7e7e7;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 41, 0.06);
+}
+
+.cm-scope .cmv2-arev__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cm-scope .cmv2-arev__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e4f4ea;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1b8a4a;
+}
+
+.cm-scope blockquote.cmv2-arev__quote {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+}
+
+.cm-scope blockquote.cmv2-arev__quote p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  font-style: normal;
+  color: #161616;
+}
+
+.cm-scope .cmv2-arev__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 37px;
+  border-top: 1px solid #e7e7e7;
+}
+
+.cm-scope .cmv2-arev__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 6px 7px;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-arev__logo img {
+  display: block;
+  width: auto;
+  max-width: 120px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.cm-scope .cmv2-arev__logo--initial {
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e7eefb;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0c4acc;
+}
+
+.cm-scope p.cmv2-arev__name {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-arev__name span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6c757d;
+}
+
+.cm-scope p.cmv2-arev__date {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #6c757d;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-arev__top {
+    gap: 40px;
+  }
+
+  .cm-scope p.cmv2-arev__score {
+    font-size: 52px;
+  }
+
+  .cm-scope p.cmv2-arev__score span {
+    font-size: 24px;
+  }
+
+  .cm-scope a.cmv2-arev__all--top {
+    display: inline-flex;
+  }
+
+  .cm-scope a.cmv2-arev__all--bottom {
+    display: none;
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+
+  .cm-scope ul.cmv2-arev__more li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope blockquote.cmv2-arev__quote p {
+    font-size: 18px;
+  }
+}
+
+/* ---------- 1024 / 1280: summary full width, featured side by side ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-arev__summary {
+    padding: 36px;
+  }
+
+  .cm-scope .cmv2-arev__summary {
+    gap: 10px;
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cm-scope ul.cmv2-arev__more li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-arev__top {
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-arev__summary {
+    gap: 14px;
+  }
+
+  .cm-scope p.cmv2-arev__score {
+    font-size: 60px;
+    line-height: 1.12;
+  }
+
+  .cm-scope ul.cmv2-arev__featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    gap: 24px;
+  }
+
+  .cm-scope li.cmv2-arev__card {
+    padding: 32px;
+  }
+
+  .cm-scope ul.cmv2-arev__more .cmv2-arev__card-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    margin-top: 48px;
+  }
+}
+
+/* ---------- 1440: summary beside the stacked featured reviews ---------- */
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-arev__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-arev__summary {
+    flex: 0 0 528px;
+    gap: 0;
+  }
+
+  .cm-scope p.cmv2-arev__score {
+    font-size: 64px;
+    line-height: 1.12;
+  }
+
+  .cm-scope a.cmv2-arev__all--top {
+    display: none;
+  }
+
+  .cm-scope a.cmv2-arev__all--bottom {
+    display: inline-flex;
+    margin-top: 0;
+  }
+
+  .cm-scope ul.cmv2-arev__featured {
+    flex: 0 1 728px;
+    grid-template-columns: 1fr;
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    margin-top: 56px;
+  }
+}
+
+/* ---------- 1920: tall summary beside two featured reviews ---------- */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-arev__top {
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-arev__summary {
+    flex-basis: 460px;
+    justify-content: space-between;
+  }
+
+  .cm-scope p.cmv2-arev__score {
+    font-size: 78px;
+  }
+
+  .cm-scope a.cmv2-arev__all--bottom {
+    align-self: flex-start;
+  }
+
+  .cm-scope ul.cmv2-arev__featured {
+    flex: 1 1 0;
+  }
+
+  .cm-scope ul.cmv2-arev__more {
+    margin-top: 64px;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .cm-scope .cmv2-arev .cmv2-app-head {
+    --head-title: 665px;
+  }
+}
+
+/* Figma shows store logos only at 768, 1440 and 1920 */
+@media (max-width: 767px), (min-width: 1024px) and (max-width: 1439px) {
+  .cm-scope .cmv2-arev__logo {
+    display: none;
+  }
+}
+
+/* Phones: stars above the score, single-line store meta, no arrow on the button */
+@media (max-width: 767px) {
+  .cm-scope .cmv2-arev__stars--lg {
+    order: -1;
+  }
+
+  .cm-scope a.cmv2-arev__all svg {
+    display: none;
+  }
+
+  .cm-scope p.cmv2-arev__name span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 1439px) {
+  .cm-scope ul.cmv2-arev__more .cmv2-arev__logo {
+    display: none;
+  }
+
+  .cm-scope ul.cmv2-arev__more p.cmv2-arev__name span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,449 @@
+/* Products listing › one product (Figma: Product page › Products listing › 02 Products › Product / …).
+   Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
+.cm-scope .cmv2-pshow {
+  --ps-y: 32px;
+  --ps-gap: 32px;
+  padding-block: var(--ps-y);
+  scroll-margin-top: 20px;
+}
+
+.cm-scope .cmv2-pshow--grey {
+  background: #f8f8f8;
+}
+
+.cm-scope .cmv2-pshow--white {
+  background: #fff;
+}
+
+.cm-scope .cmv2-pshow__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ps-gap);
+}
+
+.cm-scope .cmv2-pshow__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ---------- Logo row ---------- */
+.cm-scope .cmv2-pshow__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.cm-scope .cmv2-pshow__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 1px 2px rgba(10, 13, 23, 0.06);
+}
+
+.cm-scope .cmv2-pshow__tile img {
+  display: block;
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.cm-scope .cmv2-pshow__tile img[src*='marketwise'] {
+  width: 100%;
+  height: 100%;
+}
+
+.cm-scope p.cmv2-pshow__name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #161616;
+  white-space: nowrap;
+}
+
+.cm-scope p.cmv2-pshow__tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: normal;
+  color: #6a7088;
+}
+
+.cm-scope .cmv2-pshow__badge {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10.88px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cm-scope .cmv2-pshow__badge--green {
+  background: rgba(22, 185, 129, 0.13);
+  color: #0e7a57;
+}
+
+.cm-scope .cmv2-pshow__badge--violet {
+  background: rgba(139, 92, 246, 0.13);
+  color: #6d28d9;
+}
+
+.cm-scope .cmv2-pshow__badge--teal {
+  background: #e6efea;
+  color: #0b7a5a;
+}
+
+.cm-scope .cmv2-pshow__badge--amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: #92400e;
+}
+
+/* ---------- Headline, text, ticks ---------- */
+.cm-scope .cmv2-pshow__title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.14;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-pshow__text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #6a7088;
+}
+
+.cm-scope .cmv2-pshow__features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-pshow__features li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #2c3148;
+}
+
+.cm-scope .cmv2-pshow__tick {
+  flex: none;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ps-check);
+}
+
+/* ---------- Facts ---------- */
+.cm-scope .cmv2-pshow__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 58px;
+  width: 100%;
+  margin: 0;
+  padding-top: 17px;
+  border-top: 1px solid #e7e7e7;
+}
+
+.cm-scope .cmv2-pshow__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.cm-scope .cmv2-pshow__fact dt {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: #6a7088;
+}
+
+.cm-scope .cmv2-pshow__fact dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: normal;
+  color: #161616;
+}
+
+.cm-scope .cmv2-pshow__star {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #ffb23f;
+}
+
+/* ---------- Buttons: full width on phones ---------- */
+.cm-scope .cmv2-pshow__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cm-scope .cmv2-pshow__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.cm-scope .cmv2-pshow__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.cm-scope .cmv2-pshow__btn:hover {
+  transform: scale(1.02);
+}
+
+.cm-scope .cmv2-pshow__btn--dark {
+  background: #000;
+  color: #fff;
+}
+
+.cm-scope .cmv2-pshow__btn--outline {
+  border-color: #e7e7e7;
+  background: transparent;
+  color: #161616;
+}
+
+.cm-scope .cmv2-pshow__btn svg {
+  flex: none;
+}
+
+.cm-scope .cmv2-pshow__details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 4px 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #0c4acc;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  white-space: nowrap;
+}
+
+.cm-scope .cmv2-pshow__details svg {
+  flex: none;
+}
+
+/* ---------- Visual ---------- */
+.cm-scope .cmv2-pshow__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--ps-media-radius);
+  background: var(--ps-media-bg);
+}
+
+.cm-scope .cmv2-pshow__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Framed visuals keep their 728px Figma size and sit on the tinted panel when the column is wider.
+   Below 1440 the panel follows the Figma frames: about 0.6 of its width tall, at most 514px. */
+.cm-scope .cmv2-pshow__media--framed {
+  container-type: inline-size;
+}
+
+.cm-scope .cmv2-pshow__media--framed img {
+  width: auto;
+  max-width: min(100%, 728px);
+  height: min(514px, 60.3cqw);
+  object-fit: contain;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-pshow {
+    --ps-y: 33px;
+    --ps-gap: 40px;
+  }
+
+  .cm-scope .cmv2-pshow__title {
+    font-size: 40px;
+  }
+
+  .cm-scope p.cmv2-pshow__name,
+  .cm-scope p.cmv2-pshow__text {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-pshow__features li {
+    font-size: 18px;
+    line-height: 25.2px;
+  }
+
+  .cm-scope .cmv2-pshow__facts {
+    justify-content: flex-start;
+  }
+
+  .cm-scope .cmv2-pshow__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cm-scope .cmv2-pshow__buttons {
+    display: contents;
+  }
+
+  .cm-scope .cmv2-pshow__btn {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .cm-scope .cmv2-pshow__details {
+    font-size: 18px;
+    line-height: 1;
+  }
+}
+
+/* ---------- 1024: facts spread, buttons centred ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-pshow {
+    --ps-y: 35px;
+  }
+
+  .cm-scope .cmv2-pshow__title {
+    font-size: 36px;
+  }
+
+  .cm-scope .cmv2-pshow__facts {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .cm-scope .cmv2-pshow__actions {
+    justify-content: center;
+  }
+}
+
+/* ---------- 1280: visual above the copy ---------- */
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-pshow {
+    --ps-y: 47px;
+    --ps-gap: 48px;
+  }
+
+  .cm-scope .cmv2-pshow__inner {
+    flex-direction: column-reverse;
+  }
+
+  .cm-scope .cmv2-pshow__title {
+    font-size: 44px;
+  }
+}
+
+/* ---------- 1440: copy beside the visual ---------- */
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-pshow__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-pshow--media-left .cmv2-pshow__inner {
+    flex-direction: row-reverse;
+  }
+
+  .cm-scope .cmv2-pshow__copy {
+    flex: 0 1 528px;
+  }
+
+  .cm-scope .cmv2-pshow__media {
+    flex: 0 1 728px;
+  }
+
+  .cm-scope .cmv2-pshow__media--framed img {
+    height: auto;
+  }
+
+  .cm-scope .cmv2-pshow__title {
+    font-size: 48px;
+  }
+
+  .cm-scope .cmv2-pshow__facts {
+    flex-wrap: wrap;
+    gap: 16px 54px;
+  }
+
+  .cm-scope .cmv2-pshow__facts--wrap {
+    justify-content: flex-start;
+  }
+
+  .cm-scope .cmv2-pshow__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- 1920: two equal columns ---------- */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-pshow {
+    --ps-y: 75px;
+  }
+
+  /* Figma 1920: two 852px columns, 70px apart, 73px from the edges */
+  .cm-scope .cmv2-pshow__inner.cmv2-container {
+    padding-inline: 73px;
+  }
+
+  .cm-scope .cmv2-pshow__inner {
+    gap: 70px;
+  }
+
+  .cm-scope .cmv2-pshow__copy,
+  .cm-scope .cmv2-pshow__media {
+    flex: 1 1 0;
+  }
+
+  .cm-scope p.cmv2-pshow__name {
+    font-size: 22px;
+    line-height: normal;
+  }
+
+  .cm-scope .cmv2-pshow__title {
+    font-size: 55px;
+    line-height: 66px;
+  }
+
+  .cm-scope .cmv2-pshow__facts {
+    justify-content: flex-start;
+    gap: 16px 58px;
+  }
+}

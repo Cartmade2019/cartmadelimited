@@ -1,0 +1,154 @@
+/* Product detail › CTA band (Figma: Product – AutoFit AI › 09 CTA band; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-acta {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--v2-section-y);
+  background-color: #1144c7;
+  background-image:
+    radial-gradient(280px 180px at 50% 0, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 48px;
+  background-position: center top, 0 0, 0 0;
+  color: #fff;
+}
+
+.cm-scope .cmv2-acta--dark {
+  background: #050505;
+}
+
+.cm-scope .cmv2-acta__deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cm-scope .cmv2-acta--dark .cmv2-acta__deco {
+  display: none;
+}
+
+.cm-scope .cmv2-acta__deco i {
+  position: absolute;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Figma 1440 positions, as fractions of the band */
+.cm-scope .cmv2-acta__deco i:nth-child(1) { top: 4%; left: 78%; width: 105px; height: 105px; }
+.cm-scope .cmv2-acta__deco i:nth-child(2) { top: 32%; left: 85.4%; width: 67.5px; height: 67.5px; }
+.cm-scope .cmv2-acta__deco i:nth-child(3) { top: 65%; left: 91.7%; width: 45px; height: 45px; }
+.cm-scope .cmv2-acta__deco i:nth-child(4) { top: 65%; left: 6.25%; width: 67.5px; height: 67.5px; }
+.cm-scope .cmv2-acta__deco i:nth-child(5) { top: 84%; left: 2.1%; width: 42px; height: 42px; }
+.cm-scope .cmv2-acta__deco i:nth-child(6) { top: 13%; left: 12.5%; width: 36px; height: 36px; }
+
+.cm-scope .cmv2-acta__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.cm-scope h2.cmv2-acta__title {
+  max-width: 1000px;
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cm-scope p.cmv2-acta__text {
+  max-width: 640px;
+  margin: -16px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #e4eeff;
+}
+
+.cm-scope .cmv2-acta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.cm-scope a.cmv2-acta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 15px 30px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cm-scope a.cmv2-acta__btn--solid {
+  background: #161616;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-acta__btn--solid:hover {
+  background: #000;
+}
+
+.cm-scope a.cmv2-acta__btn--outline {
+  border-color: #fff;
+  color: #fff;
+}
+
+.cm-scope a.cmv2-acta__btn--outline:hover {
+  background: #fff;
+  color: #1144c7;
+}
+
+.cm-scope .cmv2-acta--dark a.cmv2-acta__btn--solid {
+  background: #fff;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-acta__help {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #e4eeff;
+}
+
+.cm-scope p.cmv2-acta__help a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .cm-scope h2.cmv2-acta__title {
+    max-width: 644px;
+    font-size: 52px;
+    line-height: 1.15;
+  }
+
+  .cm-scope .cmv2-acta__actions {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope h2.cmv2-acta__title {
+    max-width: 1000px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope h2.cmv2-acta__title {
+    font-size: 56px;
+  }
+}
