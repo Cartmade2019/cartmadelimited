@@ -31,11 +31,9 @@ Send one test submission of the Cartmade Bound booking form and check the notifi
   `https://apps.shopify.com/marketwise-merchandiser`.
 
 ### Store side (Shopify admin, not theme code)
-- Create the pages `autofit-ai`, `wise24` and `marketwise-merchandiser`, each with its matching template
-  (`pim-plus` and `cartmade-bound` already exist).
-- Point the main-menu **Products** submenu links at `/pages/<handle>` instead of the
-  `/pages/our-products#anchor` links.
-- Then set `details_link` for each product in `page.our-products.json` so "View details" shows.
+- Done on 2026-12-23: the `autofit-ai`, `wise24` and `marketwise-merchandiser` pages exist, and every product in the
+  main menu links to its own page.
+- Still to do: set `details_link` for each product in `page.our-products.json` so "View details" shows.
 
 ## How the pages were checked
 Each width (390, 768, 1024, 1280, 1440, 1920) was compared against the Figma frame on the local
