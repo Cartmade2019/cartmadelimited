@@ -23,9 +23,9 @@
         "button_arrows": true,
         "chips_label": "Built for product-driven industries",
         "chips": "Automotive\nFashion\nBeauty\nFood & beverage\nElectronics\nHome & living\nIndustrial & B2B",
-        "media_asset": "cm-v2-pim-hub.webp",
-        "media_width": 1210,
-        "media_height": 1303,
+        "media_asset": "cm-v2-pim-hub-animated.svg",
+        "media_width": 605,
+        "media_height": 652,
         "media_alt": "PIM Plus imports supplier feeds, CSV files and your own catalog, enriches and validates them, and delivers to Shopify, eBay, Amazon and Walmart."
       }
     },

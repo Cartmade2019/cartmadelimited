@@ -23,12 +23,96 @@
             "value": "1 chat",
             "label": "from first question to checkout"
           }
+        },
+        "chat_apparel": {
+          "type": "chat",
+          "settings": {
+            "chip": "Apparel & Fashion",
+            "topics": "calendar | Occasion\nruler | Size & fit\nlayers | Fabric & care\npalette | Colours & stock\ncompare | Compare\nhanger | Styling\nreturn | Returns\nsparkle | Personal picks",
+            "placeholder": "Ask about size, fabric, styling, returns…",
+            "question": "I need a dress for a summer wedding, under £60",
+            "status": "Searching wedding dresses under £60…",
+            "answer": "Here are summer wedding dresses under £60 in warm-weather styles — floral midi, chiffon maxi and satin options.",
+            "products": "cm-v2-wise24-chat-apparel-1.webp ~ Wedding Guest Floral Midi Dress ~ £49.00\ncm-v2-wise24-chat-apparel-2.webp ~ Pleated Chiffon Maxi Dress ~ £59.00\ncm-v2-wise24-chat-apparel-3.webp ~ Satin Slip Party Dress ~ £35.00",
+            "topic_chats": "I’m usually a UK 12. What size should I get in the Pleated Chiffon Maxi Dress? | Checking sizes… | Yes, the Pleated Chiffon Wedding Guest Maxi Dress is available in UK 12 and is listed as sizes UK 6 to 18, so your usual size should be available. | UK 6 ;; UK 8 ;; UK 10 ;; *UK 12 ;; UK 14 ;; UK 16 ;; UK 18\nWhat fabric is it, and how should I wash it? | Reading the listing… | It’s made of polyester chiffon and lined, and the listing says to hand wash it cool. | Polyester chiffon ;; Lined ;; Hand wash cool\nWhich colours does it come in, and is Sage Green in stock in a 12? | Checking colours and stock… | It comes in Dusty Blue, Sage Green, Lilac and Coral, and Sage Green in UK 12 is in stock. | Dusty Blue ;; *Sage Green ;; Lilac ;; Coral\nHow does it compare with the Wedding Guest Floral Midi Dress? | Comparing the two dresses… | The Pleated Chiffon is a £59 halter-neck maxi in polyester chiffon, hand wash. The Floral Midi is £49, a wrap-front midi in 100% viscose, machine washable at 30°C. | cm-v2-wise24-chat-apparel-2.webp ~ Pleated Chiffon Maxi Dress ~ £59.00 ~ Polyester chiffon · Hand wash cool ;; cm-v2-wise24-chat-apparel-1.webp ~ Floral Midi Dress ~ £49.00 · Lowest price ~ 100% viscose · Machine wash at 30°C\nShow me heels that would go with a sage green dress for the wedding | Finding heels to match… | These wedding heels come in neutral shades like black, navy, silver and gold, which pair easily with a plain sage green dress. | cm-v2-wise24-chat-apparel-kitten-heel.webp ~ Kitten Heel Slingback Shoes ~ £48.00 ;; cm-v2-wise24-chat-apparel-court-shoes.webp ~ Pointed Toe Court Shoes ~ £45.00 ;; cm-v2-wise24-chat-apparel-diamante-sandals.webp ~ Strappy Diamante Heeled Sandals ~ £35.00\nIf the dress doesn’t fit, can I return or exchange it? | Reading the refund policy… | For returns or exchanges, contact the store at care@wise24.ai before sending anything back; the policy doesn’t list a return window. | Track my order ;; Talk to support\nI’m petite and don’t like anything too long. Which wedding guest dress would you pick for me? | Picking one for you… | I’d go for the Wedding Guest Floral Midi Dress, since it’s midi rather than maxi length and the wrap front adjusts for a comfortable fit. | cm-v2-wise24-chat-apparel-1.webp ~ Wedding Guest Floral Midi Dress ~ £49.00 · Pink Floral, Blue Floral · UK 6 to 18"
+          }
+        },
+        "chat_beauty": {
+          "type": "chat",
+          "settings": {
+            "chip": "Beauty & Skincare",
+            "topics": "droplet | Skin concern\nface | Skin type\nflask | Ingredients\nshield | Allergies & stock\ncompare | Compare\nroutine | Routine\nreturn | Returns\nsparkle | Use together",
+            "placeholder": "Ask about skin type, ingredients, routines…",
+            "question": "I'm looking for a vitamin C serum for dull skin, under £30",
+            "status": "Searching vitamin C serums under £30…",
+            "answer": "Here are vitamin C serums under £30, from a gentle daily 10% to a 20% formula with ferulic acid.",
+            "products": "cm-v2-wise24-chat-beauty-1.webp ~ 20% Vitamin C Intensive Serum ~ £24.00\ncm-v2-wise24-chat-beauty-2.webp ~ 10% Vitamin C Daily Glow Serum ~ £16.00\ncm-v2-wise24-chat-beauty-3.webp ~ Amla Vitamin C Brightening Serum ~ £27.00",
+            "topic_chats": "I have combination skin. Will the 20% one suit me? | Checking skin types… | Yes. The 20% Vitamin C Intensive Serum is made for all skin types, combination included, and it sinks in without leaving residue. | Normal ;; Oily ;; *Combination ;; Dry ;; Sensitive\nWhat’s in it, and when should I use it? | Reading the listing… | Vitamin C with ferulic acid and vitamin E. Use 3–4 drops in the morning after toner, then moisturiser, with SPF on top. | Vitamin C + ferulic acid ;; Fragrance-free ;; Morning, under SPF\nI react to some products. Any common allergens, and is it in stock? | Checking allergens and stock… | None listed: it’s free from nut oils, gluten, soy, dairy and added fragrance. The listing still suggests a patch test. It’s in stock. | No nut oils ;; No added fragrance ;; Vegan ;; In stock\nCompare the 10% Vitamin C Daily Glow Serum and the 20% Vitamin C Intensive Serum | Comparing the two serums… | The two serums are very similar: both are fragrance-free, vegan and in stock. The 20% Intensive Serum (£24) also lists ferulic acid, which the 10% Daily Glow Serum (£16) doesn’t. | cm-v2-wise24-chat-beauty-1.webp ~ 20% Vitamin C Intensive ~ £24.00 ~ Vitamin C + ferulic + vitamin E ;; cm-v2-wise24-chat-beauty-2.webp ~ 10% Vitamin C Daily Glow ~ £16.00 · Lowest price ~ Vitamin C + vitamin E\nWhat should I use with the 20% serum? | Building your routine… | The listing pairs it with these: a vitamin C jelly cleanser to start, a day cream, and a vitamin C SPF50 to finish your morning. | cm-v2-wise24-chat-beauty-vitamin-c-jelly-cleanser.webp ~ Vitamin C Brightening Jelly Cleanser ~ £15.00 ;; cm-v2-wise24-chat-beauty-vitamin-c-glow-sunscreen.webp ~ Vitamin C Glow Sunscreen SPF50 ~ £19.00 ;; cm-v2-wise24-chat-beauty-vitamin-c-day-cream.webp ~ Vitamin C Brightening Day Cream ~ £18.00\nIf it doesn’t suit me, can I return it once it’s opened? | Reading the refund policy… | The policy doesn’t specifically mention opened skincare. For UK consumers, online purchases can be cancelled within 14 days of receipt unless an exemption applies, but returned items must be unused. | Track my order ;; Talk to support\nCan I use the 20% vitamin C with the 0.3% Retinol Night Serum? | Checking both listings… | I can’t confirm from the listings whether these two can be combined. The vitamin C is listed for mornings under SPF and the retinol for night only. A pharmacist or dermatologist can advise on layering actives. | cm-v2-wise24-chat-beauty-retinol-night-serum-03.webp ~ 0.3% Retinol Night Serum 30ml ~ £18.00 · PM only · Patch test first"
+          }
+        },
+        "chat_jewellery": {
+          "type": "chat",
+          "settings": {
+            "chip": "Jewellery & Accessories",
+            "topics": "calendar | Occasion\nruler | Ring size\nlayers | Metal & care\npalette | Stones & stock\ncompare | Compare\ngem | Matching set\nreturn | Returns\nsparkle | Personal picks",
+            "placeholder": "Ask about ring size, metals, stones, care…",
+            "question": "I'm looking for an anniversary ring for my wife, under £1,000",
+            "status": "Searching anniversary rings under £1,000…",
+            "answer": "Here are anniversary rings under £1,000 in 14k solid gold, from a sapphire halo to a two-stone toi et moi.",
+            "products": "cm-v2-wise24-chat-jewellery-1.webp ~ 14k Gold Oval Blue Sapphire Halo Ring ~ £949.00\ncm-v2-wise24-chat-jewellery-2.webp ~ 14k Gold Toi et Moi Sapphire & Diamond Ring ~ £995.00\ncm-v2-wise24-chat-jewellery-3.webp ~ 14k Gold Emerald-Cut Green Tourmaline Ring ~ £695.00",
+            "topic_chats": "She’s usually a UK N½. Is the Oval Sapphire Halo available in that size? | Checking ring sizes… | Yes. The 14k Gold Oval Blue Sapphire Halo Ring comes in UK J½ to R½ (US 5 to 9), so her usual N½ is available. | UK J½ ;; UK L½ ;; *UK N½ ;; UK P½ ;; UK R½\nIs it solid gold, and how should she look after it? | Reading the listing… | It’s 14k solid gold, so it won’t tarnish or wear through and it’s fine for sensitive skin. The listing says to take it off for gardening and the gym, and clean it with warm soapy water. | 14k solid gold ;; Won’t tarnish ;; Warm soapy water\nWhat stones are in it, and is size N½ in stock? | Checking stones and stock… | A natural oval blue sapphire, about 7x5mm, framed by 20 lab-grown diamonds. UK N½ is in stock. | Blue sapphire ;; *Lab-grown diamonds ;; 14k yellow gold ;; N½ in stock\nHow does it compare with the Toi et Moi ring? | Comparing the two rings… | The Toi et Moi is £995, a pear sapphire set head to head with a 0.25ct lab-grown diamond. The Oval Halo is £949, one natural sapphire framed by 20 lab-grown diamonds. Both are 14k solid gold. | cm-v2-wise24-chat-jewellery-2.webp ~ Toi et Moi Sapphire & Diamond ~ £995.00 ~ Pear sapphire + 0.25ct diamond ;; cm-v2-wise24-chat-jewellery-1.webp ~ Oval Blue Sapphire Halo ~ £949.00 · Lowest price ~ Sapphire with a 20-diamond halo\nShow me earrings that would go with the sapphire halo ring | Finding earrings to match… | These studs pick up the blue and gold of the ring: sapphire studs from the same family, or diamond studs for something brighter. | cm-v2-wise24-chat-jewel-sapphire-studs.webp ~ 9ct Gold Blue Sapphire Stud Earrings ~ £395.00 ;; cm-v2-wise24-chat-jewel-diamond-studs.webp ~ 14k Gold Lab-Grown Diamond Stud Earrings ~ £549.00 ;; cm-v2-wise24-chat-jewel-tanzanite-studs.webp ~ 14k Gold Tanzanite Stud Earrings ~ £695.00\nIf the ring isn’t right, can I return it? | Reading the refund policy… | If you’re a UK consumer, you can cancel an online order within 14 days of receiving it, for any reason, unless an exemption applies. For anything else, contact care@wise24.ai. | Track my order ;; Talk to support\nShe works with her hands and never wears big stones. Which ring would you pick for her? | Picking one for you… | I’d go for the 14k White Gold Lab-Grown Diamond Bezel Ring 0.40ct. The bezel sits low, about 4mm high, so it won’t catch on gloves or knitwear, and solid gold is made for daily wear. | cm-v2-wise24-chat-jewel-bezel-ring.webp ~ Lab-Grown Diamond Bezel Ring 0.40ct ~ £749.00 · UK J½ to R½ · In stock"
+          }
+        },
+        "chat_electronics": {
+          "type": "chat",
+          "settings": {
+            "chip": "Electronics & Accessories",
+            "topics": "droplet | Use case\nface | Budget\nflask | Specs\nshield | Compatibility\ncompare | Compare\nroutine | Setup\nreturn | Returns\nsparkle | Works together",
+            "placeholder": "Ask about specs, compatibility, setup…",
+            "question": "Show me budget-friendly smartphones with good cameras",
+            "status": "Searching smartphones with good cameras…",
+            "answer": "Here are the Orbitron Nova 6 phones, from the budget Lite with a 50MP camera to the Pro with 5x zoom.",
+            "products": "cm-v2-wise24-chat-electronics-1.webp ~ Orbitron Nova 6 Lite 5G · 6.5\" 90Hz ~ £229.00\ncm-v2-wise24-chat-electronics-2.webp ~ Orbitron Nova 6 5G · 6.7\" AMOLED 120Hz ~ £499.00\ncm-v2-wise24-chat-electronics-3.webp ~ Orbitron Nova 6 Pro · 5x periscope zoom ~ £799.00",
+            "topic_chats": "Which one is best on a tight budget? | Checking prices… | The Orbitron Nova 6 Lite at £229 is the budget pick: a 50MP main camera, a 5,000mAh battery and 128GB with microSD up to 1TB. | Under £100 ;; £100–£200 ;; *£200–£300 ;; £300–£500 ;; Over £500\nWhat’s the camera like, and what’s in the box? | Reading the listing… | 50MP main, 2MP depth and an 8MP selfie camera. In the box: phone, 33W charger, USB-C cable and case. | 50MP main camera ;; 33W charger included ;; 24-month warranty\nDoes it take a memory card and work with 5G? | Checking compatibility… | Yes to both. The listing gives 128GB plus microSD up to 1TB, and 5G with Wi-Fi 6, Bluetooth 5.3 and NFC. | microSD up to 1TB ;; 5G · Wi-Fi 6 · NFC ;; Android 15 ;; In stock\nCompare the Nova 6 Lite and the Nova 6 | Comparing the two phones… | Both have a 50MP main camera and a 5,000mAh battery. The Nova 6 (£499) adds a 120Hz AMOLED screen, an ultrawide camera and 67W charging. | cm-v2-wise24-chat-electronics-2.webp ~ Nova 6 ~ £499.00 ~ 6.7\" AMOLED · 120Hz ;; cm-v2-wise24-chat-electronics-1.webp ~ Nova 6 Lite ~ £229.00 · Lowest price ~ 6.5\" LCD · 90Hz\nI need a streaming setup. What should I buy? | Building your setup… | Here’s a starter setup: a 4K webcam with a ring light, a USB microphone and headphones with a boom mic. | cm-v2-wise24-chat-electronics-4k-streaming-webcam.webp ~ 4K Streaming Webcam with Built-In Ring Light ~ £84.00 ;; cm-v2-wise24-chat-electronics-usb-streaming-microphone.webp ~ USB Streaming Microphone with RGB & Tap-to-Mute ~ £49.99 ;; cm-v2-wise24-chat-electronics-boom-mic-anc-headphones.webp ~ Over-Ear ANC Headphones with Detachable Boom Mic ~ £109.00\nIf it doesn’t suit me, can I return it once it’s opened? | Reading the refund policy… | The policy doesn’t specifically mention opened electronics. For UK consumers, online purchases can be cancelled within 14 days of receipt unless an exemption applies, but returned items must be unused. | Track my order ;; Talk to support\nCan I plug the 4K webcam into my USB-C hub? | Checking both listings… | The listing says to use a port on your computer rather than an unpowered hub, because the ring light draws power from the same USB cable. Camera and light work independently. | cm-v2-wise24-chat-electronics-4k-streaming-webcam.webp ~ 4K Streaming Webcam ~ £84.00 · 4K 30fps · 1080p 60fps"
+          }
+        },
+        "chat_health": {
+          "type": "chat",
+          "settings": {
+            "chip": "Health & Supplements",
+            "topics": "droplet | Health goal\nface | Life stage\nflask | Ingredients\nshield | Medicines\ncompare | Compare\nroutine | Daily plan\nreturn | Returns\nsparkle | Doubling up",
+            "placeholder": "Ask about goals, ingredients, medicines…",
+            "question": "I need something for sleep, under £20",
+            "status": "Searching sleep products under £20…",
+            "answer": "Here are sleep and relaxation picks under £20, from magnesium capsules to chamomile gummies.",
+            "products": "cm-v2-wise24-chat-health-1.webp ~ Magnesium Glycinate 400mg Veggie Capsules ~ £15.99\ncm-v2-wise24-chat-health-2.webp ~ Chamomile & Lemon Balm Sleep Gummies ~ £13.99\ncm-v2-wise24-chat-health-3.webp ~ Magnesium & L-Theanine Night-Time Gummies ~ £14.99",
+            "topic_chats": "I’m pregnant. Which vitamins are for pregnancy? | Checking who it’s for… | The Pregnancy Multivitamin 60 Tablets is made for pregnancy: folic acid and vitamin D, with no vitamin A. I can’t say what’s safe for you, so check with your midwife or GP. | Conception ;; Kids ;; *Pregnancy ;; Breastfeeding ;; Over 50s\nWhat’s in it, and when should I take it? | Reading the listing… | Folic acid 400mcg, vitamin D3 10mcg, iodine, iron, B12 and zinc. Take one tablet a day with a meal. | Folic acid 400mcg ;; No vitamin A ;; One a day, with food\nI take levothyroxine. Can I take this with it? | Checking the medicine line… | Its listing names levothyroxine: take them 2–4 hours apart. I can’t advise on your medicine, so check with your GP or pharmacist. | Named on the listing ;; Take 2–4 hours apart ;; Vegetarian ;; In stock\nCompare the Vitamin D3 2000 IU softgels and the Vitamin D3 One-a-Day 365 tablets | Comparing the two packs… | Both give vitamin D3 once a day. The 365 Tablets (£12.99) last a year, about 3.6p a day. The 2000 IU Softgels (£6.99) last 120 days, about 5.8p a day, and use bovine gelatine. | cm-v2-wise24-chat-health-vitamin-d3-one-a-day-365.webp ~ D3 One-a-Day 365 ~ £12.99 ~ 365 tablets · 3.6p a day ;; cm-v2-wise24-chat-health-vitamin-d3-2000-softgels.webp ~ D3 2000 IU 120 ~ £6.99 · Lowest price ~ 120 softgels · 5.8p a day\nDaily plan for magnesium, vitamin D and omega 3 | Building your daily plan… | Here’s a simple plan from the labels: vitamin D and omega-3 with breakfast, magnesium with your evening meal. | cm-v2-wise24-chat-health-vitamin-d3-1000-softgels.webp ~ Vitamin D3 1000 IU Softgels ~ £7.99 ;; cm-v2-wise24-chat-health-omega-3-fish-oil.webp ~ Omega-3 Fish Oil 1000mg Softgels ~ £12.99 ;; cm-v2-wise24-chat-health-1.webp ~ Magnesium Glycinate 400mg Veggie Capsules ~ £15.99\nIf it doesn’t suit me, can I return it once it’s opened? | Reading the refund policy… | The policy doesn’t specifically mention opened supplements. For UK consumers, online purchases can be cancelled within 14 days of receipt unless an exemption applies, but returned items must be unused. | Track my order ;; Talk to support\nCan I take Vegan Vitamin D3 2000 IU with the Vitamin D3 & K2 spray? | Checking both listings… | Both contain vitamin D3: 50mcg in the softgel and 25mcg in two sprays, 75mcg a day together. The softgel’s listing says to speak to your GP or pharmacist first if you already take another vitamin D product. | cm-v2-wise24-chat-health-vitamin-d3-k2-spray.webp ~ Vitamin D3 & K2 Oral Spray 25ml ~ £10.49 · 25mcg D3 per 2 sprays"
+          }
+        },
+        "chat_food": {
+          "type": "chat",
+          "settings": {
+            "chip": "Food & Beverages",
+            "topics": "droplet | Occasion\nface | Budget\nflask | Ingredients\nshield | Allergens\ncompare | Compare\nroutine | Meal plans\nreturn | Returns\nsparkle | Goes with",
+            "placeholder": "Ask about occasions, allergens, pairings…",
+            "question": "A food gift for my mum under £40",
+            "status": "Searching food gifts under £40…",
+            "answer": "Here are three hampers under £40, from the Chocolate Lover's Hamper at £29 to the Afternoon Tea Hamper at £35.",
+            "products": "cm-v2-wise24-chat-food-1.webp ~ Chocolate Lover's Hamper ~ £29.00\ncm-v2-wise24-chat-food-2.webp ~ Curry Night Hamper ~ £32.00\ncm-v2-wise24-chat-food-3.webp ~ Afternoon Tea Hamper ~ £35.00",
+            "topic_chats": "Which one is best under £30? | Checking prices… | The Chocolate Lover’s Hamper at £29 is the one under £30: truffles, four chocolate bars, honeycomb and hot chocolate, for 4–6 to share. | Under £10 ;; £10–£20 ;; *£20–£30 ;; £30–£40 ;; Over £40\nWhat’s inside the Afternoon Tea Hamper? | Reading the listing… | Two teas, shortbread, conserve, honey, elderflower pressé and truffles, in a reusable wicker basket. | Afternoon tea for 4–6 ;; Reusable wicker basket ;; Vegetarian\nDoes the Mezze Night Kit contain sesame or gluten? | Checking allergens… | Yes to both. The listing says it contains sesame and cereals containing gluten (wheat). It is vegan, dairy-free and nut-free. | Contains sesame ;; Contains gluten (wheat) ;; Vegan ;; In stock\nCompare Chocolate Lover’s and Curry Night | Comparing the two hampers… | Both are vegetarian and gluten-free. The Curry Night Hamper (£32) covers about four curry nights for 4, and the Chocolate Lover’s (£29) is treats for 4–6 to share. | cm-v2-wise24-chat-food-2.webp ~ Curry Night ~ £32.00 ~ 4 curry nights for 4 ;; cm-v2-wise24-chat-food-1.webp ~ Chocolate Lover’s ~ £29.00 · Lowest price ~ Treats for 4–6\nDinner for 6 under £80, one of us is vegan | Planning your meal… | A £40.45 plan: 2 Vegetable Gyoza, 2 family Beef Lasagnes, a vegan Vegetable Biryani and 2 Mango Sorbets. | cm-v2-wise24-chat-food-vegetable-gyoza.webp ~ Frozen Vegetable Gyoza ~ £4.25 ;; cm-v2-wise24-chat-food-beef-lasagne.webp ~ Beef Lasagne Ready Meal ~ £10.50 ;; cm-v2-wise24-chat-food-vegetable-biryani.webp ~ Vegetable Biryani Ready Meal ~ £3.95\nCan I return food if I change my mind? | Reading the refund policy… | The policy doesn’t specifically mention food. It says return eligibility depends on the items in your order, and returned items must be unused and in their original packaging. | Track my order ;; Talk to support\nWhat goes with the Mezze Night Kit? | Checking the listing… | Its listing says it goes well with Classic Houmous, the Pomegranate & Lime Spritz and Turkish Delight: a dip, a drink and a dessert. | cm-v2-wise24-chat-food-classic-houmous.webp ~ Classic Houmous ~ £1.25 · 200g tub · Serves 4"
+          }
         }
       },
       "block_order": [
         "stat_1",
         "stat_2",
-        "stat_3"
+        "stat_3",
+        "chat_apparel",
+        "chat_beauty",
+        "chat_jewellery",
+        "chat_electronics",
+        "chat_health",
+        "chat_food"
       ],
       "settings": {
         "badge_icon_asset": "cm-v2-wise24-icon.png",
@@ -41,10 +125,10 @@
         "button_2_label": "See it on a live store",
         "button_2_link": "https://wise24.ai",
         "small_print": "No code  ·  Free plan available  ·  14-day free trial on paid plans",
-        "media_asset": "cm-v2-wise24-hero.webp",
+        "media_asset": "cm-v2-wise24-chat-frame.webp",
         "media_width": 1456,
         "media_height": 1018,
-        "media_alt": "Wise24 chat on a Shopify store answering “I need a dress for a summer wedding, under £60” with matching dresses"
+        "media_alt": "Wise24 chat on a Shopify store answering shoppers’ questions with matching products, for example “I need a dress for a summer wedding, under £60”"
       }
     },
     "features": {

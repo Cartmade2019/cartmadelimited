@@ -431,6 +431,40 @@
     });
   }
 
+  /* Animated chat (Wise24 hero): CSS plays the loop; picking a category or topic stops it and plays that chat */
+  function initChats(root) {
+    root.querySelectorAll('[data-cm-chat]').forEach((chat) => {
+      if (chat.dataset.cmReady) return;
+      chat.dataset.cmReady = 'true';
+      const tabs = [...chat.querySelectorAll('[data-cm-chat-tab]')];
+      const scenes = [...chat.querySelectorAll('[data-cm-chat-scene]')];
+
+      const show = (sceneIndex, topicIndex) => {
+        const scene = scenes[sceneIndex];
+        const panels = scene.querySelectorAll('[data-cm-chat-panel]');
+        chat.classList.add('is-manual');
+        tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === sceneIndex)));
+        scenes.forEach((other) => other.classList.toggle('is-active', other === scene));
+        scene
+          .querySelectorAll('[data-cm-chat-topic]')
+          .forEach((topic, i) => topic.setAttribute('aria-pressed', String(i === topicIndex)));
+        panels.forEach((panel) => (panel.hidden = true));
+        void chat.offsetWidth; // restarts the panel's animations, also when the same chat is picked again
+        panels[topicIndex].hidden = false;
+      };
+
+      chat.addEventListener('click', (event) => {
+        const tab = event.target.closest('[data-cm-chat-tab]');
+        const topic = event.target.closest('[data-cm-chat-topic]');
+        if (tab) show(tabs.indexOf(tab), 0);
+        if (topic) {
+          const scene = topic.closest('[data-cm-chat-scene]');
+          show(scenes.indexOf(scene), [...scene.querySelectorAll('[data-cm-chat-topic]')].indexOf(topic));
+        }
+      });
+    });
+  }
+
   /* Video dialogs ("Hear from our client") */
   function initDialogs(root) {
     root.querySelectorAll('[data-cm-dialog-open]').forEach((button) => {
@@ -591,6 +625,7 @@
     initReveal(root);
     initSliders(root);
     initGalleries(root);
+    initChats(root);
     initDialogs(root);
     initAuditDialog(root);
     initBlogToc(root);

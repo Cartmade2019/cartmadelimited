@@ -8,6 +8,19 @@
 {{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-app-lead.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
+{%- assign stats = section.blocks | where: 'type', 'stat' -%}
+{%- assign chats = section.blocks | where: 'type', 'chat' -%}
+{%- if chats.size > 0 -%}
+  {{ 'cm-v2-app-chat.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} The chat mock-up is set in Inter, which the layout skips when Season Sans is on {%- endcomment -%}
+  {%- assign chat_font_medium = settings.type_body_font | font_modify: 'weight', '500' -%}
+  {%- assign chat_font_semibold = settings.type_body_font | font_modify: 'weight', '600' -%}
+  {% style %}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {{ chat_font_medium | font_face: font_display: 'swap' }}
+    {{ chat_font_semibold | font_face: font_display: 'swap' }}
+  {% endstyle %}
+{%- endif -%}
 <section class="cmv2-alead cmv2-light-top{% if s.style == 'brand' %} cmv2-alead--brand{% endif %}"{% if s.accent != blank %} style="--alead-accent: {{ s.accent }};"{% endif %}>
   <div class="cmv2-container cmv2-alead__inner">
     <div class="cmv2-alead__copy">
@@ -72,9 +85,9 @@
           </ul>
         </div>
       {%- endif -%}
-      {%- if section.blocks.size > 0 -%}
+      {%- if stats.size > 0 -%}
         <ul class="cmv2-alead__stats" role="list">
-          {%- for block in section.blocks -%}
+          {%- for block in stats -%}
             <li {{ block.shopify_attributes }}>
               <span class="cmv2-alead__stat-value">{{ block.settings.value | escape }}</span>
               <span class="cmv2-alead__stat-label">{{ block.settings.label | escape }}</span>
@@ -86,7 +99,84 @@
 
     <div class="cmv2-alead__visual">
       {%- capture media -%}
-        {%- if s.media != blank -%}
+        {%- if chats.size > 0 -%}
+          <div class="cmv2-achat" role="group" aria-label="{{ s.media_alt | escape }}" style="aspect-ratio: {{ s.media_width }} / {{ s.media_height }};" data-cm-chat>
+            <div class="cmv2-achat__canvas">
+              <img class="cmv2-achat__frame" src="{{ s.media_asset | asset_url }}" width="{{ s.media_width }}" height="{{ s.media_height }}" alt="" fetchpriority="high">
+              <div class="cmv2-achat__chips">
+                {%- for block in chats -%}
+                  <button type="button" class="cmv2-achat__chip" style="--i: {{ forloop.index0 }};" aria-pressed="false" data-cm-chat-tab {{ block.shopify_attributes }}>{{ block.settings.chip | escape }}</button>
+                {%- endfor -%}
+              </div>
+              {%- for block in chats -%}
+                {%- assign b = block.settings -%}
+                {%- assign topics = b.topics | newline_to_br | split: '<br />' -%}
+                {%- assign topic_chats = b.topic_chats | newline_to_br | split: '<br />' -%}
+                <div class="cmv2-achat__scene" style="--i: {{ forloop.index0 }};" data-cm-chat-scene>
+                  <div class="cmv2-achat__topics">
+                    {%- for line in topics -%}
+                      {%- assign parts = line | split: '|' -%}
+                      {%- assign icon = parts[0] | strip -%}
+                      {%- if icon != blank -%}
+                        {%- assign icon_file = 'cm-v2-wise24-topic-' | append: icon | append: '.svg' -%}
+                        <button type="button" class="cmv2-achat__topic" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-cm-chat-topic><img src="{{ icon_file | asset_url }}" width="24" height="24" alt="">{{ parts[1] | strip | escape }}</button>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                  {%- for line in topics -%}
+                    {%- liquid
+                      if forloop.first
+                        assign question = b.question
+                        assign status = b.status
+                        assign answer = b.answer
+                        assign results = b.products | newline_to_br | split: '<br />'
+                      else
+                        assign chat_index = forloop.index0 | minus: 1
+                        assign parts = topic_chats[chat_index] | split: ' | '
+                        assign question = parts[0] | strip
+                        assign status = parts[1] | strip
+                        assign answer = parts[2] | strip
+                        assign results = parts[3] | split: ' ;; '
+                      endif
+                    -%}
+                    <div class="cmv2-achat__panel" data-cm-chat-panel{% unless forloop.first %} hidden{% endunless %}>
+                      <div class="cmv2-achat__thread">
+                        <p class="cmv2-achat__bubble">{{ question | escape }}</p>
+                        <div class="cmv2-achat__reply">
+                          <p class="cmv2-achat__status" aria-hidden="true"><img src="{{ 'cm-v2-wise24-chat-dots.svg' | asset_url }}" width="16" height="4" alt="">{{ status | escape }}</p>
+                          <div class="cmv2-achat__answer">
+                            <img class="cmv2-achat__spark" src="{{ 'cm-v2-wise24-chat-ai.svg' | asset_url }}" width="13" height="13" alt="">
+                            <p>{{ answer | escape }}</p>
+                            {%- if results[0] contains ' ~ ' -%}
+                              <div class="cmv2-achat__products cmv2-achat__products--{{ results.size }}">
+                                {%- for result in results -%}
+                                  {%- assign parts = result | split: ' ~ ' -%}
+                                  {%- assign product_image = parts[0] | strip -%}
+                                  <div class="cmv2-achat__product" style="--p: {{ forloop.index0 }};">
+                                    <img src="{{ product_image | asset_url }}" width="116" height="145" alt="" loading="lazy">
+                                    <div><span class="cmv2-achat__name">{{ parts[1] | strip | escape }}</span><b>{{ parts[2] | strip | escape }}</b>{% if parts[3] != blank %}<small>{{ parts[3] | strip | escape }}</small>{% endif %}</div>
+                                  </div>
+                                {%- endfor -%}
+                              </div>
+                            {%- elsif results.size > 0 -%}
+                              <ul class="cmv2-achat__tags" role="list">
+                                {%- for result in results -%}
+                                  <li{% if result contains '*' %} class="is-match"{% endif %}>{{ result | remove: '*' | strip | escape }}</li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+                        </div>
+                      </div>
+                      <p class="cmv2-achat__placeholder" aria-hidden="true">{{ b.placeholder | escape }}</p>
+                      <p class="cmv2-achat__typed" aria-hidden="true">{{ question | escape }}</p>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- elsif s.media != blank -%}
           {{ s.media | image_url: width: 2100 | image_tag: widths: '700, 1050, 1456, 2100', sizes: '(min-width: 1280px) 55vw, 100vw', alt: s.media_alt, fetchpriority: 'high' }}
         {%- elsif s.media_asset != blank -%}
           <img src="{{ s.media_asset | asset_url }}" width="{{ s.media_width }}" height="{{ s.media_height }}" alt="{{ s.media_alt | escape }}" fetchpriority="high">
@@ -157,6 +247,22 @@
       "settings": [
         { "type": "text", "id": "value", "label": "Value", "default": "24/7" },
         { "type": "text", "id": "label", "label": "Label" }
+      ]
+    },
+    {
+      "type": "chat",
+      "name": "Animated chat",
+      "limit": 6,
+      "settings": [
+        { "type": "paragraph", "content": "Plays inside the visual instead of the static image. The loop is timed for six chats of 6 seconds each. The theme asset in Visual is used as the empty browser frame." },
+        { "type": "text", "id": "chip", "label": "Category" },
+        { "type": "textarea", "id": "topics", "label": "Topics", "info": "One per line: icon | label" },
+        { "type": "text", "id": "placeholder", "label": "Input placeholder" },
+        { "type": "text", "id": "question", "label": "Shopper question" },
+        { "type": "text", "id": "status", "label": "Searching message" },
+        { "type": "textarea", "id": "answer", "label": "Answer" },
+        { "type": "textarea", "id": "products", "label": "Products", "info": "One per line: theme asset ~ name ~ price" },
+        { "type": "textarea", "id": "topic_chats", "label": "Chats for the other topics", "info": "One line per topic after the first: question | searching message | answer | results. Separate results with ;; and write a product as theme asset ~ name ~ price ~ note. Start a tag with * to highlight it." }
       ]
     }
   ],

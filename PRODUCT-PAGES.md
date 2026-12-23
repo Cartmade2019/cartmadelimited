@@ -10,7 +10,7 @@ Figma file `UHSlyzuyQ9JbBHLxd9G2YD`, canvas **Product page** (`420:14237`). Each
 | --- | --- | --- | --- |
 | Products listing | `page.our-products.json` | cm-products-hero, cm-product-showcase, cm-product-compare | "View details" links are hidden until each product page exists |
 | AutoFit AI | `page.autofit-ai.json` | cm-app-hero, cm-app-features, cm-app-steps, cm-app-reviews, cm-app-problems, cm-app-cards, cm-faq (style "app"), cm-app-cta, cm-app-more, cm-contact | FAQ answers 2–5 were written for the build; please review the copy |
-| Wise24 | `page.wise24.json` | cm-app-lead, cm-app-showcase, cm-app-problems (wide header, 3-up at 1024), cm-app-more (wide header), cm-contact | Figma has no 1920 frame, so that width is extrapolated |
+| Wise24 | `page.wise24.json` | cm-app-lead, cm-app-showcase, cm-app-problems (wide header, 3-up at 1024), cm-app-more (wide header), cm-contact | Hero has the animated chat (six "Animated chat" blocks, `cm-v2-app-chat.css`), timed as one 36s loop: keep six blocks |
 | PIM Plus | `page.pim-plus.json` | cm-app-lead (brand style), cm-app-challenge, cm-app-benefits, cm-app-why, cm-app-more (3-up at 1024), cm-contact | Replaces the old WordPress port (`cm-wp-page-pim-plus-01`, now unused). Benefit panels are HTML (`.cmv2-apanel`), so they reflow on phones |
 | MarketWise: Merchandiser | `page.marketwise-merchandiser.json` | cm-app-hero (no logos), cm-app-overview, cm-app-features (style "Image and bullets"), cm-app-more (3-up at 1024), cm-contact | `roomy_1024` on cm-app-more matches its own 1024 frame |
 | Cartmade Bound | `page.cartmade-bound.json` | cm-products-hero (with steps), cm-app-stats, cm-app-cards (tile styles), cm-app-split (funnel, email), cm-app-process, cm-app-cta (plain black), cm-app-team, cm-app-lists, cm-faq (style "Cards"), cm-app-booking | Replaces the WordPress port (`cm-wp-page-cartmade-bound-01`, now unused). The form keeps the old field names. At 1920, "Who it's for" and "Why Cartmade" are 40 to 60px taller because their content is clipped in Figma |
@@ -87,3 +87,12 @@ CSS turns them into grids at wider widths.
   Otherwise the dev server drops the unknown setting.
 - No commerce UI. WordPress slugs are the page handles (SEO).
 - Commit and push only to `design-improvement`; `main` is connected to the live store.
+
+## Banner animations
+
+- Check Figma for motion as well as layout (`get_motion_context`, recursive). Only Wise24 and PIM Plus have any.
+- Wise24: CSS keyframes in `cm-v2-app-chat.css`; content is in the template's chat blocks. `media_asset` is the empty browser frame.
+  Categories and topics are buttons (`initChats` in `cm-wp.js`): a click stops the loop and plays that chat. The first
+  topic's chat is from Figma; the other seven per category (`topic_chats`) are from the wise24.ai industry pages.
+- PIM Plus: `cm-v2-pim-hub-animated.svg` carries its own CSS animation and replaces the static `cm-v2-pim-hub.webp`.
+- Both stay still under `prefers-reduced-motion`.
