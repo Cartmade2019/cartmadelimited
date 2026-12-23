@@ -1,11 +1,12 @@
 {%- comment -%}
   Product detail › CTA band (Figma: Product – AutoFit AI › 09 CTA band). Blue grid band with a centred heading,
-  two buttons and a help line; "Dark" is the black version used on other product pages.
+  two buttons and a help line; "Dark" is the black version used on other product pages;
+  "Plain black" has one white pill button and an optional top line (Figma: Product – Cartmade Bound › 06 and 10).
 {%- endcomment -%}
 {{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-app-cta.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
-<section class="cmv2-acta cmv2-acta--{{ s.style }}">
+<section class="cmv2-acta cmv2-acta--{{ s.style }}{% if s.top_line %} cmv2-acta--line{% endif %}">
   <span class="cmv2-acta__deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <div class="cmv2-container cmv2-acta__inner">
     <h2 class="cmv2-acta__title">{{ s.heading | escape }}</h2>
@@ -13,11 +14,16 @@
       <p class="cmv2-acta__text">{{ s.text | escape }}</p>
     {%- endif -%}
     <div class="cmv2-acta__actions">
+      {%- if s.style == 'plain' -%}
+        {% render 'cm-app-btn', label: s.button_1_label, url: s.button_1_link, style: 'light' %}
+        {% render 'cm-app-btn', label: s.button_2_label, url: s.button_2_link, style: 'outline-light' %}
+      {%- else -%}
       {%- if s.button_1_label != blank -%}
         <a class="cmv2-acta__btn cmv2-acta__btn--solid" href="{{ s.button_1_link | default: '#' }}"{% if s.button_1_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ s.button_1_label | escape }}</a>
       {%- endif -%}
       {%- if s.button_2_label != blank -%}
         <a class="cmv2-acta__btn cmv2-acta__btn--outline" href="{{ s.button_2_link | default: '#' }}"{% if s.button_2_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ s.button_2_label | escape }}</a>
+      {%- endif -%}
       {%- endif -%}
     </div>
     {%- if s.help_text != blank or s.help_link_label != blank -%}
@@ -43,10 +49,12 @@
       "label": "Style",
       "options": [
         { "value": "blue", "label": "Blue grid" },
-        { "value": "dark", "label": "Dark" }
+        { "value": "dark", "label": "Dark" },
+        { "value": "plain", "label": "Plain black" }
       ],
       "default": "blue"
     },
+    { "type": "checkbox", "id": "top_line", "label": "Line above the heading", "info": "Plain black style", "default": false },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Ready to get started?" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_1_label", "label": "Button 1 label" },

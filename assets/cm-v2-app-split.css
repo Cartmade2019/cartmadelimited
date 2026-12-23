@@ -1,0 +1,294 @@
+/* Product detail › copy and visual (Figma: Product – Cartmade Bound › 04 and 07; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-asplit {
+  padding-block: var(--v2-section-y);
+  background: #f8f8f8;
+}
+
+.cm-scope .cmv2-asplit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.cm-scope .cmv2-asplit__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  min-width: 0;
+}
+
+.cm-scope ul.cmv2-asplit__ticks {
+  gap: 14px 24px;
+}
+
+.cm-scope ul.cmv2-asplit__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope ul.cmv2-asplit__pills li {
+  position: relative;
+  padding: 9px 16px 9px 36px;
+  border: 1px solid #e7e7e7;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 18px;
+  color: #161616;
+}
+
+.cm-scope ul.cmv2-asplit__pills li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  background: #0c4acc;
+  -webkit-mask: var(--app-tick) center / contain no-repeat;
+  mask: var(--app-tick) center / contain no-repeat;
+}
+
+/* ---------- Funnel ---------- */
+.cm-scope .cmv2-asplit__card {
+  border: 1px solid #e7e7e7;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-asplit__funnel {
+  align-self: start;
+  padding: 24px;
+  text-align: center;
+}
+
+.cm-scope p.cmv2-asplit__funnel-label {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6c757d;
+}
+
+.cm-scope .cmv2-asplit__funnel ol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-asplit__funnel li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 28px;
+  border-radius: 16px;
+  background: #061446;
+  color: #fff;
+}
+
+.cm-scope .cmv2-asplit__funnel li:nth-child(2) {
+  background: #06319c;
+}
+
+.cm-scope .cmv2-asplit__funnel li:nth-child(3) {
+  background: #0c4acc;
+}
+
+.cm-scope .cmv2-asplit__funnel li:nth-child(4) {
+  background: #4585e0;
+}
+
+.cm-scope .cmv2-asplit__funnel strong {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.cm-scope .cmv2-asplit__funnel span {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Example email ---------- */
+.cm-scope .cmv2-asplit__email {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 18px;
+  padding: 36px;
+  box-shadow: 0 20px 48px -12px rgba(6, 20, 70, 0.08);
+}
+
+.cm-scope p.cmv2-asplit__email-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #6c757d;
+}
+
+.cm-scope .cmv2-asplit__email-label svg {
+  flex: none;
+  stroke: #161616;
+}
+
+.cm-scope .cmv2-asplit__email hr {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: #e7e7e7;
+  opacity: 1; /* the legacy stylesheet fades every hr to 25% */
+}
+
+.cm-scope .cmv2-asplit__email-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cm-scope .cmv2-asplit__email-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #161616;
+}
+
+/* The legacy stylesheet hides <br> on small screens; the sign-off needs its line break */
+.cm-scope .cmv2-asplit__email-body br {
+  display: inline;
+}
+
+.cm-scope .cmv2-asplit__email-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 8px;
+  list-style: none;
+}
+
+.cm-scope .cmv2-asplit__email-body li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.cm-scope .cmv2-asplit__email-body li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0c4acc;
+}
+
+.cm-scope p.cmv2-asplit__email-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #6c757d;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-asplit__grid {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-asplit__funnel {
+    padding: 40px;
+  }
+
+  .cm-scope .cmv2-asplit__funnel strong {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-asplit__email-body p {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-asplit__email-body li {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+}
+
+/* ---------- 1024: copy left, visual right ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 513fr) minmax(0, 391fr);
+  }
+
+  .cm-scope .cmv2-asplit--email .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 535fr) minmax(0, 369fr);
+  }
+
+  .cm-scope ul.cmv2-asplit__ticks {
+    grid-template-rows: repeat(var(--rows, 4), auto);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 635fr) minmax(0, 485fr);
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-asplit--email .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 662fr) minmax(0, 458fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 713fr) minmax(0, 543fr);
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-asplit--email .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 743fr) minmax(0, 513fr);
+  }
+}
+
+/* ---------- 1920: the stages narrow into a funnel ---------- */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 944fr) minmax(0, 720fr);
+    align-items: center;
+    gap: 96px;
+  }
+
+  .cm-scope .cmv2-asplit--email .cmv2-asplit__grid {
+    grid-template-columns: minmax(0, 984fr) minmax(0, 680fr);
+  }
+
+  .cm-scope .cmv2-asplit__card {
+    align-self: center;
+  }
+
+  .cm-scope .cmv2-asplit__funnel li {
+    width: calc(100% - 80px * var(--stage));
+  }
+}

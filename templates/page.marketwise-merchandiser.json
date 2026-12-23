@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cm-app-hero",
+      "settings": {
+        "icon_asset": "cm-v2-marketwise-icon.webp",
+        "name": "MarketWise: Merchandiser",
+        "text": "MarketWise: Merchandiser is a Shopify app for stores that sell in more than one market. Sort collections, show product labels, send back-in-stock alerts and set free-shipping bars differently for each Shopify Market, from one store and one admin.",
+        "fields": "Pricing | Free plan available. Paid plans from $49/month.",
+        "rating_label": "Rating",
+        "rating": "5.0",
+        "rating_count": "1",
+        "button_1_label": "Install on Shopify",
+        "button_1_link": "https://apps.shopify.com/marketwise-merchandiser",
+        "button_2_label": "View demo store",
+        "button_2_link": "https://marketwise.cartmade.com/",
+        "media_asset": "cm-v2-marketwise-video.webp",
+        "media_width": 1280,
+        "media_height": 720,
+        "media_alt": "MarketWise Merchandiser running on a laptop",
+        "video_url": "https://www.youtube.com/watch?v=C6zS32XFe8Q",
+        "video_label": "Watch the MarketWise video"
+      }
+    },
+    "overview": {
+      "type": "cm-app-overview",
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-gallery-1.webp",
+            "alt": "Collection merchandising: one collection sorted differently for the UK and Australian stores"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-gallery-2.webp",
+            "alt": "Back-in-stock notifications based on the fulfilment locations linked to each market"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-gallery-3.webp",
+            "alt": "Market-specific product labels: bestsellers, free shipping and discount percentage"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-gallery-4.webp",
+            "alt": "Market-specific free-shipping bar with a different threshold for each market"
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4"
+      ],
+      "settings": {
+        "tag": "Shopify app",
+        "name": "MarketWise: Merchandiser",
+        "text": "MarketWise: Merchandiser lets a single Shopify store merchandise each Shopify Market separately, with no multi-site setup.",
+        "price": "Free plan · paid from $49/month",
+        "price_note": "Free trial available",
+        "highlights": "One store, many markets\nSort a collection differently per market\nFree-shipping thresholds per market",
+        "store_link": "https://apps.shopify.com/marketwise-merchandiser",
+        "button_label": "View demo store",
+        "button_link": "https://marketwise.cartmade.com/",
+        "facts": "Platform | Shopify\nDeveloper | Cartmade Limited\nApp Store rating | 5.0 (2 reviews)\nLaunched | June 3, 2025"
+      }
+    },
+    "features": {
+      "type": "cm-app-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-feature-1.webp",
+            "image_width": 1200,
+            "image_height": 675,
+            "image_alt": "",
+            "icon": "cm-v2-icon-layers.svg",
+            "number": "01",
+            "title": "Collection sorting by market",
+            "text": "Order the same collection differently for each market, so every country sees its own bestsellers first.",
+            "bullets": "One collection, market-specific sorting\nBestsellers set by each market’s sales\nManual sorting by market\nMarket-specific price sorting"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-feature-2.webp",
+            "image_width": 1200,
+            "image_height": 675,
+            "image_alt": "",
+            "icon": "cm-v2-icon-bell-ring.svg",
+            "number": "02",
+            "title": "Back-in-stock alerts by location",
+            "text": "Notifications based on stock at the fulfilment locations linked to each market – shoppers only hear about stock they can actually buy.",
+            "bullets": "Based on linked fulfilment locations\nCustom form design\nCustomisable email template\nEmails sent from your own domain"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-feature-3.webp",
+            "image_width": 1200,
+            "image_height": 675,
+            "image_alt": "",
+            "icon": "cm-v2-icon-tag.svg",
+            "number": "03",
+            "title": "Product labels by market",
+            "text": "Dynamic labels that can differ from one market to the next – bestseller, free shipping, discount % – without touching the theme.",
+            "bullets": "Dynamic bestseller labels\nDynamic free-shipping labels\nDiscount % labels\nFully customisable design"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "image_asset": "cm-v2-marketwise-feature-4.webp",
+            "image_width": 1200,
+            "image_height": 675,
+            "image_alt": "",
+            "icon": "cm-v2-icon-rectangle-ellipsis.svg",
+            "number": "04",
+            "title": "Free-shipping bar by market",
+            "text": "A threshold and message for each market that updates as the cart grows, nudging shoppers to the free-shipping line.",
+            "bullets": "Different thresholds per market\nReal-time updates in the cart\nFully customisable design\nCustom CSS positioning"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "anchor": "features",
+        "style": "bullets",
+        "accent": "#b0128c",
+        "eyebrow": "features",
+        "heading": "One app, four market-specific tools",
+        "intro": "International merchandising from one store and one admin – no multi-site strategy needed. Each tool reads the Shopify Market a shopper is in and adapts."
+      }
+    },
+    "more": {
+      "type": "cm-app-more",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-autofit.png",
+            "logo_width": 120,
+            "logo_height": 40,
+            "tag": "Shopify app",
+            "name": "AutoFit AI",
+            "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
+            "link_label": "autofitai.app",
+            "link": "/pages/autofit-ai"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-wise24.png",
+            "logo_width": 90,
+            "logo_height": 40,
+            "tag": "AI shopping assistant",
+            "name": "Wise24",
+            "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
+            "link_label": "wise24.ai",
+            "link": "/pages/wise24"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "logo_asset": "cm-v2-prod-wordmark-pim.png",
+            "logo_width": 128,
+            "logo_height": 40,
+            "tag": "Product information platform",
+            "name": "PIM Plus",
+            "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
+            "link_label": "pimplus.com",
+            "link": "/pages/pim-plus"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "roomy_1024": true,
+        "eyebrow": "more from cartmade",
+        "heading": "Other products we build",
+        "intro": "Apps and platforms designed, built and supported by the same team.",
+        "three_up_1024": true
+      }
+    },
+    "contact": {
+      "type": "cm-contact",
+      "settings": {
+        "small_title": "Contact Us",
+        "heading": "Great things start with a conversation.",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "overview",
+    "features",
+    "more",
+    "contact"
+  ]
+}

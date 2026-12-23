@@ -152,3 +152,91 @@
     font-size: 56px;
   }
 }
+
+/* ---------- Plain black (Figma: Product – Cartmade Bound › 06 and 10 CTA band) ---------- */
+.cm-scope .cmv2-acta--plain {
+  padding-block: 40px;
+  background: #000;
+}
+
+.cm-scope .cmv2-acta--plain .cmv2-acta__deco {
+  display: none;
+}
+
+.cm-scope .cmv2-acta--plain .cmv2-acta__inner {
+  gap: 20px;
+}
+
+.cm-scope .cmv2-acta--plain.cmv2-acta--line .cmv2-acta__inner {
+  padding-bottom: 16px;
+}
+
+.cm-scope .cmv2-acta--plain.cmv2-acta--line .cmv2-acta__inner::before {
+  content: '';
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cm-scope .cmv2-acta--plain h2.cmv2-acta__title {
+  max-width: 1000px;
+  font-size: 30px;
+  line-height: 1.14;
+}
+
+.cm-scope .cmv2-acta--plain p.cmv2-acta__text {
+  max-width: 820px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cm-scope .cmv2-acta--plain .cmv2-acta__actions {
+  align-items: center;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-acta--plain {
+    padding-block: 48px;
+  }
+
+  .cm-scope .cmv2-acta--plain h2.cmv2-acta__title {
+    font-size: 40px;
+  }
+
+  .cm-scope .cmv2-acta--plain p.cmv2-acta__text {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-acta--plain {
+    padding-block: 56px;
+  }
+
+  .cm-scope .cmv2-acta--plain h2.cmv2-acta__title {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-acta--plain h2.cmv2-acta__title {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-acta--plain {
+    padding-block: 72px;
+  }
+
+  .cm-scope .cmv2-acta--plain h2.cmv2-acta__title {
+    font-size: 42px;
+  }
+
+  .cm-scope .cmv2-acta--plain p.cmv2-acta__text {
+    line-height: 1.5;
+  }
+}

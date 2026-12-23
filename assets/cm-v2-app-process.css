@@ -1,0 +1,291 @@
+/* Product detail › how it works (Figma: Product – Cartmade Bound › 05; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-aproc {
+  padding-block: var(--v2-section-y);
+  background: #fff;
+}
+
+.cm-scope .cmv2-aproc__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-aproc__slider .swiper-wrapper.cmv2-aproc__phases {
+  --cm-slide-gap: 12px;
+  margin: 0;
+  padding: 0 var(--v2-gutter);
+  scroll-padding-inline: var(--v2-gutter);
+  list-style: none;
+}
+
+.cm-scope .cmv2-aproc__slider .swiper-slide.cmv2-aproc__phase {
+  flex: 0 0 300px;
+  height: auto;
+}
+
+.cm-scope .cmv2-aproc__phase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 28px;
+  background: #f8f8f8;
+}
+
+.cm-scope p.cmv2-aproc__tag {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #e7e7e7;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0c4acc;
+}
+
+.cm-scope .cmv2-aproc__phase ol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope li.cmv2-aproc__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid #e7e7e7;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-aproc__step h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #161616;
+}
+
+.cm-scope .cmv2-aproc__step h3 span {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0c4acc;
+}
+
+.cm-scope :is(.cmv2-aproc__step, .cmv2-aproc__touch) p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* ---------- Sequence ---------- */
+.cm-scope .cmv2-aproc__seq-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-block: var(--v2-stack);
+  text-align: center;
+}
+
+.cm-scope .cmv2-aproc__seq-head h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #161616;
+}
+
+.cm-scope .cmv2-aproc__seq-head p {
+  max-width: 760px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.cm-scope .cmv2-aproc__seq,
+.cm-scope ol.cmv2-aproc__touches {
+  display: grid;
+  gap: 12px;
+}
+
+.cm-scope ol.cmv2-aproc__touches,
+.cm-scope ul.cmv2-aproc__notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope li.cmv2-aproc__touch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid #e7e7e7;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-aproc__no {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #000;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cm-scope .cmv2-aproc__touch h4 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #161616;
+}
+
+.cm-scope ul.cmv2-aproc__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cm-scope li.cmv2-aproc__note {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 20px;
+  background: #0b2466;
+}
+
+.cm-scope .cmv2-aproc__note svg {
+  flex: none;
+  stroke: #a9c6ff;
+}
+
+.cm-scope .cmv2-aproc__note h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a9c6ff;
+}
+
+.cm-scope .cmv2-aproc__note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #fff;
+}
+
+/* ---------- 768: grids ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-aproc__slider .swiper-wrapper.cmv2-aproc__phases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-aproc__controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-aproc__phase:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cm-scope :is(.cmv2-aproc__step h3, .cmv2-aproc__touch h4) {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-aproc__seq-head h3 {
+    font-size: 30px;
+  }
+
+  .cm-scope .cmv2-aproc__seq-head p {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-aproc__seq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* The touches and the notes column share one grid */
+  .cm-scope ol.cmv2-aproc__touches {
+    display: contents;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-aproc__slider .swiper-wrapper.cmv2-aproc__phases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-aproc__phase:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .cm-scope .cmv2-aproc__seq {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-aproc__slider .swiper-wrapper.cmv2-aproc__phases {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-aproc__seq-head h3 {
+    font-size: 32px;
+  }
+
+  .cm-scope .cmv2-aproc__seq {
+    grid-template-columns: repeat(3, minmax(0, 324fr)) minmax(0, 266fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-aproc__seq-head h3 {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-aproc {
+    --v2-stack: 56px;
+  }
+}

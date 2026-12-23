@@ -1,0 +1,162 @@
+{%- comment -%}
+  Product detail › overview (Figma: Product – MarketWise › 02 Overview). Image gallery with thumbnails on the left,
+  app summary, price, highlights, App Store badge and key facts on the right from 1024px.
+  Below that the summary comes first. Thumbnails swap the main image (cm-wp.js [data-cm-gallery]).
+{%- endcomment -%}
+{{ 'cm-v2-app-overview.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-aover-' | append: section.id
+  assign highlights = s.highlights | newline_to_br | split: '<br />'
+  assign facts = s.facts | newline_to_br | split: '<br />'
+  assign images = section.blocks | where: 'type', 'image'
+-%}
+<section
+  class="cmv2-aover"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container cmv2-aover__grid">
+    <div class="cmv2-aover__info">
+      {%- if s.tag != blank -%}
+        <p class="cmv2-aover__tag">{{ s.tag | escape }}</p>
+      {%- endif -%}
+      <h2 class="cmv2-aover__name" id="{{ head_id }}">{{ s.name | escape }}</h2>
+      {%- if s.text != blank -%}
+        <p class="cmv2-aover__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+      {%- if s.price != blank -%}
+        <div class="cmv2-aover__pricing">
+          <p class="cmv2-aover__price">{{ s.price | escape }}</p>
+          {%- if s.price_note != blank -%}
+            <p class="cmv2-aover__price-note">{{ s.price_note | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.highlights != blank -%}
+        <ul class="cmv2-aover__highlights" role="list">
+          {%- for line in highlights -%}
+            {%- assign text = line | strip -%}
+            {%- if text != blank -%}
+              <li>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" stroke="#10c08b" stroke-width="1.8"/>
+                  <path d="m7.8 12.3 2.8 2.8 5.6-5.9" stroke="#10c08b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ text | escape }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.store_link != blank or s.button_label != blank -%}
+        <div class="cmv2-aover__actions">
+          {%- if s.store_link != blank -%}
+            <a class="cmv2-aover__badge" href="{{ s.store_link }}" target="_blank" rel="noopener">
+              <img src="{{ 'cm-v2-badge-shopify-app-store.svg' | asset_url }}" width="166" height="44" alt="Available on the Shopify App Store" loading="lazy">
+            </a>
+          {%- endif -%}
+          {%- if s.button_label != blank -%}
+            <a
+              class="cmv2-aover__btn"
+              href="{{ s.button_link | default: '#' }}"
+              {% if s.button_link contains '://' %}
+                target="_blank" rel="noopener"
+              {% endif %}
+            >
+              {{- s.button_label | escape -}}
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5.83 5.83h8.34v8.34M5.83 14.17l8.34-8.34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.facts != blank -%}
+        <dl class="cmv2-aover__facts">
+          {%- for line in facts -%}
+            {%- assign parts = line | strip | split: '|' -%}
+            {%- if parts.size > 1 -%}
+              <div>
+                <dt>{{ parts[0] | strip | escape }}</dt>
+                <dd>{{ parts[1] | strip | escape }}</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+    </div>
+
+    {%- if images.size > 0 -%}
+      <div class="cmv2-aover__gallery" data-cm-gallery>
+        <div class="cmv2-aover__main">
+          {%- for block in images -%}
+            {%- assign b = block.settings -%}
+            <div data-cm-gallery-main id="cmv2-aover-{{ section.id }}-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 2080 | image_tag: loading: 'lazy', sizes: '(min-width: 1920px) 1040px, (min-width: 1024px) 52vw, 95vw', alt: b.alt }}
+              {%- elsif b.image_asset != blank -%}
+                <img src="{{ b.image_asset | asset_url }}" width="1600" height="900" alt="{{ b.alt | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if images.size > 1 -%}
+          <div class="cmv2-aover__thumbs">
+            {%- for block in images -%}
+              {%- assign b = block.settings -%}
+              <button
+                type="button"
+                data-cm-gallery-thumb
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="cmv2-aover-{{ section.id }}-{{ forloop.index }}"
+                aria-label="Show image {{ forloop.index }} of {{ images.size }}"
+              >
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 500 | image_tag: loading: 'lazy', sizes: '(min-width: 1920px) 248px, 24vw', alt: '' }}
+                {%- elsif b.image_asset != blank -%}
+                  <img src="{{ b.image_asset | asset_url }}" width="1600" height="900" alt="" loading="lazy">
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App overview",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "Shopify app" },
+    { "type": "text", "id": "name", "label": "App name (heading)", "default": "App name" },
+    { "type": "textarea", "id": "text", "label": "Summary" },
+    { "type": "text", "id": "price", "label": "Price" },
+    { "type": "text", "id": "price_note", "label": "Price note" },
+    { "type": "textarea", "id": "highlights", "label": "Highlights", "info": "One per line" },
+    { "type": "url", "id": "store_link", "label": "Shopify App Store link", "info": "Shows the App Store badge" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "textarea", "id": "facts", "label": "Facts", "info": "One per line: Label | Value" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Gallery image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (16:9)" },
+        { "type": "text", "id": "image_asset", "label": "Image theme asset (fallback)" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App overview" }]
+}
+{% endschema %}

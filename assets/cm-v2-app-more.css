@@ -219,3 +219,20 @@
     padding: 24px;
   }
 }
+
+/* Figma: Product – MarketWise › 04 at 1024 has a two-line title, a top-aligned intro and 32px card padding */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cm-scope .cmv2-amore--roomy-1024 .cmv2-app-head {
+    --head-title: 407px;
+    align-items: flex-start;
+  }
+
+  .cm-scope .cmv2-amore--roomy-1024 .cmv2-amore__card {
+    padding: 32px;
+  }
+
+  .cm-scope .cmv2-amore--roomy-1024 p.cmv2-amore__tag {
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}

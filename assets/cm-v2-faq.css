@@ -510,3 +510,182 @@
     font-size: 22px;
   }
 }
+
+/* ======================================================================
+   Cards style (Figma: Product – Cartmade Bound › 12 FAQ): grey section, white card per question,
+   32 x 16px toggle pill.
+   ====================================================================== */
+.cm-scope .cmv2-faq--cards {
+  background: #f8f8f8;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+  gap: 32px;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: none;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__intro > .cmv2-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__intro > .cmv2-eyebrow::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0c4acc;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-h2 {
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__text a {
+  text-decoration: none;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__text a:hover {
+  text-decoration: underline;
+}
+
+.cm-scope .cmv2-faq--cards [data-cm-accordion] {
+  display: grid;
+  gap: 12px;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__item {
+  border: 1px solid #e7e7e7;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__toggle {
+  align-items: center;
+  padding: 24px;
+  border-radius: 20px;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__toggle:not(.collapsed) {
+  padding-bottom: 12px;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__icon {
+  width: 32px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f8f8f8;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__toggle:not(.collapsed) .cmv2-faq__icon {
+  background: #000;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__icon::before,
+.cm-scope .cmv2-faq--cards .cmv2-faq__icon::after {
+  width: 10px;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__answer {
+  padding: 0 24px 24px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cm-scope .cmv2-faq--cards .cmv2-faq__answer p {
+  line-height: inherit;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-faq__intro > .cmv2-eyebrow {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-h2 {
+    font-size: 52px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-faq__text {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-faq__toggle {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-faq__answer {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+    grid-template-columns: minmax(0, 304fr) minmax(0, 600fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+    grid-template-columns: minmax(0, 377fr) minmax(0, 743fr);
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-h2 {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+    grid-template-columns: minmax(0, 423fr) minmax(0, 833fr);
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-h2 {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-faq--cards .cmv2-faq__grid {
+    grid-template-columns: minmax(0, 560fr) minmax(0, 1104fr);
+    gap: 96px;
+  }
+
+  .cm-scope .cmv2-faq--cards .cmv2-faq__toggle {
+    font-size: 23px;
+  }
+}

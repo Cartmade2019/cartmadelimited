@@ -1,11 +1,541 @@
 {
   "sections": {
-    "wp_01": {
-      "type": "cm-wp-page-cartmade-bound-01",
-      "settings": {}
+    "hero": {
+      "type": "cm-products-hero",
+      "settings": {
+        "small_title": "Cartmade Bound · B2B outbound",
+        "heading": "A predictable pipeline of meetings with the right decision-makers.",
+        "highlight": "meetings with the right decision-makers.",
+        "text": "We run your whole cold outreach engine, from market research to booked conversations. Every prospect gets a real, AI-powered audit of their own website, so your outreach opens with genuine insight instead of a generic pitch.",
+        "button_label": "Book a strategy call",
+        "button_link": "#contact",
+        "button_2_label": "See how it works",
+        "button_2_link": "#how",
+        "steps": "Target market\nDecision-makers\nWebsite audit\nInsight-led emails\nBooked meetings"
+      }
+    },
+    "stats": {
+      "type": "cm-app-stats",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "9",
+            "label": "Stages run for you, from research to booked meetings"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "label": "Areas checked in every prospect's website audit"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "15+",
+            "label": "Niches and platforms ready to target"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "3 + 1",
+            "label": "Emails per sequence, plus an optional LinkedIn touch"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "label": "Cartmade Bound in numbers"
+      }
+    },
+    "challenges": {
+      "type": "cm-app-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-wave.svg",
+            "title": "Lead flow that comes and goes",
+            "text": "Full months, then silent ones. You want new conversations every week, not only when referrals land."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-mail-off.svg",
+            "title": "Outreach that gets ignored",
+            "text": "Generic templates look like everyone else's. Decision-makers delete them in seconds, and your brand pays for it."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-clock.svg",
+            "title": "No time for prospect research",
+            "text": "Finding the right companies and people takes hours you would rather spend serving clients."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-message-down.svg",
+            "title": "Low reply rates",
+            "text": "You are sending, but few people answer. The message isn't giving them a reason to stop and reply."
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-team.svg",
+            "title": "A sales team stretched thin",
+            "text": "Your people should be closing deals, not building lists and writing first emails between calls."
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-shield.svg",
+            "title": "Burnt by past vendors",
+            "text": "Bought lists, spammy volume and vague reports. You need a partner who protects your reputation and shows their work."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ],
+      "settings": {
+        "background": "white",
+        "card_style": "tile",
+        "eyebrow": "Challenges you can hand to us",
+        "heading": "Outbound shouldn't feel like guesswork."
+      }
+    },
+    "included": {
+      "type": "cm-app-split",
+      "blocks": {
+        "stage_1": {
+          "type": "stage",
+          "settings": {
+            "title": "Prospects",
+            "text": "Every business in your target niches, mapped and enriched"
+          }
+        },
+        "stage_2": {
+          "type": "stage",
+          "settings": {
+            "title": "Qualified leads",
+            "text": "Only the accounts that fit your ideal customer profile"
+          }
+        },
+        "stage_3": {
+          "type": "stage",
+          "settings": {
+            "title": "Conversations",
+            "text": "Decision-makers replying to insight they can use"
+          }
+        },
+        "stage_4": {
+          "type": "stage",
+          "settings": {
+            "title": "Booked meetings",
+            "text": "Qualified calls in your calendar"
+          }
+        }
+      },
+      "block_order": [
+        "stage_1",
+        "stage_2",
+        "stage_3",
+        "stage_4"
+      ],
+      "settings": {
+        "anchor": "included",
+        "eyebrow": "Done for you",
+        "heading": "We run the whole outbound engine. You take the meetings.",
+        "intro": "Not just the first email. A dedicated team handles every step that turns a market into qualified conversations.",
+        "points": "Niche and ideal customer profile research\nMarket mapping and lead scoring\nVerified decision-maker contacts\nAn AI-powered audit of every prospect's website\nPersonalised copy for each niche and offer\nMulti-touch sequences, including LinkedIn\nDeliverability set-up and monitoring\nDaily optimisation and clear reporting",
+        "points_style": "ticks",
+        "button_label": "Book a strategy call",
+        "button_link": "#contact",
+        "visual": "funnel",
+        "funnel_label": "FROM MARKET TO MEETINGS"
+      }
+    },
+    "how": {
+      "type": "cm-app-process",
+      "blocks": {
+        "phase_1": {
+          "type": "phase",
+          "settings": {
+            "tag": "Research",
+            "steps": "Niche and ICP qualification | We define and validate the markets most likely to buy, and agree your ideal customer profile together.\nMarket mapping | A full picture of the businesses in each niche, so no good-fit account is missed.\nLead filtering and scoring | Every account is checked against your criteria. Only the best fits move forward."
+          }
+        },
+        "phase_2": {
+          "type": "phase",
+          "settings": {
+            "tag": "Insight",
+            "steps": "Decision-maker discovery | Verified business emails and LinkedIn profiles of the people who actually decide.\nAI-powered website audit | AI reads each prospect's whole site and surfaces gaps, weak spots and missed revenue.\nInsight shortlist | Findings are prioritised into the few points most worth raising with that business."
+          }
+        },
+        "phase_3": {
+          "type": "phase",
+          "settings": {
+            "tag": "Outreach",
+            "steps": "Personalised email copy | Templates written for each niche and offer, personalised with each prospect's audit insights.\nBatch sending | Controlled daily batches that protect your sender reputation and keep emails in the inbox.\nDaily pipeline optimisation | The campaign runs every day and is tuned on replies and results, so it keeps getting sharper."
+          }
+        },
+        "touch_1": {
+          "type": "touch",
+          "settings": {
+            "title": "Insight opener",
+            "text": "A short, personalised email built on what we found on their website."
+          }
+        },
+        "touch_2": {
+          "type": "touch",
+          "settings": {
+            "title": "One follow-up",
+            "text": "No reply? A brief nudge that refers back to the same insight."
+          }
+        },
+        "touch_3": {
+          "type": "touch",
+          "settings": {
+            "title": "Close the loop",
+            "text": "A polite final email that leaves the door open."
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "icon": "cm-v2-icon-bound-file.svg",
+            "title": "Prospect interested?",
+            "text": "They receive a detailed audit report (PDF) and an invitation to talk."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "icon": "cm-v2-icon-bound-linkedin.svg",
+            "title": "In parallel (optional)",
+            "text": "A LinkedIn connection with the same decision-maker."
+          }
+        }
+      },
+      "block_order": [
+        "phase_1",
+        "phase_2",
+        "phase_3",
+        "touch_1",
+        "touch_2",
+        "touch_3",
+        "note_1",
+        "note_2"
+      ],
+      "settings": {
+        "anchor": "how",
+        "eyebrow": "How it works",
+        "heading": "From your target market to your calendar.",
+        "intro": "Nine stages, all run by our team. You agree the targeting and the message; we do the rest and keep improving it every day.",
+        "sequence_heading": "The sequence: several touches, one consistent insight",
+        "sequence_text": "Every message builds on what we found on the prospect's website, so follow-ups feel helpful, not pushy."
+      }
+    },
+    "cta_market": {
+      "type": "cm-app-cta",
+      "settings": {
+        "style": "plain",
+        "heading": "Want to see what this would look like for your market?",
+        "text": "Tell us who you sell to. We'll talk through the niches, decision-makers and messages worth testing first.",
+        "button_1_label": "Book a strategy call",
+        "button_1_link": "#contact"
+      }
+    },
+    "audit": {
+      "type": "cm-app-split",
+      "settings": {
+        "anchor": "audit",
+        "eyebrow": "The audit",
+        "heading": "Every prospect gets a real look at their own website.",
+        "intro": "This is what makes our outreach different. Before we say hello, AI reviews the prospect's whole site and our team turns the findings into insight a decision-maker actually wants to read.",
+        "points": "SEO health\nPage speed and Core Web Vitals\nMobile experience\nUX and conversion rate optimisation\nCompetitor benchmarking\nTech stack analysis\nContent and messaging\nTrust signals and social proof\nTracking and analytics set-up\nCheckout and funnel friction",
+        "points_style": "pills",
+        "visual": "email",
+        "email_label": "Insight opener · example",
+        "email_body": "<p>Hi Sam,</p><p>I spent some time on harbourhome.co.uk this week. The range is lovely, but two things could be costing you orders:</p><ul><li>Product pages load slowly on mobile, where most of your visitors shop</li><li>Delivery costs only appear at the very last step of checkout</li></ul><p>We've put together a short audit with a few simple fixes. Would it be useful if I sent it over?</p><p>Best,<br/>Alex</p>",
+        "email_note": "A showcase example: the company, people and findings are made up."
+      }
+    },
+    "who": {
+      "type": "cm-app-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-building.svg",
+            "title": "Agencies",
+            "text": "Win new retainers by opening with findings from the prospect's own website, not a capabilities deck."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-launch.svg",
+            "title": "SaaS and app makers",
+            "text": "Find the businesses missing what your product does, and show them exactly where it would help."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-briefcase.svg",
+            "title": "Service providers and tech vendors",
+            "text": "Ecommerce services, consultancies, wholesalers and technology partners that need a steady flow of qualified accounts."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "cm-v2-icon-bound-person.svg",
+            "title": "Small sales teams",
+            "text": "Get the research and outreach of a much bigger team, so your people can focus on the conversations."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "anchor": "who",
+        "background": "white",
+        "card_style": "tile_small",
+        "eyebrow": "Who it's for",
+        "heading": "Built for B2B companies that want more of the right conversations.",
+        "tags_label": "Niches and platforms we already target",
+        "tags": "Shopify stores\nWooCommerce, Magento and BigCommerce\nAuto parts and aftermarket\nFashion and apparel\nBeauty and cosmetics\nHome and furniture\nHealth and wellness\nFood and beverage\nConsumer electronics\nSports and outdoor\nJewellery\nPet supplies\nB2B wholesale and distribution\nSaaS\nProfessional services"
+      }
+    },
+    "why": {
+      "type": "cm-app-team",
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-bound-bars.svg",
+            "title": "Proven on our own pipeline",
+            "text": "We built this for our own agency first, and it runs our own pipeline every day."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-bound-bolt.svg",
+            "title": "Insight-led, not template-led",
+            "text": "Every message starts from a real audit of the prospect's website. That is what earns a reply."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-bound-stack.svg",
+            "title": "Ecommerce and technical depth",
+            "text": "The people behind each audit build and optimise websites for a living, so the findings are specific and credible."
+          }
+        },
+        "reason_4": {
+          "type": "reason",
+          "settings": {
+            "icon": "cm-v2-icon-bound-pin.svg",
+            "title": "Part of a wider partnership",
+            "text": "Outbound sits alongside our web, CRO and product work, with offices in London and Kathmandu."
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4"
+      ],
+      "settings": {
+        "anchor": "why",
+        "eyebrow": "Why Cartmade",
+        "heading": "What sets us apart.",
+        "intro": "We are an ecommerce agency and product studio first. Outbound is one of our services, and it is built on the same expertise.",
+        "team_icon": "cm-v2-icon-bound-team.svg",
+        "team_heading": "Your dedicated team",
+        "team_text": "You don't get a tool and a login. You get specialists who own each part of your outbound.",
+        "team_roles": "Researcher\nCopywriter\nAudit analyst\nDeliverability\nCampaign manager"
+      }
+    },
+    "cta_plan": {
+      "type": "cm-app-cta",
+      "settings": {
+        "style": "plain",
+        "top_line": true,
+        "heading": "Get your free outbound plan.",
+        "text": "On a short strategy call we'll map the markets, decision-makers and opening insights we would start with for you.",
+        "button_1_label": "Book a strategy call",
+        "button_1_link": "#contact"
+      }
+    },
+    "brand_safe": {
+      "type": "cm-app-lists",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Brand-safe outreach",
+            "items": "A person checks anything doubtful before it is sent\nYour clients, partners and exclusions are never contacted\nEach business hears from you once per campaign\nSensible daily volumes keep your domain trusted\nGDPR-conscious: business contacts only, easy opt-out"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Reporting and transparency",
+            "items": "A clear view from prospects to booked meetings\nWarm leads passed straight to you\nRegular updates on what is working and what we are testing\nRecommendations, not just numbers"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {
+        "anchor": "brand-safe",
+        "eyebrow": "Brand-safe and transparent",
+        "heading": "Safe for your brand. Clear on results.",
+        "button_label": "Book a strategy call",
+        "button_link": "#contact"
+      }
+    },
+    "faq": {
+      "type": "cm-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How soon can we start?",
+            "answer": "<p>Most campaigns go live within two to three weeks of sign-off. That time covers your targeting, research, copy and warming up the sending domains, which protects deliverability from day one.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Which industries do you work with?",
+            "answer": "<p>Any B2B company that sells to other businesses. We can target ecommerce brands on Shopify, WooCommerce, Magento and BigCommerce, as well as niches such as automotive, fashion, beauty, home, health, food and drink, electronics, sport, jewellery, pets, wholesale, SaaS and professional services.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What do you need from us?",
+            "answer": "<p>A clear picture of your offer and your ideal customers, any companies we should not contact, and your feedback on the messaging. We take care of the research, writing, sending and optimisation.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Which domain do the emails come from?",
+            "answer": "<p>Emails go out in your company's name from dedicated sending domains and mailboxes, set up and warmed up for the campaign. Your main domain stays protected, and we agree the set-up with you before launch.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How are leads qualified?",
+            "answer": "<p>We agree your ideal customer profile together, then filter and score every account against it. Only best-fit companies move forward, and we reach the decision-makers there, not junior staff.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Who writes the emails?",
+            "answer": "<p>Our copywriter writes the templates for each niche and offer. Each email is then personalised with insights from that prospect's website audit, and you see the messaging before the campaign starts.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "What happens when someone replies?",
+            "answer": "<p>Interested prospects receive a detailed audit report and an invitation to talk, and warm leads are passed straight to you. We use every reply to improve the campaign.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ],
+      "settings": {
+        "style": "cards",
+        "anchor": "faq",
+        "small_title": "FAQ",
+        "heading": "Questions we usually get.",
+        "text": "<p>Can't find your answer? Ask on the strategy call, or email <a href=\"mailto:info@cartmade.com\">info@cartmade.com</a>.</p>",
+        "button_label": "",
+        "visible": 7
+      }
+    },
+    "contact": {
+      "type": "cm-app-booking",
+      "settings": {
+        "anchor": "contact",
+        "eyebrow": "Book a strategy call",
+        "heading": "Let's build your outbound pipeline.",
+        "intro": "Tell us what you sell and who you want to reach. We'll come back with a time for a strategy call and a first view of how we would approach your market.",
+        "points": "A strategy call with our outbound team\nIdeas on the markets and decision-makers worth targeting\nHonest advice on whether outbound fits your business",
+        "direct_label": "Or reach us directly:",
+        "email": "info@cartmade.com",
+        "phone_display": "+44 7585 579353",
+        "phone_e164": "+447585579353",
+        "form_heading": "Book a strategy call",
+        "form_text": "Takes under a minute.",
+        "options": "I'd like a strategy call\nI'd like to see example audits and emails\nI have a question first",
+        "message_placeholder": "What do you sell, who do you want to reach, and what does your outbound look like today?",
+        "submit_label": "Request my strategy call",
+        "footnote": "No spam. No sales pressure. Just a straight conversation.",
+        "success_heading": "Thank you - message received.",
+        "success_text": "We'll be in touch soon to arrange your strategy call.",
+        "request_type": "Product Enquiry (Cartmade Bound)",
+        "product": "Cartmade Bound"
+      }
     }
   },
   "order": [
-    "wp_01"
+    "hero",
+    "stats",
+    "challenges",
+    "included",
+    "how",
+    "cta_market",
+    "audit",
+    "who",
+    "why",
+    "cta_plan",
+    "brand_safe",
+    "faq",
+    "contact"
   ]
 }

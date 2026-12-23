@@ -10,7 +10,7 @@
   assign head_id = 'cmv2-amore-' | append: section.id
 -%}
 <section
-  class="cmv2-amore{% if s.head_style == 'wide' %} cmv2-amore--wide-head{% endif %}{% if s.three_up_1024 %} cmv2-amore--three-1024{% endif %}"
+  class="cmv2-amore{% if s.head_style == 'wide' %} cmv2-amore--wide-head{% endif %}{% if s.three_up_1024 %} cmv2-amore--three-1024{% endif %}{% if s.roomy_1024 %} cmv2-amore--roomy-1024{% endif %}"
   style="--amore-bg: url('{{ 'cm-v2-app-more-bg.webp' | asset_url }}');"
   aria-labelledby="{{ head_id }}"
 >
@@ -57,6 +57,7 @@
   "class": "cm-scope",
   "settings": [
     { "type": "checkbox", "id": "three_up_1024", "label": "Three columns from 1024px", "default": false },
+    { "type": "checkbox", "id": "roomy_1024", "label": "Narrow title and wider card padding at 1024px", "info": "MarketWise layout", "default": false },
     {
       "type": "select",
       "id": "head_style",

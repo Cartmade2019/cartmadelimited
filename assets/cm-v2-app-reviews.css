@@ -137,6 +137,7 @@
 .cm-scope ul.cmv2-arev__featured,
 .cm-scope ul.cmv2-arev__more {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long names must not widen the page on phones */
   gap: 24px;
   margin: 0;
   padding: 0;

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Product detail › stats band (Figma: Product – Cartmade Bound › 02 Stats band).
+  Bordered row of figures: 2 x 2 up to 1023px, one row from 1024px.
+{%- endcomment -%}
+{{ 'cm-v2-app-stats.css' | asset_url | stylesheet_tag }}
+<section class="cmv2-astats" aria-label="{{ section.settings.label | escape }}">
+  <div class="cmv2-container">
+    <ul class="cmv2-astats__row" role="list">
+      {%- for block in section.blocks -%}
+        <li class="cmv2-astats__item" {{ block.shopify_attributes }}>
+          <p class="cmv2-astats__value">{{ block.settings.value | escape }}</p>
+          <p class="cmv2-astats__label">{{ block.settings.label | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App stats band",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section name (screen readers)", "default": "Key figures" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "10" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App stats band" }]
+}
+{% endschema %}

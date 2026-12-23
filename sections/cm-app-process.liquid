@@ -1,0 +1,137 @@
+{%- comment -%}
+  Product detail › how it works (Figma: Product – Cartmade Bound › 05 How it works). Phase columns with numbered
+  steps, then the message sequence: numbered touches and a column of navy side notes.
+  Phases swipe on phones, 2 + 1 at 768px, three columns from 1024px.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-process.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-aproc-' | append: section.id
+  assign phases = section.blocks | where: 'type', 'phase'
+  assign touches = section.blocks | where: 'type', 'touch'
+  assign notes = section.blocks | where: 'type', 'note'
+  assign step_no = 0
+-%}
+<section
+  class="cmv2-aproc"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container">
+    {% render 'cm-app-head', eyebrow: s.eyebrow, heading: s.heading, intro: s.intro, id: head_id, class: 'cmv2-app-head--center' %}
+  </div>
+
+  <div class="cmv2-aproc__slider" data-cm-slider>
+    <ul class="swiper-wrapper cmv2-aproc__phases" role="list">
+      {%- for block in phases -%}
+        <li class="swiper-slide cmv2-aproc__phase" {{ block.shopify_attributes }}>
+          <p class="cmv2-aproc__tag">{{ block.settings.tag | escape }}</p>
+          {%- assign steps = block.settings.steps | strip | newline_to_br | split: '<br />' -%}
+          <ol role="list" start="{{ step_no | plus: 1 }}">
+            {%- for step in steps -%}
+              {%- liquid
+                assign parts = step | strip | split: '|'
+                if parts.size < 2
+                  continue
+                endif
+                assign step_no = step_no | plus: 1
+              -%}
+              <li class="cmv2-aproc__step">
+                <h3>
+                  <span aria-hidden="true">{% if step_no < 10 %}0{% endif %}{{ step_no }}</span>
+                  {{ parts[0] | strip | escape }}
+                </h3>
+                <p>{{ parts[1] | strip | escape }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'cm-slider-controls', label: 'phase', class: 'cmv2-aproc__controls' %}
+  </div>
+
+  {%- if touches.size > 0 -%}
+    <div class="cmv2-container">
+      <div class="cmv2-aproc__seq-head">
+        <h3>{{ s.sequence_heading | escape }}</h3>
+        {%- if s.sequence_text != blank -%}
+          <p>{{ s.sequence_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="cmv2-aproc__seq">
+        <ol class="cmv2-aproc__touches" role="list">
+          {%- for block in touches -%}
+            <li class="cmv2-aproc__touch" {{ block.shopify_attributes }}>
+              <span class="cmv2-aproc__no" aria-hidden="true">{{ forloop.index }}</span>
+              <h4>{{ block.settings.title | escape }}</h4>
+              <p>{{ block.settings.text | escape }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {%- if notes.size > 0 -%}
+          <ul class="cmv2-aproc__notes" role="list">
+            {%- for block in notes -%}
+              <li class="cmv2-aproc__note" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  {% render 'cm-svg', name: block.settings.icon, width: 22 %}
+                {%- endif -%}
+                <div>
+                  <h4>{{ block.settings.title | escape }}</h4>
+                  <p>{{ block.settings.text | escape }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "App process",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "sequence_heading", "label": "Sequence heading" },
+    { "type": "textarea", "id": "sequence_text", "label": "Sequence text" }
+  ],
+  "blocks": [
+    {
+      "type": "phase",
+      "name": "Phase",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Name", "default": "Phase" },
+        { "type": "textarea", "id": "steps", "label": "Steps", "info": "One per line: Title | Text. Numbers continue across phases." }
+      ]
+    },
+    {
+      "type": "touch",
+      "name": "Sequence message",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Message" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Side note",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon theme asset", "info": "e.g. cm-v2-icon-bound-file.svg" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Note" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App process" }]
+}
+{% endschema %}

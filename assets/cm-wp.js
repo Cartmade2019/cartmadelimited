@@ -9,6 +9,7 @@
  * - lazy hero video: video[data-cm-lazy-video] with <source data-src>
  * - .fade-reveal gets .is-visible when it enters the viewport
  * - sliders: [data-cm-slider] scroll-snap tracks with mouse drag and optional autoplay
+ * - image galleries: [data-cm-gallery] swaps its [data-cm-gallery-main] image for the clicked thumbnail
  * - video dialogs: [data-cm-dialog-open] opens the <dialog> it names
  * - free audit popup: every .free-audit-btn link opens <dialog id="CmFreeAudit"> (header section)
  * - blog post contents: #table-of-contents lists the post's h2s and highlights the one in view
@@ -414,6 +415,22 @@
     });
   }
 
+  /* Image galleries: a thumbnail button shows the main image it controls */
+  function initGalleries(root) {
+    root.querySelectorAll('[data-cm-gallery]').forEach((gallery) => {
+      if (gallery.dataset.cmReady) return;
+      gallery.dataset.cmReady = 'true';
+      const images = gallery.querySelectorAll('[data-cm-gallery-main]');
+      const thumbs = gallery.querySelectorAll('[data-cm-gallery-thumb]');
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          images.forEach((image, i) => (image.hidden = i !== index));
+          thumbs.forEach((other, i) => other.setAttribute('aria-pressed', String(i === index)));
+        });
+      });
+    });
+  }
+
   /* Video dialogs ("Hear from our client") */
   function initDialogs(root) {
     root.querySelectorAll('[data-cm-dialog-open]').forEach((button) => {
@@ -573,6 +590,7 @@
     initLazyVideo(root);
     initReveal(root);
     initSliders(root);
+    initGalleries(root);
     initDialogs(root);
     initAuditDialog(root);
     initBlogToc(root);

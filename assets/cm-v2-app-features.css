@@ -366,8 +366,161 @@
 
 /* Section header: Figma keeps a narrower, top-aligned title here at 1280 */
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .cm-scope .cmv2-afeat .cmv2-app-head {
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) .cmv2-app-head {
     --head-title: 470px;
     align-items: flex-start;
+  }
+}
+
+/* ======================================================================
+   Image and bullets style (Figma: Product – MarketWise › 03 Features): white section, inset 16:9 image,
+   accent number and tick pills; stacked on phones.
+   ====================================================================== */
+.cm-scope .cmv2-afeat--bullets {
+  background: #fff;
+}
+
+.cm-scope .cmv2-afeat--bullets ul.cmv2-afeat__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+  margin: 0 auto;
+  padding: 0 var(--v2-gutter);
+  list-style: none;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__card {
+  gap: 24px;
+  padding: 24px 24px 36px;
+  box-shadow: 0 12px 32px rgba(15, 23, 41, 0.06);
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__media {
+  display: block;
+  height: auto;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 16px;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__body {
+  padding: 0 16px;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__content {
+  gap: 14px;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__head {
+  align-items: center;
+  gap: 16px;
+}
+
+.cm-scope .cmv2-afeat--bullets .cmv2-afeat__icon {
+  width: 42px;
+  height: 42px;
+  padding: 4.2px;
+}
+
+.cm-scope .cmv2-afeat--bullets p.cmv2-afeat__no {
+  color: var(--afeat-accent);
+}
+
+.cm-scope .cmv2-afeat--bullets h3.cmv2-afeat__title {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.cm-scope .cmv2-afeat--bullets p.cmv2-afeat__text {
+  font-size: 16px;
+  color: #333;
+}
+
+.cm-scope ul.cmv2-afeat__bullets {
+  display: grid;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope ul.cmv2-afeat__bullets li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.cm-scope ul.cmv2-afeat__bullets li::before,
+.cm-scope ul.cmv2-afeat__bullets li::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 20px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--afeat-accent, #0c4acc);
+}
+
+.cm-scope ul.cmv2-afeat__bullets li::before {
+  opacity: 0.1;
+}
+
+.cm-scope ul.cmv2-afeat__bullets li::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='m2.3 5.5 2.3 2.3 4.6-4.6' fill='none' stroke='%23000' stroke-width='1.28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='m2.3 5.5 2.3 2.3 4.6-4.6' fill='none' stroke='%23000' stroke-width='1.28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-afeat--bullets ul.cmv2-afeat__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .cm-scope .cmv2-afeat--bullets h3.cmv2-afeat__title {
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-afeat--bullets p.cmv2-afeat__text {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cm-scope .cmv2-afeat--bullets .cmv2-app-head {
+    --head-title: 407px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-afeat--bullets ul.cmv2-afeat__grid {
+    gap: 20px;
+  }
+
+  .cm-scope ul.cmv2-afeat__bullets {
+    grid-template-rows: repeat(var(--rows, 2), auto);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-afeat--bullets ul.cmv2-afeat__grid {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-afeat--bullets h3.cmv2-afeat__title {
+    font-size: 24px;
   }
 }

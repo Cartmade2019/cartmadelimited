@@ -1,0 +1,118 @@
+{%- comment -%}
+  Product detail › copy and visual (Figma: Product – Cartmade Bound › 04 Done for you, 07 The audit).
+  Heading, text, a ticked list or pills and a button on the left; a funnel (stage blocks) or an example email
+  on the right from 1024px, below the copy on smaller screens.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-split.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign head_id = 'cmv2-asplit-' | append: section.id
+  assign points = s.points | strip | newline_to_br | split: '<br />'
+-%}
+<section
+  class="cmv2-asplit cmv2-asplit--{{ s.visual }}"
+  {% if s.anchor != blank %}
+    id="{{ s.anchor | handleize }}"
+  {% endif %}
+  aria-labelledby="{{ head_id }}"
+>
+  <div class="cmv2-container cmv2-asplit__grid">
+    <div class="cmv2-asplit__copy">
+      {% render 'cm-app-head', eyebrow: s.eyebrow, heading: s.heading, intro: s.intro, id: head_id, class: 'cmv2-app-head--stack' %}
+      {%- if points.size > 0 -%}
+        <ul
+          class="{% if s.points_style == 'pills' %}cmv2-asplit__pills{% else %}cmv2-app-ticks cmv2-asplit__ticks{% endif %}"
+          role="list"
+          style="--rows: {{ points.size | divided_by: 2.0 | ceil }};"
+        >
+          {%- for point in points -%}
+            <li>{{ point | strip | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {% render 'cm-app-btn', label: s.button_label, url: s.button_link, class: 'cmv2-asplit__btn' %}
+    </div>
+
+    {%- if s.visual == 'email' -%}
+      <div class="cmv2-asplit__card cmv2-asplit__email">
+        <p class="cmv2-asplit__email-label">
+          {% render 'cm-svg', name: 'cm-v2-icon-bound-mail.svg', width: 20 %}
+          {{ s.email_label | escape }}
+        </p>
+        <hr>
+        <div class="cmv2-asplit__email-body">{{ s.email_body }}</div>
+        {%- if s.email_note != blank -%}
+          <p class="cmv2-asplit__email-note">{{ s.email_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="cmv2-asplit__card cmv2-asplit__funnel">
+        {%- if s.funnel_label != blank -%}
+          <p class="cmv2-asplit__funnel-label">{{ s.funnel_label | escape }}</p>
+        {%- endif -%}
+        <ol role="list">
+          {%- for block in section.blocks -%}
+            <li style="--stage: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.title | escape }}</strong>
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App copy and visual",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Text" },
+    { "type": "textarea", "id": "points", "label": "List", "info": "One per line. Ticks: from 1024px the first half fills the left column." },
+    {
+      "type": "select",
+      "id": "points_style",
+      "label": "List style",
+      "options": [
+        { "value": "ticks", "label": "Ticks" },
+        { "value": "pills", "label": "Pills" }
+      ],
+      "default": "ticks"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "visual",
+      "label": "Visual",
+      "options": [
+        { "value": "funnel", "label": "Funnel (stage blocks)" },
+        { "value": "email", "label": "Example email" }
+      ],
+      "default": "funnel"
+    },
+    { "type": "text", "id": "funnel_label", "label": "Funnel label" },
+    { "type": "text", "id": "email_label", "label": "Email label" },
+    { "type": "richtext", "id": "email_body", "label": "Email text" },
+    { "type": "text", "id": "email_note", "label": "Email note" }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Funnel stage",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Stage" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "App copy and visual" }]
+}
+{% endschema %}

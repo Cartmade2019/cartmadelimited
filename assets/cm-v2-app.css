@@ -124,6 +124,127 @@
   }
 }
 
+/* Cartmade Bound headers: no negative tracking. "center" is centred with the intro underneath,
+   "stack" keeps everything in one left-aligned column. */
+.cm-scope :is(.cmv2-app-head--flat, .cmv2-app-head--center, .cmv2-app-head--stack) h2.cmv2-app-head__h2 {
+  letter-spacing: 0;
+}
+
+.cm-scope .cmv2-app-head.cmv2-app-head--center {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: center;
+}
+
+.cm-scope .cmv2-app-head--center .cmv2-app-head__title {
+  flex: none;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.cm-scope .cmv2-app-head--center .cmv2-app-head__intro {
+  flex: none;
+  max-width: 860px;
+}
+
+.cm-scope .cmv2-app-head.cmv2-app-head--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 28px;
+}
+
+.cm-scope .cmv2-app-head--stack .cmv2-app-head__title {
+  flex: none;
+  gap: 28px;
+}
+
+.cm-scope .cmv2-app-head--stack .cmv2-app-head__intro {
+  flex: none;
+}
+
+.cm-scope .cmv2-on-dark .cmv2-app-head__eyebrow::before {
+  background: #4585e0;
+}
+
+/* Figma 1920: larger intros; the centred header is tracked again and the stacked one is a step smaller */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-app-head--center h2.cmv2-app-head__h2 {
+    letter-spacing: -0.02em;
+  }
+
+  .cm-scope .cmv2-app-head--stack h2.cmv2-app-head__h2 {
+    font-size: 58px;
+  }
+
+  .cm-scope :is(.cmv2-app-head--flat, .cmv2-app-head--center, .cmv2-app-head--stack) p.cmv2-app-head__intro {
+    font-size: 25px;
+  }
+}
+
+/* ---------- Ticked list ---------- */
+.cm-scope {
+  --app-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m2.9 7 2.9 2.9 5.3-5.8' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.cm-scope ul.cmv2-app-ticks {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope ul.cmv2-app-ticks li {
+  position: relative;
+  min-height: 24px;
+  margin: 0;
+  padding-left: 36px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.cm-scope ul.cmv2-app-ticks li::before,
+.cm-scope ul.cmv2-app-ticks li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(12, 74, 204, 0.12);
+}
+
+.cm-scope ul.cmv2-app-ticks li::after {
+  border-radius: 0;
+  background: #0c4acc;
+  -webkit-mask: var(--app-tick) center / 14px 14px no-repeat;
+  mask: var(--app-tick) center / 14px 14px no-repeat;
+}
+
+.cm-scope ul.cmv2-app-ticks--light li {
+  color: #fff;
+}
+
+.cm-scope ul.cmv2-app-ticks--light li::before {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cm-scope ul.cmv2-app-ticks--light li::after {
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .cm-scope ul.cmv2-app-ticks li {
+    font-size: 17px;
+  }
+}
+
 /* ---------- Pill buttons ---------- */
 .cm-scope .cmv2-app-actions {
   display: flex;

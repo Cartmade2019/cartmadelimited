@@ -1,0 +1,129 @@
+{%- comment -%}
+  Product detail › booking form (Figma: Product – Cartmade Bound › 13 Book a strategy call). Copy, ticks and contact
+  links next to a Shopify contact form: submissions are emailed to the store's sender email.
+  Field names are the ones the WordPress page posted, so the notification emails keep their labels.
+{%- endcomment -%}
+{{ 'cm-v2-app.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-app-booking.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign head_id = 'cmv2-abook-' | append: uid
+  assign form_id = 'cmv2-abook-form-' | append: uid
+  assign email = s.email | default: settings.organization_email | default: shop.email
+  assign phone_link = s.phone_e164 | remove: ' '
+  assign points = s.points | strip | newline_to_br | split: '<br />'
+  assign options = s.options | strip | newline_to_br | split: '<br />'
+-%}
+<section class="cmv2-abook cmv2-on-dark" id="{{ s.anchor | default: 'contact' | handleize }}" aria-labelledby="{{ head_id }}">
+  <div class="cmv2-container cmv2-abook__grid">
+    <div class="cmv2-abook__copy">
+      {% render 'cm-app-head', eyebrow: s.eyebrow, heading: s.heading, intro: s.intro, id: head_id, class: 'cmv2-app-head--stack' %}
+      {%- if points.size > 0 -%}
+        <ul class="cmv2-app-ticks cmv2-app-ticks--light" role="list">
+          {%- for point in points -%}
+            <li>{{ point | strip | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <div class="cmv2-abook__direct">
+        <p>{{ s.direct_label | escape }}</p>
+        {%- if email != blank -%}
+          <a href="mailto:{{ email }}">{% render 'cm-svg', name: 'cm-v2-icon-bound-mail.svg', width: 18 %}{{ email | escape }}</a>
+        {%- endif -%}
+        {%- if s.phone_display != blank -%}
+          <a href="tel:{{ phone_link }}">{% render 'cm-svg', name: 'cm-v2-icon-bound-phone.svg', width: 18 %}{{ s.phone_display | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="cmv2-abook__card">
+      {%- form 'contact', id: form_id -%}
+        {%- if form.posted_successfully? -%}
+          <div class="cmv2-abook__success" role="status" tabindex="-1" autofocus>
+            <h3>{{ s.success_heading | escape }}</h3>
+            <p>{{ s.success_text | escape }}</p>
+          </div>
+        {%- else -%}
+          <div class="cmv2-abook__form-head">
+            <h3>{{ s.form_heading | escape }}</h3>
+            <p>{{ s.form_text | escape }}</p>
+          </div>
+          {%- if form.errors -%}
+            <div class="cmv2-abook__errors" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <input type="hidden" name="contact[Request Type]" value="{{ s.request_type | escape }}">
+          <input type="hidden" name="contact[products - {{ s.product | escape }}]" value="{{ s.product | escape }}">
+          <div class="cmv2-abook__row">
+            <div class="cmv2-abook__field">
+              <label for="{{ form_id }}-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" placeholder="Jane Smith" required value="{{ form.name | escape }}">
+            </div>
+            <div class="cmv2-abook__field">
+              <label for="{{ form_id }}-email">Email <span aria-hidden="true">*</span></label>
+              <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" placeholder="jane@company.com" required value="{{ form.email | escape }}">
+            </div>
+          </div>
+          <div class="cmv2-abook__field">
+            <label for="{{ form_id }}-site">Your website</label>
+            <input id="{{ form_id }}-site" type="text" name="contact[store_url]" autocomplete="url" inputmode="url" placeholder="yourcompany.com">
+          </div>
+          {%- if options.size > 0 -%}
+            <div class="cmv2-abook__field">
+              <label for="{{ form_id }}-intent">What can we help with? <span aria-hidden="true">*</span></label>
+              <select id="{{ form_id }}-intent" name="contact[intent]" required>
+                {%- for option in options -%}
+                  <option value="{{ option | strip | escape }}">{{ option | strip | escape }}</option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          <div class="cmv2-abook__field">
+            <label for="{{ form_id }}-message">Tell us a little more (optional)</label>
+            <textarea id="{{ form_id }}-message" name="contact[message]" rows="2" placeholder="{{ s.message_placeholder | escape }}"></textarea>
+          </div>
+          <button type="submit">
+            {{ s.submit_label | escape }}
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4.4 10.6 10.6 4.4M5.3 4.4h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          {%- if s.footnote != blank -%}
+            <p class="cmv2-abook__note">{{ s.footnote | escape }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App booking form",
+  "tag": "div",
+  "class": "cm-scope",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section id (for links)", "default": "contact" },
+    { "type": "text", "id": "eyebrow", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Text" },
+    { "type": "textarea", "id": "points", "label": "List", "info": "One per line" },
+    { "type": "text", "id": "direct_label", "label": "Contact links label", "default": "Or reach us directly:" },
+    { "type": "text", "id": "email", "label": "Email", "info": "Defaults to the organization email in theme settings." },
+    { "type": "text", "id": "phone_display", "label": "Phone (displayed)" },
+    { "type": "text", "id": "phone_e164", "label": "Phone (for tel: link)" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Book a call" },
+    { "type": "text", "id": "form_text", "label": "Form text" },
+    { "type": "textarea", "id": "options", "label": "What can we help with options", "info": "One per line" },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder" },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Send" },
+    { "type": "text", "id": "footnote", "label": "Note under the button" },
+    { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Thank you - message received." },
+    { "type": "text", "id": "success_text", "label": "Success text" },
+    { "type": "text", "id": "request_type", "label": "Request type", "info": "Hidden field, shown only in the notification email.", "default": "Product Enquiry" },
+    { "type": "text", "id": "product", "label": "Product", "info": "Hidden field, shown only in the notification email." }
+  ],
+  "presets": [{ "name": "App booking form" }]
+}
+{% endschema %}

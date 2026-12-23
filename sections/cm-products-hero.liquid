@@ -2,6 +2,8 @@
   Products listing hero (Figma: Product page › Products listing › 01 Hero). Black page top with blue glows,
   a centred headline whose last words carry a gradient, two buttons and a card per product.
   Phones swipe through the cards (cm-wp.js [data-cm-slider]); from 768px they form a grid.
+  With "Steps" filled in it is the product page hero (Figma: Product – Cartmade Bound › 01 Hero): numbered step chips
+  under the buttons, full-width buttons on phones and an up-right arrow.
 {%- endcomment -%}
 {{ 'cm-v2-products-hero.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -11,9 +13,10 @@
     assign highlight_html = '<span class="cmv2-phero__grad">' | append: highlight | append: '</span>'
     assign heading = heading | replace_first: highlight, highlight_html
   endif
+  assign steps = section.settings.steps | strip | newline_to_br | split: '<br />'
 -%}
 <div class="cm-page--products-page">
-  <section class="cmv2-phero cmv2-on-dark" aria-labelledby="cmv2-phero-title-{{ section.id }}">
+  <section class="cmv2-phero cmv2-on-dark{% if steps.size > 0 %} cmv2-phero--steps{% endif %}" aria-labelledby="cmv2-phero-title-{{ section.id }}">
     <div class="cmv2-container cmv2-phero__intro">
       {%- if section.settings.small_title != blank -%}
         <p class="cmv2-phero__eyebrow">{{ section.settings.small_title | escape }}</p>
@@ -27,9 +30,15 @@
           {%- if section.settings.button_label != blank -%}
             <a class="cmv2-phero__btn cmv2-phero__btn--light" href="{{ section.settings.button_link | default: '#products' }}">
               {{- section.settings.button_label | escape -}}
-              <svg width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true" focusable="false">
-                <path d="M10.5 4.375v12.25M16.625 10.5 10.5 16.625 4.375 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              {%- if steps.size > 0 -%}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4.4 10.6 10.6 4.4M5.3 4.4h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- else -%}
+                <svg width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M10.5 4.375v12.25M16.625 10.5 10.5 16.625 4.375 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- endif -%}
             </a>
           {%- endif -%}
           {%- if section.settings.button_2_label != blank -%}
@@ -38,6 +47,13 @@
             </a>
           {%- endif -%}
         </div>
+      {%- endif -%}
+      {%- if steps.size > 0 -%}
+        <ol class="cmv2-phero__steps" role="list">
+          {%- for step in steps -%}
+            <li><span aria-hidden="true">{{ forloop.index }}</span>{{ step | strip | escape }}</li>
+          {%- endfor -%}
+        </ol>
       {%- endif -%}
     </div>
 
@@ -152,6 +168,12 @@
       "type": "url",
       "id": "button_2_link",
       "label": "Second button link"
+    },
+    {
+      "type": "textarea",
+      "id": "steps",
+      "label": "Steps",
+      "info": "One per line. Shows numbered chips under the buttons (product page hero)."
     }
   ],
   "blocks": [

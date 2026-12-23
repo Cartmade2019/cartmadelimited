@@ -106,3 +106,186 @@
     --head-title: 616px;
   }
 }
+
+/* ======================================================================
+   Tile styles (Figma: Product – Cartmade Bound › 03 Challenges and 08 Who it's for)
+   ====================================================================== */
+.cm-scope .cmv2-acards--tile {
+  --ac-pad: 32px;
+  --ac-gap: 16px;
+  --ac-tile: 56px;
+  padding-top: calc(var(--v2-section-y) * 0.75); /* sits close to the stats band above */
+}
+
+.cm-scope .cmv2-acards--tile_small {
+  --ac-pad: 28px;
+  --ac-gap: 14px;
+  --ac-tile: 52px;
+}
+
+.cm-scope .cmv2-acards__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope .cmv2-acards__slider .swiper-wrapper.cmv2-acards__grid {
+  --cm-slide-gap: 12px;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 var(--v2-gutter);
+  scroll-padding-inline: var(--v2-gutter);
+}
+
+.cm-scope .cmv2-acards__slider .swiper-slide.cmv2-acards__card {
+  flex: 0 0 300px;
+  gap: var(--ac-gap);
+  height: auto;
+  padding: var(--ac-pad);
+}
+
+.cm-scope .cmv2-acards--tiles .cmv2-acards__head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ac-gap);
+}
+
+.cm-scope .cmv2-acards__tile {
+  display: grid;
+  place-items: center;
+  width: var(--ac-tile);
+  height: var(--ac-tile);
+  border: 1px solid #e7e7e7;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.cm-scope .cmv2-acards--tile_small .cmv2-acards__tile {
+  border-radius: 14px;
+}
+
+.cm-scope .cmv2-acards__tile .cmv2-acards__icon {
+  width: auto;
+  height: auto;
+  padding: 0;
+  stroke: #161616;
+}
+
+.cm-scope .cmv2-acards--tiles h3.cmv2-acards__title {
+  flex: none;
+  letter-spacing: 0;
+}
+
+.cm-scope .cmv2-acards--tile_small h3.cmv2-acards__title {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.cm-scope .cmv2-acards__tags {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.cm-scope .cmv2-acards__tags p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6c757d;
+}
+
+.cm-scope .cmv2-acards__tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-acards__tags li {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #e7e7e7;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 18px;
+  color: #161616;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-acards__slider .swiper-wrapper.cmv2-acards__grid {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-acards__controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-acards--tile h3.cmv2-acards__title {
+    font-size: 22px;
+  }
+
+  .cm-scope .cmv2-acards--tile p.cmv2-acards__text {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .cm-scope .cmv2-acards--tile_small h3.cmv2-acards__title {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-acards--tile_small p.cmv2-acards__text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .cm-scope .cmv2-acards__tags {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-acards__slider .swiper-wrapper.cmv2-acards__grid {
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-acards--tile .swiper-wrapper.cmv2-acards__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-acards--tile_small {
+    --v2-stack: 48px;
+  }
+
+  .cm-scope .cmv2-acards__slider .swiper-wrapper.cmv2-acards__grid {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-acards--tile_small .swiper-wrapper.cmv2-acards__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cm-scope .cmv2-acards--tile h3.cmv2-acards__title {
+    font-size: 24px;
+  }
+
+  .cm-scope .cmv2-acards__tags {
+    margin-top: 48px;
+  }
+}

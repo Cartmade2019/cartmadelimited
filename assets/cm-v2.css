@@ -277,6 +277,12 @@
 }
 
 /* Slider controls (dots + prev/next), used by sliders with data-cm-dots / data-cm-prev / data-cm-next */
+/* Keeps absolutely positioned slide content (visually hidden link text) inside the scrolling track;
+   without it the text widens the whole page on phones */
+.cm-scope [data-cm-slider] > .swiper-wrapper {
+  position: relative;
+}
+
 .cm-scope .cmv2-slider-controls {
   display: flex;
   align-items: center;

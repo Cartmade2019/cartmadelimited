@@ -12,23 +12,23 @@ Figma file `UHSlyzuyQ9JbBHLxd9G2YD`, canvas **Product page** (`420:14237`). Each
 | AutoFit AI | `page.autofit-ai.json` | cm-app-hero, cm-app-features, cm-app-steps, cm-app-reviews, cm-app-problems, cm-app-cards, cm-faq (style "app"), cm-app-cta, cm-app-more, cm-contact | FAQ answers 2–5 were written for the build; please review the copy |
 | Wise24 | `page.wise24.json` | cm-app-lead, cm-app-showcase, cm-app-problems (wide header, 3-up at 1024), cm-app-more (wide header), cm-contact | Figma has no 1920 frame, so that width is extrapolated |
 | PIM Plus | `page.pim-plus.json` | cm-app-lead (brand style), cm-app-challenge, cm-app-benefits, cm-app-why, cm-app-more (3-up at 1024), cm-contact | Replaces the old WordPress port (`cm-wp-page-pim-plus-01`, now unused). Benefit panels are HTML (`.cmv2-apanel`), so they reflow on phones |
+| MarketWise: Merchandiser | `page.marketwise-merchandiser.json` | cm-app-hero (no logos), cm-app-overview, cm-app-features (style "Image and bullets"), cm-app-more (3-up at 1024), cm-contact | `roomy_1024` on cm-app-more matches its own 1024 frame |
+| Cartmade Bound | `page.cartmade-bound.json` | cm-products-hero (with steps), cm-app-stats, cm-app-cards (tile styles), cm-app-split (funnel, email), cm-app-process, cm-app-cta (plain black), cm-app-team, cm-app-lists, cm-faq (style "Cards"), cm-app-booking | Replaces the WordPress port (`cm-wp-page-cartmade-bound-01`, now unused). The form keeps the old field names. At 1920, "Who it's for" and "Why Cartmade" are 40 to 60px taller because their content is clipped in Figma |
 
-Section heights match Figma within about 20px at every width. The remaining gaps come from
+Section heights match Figma within about 30px at every width, apart from the exceptions in the notes. The remaining gaps come from
 inconsistencies in the Figma frames themselves; for example, review bars are drawn to real
 proportions because the Figma fills are arbitrary.
 
 ## To do
 
-### MarketWise: Merchandiser
-- Frames: 1920 `866:30762`, 1440 `869:5955` (look up the others on the canvas).
-- Sections: 01 Brand hero, 02 Overview, 03 Features, 04 More products, 05 Contact.
-- Create `templates/page.marketwise-merchandiser.json`. The hero is probably cm-app-lead; check
-  whether Overview and Features can reuse cm-app-cards, cm-app-features or cm-app-showcase.
+### Test the Bound form
+Send one test submission of the Cartmade Bound booking form and check the notification email.
 
-### Cartmade Bound
-- Frame: 1440 `880:6504` (13 sections; look up the other widths on the canvas).
-- Redo `templates/page.cartmade-bound.json`, which is still the WordPress port.
-- Likely needs new sections; reuse cm-app-* where the layout matches.
+### Confirm the content
+- MarketWise rating: Figma says "( 1 )" in the hero and "5.0 (2 reviews)" in the overview.
+- MarketWise "View demo store" has no link in Figma; it points to `https://marketwise.cartmade.com/`.
+- The Figma App Store badge on MarketWise links to the Wise24 listing; the page uses
+  `https://apps.shopify.com/marketwise-merchandiser`.
 
 ### Store side (Shopify admin, not theme code)
 - Create the pages `autofit-ai`, `wise24` and `marketwise-merchandiser`, each with its matching template
@@ -43,28 +43,16 @@ Each width (390, 768, 1024, 1280, 1440, 1920) was compared against the Figma fra
 preview an alternate template, create its page in the admin, or open
 `/pages/our-products?view=<template-suffix>`.
 
-## Handoff: where to pick up (updated 2026-12-22)
+## Handoff: where to pick up (updated 2026-12-23)
 
-**Branch:** `design-improvement`. Everything is committed and pushed. Before you start, pull on the new device:
-`git checkout design-improvement && git pull`.
-
-**Next task: the MarketWise: Merchandiser page**
-1. In Figma, open canvas `420:14237` and find the MarketWise frames (1920 `866:30762`, 1440 `869:5955`; the
-   390/768/1024/1280 frames are next to them on the canvas).
-   - Section heights at 1920: hero 874, overview 933, features 1923, more 777, contact 940.
-   - Section heights at 1440: hero 704, overview 825, features 1688, more 773, contact 915.
-2. Copy the structure of `templates/page.wise24.json` into `templates/page.marketwise-merchandiser.json`
-   and change the sections to match. Reuse cm-app-lead for the hero, and cm-app-cards or cm-app-showcase
-   for overview and features where they fit. For "other products", use AutoFit, Wise24 and PIM Plus with
-   links to `/pages/autofit-ai`, `/pages/wise24` and `/pages/pim-plus`.
-3. Then do **Cartmade Bound** (1440 frame `880:6504`, 13 sections) by redoing `templates/page.cartmade-bound.json`.
+**Branch:** `design-improvement`. All five product pages are built; what is left is in "To do" above.
 
 **Reusable building blocks (all in `sections/` with a matching `assets/cm-v2-app-*.css`)**
 | Section | Use | Useful settings |
 | --- | --- | --- |
 | cm-app-hero | Dark hero with video or poster (AutoFit) | |
 | cm-app-lead | Light split hero | `style`: default (badge and stats, Wise24) or brand (breadcrumb, logo, category, chips, PIM); `accent`; `button_arrows` |
-| cm-app-features | Large feature cards with images | |
+| cm-app-features | Large feature cards with images | `style`: default (AutoFit) or bullets (MarketWise); `accent` |
 | cm-app-showcase | Filterable feature cards with tabs (Wise24) | card size wide/third/half, App Store badge |
 | cm-app-steps | Numbered setup steps | |
 | cm-app-reviews | Review summary and cards | |
@@ -72,10 +60,17 @@ preview an alternate template, create its page in the admin, or open
 | cm-app-challenge | Two-tone statement and "solved by" cards (PIM) | |
 | cm-app-benefits | Alternating copy and panel rows (PIM) | `panel_html` uses `.cmv2-apanel__*` classes; image fallback |
 | cm-app-why | Intro and 2-column reason grid (PIM) | |
-| cm-app-cards | Icon cards | `columns_desktop`, `columns_wide` |
-| cm-app-cta | Blue grid or dark CTA band | |
+| cm-app-cards | Icon cards | `columns_desktop`, `columns_wide`; `card_style` tile / tile_small (Bound); `tags` |
+| cm-app-cta | Blue grid, dark or plain black CTA band | `top_line` (plain black) |
 | cm-app-more | "Other products we build" | `head_style` wide, `three_up_1024` |
-| cm-faq | FAQ (style "app" with inline question blocks) | |
+| cm-app-overview | Gallery with thumbnails, price, highlights, facts (MarketWise) | `highlights`, `facts` |
+| cm-app-stats | Bordered row of figures | |
+| cm-app-split | Copy and list next to a funnel or example email | `visual`, `points_style` |
+| cm-app-process | Phase columns and a message sequence | `steps` in each phase block: Title \| Text |
+| cm-app-team | Black "why us" cards and a team panel | |
+| cm-app-lists | Two cards with ticked lists | |
+| cm-app-booking | Copy and booking form | `options`, `request_type`, `product` |
+| cm-faq | FAQ with inline question blocks | `style`: app or cards; `anchor` |
 
 Shared snippets: `cm-app-head` (eyebrow, h2, intro), `cm-app-btn`, `cm-slider-controls` and `cm-svg` (inline
 icons from `assets/cm-v2-icon-*.svg`). Below 768 or 1024 the sliders use `[data-cm-slider]` from cm-wp.js;

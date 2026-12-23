@@ -404,3 +404,115 @@
     padding: 21px;
   }
 }
+
+/* ======================================================================
+   Product page hero with step chips (Figma: Product – Cartmade Bound › 01 Hero)
+   ====================================================================== */
+.cm-scope .cmv2-phero--steps {
+  --ph-top: 154px;
+  --ph-bottom: 40px;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__intro {
+  gap: 0;
+}
+
+/* The gradient runs across the whole heading box (as in Figma) and shows through the highlighted words */
+.cm-scope .cmv2-phero--steps .cmv2-phero__title {
+  margin-top: 18px;
+  background: linear-gradient(140.3deg, #fff 0%, #a9c6ff 39%, #4585e0 87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__grad {
+  background: none;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__text {
+  margin-top: 22px;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__actions {
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__btn {
+  height: 52px;
+  padding: 0 29px;
+}
+
+.cm-scope .cmv2-phero--steps .cmv2-phero__btn svg {
+  display: block;
+}
+
+.cm-scope ol.cmv2-phero__steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-phero__steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0;
+  padding: 0 13px 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cm-scope .cmv2-phero__steps span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #04185f 0%, #06319c 35%, #0c4acc 65%, #4585e0 100%);
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-phero--steps {
+    --ph-top: 220px;
+    --ph-bottom: 56px;
+  }
+
+  .cm-scope .cmv2-phero--steps .cmv2-phero__actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-phero--steps {
+    --ph-top: 226px;
+    --ph-bottom: 60px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-phero--steps {
+    --ph-bottom: 80px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-phero--steps {
+    --ph-top: 221px;
+    --ph-bottom: 136px;
+  }
+}

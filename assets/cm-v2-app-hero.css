@@ -54,6 +54,7 @@
   margin: 0;
   border: 0;
   background: #e2e2e2;
+  opacity: 1; /* the legacy stylesheet fades every hr to 25% */
 }
 
 .cm-scope p.cmv2-ahero__text,
@@ -380,6 +381,82 @@
   }
 
   .cm-scope .cmv2-ahero__visual {
+    flex-basis: 1050px;
+  }
+}
+
+/* ---------- No logo marquee (Figma: Product – MarketWise › 01 Hero): inset, rounded visual and full bottom padding ---------- */
+.cm-scope .cmv2-ahero--no-brands {
+  --ah-bottom: var(--v2-section-y);
+}
+
+.cm-scope .cmv2-ahero--no-brands .cmv2-ahero__body {
+  gap: 40px;
+}
+
+.cm-scope .cmv2-ahero--no-brands .cmv2-ahero__icon {
+  border-radius: 14px;
+}
+
+.cm-scope .cmv2-ahero--no-brands .cmv2-ahero__visual {
+  margin-inline: 0;
+}
+
+.cm-scope .cmv2-ahero--no-brands .cmv2-ahero__media {
+  border-radius: 14px;
+}
+
+.cm-scope .cmv2-ahero--no-brands .cmv2-ahero__play {
+  width: 9.14%; /* Figma: 66.6 x 47.2 on a 728px player */
+}
+
+/* Figma 768 keeps 17px of space above and below the player */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__visual {
+    padding-block: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ahero--no-brands :is(.cmv2-ahero__copy, .cmv2-ahero__visual) {
+    flex-basis: 452px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__copy {
+    flex-basis: 470px;
+  }
+
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__visual {
+    flex-basis: 650px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__copy {
+    flex-basis: 528px;
+  }
+
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__visual {
+    flex-basis: 728px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-ahero--no-brands {
+    --ah-bottom: 96px;
+  }
+
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__body {
+    padding-right: var(--v2-gutter);
+  }
+
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__copy {
+    flex-basis: 491px;
+  }
+
+  .cm-scope .cmv2-ahero--no-brands .cmv2-ahero__visual {
     flex-basis: 1050px;
   }
 }

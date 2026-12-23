@@ -1,0 +1,185 @@
+/* Product detail › why us and team (Figma: Product – Cartmade Bound › 09; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-ateam {
+  padding-block: var(--v2-section-y);
+  background: #000;
+}
+
+.cm-scope .cmv2-ateam.cmv2-on-dark p.cmv2-app-head__intro {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cm-scope .cmv2-ateam__grid {
+  display: grid;
+  gap: 32px;
+  margin-top: var(--v2-stack);
+}
+
+.cm-scope ul.cmv2-ateam__reasons {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope li.cmv2-ateam__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cm-scope .cmv2-ateam__tile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cm-scope .cmv2-ateam__tile svg {
+  stroke: #fff;
+}
+
+.cm-scope .cmv2-ateam__card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.cm-scope .cmv2-ateam__card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Team panel ---------- */
+.cm-scope .cmv2-ateam__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 36px;
+  border-radius: 28px;
+  background: linear-gradient(128deg, #0b2466 0%, #1f5bd6 100%);
+}
+
+.cm-scope .cmv2-ateam__panel .cmv2-ateam__tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cm-scope .cmv2-ateam__panel h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.cm-scope .cmv2-ateam__panel p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cm-scope .cmv2-ateam__panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-scope .cmv2-ateam__panel li {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  line-height: 17px;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-ateam__grid {
+    gap: 40px;
+  }
+
+  .cm-scope ul.cmv2-ateam__reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-ateam__card h3 {
+    font-size: 20px;
+  }
+
+  .cm-scope .cmv2-ateam__panel h3 {
+    font-size: 30px;
+  }
+
+  .cm-scope .cmv2-ateam__panel p {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ateam .cmv2-app-head {
+    align-items: flex-end;
+  }
+
+  .cm-scope .cmv2-ateam__grid {
+    grid-template-columns: minmax(0, 629fr) minmax(0, 275fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-ateam__grid {
+    grid-template-columns: minmax(0, 780fr) minmax(0, 340fr);
+    gap: 48px;
+  }
+
+  .cm-scope .cmv2-ateam__panel h3 {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-ateam__grid {
+    grid-template-columns: minmax(0, 875fr) minmax(0, 381fr);
+    gap: 56px;
+  }
+
+  .cm-scope .cmv2-ateam__panel h3 {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-ateam .cmv2-app-head {
+    --head-intro: 560px;
+  }
+
+  .cm-scope .cmv2-ateam__grid {
+    grid-template-columns: minmax(0, 1192fr) minmax(0, 520fr);
+    align-items: start;
+    gap: 48px;
+  }
+}

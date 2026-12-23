@@ -1,0 +1,87 @@
+/* Product detail › stats band (Figma: Product – Cartmade Bound › 02; frames 390 / 768 / 1024 / 1280 / 1440 / 1920). */
+.cm-scope .cmv2-astats {
+  padding-block: 20px;
+  background: #fff;
+}
+
+/* 1px gaps over the border colour draw the dividers */
+.cm-scope ul.cmv2-astats__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e7e7e7;
+  border-radius: 20px;
+  background: #e7e7e7;
+  list-style: none;
+}
+
+.cm-scope li.cmv2-astats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 16px;
+  background: #fff;
+}
+
+.cm-scope p.cmv2-astats__value {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.14;
+  color: #161616;
+}
+
+.cm-scope p.cmv2-astats__label {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #6c757d;
+}
+
+@media (min-width: 768px) {
+  .cm-scope li.cmv2-astats__item {
+    padding: 24px 32px;
+  }
+
+  .cm-scope p.cmv2-astats__value {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope ul.cmv2-astats__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cm-scope li.cmv2-astats__item {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-astats {
+    padding-block: 25px;
+  }
+
+  .cm-scope li.cmv2-astats__item {
+    padding-inline: 32px;
+  }
+
+  .cm-scope p.cmv2-astats__value {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cm-scope p.cmv2-astats__value {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-astats {
+    padding-block: 40px;
+  }
+}

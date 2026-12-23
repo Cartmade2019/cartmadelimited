@@ -8,7 +8,7 @@
   assign s = section.settings
   assign logos = section.blocks | where: 'type', 'logo'
 -%}
-<section class="cmv2-ahero cmv2-light-top" aria-labelledby="cmv2-ahero-{{ section.id }}">
+<section class="cmv2-ahero cmv2-light-top{% if logos.size == 0 %} cmv2-ahero--no-brands{% endif %}" aria-labelledby="cmv2-ahero-{{ section.id }}">
   <div class="cmv2-container cmv2-ahero__body">
     <div class="cmv2-ahero__copy">
       <div class="cmv2-ahero__app">
