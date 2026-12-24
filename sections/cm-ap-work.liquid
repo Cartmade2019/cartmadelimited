@@ -167,7 +167,7 @@
       if cards.size == 1
         assign next_store = nil
       endif
-      render 'cm-ap-popup', block: block, context_label: section.settings.heading, next_store: next_store
+      render 'cm-ap-popup', block: block, context_label: section.settings.heading, texts: section.settings, next_store: next_store
     -%}
   {%- endfor -%}
 </section>
@@ -188,7 +188,13 @@
     { "type": "text", "id": "review_topic", "label": "Text beside the stars" },
     { "type": "text", "id": "review_author", "label": "Name" },
     { "type": "text", "id": "review_company", "label": "Company" },
-    { "type": "image_picker", "id": "review_logo", "label": "Logo", "info": "224 px wide or more." }
+    { "type": "image_picker", "id": "review_logo", "label": "Logo", "info": "224 px wide or more." },
+    { "type": "header", "content": "AutoFit AI numbers in the popups" },
+    { "type": "text", "id": "numbers_heading", "label": "Heading", "default": "AutoFit AI in numbers" },
+    { "type": "text", "id": "numbers_intro", "label": "Line under the heading" },
+    { "type": "checkbox", "id": "numbers_revenue", "label": "Show client revenue", "info": "Makes the stores' sales figures public. Ask the clients first.", "default": false },
+    { "type": "textarea", "id": "numbers_countries", "label": "Stores by country", "info": "One per line, for example GB | 4" },
+    { "type": "text", "id": "numbers_note", "label": "Source note" }
   ],
   "blocks": [
     {
@@ -223,7 +229,9 @@
         { "type": "text", "id": "solution_heading", "label": "Solutions heading" },
         { "type": "textarea", "id": "solutions", "label": "Solutions", "info": "One per line, text only." },
         { "type": "text", "id": "result_heading", "label": "Results heading" },
-        { "type": "textarea", "id": "results", "label": "Results" }
+        { "type": "text", "id": "result_note", "label": "Line under the results heading", "info": "Leave empty for the standard line." },
+        { "type": "textarea", "id": "results", "label": "Results", "info": "A first part with a % sign is shown as a large figure." },
+        { "type": "textarea", "id": "numbers", "label": "AutoFit AI numbers", "info": "One per line, parts separated by |. Leave empty to hide the panel." }
       ]
     }
   ],

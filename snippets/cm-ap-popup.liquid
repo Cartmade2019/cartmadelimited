@@ -1,13 +1,15 @@
 {% doc %}
   Case study popup of one store on the auto parts page (Figma: Case study popup – …).
-  A store with its own challenges gets the full case study; the others get the AutoFit AI version.
+  A store with its own description gets its own case study, with only the parts that are filled in;
+  the others get the AutoFit AI version.
 
   @param {object} block - The "store" block.
   @param {string} context_label - Text in the dark bar above the sheet.
+  @param {object} [texts] - Section settings with the shared texts of the numbers panel.
   @param {object} [next_store] - The "store" block that "Next project" opens.
 
   @example
-  {% render 'cm-ap-popup', block: block, context_label: section.settings.heading %}
+  {% render 'cm-ap-popup', block: block, context_label: section.settings.heading, texts: section.settings %}
 {% enddoc %}
 {%- liquid
   assign s = block.settings
@@ -19,9 +21,12 @@
     assign has_asset = true
   endif
   assign full = false
-  if s.challenges != blank
+  if s.challenges != blank or s.about != blank
     assign full = true
-    assign tab_labels = 'Project description,Challenges,Solutions,Project results' | split: ','
+    assign tab_labels = 'Project description' | split: ','
+    if s.challenges != blank
+      assign tab_labels = 'Project description,Challenges,Solutions,Project results' | split: ','
+    endif
     assign eyebrows = 'project description,challenges / problems,solutions,project results' | split: ','
   else
     assign tab_labels = 'Project description,Challenge,Solution,Results' | split: ','
@@ -70,20 +75,22 @@
         </div>
       </header>
 
-      <nav class="cmv2-apcase__tabs" aria-label="{{ s.title | escape }} case study">
-        {%- for label in tab_labels -%}
-          <button
-            class="cmv2-appill"
-            type="button"
-            data-ap-tab="{{ id }}-{{ forloop.index }}"
-            {% if forloop.first %}
-              aria-current="true"
-            {% endif %}
-          >
-            {{- label -}}
-          </button>
-        {%- endfor -%}
-      </nav>
+      {%- if tab_labels.size > 1 -%}
+        <nav class="cmv2-apcase__tabs" aria-label="{{ s.title | escape }} case study">
+          {%- for label in tab_labels -%}
+            <button
+              class="cmv2-appill"
+              type="button"
+              data-ap-tab="{{ id }}-{{ forloop.index }}"
+              {% if forloop.first %}
+                aria-current="true"
+              {% endif %}
+            >
+              {{- label -}}
+            </button>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
 
       {%- if s.mockup != blank or has_asset -%}
         <div class="cmv2-apcase__media">
@@ -154,95 +161,117 @@
         </dl>
       </section>
 
-      <section class="cmv2-apcase__part" id="{{ id }}-2">
-        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[1] }}</p>
-        {%- if full -%}
-          <h3 class="cmv2-apcase__h3">{{ s.challenge_heading | escape }}</h3>
-          <ol class="cmv2-apcase__challenges" role="list">
+      {%- if s.challenges != blank or full == false -%}
+        <section class="cmv2-apcase__part" id="{{ id }}-2">
+          <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[1] }}</p>
+          {%- if full -%}
+            <h3 class="cmv2-apcase__h3">{{ s.challenge_heading | escape }}</h3>
             {%- assign rows = s.challenges | newline_to_br | split: '<br />' -%}
-            {%- for row in rows -%}
-              {%- assign parts = row | strip | split: '|' -%}
-              <li>
-                <span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-                <div>
-                  <h4>{{ parts[0] | strip | escape }}</h4>
-                  <p>{{ parts[1] | strip | escape }}</p>
-                </div>
-              </li>
-            {%- endfor -%}
-          </ol>
-        {%- else -%}
-          <h3 class="cmv2-apcase__h3">Customers struggled to find the right vehicle parts.</h3>
-          <p class="cmv2-apcase__note">Leading to</p>
-          <ul class="cmv2-apcase__challenges cmv2-apcase__challenges--short" role="list">
-            {%- assign rows = 'Lower product conversion rates,Lost sales' | split: ',' -%}
-            {%- for row in rows -%}
-              <li>
-                <i class="cmv2-aptrend cmv2-aptrend--down" aria-hidden="true"></i>
-                <h4>{{ row }}</h4>
-              </li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </section>
-
-      <section class="cmv2-apcase__part" id="{{ id }}-3">
-        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[2] }}</p>
-        {%- if full -%}
-          <h3 class="cmv2-apcase__h3">{{ s.solution_heading | escape }}</h3>
-          {%- assign rows = s.solutions | newline_to_br | split: '<br />' -%}
-        {%- else -%}
-          <h3 class="cmv2-apcase__h3 cmv2-apcase__h3--icon">
-            <img class="cmv2-apcase__autofit" src="{{ 'cm-v2-ap-autofit.webp' | asset_url }}" alt="" width="40" height="40" loading="lazy">
-            AutoFit AI – Year, Make, Model
-          </h3>
-          <ol class="cmv2-apcase__route" role="list">
-            <li><b aria-hidden="true">1</b>Year</li>
-            <li><b aria-hidden="true">2</b>Make</li>
-            <li><b aria-hidden="true">3</b>Model</li>
-            <li class="is-done"><i class="ap-check" aria-hidden="true"></i>Compatible parts</li>
-          </ol>
-          {%- assign rows = 'Helps customers quickly and easily find compatible parts for their vehicles.' -%}
-          {%- if s.solutions != blank -%}
-            {%- assign rows = rows | append: '<br />' | append: s.solutions -%}
+            <ol class="cmv2-apcase__challenges{% if rows.size == 3 %} cmv2-apcase__grid--3{% endif %}" role="list">
+              {%- for row in rows -%}
+                {%- assign parts = row | strip | split: '|' -%}
+                <li>
+                  <span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                  <div>
+                    <h4>{{ parts[0] | strip | escape }}</h4>
+                    <p>{{ parts[1] | strip | escape }}</p>
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ol>
+          {%- else -%}
+            <h3 class="cmv2-apcase__h3">Customers struggled to find the right vehicle parts.</h3>
+            <p class="cmv2-apcase__note">Leading to</p>
+            <ul class="cmv2-apcase__challenges cmv2-apcase__challenges--short" role="list">
+              {%- assign rows = 'Lower product conversion rates,Lost sales' | split: ',' -%}
+              {%- for row in rows -%}
+                <li>
+                  <i class="cmv2-aptrend cmv2-aptrend--down" aria-hidden="true"></i>
+                  <h4>{{ row }}</h4>
+                </li>
+              {%- endfor -%}
+            </ul>
           {%- endif -%}
-          {%- assign rows = rows | split: '<br />' -%}
-        {%- endif -%}
-        <ul class="cmv2-apcase__solutions{% unless full %} cmv2-apcase__solutions--wide{% endunless %}" role="list">
-          {%- for row in rows -%}
-            <li><i class="ap-check" aria-hidden="true"></i>{{ row | strip | escape }}</li>
-          {%- endfor -%}
-        </ul>
-      </section>
+        </section>
 
-      <section class="cmv2-apcase__part cmv2-apcase__results" id="{{ id }}-4">
-        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[3] }}</p>
-        {%- if full -%}
-          {%- assign rows = s.results | newline_to_br | split: '<br />' -%}
-          <h3 class="cmv2-apcase__h3">{{ s.result_heading | escape }}</h3>
-          <p class="cmv2-apcase__note">What the new build delivers, from first impression to checkout.</p>
-          <ul class="{% if rows.size > 4 %}cmv2-apcase__grid--3{% endif %}" role="list">
+        <section class="cmv2-apcase__part" id="{{ id }}-3">
+          <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[2] }}</p>
+          {%- if full -%}
+            <h3 class="cmv2-apcase__h3">{{ s.solution_heading | escape }}</h3>
+            {%- assign rows = s.solutions | newline_to_br | split: '<br />' -%}
+          {%- else -%}
+            <h3 class="cmv2-apcase__h3 cmv2-apcase__h3--icon">
+              <img class="cmv2-apcase__autofit" src="{{ 'cm-v2-ap-autofit.webp' | asset_url }}" alt="" width="40" height="40" loading="lazy">
+              AutoFit AI – Year, Make, Model
+            </h3>
+            <ol class="cmv2-apcase__route" role="list">
+              <li><b aria-hidden="true">1</b>Year</li>
+              <li><b aria-hidden="true">2</b>Make</li>
+              <li><b aria-hidden="true">3</b>Model</li>
+              <li class="is-done"><i class="ap-check" aria-hidden="true"></i>Compatible parts</li>
+            </ol>
+            {%- assign rows = 'Helps customers quickly and easily find compatible parts for their vehicles.' -%}
+            {%- if s.solutions != blank -%}
+              {%- assign rows = rows | append: '<br />' | append: s.solutions -%}
+            {%- endif -%}
+            {%- assign rows = rows | split: '<br />' -%}
+          {%- endif -%}
+          <ul class="cmv2-apcase__solutions{% unless full %} cmv2-apcase__solutions--wide{% endunless %}" role="list">
             {%- for row in rows -%}
-              {%- assign parts = row | strip | split: '|' -%}
-              <li>
-                <h4>{{ parts[0] | strip | escape }}</h4>
-                <p>{{ parts[1] | strip | escape }}</p>
-              </li>
+              <li><i class="ap-check" aria-hidden="true"></i>{{ row | strip | escape }}</li>
             {%- endfor -%}
           </ul>
-        {%- else -%}
-          <h3 class="cmv2-apcase__h3">A better experience, more conversions, higher sales.</h3>
-          <ul class="cmv2-apcase__grid--3 cmv2-apcase__grid--short" role="list">
-            {%- assign rows = 'Improved customer experience,Increased product conversions,Higher sales' | split: ',' -%}
-            {%- for row in rows -%}
-              <li>
-                <i class="cmv2-aptrend" aria-hidden="true"></i>
-                <h4>{{ row }}</h4>
-              </li>
-            {%- endfor -%}
-          </ul>
+        </section>
+
+        {%- if full or s.numbers == blank -%}
+          <section class="cmv2-apcase__part cmv2-apcase__results" id="{{ id }}-4">
+            <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ eyebrows[3] }}</p>
+            {%- if full -%}
+              {%- assign rows = s.results | newline_to_br | split: '<br />' -%}
+              <h3 class="cmv2-apcase__h3">{{ s.result_heading | escape }}</h3>
+              <p class="cmv2-apcase__note">{{ s.result_note | default: 'What the new build delivers, from first impression to checkout.' | escape }}</p>
+              <ul class="{% if rows.size > 4 %}cmv2-apcase__grid--3{% elsif rows.size == 2 %}cmv2-apcase__grid--2{% endif %}" role="list">
+                {%- for row in rows -%}
+                  {%- assign parts = row | strip | split: '|' -%}
+                  <li {% if parts[0] contains '%' %}class="is-figure"{% endif %}>
+                    <h4>{{ parts[0] | strip | escape }}</h4>
+                    <p>{{ parts[1] | strip | escape }}</p>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <h3 class="cmv2-apcase__h3">A better experience, more conversions, higher sales.</h3>
+              <ul class="cmv2-apcase__grid--3 cmv2-apcase__grid--short" role="list">
+                {%- assign rows = 'Improved customer experience,Increased product conversions,Higher sales' | split: ',' -%}
+                {%- for row in rows -%}
+                  <li>
+                    <i class="cmv2-aptrend" aria-hidden="true"></i>
+                    <h4>{{ row }}</h4>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </section>
         {%- endif -%}
-      </section>
+      {%- endif -%}
+
+      {%- if s.numbers != blank -%}
+        {%- liquid
+          assign num_id = 5
+          assign num_eyebrow = 'autofit ai data'
+          unless full
+            assign num_id = 4
+            assign num_eyebrow = eyebrows[3]
+          endunless
+        -%}
+        <section class="cmv2-apcase__part" id="{{ id }}-{{ num_id }}">
+          <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ num_eyebrow }}</p>
+          <h3 class="cmv2-apcase__h3">{{ texts.numbers_heading | escape }}</h3>
+          <p class="cmv2-apcase__note cmv2-apnum__source">{{ texts.numbers_intro | escape }}</p>
+          {%- render 'cm-ap-numbers', rows: s.numbers, countries: texts.numbers_countries, show_revenue: texts.numbers_revenue -%}
+          <p class="cmv2-apnum__foot">{{ texts.numbers_note | escape }}</p>
+        </section>
+      {%- endif -%}
 
       <footer class="cmv2-apcase__foot">
         {%- if s.case_link != blank -%}

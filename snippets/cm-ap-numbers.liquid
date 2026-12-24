@@ -1,0 +1,140 @@
+{% doc %}
+  "AutoFit AI in numbers" panel of a store popup (Figma: AutoFit AI in numbers – Dashboard).
+
+  @param {string} rows - The store's "AutoFit AI numbers" setting, one figure per line.
+  @param {string} [countries] - Stores per country, one "GB | 4" per line.
+  @param {boolean} [show_revenue] - Show the store's revenue card.
+
+  @example
+  {% render 'cm-ap-numbers', rows: s.numbers, countries: section.settings.numbers_countries %}
+{% enddoc %}
+{%- liquid
+  assign lines = rows | newline_to_br | split: '<br />'
+  assign stats = ''
+  for line in lines
+    assign p = line | strip | split: '|'
+    assign name = p[0] | strip | downcase
+    assign a = p[1] | strip | escape
+    assign b = p[2] | strip | escape
+    assign c = p[3] | strip | escape
+    case name
+      when 'skus'
+        assign skus = a
+      when 'fitment'
+        assign fit = a
+        assign fit_text = b
+      when 'revenue'
+        assign rev = a
+        assign rev_text = b
+      when 'revenue share'
+        assign share = a
+        assign share_text = b
+      when 'revenue last 30 days'
+        assign rev_last = a
+      when 'conversion'
+        assign conv = a
+        assign conv_last = b
+        assign conv_text = c
+      when 'searches'
+        assign find = a
+        assign find_trend = b
+        assign find_text = c
+      when 'market'
+        assign market = a
+        assign market_code = b
+        assign market_text = c
+      when ''
+      else
+        assign label = p[0] | strip | escape
+        assign stats = stats | append: '<div><dt>' | append: label | append: '</dt><dd>' | append: a | append: '</dd></div>'
+    endcase
+  endfor
+  unless show_revenue
+    assign rev = ''
+  endunless
+  assign conv_n = conv | remove: '%' | times: 1.0
+  assign conv_last_n = conv_last | remove: '%' | times: 1.0
+  assign conv_max = conv_n | at_least: conv_last_n
+  if conv_max == 0
+    assign conv_max = 1
+  endif
+-%}
+<div class="cmv2-apnum{% if rev != blank %} has-revenue{% endif %}">
+  {%- if skus != blank -%}
+    <div class="cmv2-apnum__card">
+      <p class="cmv2-apnum__label">Catalog SKUs</p>
+      <p class="cmv2-apnum__value">{{ skus }}</p>
+      <p>product variants handled by AutoFit AI</p>
+      {%- if fit != blank -%}
+        <div class="cmv2-apnum__meter">
+          <p>Fitment coverage <b>{{ fit }}</b></p>
+          <span aria-hidden="true"><i style="width: {{ fit | remove: '%' | times: 1.0 }}%"></i></span>
+          <small>{{ fit_text }}</small>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if rev != blank -%}
+    <div class="cmv2-apnum__card cmv2-apnum__card--dark">
+      <p class="cmv2-apnum__label">AutoFit AI attributed revenue</p>
+      <p class="cmv2-apnum__value">{{ rev }}</p>
+      <p>{{ rev_text }}</p>
+      {%- if share != blank -%}
+        <div class="cmv2-apnum__meter">
+          <p>Share of revenue since install <b>{{ share }}</b></p>
+          <span aria-hidden="true"><i style="width: {{ share | remove: '%' | times: 1.0 }}%"></i></span>
+          <small>{{ share_text }}</small>
+        </div>
+      {%- endif -%}
+      {%- if rev_last != blank -%}<small>{{ rev_last }}</small>{%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if conv != blank -%}
+    <div class="cmv2-apnum__card">
+      <p class="cmv2-apnum__label">Conversion rate<small>orders ÷ widget sessions</small></p>
+      <div class="cmv2-apnum__meter cmv2-apnum__meter--big">
+        <p>Since install <b>{{ conv }}</b></p>
+        <span aria-hidden="true"><i style="width: {{ conv_n | times: 100 | divided_by: conv_max | round: 1 }}%"></i></span>
+      </div>
+      <div class="cmv2-apnum__meter cmv2-apnum__meter--big cmv2-apnum__meter--navy">
+        <p>Last 30 days <b>{{ conv_last }}</b></p>
+        <span aria-hidden="true"><i style="width: {{ conv_last_n | times: 100 | divided_by: conv_max | round: 1 }}%"></i></span>
+      </div>
+      <small>{{ conv_text }}</small>
+    </div>
+  {%- endif -%}
+  {%- if find != blank -%}
+    <div class="cmv2-apnum__card cmv2-apnum__card--searches">
+      <p class="cmv2-apnum__label">User searches</p>
+      <div class="cmv2-apnum__row">
+        <p class="cmv2-apnum__value">{{ find }}</p>
+        {%- if find_trend != blank -%}
+          {%- assign trend_first = find_trend | slice: 0 -%}
+          <p class="cmv2-apnum__trend{% if trend_first == '+' %} is-up{% endif %}">{{ find_trend }}</p>
+        {%- endif -%}
+      </div>
+      <p>{{ find_text }}</p>
+      {%- if stats != blank -%}<dl>{{ stats }}</dl>{%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if market != blank -%}
+    <div class="cmv2-apnum__card cmv2-apnum__card--market">
+      <p class="cmv2-apnum__label">Country &amp; market</p>
+      <p class="cmv2-apnum__market">{{ market }}</p>
+      <p>{{ market_text }}</p>
+      {%- if countries != blank -%}
+        <div class="cmv2-apnum__countries">
+          <small>Stores in this showcase by country</small>
+          <ul role="list">
+            {%- assign lines = countries | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}
+              {%- assign p = line | strip | split: '|' -%}
+              {%- assign code = p[0] | strip | escape -%}
+              <li {% if code == market_code %}class="is-current"{% endif %}><b>{{ code }}</b> {{ p[1] | strip | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

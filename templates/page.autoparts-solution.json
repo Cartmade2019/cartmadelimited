@@ -164,7 +164,11 @@
         "review_topic": "Quality of work & Communication",
         "review_logo": "shopify://shop_images/cartmade-autoparts-logo-gbracing.webp",
         "review_author": "Tim Banks",
-        "review_company": "GBRacing"
+        "review_company": "GBRacing",
+        "numbers_heading": "AutoFit AI in numbers",
+        "numbers_intro": "Store data from the AutoFit AI app, pulled on 24 Dec 2026.",
+        "numbers_countries": "GB | 4\nUS | 4\nCA | 1\nAU | 1\nMU | 1",
+        "numbers_note": "Source: AutoFit AI store metrics, data pulled 24 Dec 2026. Conversion rate = orders ÷ widget sessions."
       },
       "blocks": {
         "store_1": {
@@ -194,7 +198,8 @@
             "service": "Design & Development",
             "shot": "shopify://shop_images/cartmade-autoparts-store-car-panels-direct.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-car-panels-direct.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-car-panels-direct.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-car-panels-direct.webp",
+            "numbers": "SKUs | 8,832\nFitment | 99.3% | 8,288 of 8,345 products have fitment · 5,577 fitment sets\nRevenue | £24,862 | since install on 27 Oct 2025 · 258 orders\nRevenue share | 53% | of £46,710 recorded since install\nRevenue last 30 days | Last 30 days: £3,470 from 31 orders\nConversion | 0.55% | 0.15% | 506 orders since install · 45 in the last 30 days\nSearches | 1,539 | +125% vs daily average since install | searches in the last 30 days · about 51 a day\nWidget sessions, 30 days | 29,780\nInteractions, 30 days | 9,092\nProduct clicks, 30 days | 153\nSearches since install | 9,665\nMarket | United Kingdom | GB | Store currency GBP · on AutoFit AI since 27 Oct 2025"
           }
         },
         "store_2": {
@@ -213,7 +218,8 @@
             "service": "AutoFit AI app",
             "shot": "shopify://shop_images/cartmade-autoparts-store-custom-dynamics.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-custom-dynamics.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-custom-dynamics.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-custom-dynamics.webp",
+            "numbers": "SKUs | 1,477\nFitment | 69.6% | 491 of 705 products have fitment · 2,058 fitment sets\nRevenue | $1,964,206 | since install on 20 Mar 2026 · 8,410 orders\nRevenue share | 84% | of $2,330,286 recorded since install\nRevenue last 30 days | Last 30 days: $309,327 from 1,242 orders\nConversion | 0.29% | 0.10% | 10,751 orders since install · 1,661 in the last 30 days\nSearches | 71,694 | +22% vs daily average since install | searches in the last 30 days · about 2,390 a day\nWidget sessions, 30 days | 1,598,672\nInteractions, 30 days | 274,964\nProduct clicks, 30 days | 33,805\nSearches since install | 545,787\nMarket | United States | US | Store currency USD · on AutoFit AI since 20 Mar 2026"
           }
         },
         "store_3": {
@@ -243,7 +249,8 @@
             "service": "Design & Development",
             "shot": "shopify://shop_images/cartmade-autoparts-store-bcp-automotive.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-bcp-automotive.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-bcp-automotive.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-bcp-automotive.webp",
+            "numbers": "SKUs | 8,814\nFitment | 99.9% | 8,662 of 8,669 products have fitment · 5,577 fitment sets\nRevenue | £20,754 | since install on 27 Oct 2025 · 163 orders\nRevenue share | 45% | of £46,304 recorded since install\nRevenue last 30 days | Last 30 days: £6,573 from 46 orders\nConversion | 0.11% | 0.14% | 339 orders since install · 61 in the last 30 days\nSearches | 1,430 | +214% vs daily average since install | searches in the last 30 days · about 48 a day\nWidget sessions, 30 days | 44,272\nInteractions, 30 days | 7,350\nProduct clicks, 30 days | 182\nSearches since install | 6,412\nMarket | United Kingdom | GB | Store currency GBP · on AutoFit AI since 27 Oct 2025"
           }
         },
         "store_4": {
@@ -262,7 +269,8 @@
             "service": "AutoFit AI app",
             "shot": "shopify://shop_images/cartmade-autoparts-store-axess.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-axess.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-axess.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-axess.webp",
+            "numbers": "SKUs | 21,579\nFitment | 7% | 1,508 of 21,579 products have fitment · 1,383 fitment sets\nRevenue | Rs 199,271 | since install on 14 Jul 2026 · 56 orders\nRevenue share | 25% | of Rs 785,941 recorded since install\nRevenue last 30 days | Last 30 days: Rs 79,673 from 21 orders\nConversion | 0.08% | 0.03% | 368 orders since install · 109 in the last 30 days\nSearches | 3,136 | −1% vs daily average since install | searches in the last 30 days · about 105 a day\nWidget sessions, 30 days | 358,459\nInteractions, 30 days | 13,860\nProduct clicks, 30 days | 336\nSearches since install | 17,233\nMarket | Mauritius | MU | Store currency MUR · on AutoFit AI since 14 Jul 2026"
           }
         },
         "store_5": {
@@ -282,7 +290,8 @@
             "service": "AutoFit AI app",
             "shot": "shopify://shop_images/cartmade-autoparts-store-standard-auto-part.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-standard-auto-part.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-standard-auto-part.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-standard-auto-part.webp",
+            "numbers": "SKUs | 1,083,305\nFitment | 48.4% | 524,157 of 1,083,179 products have fitment · 592,602 fitment sets\nRevenue | CA$147,149 | since install on 29 Jul 2026 · 483 orders\nRevenue share | 50% | of CA$296,708 recorded since install\nRevenue last 30 days | Last 30 days: CA$63,746 from 183 orders\nConversion | 0.01% | 0.01% | 1,039 orders since install · 339 in the last 30 days\nSearches | 43,384 | +98% vs daily average since install | searches in the last 30 days · about 1,446 a day\nWidget sessions, 30 days | 4,431,958\nInteractions, 30 days | 164,819\nProduct clicks, 30 days | 8,313\nSearches since install | 108,071\nMarket | Canada | CA | Store currency CAD · on AutoFit AI since 29 Jul 2026"
           }
         },
         "store_6": {
@@ -359,7 +368,8 @@
             "service": "AutoFit AI app",
             "shot": "shopify://shop_images/cartmade-autoparts-store-west-end-outdoors.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-west-end-outdoors.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-west-end-outdoors.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-west-end-outdoors.webp",
+            "numbers": "SKUs | 19,002\nFitment | 8.6% | 838 of 9,762 products have fitment · 5,187 fitment sets\nRevenue | £5.40 | since install on 21 Oct 2026 · 1 order\nRevenue last 30 days | Last 30 days: £5.40 from 1 order\nConversion | 2.53% | 1.61% | 809 orders since install · 486 in the last 30 days\nSearches | 83 | −11% vs daily average since install | searches in the last 30 days · about 3 a day\nWidget sessions, 30 days | 30,249\nInteractions, 30 days | 356\nProduct clicks, 30 days | 2\nSearches since install | 198\nMarket | United Kingdom | GB | Store currency GBP · on AutoFit AI since 21 Oct 2026"
           }
         },
         "store_10": {
@@ -410,7 +420,8 @@
             "service": "Design & Development",
             "shot": "shopify://shop_images/cartmade-autoparts-store-torque-monsta.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-torque-monsta.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-torque-monsta.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-torque-monsta.webp",
+            "numbers": "SKUs | 775,109\nFitment | 19% | 133,021 of 699,595 products have fitment · 432,865 fitment sets\nConversion | 0.34% | 1.81% | 53 orders since install · 28 in the last 30 days\nSearches | 70 | −60% vs daily average since install | searches in the last 30 days · about 2 a day\nWidget sessions, 30 days | 1,545\nInteractions, 30 days | 1,861\nProduct clicks, 30 days | 32\nSearches since install | 1,924\nMarket | United Kingdom | GB | Store currency GBP · on AutoFit AI since 27 Jan 2026"
           }
         },
         "store_12": {
@@ -459,18 +470,14 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Development",
-            "about_heading": "How does a truck owner find parts that bolt on?",
-            "about": "<p>Suspension, truck bed, exterior and overland accessories for off-road trucks, with a vehicle selector on the home page.</p><p>Shoppers start with their truck. They choose year, make and model on the home page, then browse suspension, truck bed, exterior and overland parts.</p>",
-            "facts": "Industry | Off-road & overland\nServices | Development\nPlatform | Shopify\nStore | moaboffroad.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Parts tied to one truck | A lift kit or a bed rack only suits certain makes, models and years.\nA broad range | Suspension, truck bed and exterior parts each need their own clear route.\nShopping from a phone | The vehicle choice has to stay easy on a small screen.",
-            "solution_heading": "The truck comes first, then the parts.",
-            "solutions": "Vehicle selector on the home page: year, make and model\nClear categories for suspension, truck bed and exterior parts\nBest sellers shown on the home page\nA phone number beside the selector for buyers who are not sure what fits",
-            "result_heading": "A shorter route to the right upgrade.",
-            "results": "Vehicle first | Buyers can start from the truck they own.\nEasy browsing | Main categories are open from the first screen.\nHelp close by | Buyers can call before they order.",
+            "about_heading": "An off-road and overland parts store on Shopify.",
+            "about": "<p>Moab Offroad sells suspension, truck bed, exterior and overland gear. Shoppers can pick their vehicle on the homepage before they browse.</p><p>Cartmade handled development for this store.</p>",
+            "facts": "Industry | Off-road & overland\nServices | Development\nWebsite | moaboffroad.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-moab-offroad.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-moab-offroad.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-moab-offroad.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-moab-offroad-box.webp",
+            "popup_lead": "Suspension, truck bed, exterior and overland parts for off-road builds, sold on Shopify.",
+            "logo_cover": true
           }
         },
         "store_hhr_performance": {
@@ -488,18 +495,20 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Development",
-            "about_heading": "How does a rider narrow the range to one bike?",
-            "about": "<p>An online store for high-performance motorcycle parts.</p><p>Riders choose their bike on the home page, or browse by product, brand and carbon bodywork.</p>",
-            "facts": "Industry | Motorcycle parts\nServices | Development\nPlatform | Shopify\nStore | hhrperformance.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Parts for one model | Bodywork and wheels are made for a certain bike and year.\nRiders who know the brand | Some buyers look for a maker before they look for a part.\nDetailed products | Names carry the bike model, material and years.",
-            "solution_heading": "Shop by bike, by product or by brand.",
-            "solutions": "“Select your bike” search on the home page\nSeparate menus for products, carbon bodywork and brands\nSearch and customer service number in the header\nThe same bike search on phones",
-            "result_heading": "Riders reach parts for their own bike.",
-            "results": "Bike first | The search starts with the motorcycle, not the catalogue.\nMore than one route | Riders can also browse by brand or product.\nWorks on a phone | The bike search is easy to reach on a small screen.",
+            "about_heading": "From a legacy platform to Shopify, with fitment lookup.",
+            "about": "<p>We migrated HHR Performance from a legacy platform to Shopify with a fitment lookup. Riders select their bike on the homepage and shop from there.</p><p>Moving to a better platform made everything easier to manage, including the product feed and overall page load speed and performance.</p>",
+            "facts": "Industry | Motorcycle parts\nServices | Development\nWebsite | hhrperformance.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-hhr-performance.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-hhr-performance.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-hhr-performance.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-hhr-performance.webp",
+            "popup_lead": "A move from a legacy platform to Shopify with a fitment lookup, for a store selling high-performance motorcycle parts.",
+            "challenge_heading": "What the move had to fix.",
+            "challenges": "A legacy platform | The store ran on a legacy platform and needed a better one.\nA product feed to manage | The product feed had to become easier to manage.\nPage load speed | Overall page load speed and performance had to improve.",
+            "solution_heading": "A Shopify store with fitment lookup.",
+            "solutions": "Migration from the legacy platform to Shopify\nA fitment lookup so riders can select their bike\nA product feed that is easier to manage\nBetter overall page load speed and performance",
+            "result_heading": "Higher order value and more organic revenue.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "+82% | Average order value\n+92% | Organic revenue"
           }
         },
         "store_rudys_performance_parts": {
@@ -517,18 +526,21 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Development",
-            "about_heading": "Two diesel upgrades look the same. Which one fits?",
-            "about": "<p>We moved the catalogue and added vehicle search. Engine and chassis details help buyers choose between similar diesel upgrades.</p><p>Rudy’s sells performance and customisation parts for Powerstroke, Cummins and Duramax diesel trucks.</p>",
-            "facts": "Industry | Diesel performance\nServices | Development\nPlatform | Shopify\nStore | rudysdiesel.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Similar upgrades | Parts can look alike but suit different engines and chassis.\nA catalogue to move | Products and their details had to move to the new store.\nTwo kinds of buyer | Some know the engine. Others only know the truck.",
-            "solution_heading": "Vehicle search, with the details that decide the fit.",
-            "solutions": "The catalogue moved to the new store\nVehicle search added on the home page\nEngine and chassis details that separate similar upgrades\nMenus for diesel vehicles, gas vehicles, powersports and brands",
-            "result_heading": "Easier choices between similar parts.",
-            "results": "Search by vehicle | Buyers narrow the range before they compare.\nClear differences | Engine and chassis details show which upgrade applies.\nOne place to shop | Diesel, gas and powersports parts share one store.",
+            "about_heading": "Stuck on an old platform, with no choice but to migrate.",
+            "about": "<p>Rudy’s was stuck on an old platform and left with no choice but to migrate. We moved the catalogue to Shopify and added vehicle search. Engine and chassis details help buyers choose between similar diesel upgrades.</p><p>Shopify lets the Rudy’s team make basic updates to the site easily. Data is easier to manage and the conversion rate continues to grow.</p>",
+            "facts": "Industry | Diesel performance parts\nServices | Development\nWebsite | rudysdiesel.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-rudys-performance-parts.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-rudys-performance-parts.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-rudys-performance-parts.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-rudys-performance-parts-box.webp",
+            "popup_lead": "A migration from an old platform to Shopify for a diesel performance parts store, with the catalogue moved across and vehicle search added.",
+            "challenge_heading": "Why the store had to move.",
+            "challenges": "An old platform | The store was stuck on an old platform, with no choice but to migrate.\nHard to update | The team needed to make basic updates to the site easily.\nData to manage | Store data had to become easier to manage.",
+            "solution_heading": "A Shopify store the team can run.",
+            "solutions": "Migration from the old platform to Shopify\nThe catalogue moved across, with vehicle search added\nEngine and chassis details that help buyers choose between similar diesel upgrades\nBasic site updates the Rudy’s team can make themselves",
+            "result_heading": "Revenue and mobile conversion both up.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "+579% | Year-on-year revenue\n+68% | Mobile conversion rate",
+            "logo_cover": true
           }
         },
         "store_us_diesel_parts": {
@@ -546,18 +558,21 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "BigCommerce · Development",
-            "about_heading": "Shop by engine, or by truck?",
-            "about": "<p>Performance and replacement parts for diesel trucks.</p><p>US Diesel Parts sells fuel systems, turbochargers, stock engine parts and performance parts. Buyers can start with an engine or with their truck.</p>",
-            "facts": "Industry | Diesel truck parts\nServices | Development\nPlatform | BigCommerce\nStore | usdieselparts.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Repair and upgrade | The same store serves replacement and performance buyers.\nTechnical parts | Fuel systems and turbochargers are matched to an engine and year.\nA deep catalogue | Many product types need a clear first step.",
-            "solution_heading": "Two ways in: the engine or the truck.",
-            "solutions": "“Shop by engine” menu\nVehicle search by year, make and model on the home page\nFeatured categories such as fuel system, turbochargers and transmissions\nA phone number in the header",
-            "result_heading": "A clear first step for diesel buyers.",
-            "results": "Start with the engine | Buyers who know it can go straight there.\nStart with the truck | Others choose year, make and model.\nFamiliar categories | Common repairs are one click from the home page.",
+            "about_heading": "A move to BigCommerce, with custom product bundling.",
+            "about": "<p>We migrated the US Diesel Parts site to BigCommerce with a custom product bundling feature.</p><p>Now their team can focus on growing the product catalogue and helping customers.</p>",
+            "facts": "Industry | Diesel truck parts\nServices | Development\nWebsite | usdieselparts.com\nPlatform | BigCommerce",
             "shot": "shopify://shop_images/cartmade-autoparts-store-us-diesel-parts.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-us-diesel-parts.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-us-diesel-parts.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-us-diesel-parts-box.webp",
+            "popup_lead": "A migration to BigCommerce with a custom product bundling feature, for a store selling performance and replacement diesel truck parts.",
+            "challenge_heading": "What the project had to deliver.",
+            "challenges": "A platform migration | The site had to move to BigCommerce.\nProduct bundles | The store needed a custom way to bundle products.\nTime for the team | The team wanted to focus on growing the catalogue and helping customers.",
+            "solution_heading": "BigCommerce, plus a bundling feature built for the store.",
+            "solutions": "Site migration to BigCommerce\nA custom product bundling feature",
+            "result_heading": "Higher conversion and higher revenue.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "+100% | Conversion rate\n+220% | Total revenue",
+            "logo_cover": true
           }
         },
         "store_legendary_auto_interiors": {
@@ -575,16 +590,21 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Development",
-            "about_heading": "Which trim did this car leave the factory with?",
-            "about": "<p>We moved the catalogue and added vehicle search so restorers can narrow the range before checking seat style and original trim.</p><p>Legendary Auto Interiors makes interior parts for classic car restoration, including seat upholstery, door panels, carpet and headliners.</p>",
-            "facts": "Industry | Classic car interiors\nServices | Development\nPlatform | Shopify\nStore | legendaryautointeriors.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Original details matter | Restorers match the seat style and trim, not only the car.\nA large range | Upholstery, door panels, carpet and headliners cover many classic cars.\nA catalogue to move | Products had to move without losing their detail.",
-            "solution_heading": "Narrow by car, then check the trim.",
-            "solutions": "The catalogue moved to the new store\nVehicle search added\nSeat style and original trim checked after the vehicle\nCategories for restorers who prefer to browse",
-            "result_heading": "Restorers see a shorter, more useful list.",
-            "results": "Vehicle first | The range narrows before the details are checked.\nTrim in view | Seat style and original trim guide the final choice.\nRoom to browse | Categories stay open for those still planning.",
-            "shot": "shopify://shop_images/cartmade-autoparts-store-legendary-auto-interiors.webp"
+            "about_heading": "A complex catalogue, moved to Shopify.",
+            "about": "<p>We migrated Legendary Auto Interiors’ complex catalogue to Shopify with a custom year, make and model (YMM) lookup and data management solutions.</p><p>Vehicle search lets restorers narrow the range before checking seat style and original trim, improving product discovery and the customer experience.</p>",
+            "facts": "Industry | Classic car interiors\nServices | Development\nWebsite | legendaryautointeriors.com\nPlatform | Shopify",
+            "shot": "shopify://shop_images/cartmade-autoparts-store-legendary-auto-interiors.webp",
+            "popup_lead": "A complex catalogue of classic car interiors migrated to Shopify, with a custom year, make and model lookup.",
+            "challenge_heading": "What the migration had to handle.",
+            "challenges": "A complex catalogue | A complex catalogue of classic car interiors had to move to Shopify.\nFinding the right part | Restorers need to narrow the range before checking seat style and original trim.\nCatalogue data | The catalogue data needed its own management solutions.",
+            "solution_heading": "Shopify with a custom YMM lookup.",
+            "solutions": "Complex catalogue migrated to Shopify\nCustom year, make and model (YMM) lookup\nData management solutions for the catalogue",
+            "result_heading": "Better product discovery, more organic orders.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "+433% | Organic conversion rate\n+40% | Organic orders",
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-legendary-auto-interiors-box.webp",
+            "logo_cover": true,
+            "mockup": "shopify://shop_images/cartmade-autoparts-popup-legendary-auto-interiors.webp"
           }
         },
         "store_scorpion_racing_products": {
@@ -602,18 +622,20 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Development",
-            "about_heading": "One product type, many engines. Where does a buyer start?",
-            "about": "<p>Performance rocker arms from Scorpion Racing Products.</p><p>Scorpion makes aluminium rocker arms. The store groups them by engine maker, so buyers begin with a name they know.</p>",
-            "facts": "Industry | Rocker arms\nServices | Development\nPlatform | Shopify\nStore | scorpionracingproducts.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "One product, many versions | Rocker arms differ by engine, series and mount.\nA technical choice | Names such as “race” and “endurance” need a clear place in the menu.\nMaker and shop in one | The site presents the brand and sells the parts.",
-            "solution_heading": "Start with the engine maker.",
-            "solutions": "Shop by maker, including Ford, Chevy, Pontiac and Chrysler\nMenus that list each rocker arm series\nA page for authorised distributors\nParts and accessories kept separate from the main range",
-            "result_heading": "A specialist range that is easier to read.",
-            "results": "A known starting point | Buyers begin with the engine maker.\nSeries side by side | Race and endurance ranges are easy to find.\nSupport for dealers | Distributors have their own page.",
+            "about_heading": "A research-driven move to Shopify.",
+            "about": "<p>We carried out a strategic Shopify migration for Scorpion Racing Products with a research-driven approach.</p><p>The result is a modern platform for high-performance racing products, including Scorpion’s American-made aluminium rocker arms.</p>",
+            "facts": "Industry | Racing products\nServices | Development\nWebsite | scorpionracingproducts.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-scorpion-racing-products.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-scorpion-racing-products.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-scorpion-racing-products.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-scorpion-racing-products.webp",
+            "popup_lead": "A strategic, research-driven Shopify migration for a maker of high-performance racing products.",
+            "challenge_heading": "What the migration had to achieve.",
+            "challenges": "A strategic migration | The store had to move to Shopify as a planned, strategic migration.\nResearch first | The approach had to be driven by research.\nA modern platform | High-performance racing products needed a modern platform.",
+            "solution_heading": "A modern Shopify platform for racing products.",
+            "solutions": "Strategic migration to Shopify\nA research-driven approach\nA modern platform for high-performance racing products",
+            "result_heading": "Strong on mobile, and fast.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "165% | Mobile conversion\n95% | Page speed score"
           }
         },
         "store_flextread_floor_mats": {
@@ -631,18 +653,20 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Design & Development",
-            "about_heading": "Will the mat fit this cab, not just this truck?",
-            "about": "<p>We redesigned the store and added vehicle search. Buyers can check cab and floor layout before choosing the finish.</p><p>FlexTread makes moulded floor mats in several colours and camo patterns. The fit comes first and the finish second.</p>",
-            "facts": "Industry | Floor mats\nServices | Design & Development\nPlatform | Shopify\nStore | flextreadmats.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Cab and floor layout | The same truck can have different cabs and floors.\nFit before finish | Colour choices only help once the mat fits.\nA new kind of product | Buyers need to see how the mats differ from floor liners.",
-            "solution_heading": "Fit first, then the finish.",
-            "solutions": "The store redesigned\nVehicle search added on the home page\nCab and floor layout checked before the finish\nA comparison of factory-fit mats and floor liners",
-            "result_heading": "Buyers choose a finish knowing it fits.",
-            "results": "Checked fit | Cab and floor layout come before colour.\nClear product story | The home page explains what makes the mats different.\nMore ways to decide | Samples and installation pages answer common questions.",
+            "about_heading": "Redesigned and migrated to Shopify, with vehicle search.",
+            "about": "<p>We redesigned the FlexTread store and migrated it to Shopify with an advanced year, make and model (YMM) lookup. Buyers can check cab and floor layout before choosing the finish.</p><p>A comprehensive SEO strategy went alongside the build, driving significant growth in online sales and product visibility.</p>",
+            "facts": "Industry | Floor mats\nServices | Design & Development\nWebsite | flextreadmats.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-flextread-floor-mats.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-flextread-floor-mats.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-flextread-floor-mats.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-flextread-floor-mats.webp",
+            "popup_lead": "A redesign and migration to Shopify for a floor mat brand, with an advanced year, make and model lookup and an SEO strategy.",
+            "challenge_heading": "What the project had to deliver.",
+            "challenges": "A move to Shopify | The store had to be redesigned and migrated to Shopify.\nChoosing the right mat | Buyers need to check cab and floor layout before choosing the finish.\nProduct visibility | Online sales and product visibility had to grow.",
+            "solution_heading": "Shopify, an advanced YMM lookup and SEO.",
+            "solutions": "Store redesign\nMigration to Shopify\nAdvanced year, make and model (YMM) lookup\nComprehensive SEO strategy",
+            "result_heading": "Significant growth in online sales.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "203% | Total revenue increase\n264% | Mobile revenue"
           }
         },
         "store_marine_engines_4_less": {
@@ -660,18 +684,20 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "BigCommerce · Development",
-            "about_heading": "New or remanufactured? The store makes both easy to find.",
-            "about": "<p>New and remanufactured boat engines and parts.</p><p>Marine Engines 4 Less is a family business in Florida. It sells boat engines, cylinder heads, sterndrives and engine parts.</p>",
-            "facts": "Industry | Marine engines\nServices | Development\nPlatform | BigCommerce\nStore | marineengines4less.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "New and remanufactured | Buyers need to see which one they are looking at.\nLarge and small orders | The same store sells full engines and single parts.\nTechnical names | Parts are found by engine size, maker and part number.",
-            "solution_heading": "Clear routes from engines to small parts.",
-            "solutions": "Separate menus for new and remanufactured engines\nCategories for cylinder heads, sterndrives, transoms and internal parts\nSearch and phone number in the header\nOffers and engine inventory on the home page",
-            "result_heading": "Boat owners find engines and parts in one place.",
-            "results": "Clear choice | New and remanufactured engines are listed apart.\nParts by group | Buyers go straight to the part of the engine they need.\nEasy to ask | The phone number is always in view.",
+            "about_heading": "A custom BigCommerce platform for marine engines.",
+            "about": "<p>We created a custom BigCommerce platform for Marine Engines 4 Less, which sells new and remanufactured boat engines and parts.</p><p>The build combines an optimised catalogue structure with conversion-focused design for marine engine parts distribution.</p>",
+            "facts": "Industry | Marine engines\nServices | Development\nWebsite | marineengines4less.com\nPlatform | BigCommerce",
             "shot": "shopify://shop_images/cartmade-autoparts-store-marine-engines-4-less.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-marine-engines-4-less.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-marine-engines-4-less.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-marine-engines-4-less.webp",
+            "popup_lead": "A custom BigCommerce platform for marine engine parts distribution, with an optimised catalogue structure and conversion-focused design.",
+            "challenge_heading": "What the platform had to do.",
+            "challenges": "A custom platform | Marine engine parts distribution needed a custom BigCommerce build.\nCatalogue structure | The catalogue structure had to be optimised.\nConversion | The design had to focus on conversion.",
+            "solution_heading": "Built around the catalogue and conversion.",
+            "solutions": "Custom BigCommerce platform\nOptimised catalogue structure\nConversion-focused design",
+            "result_heading": "More organic revenue, stronger digital ads.",
+            "result_note": "Figures as published in the Search Auto portfolio.",
+            "results": "+107% | Organic revenue\n19% ROAS · +44% AOV | Digital ads"
           }
         },
         "store_stryker_trailers": {
@@ -688,18 +714,14 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify",
-            "about_heading": "How do you sell something as large as a trailer online?",
-            "about": "<p>Trailers from the Stryker Dealership Group, with financing available.</p><p>Shoppers compare trailer types first. Finance information sits alongside, because it is part of the decision.</p>",
-            "facts": "Industry | Trailers\nPlatform | Shopify\nStore | strykertrailers.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "A considered purchase | Buyers compare types and cost before they get in touch.\nMany trailer types | Roll-off, deckover and tilt trailers do different jobs.\nMore than trailers | Truck beds and covers also need a place.",
-            "solution_heading": "Trailer types and finance, side by side.",
-            "solutions": "Trailer categories on the home page\nFinance page linked from the main menu\nSeparate menus for trailers and truck accessories\nLocations and customer service in the header",
-            "result_heading": "Buyers can compare before they call.",
-            "results": "Types first | Shoppers see the trailer types straight away.\nFinance in view | Payment options are easy to find.\nAccessories together | Truck beds and covers sit in their own menu.",
+            "about_heading": "A trailer dealership store on Shopify.",
+            "about": "<p>Stryker Dealership Group sells trailers online, with trailer categories and financing offered on the site.</p>",
+            "facts": "Industry | Trailers\nWebsite | strykertrailers.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-stryker-trailers.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-stryker-trailers.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-stryker-trailers.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-stryker-trailers-box.webp",
+            "popup_lead": "A trailer dealership store on Shopify, with trailer categories and financing.",
+            "logo_cover": true
           }
         },
         "store_hps_auto": {
@@ -717,18 +739,14 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "Shopify · Design & Development",
-            "about_heading": "Can a performance store be exact about fit?",
-            "about": "<p>Performance auto parts with verified fitment.</p><p>HPS Auto sells performance parts for cars and trucks. Shoppers can start with their vehicle, a brand or a type of build.</p>",
-            "facts": "Industry | Performance parts\nServices | Design & Development\nPlatform | Shopify\nStore | hpsauto.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Fit comes first | Performance parts still have to match the vehicle.\nDifferent builds | Domestic, European, truck and sport compact buyers want different parts.\nMany brands | Shoppers often know the brand before the part.",
-            "solution_heading": "Shop by vehicle, brand or build.",
-            "solutions": "Vehicle finder on the home page\nMenus by category, vehicle, brand and segment\nA build list for planning a project\n“Ask HPS” for help with choosing parts",
-            "result_heading": "Each kind of buyer has a clear way in.",
-            "results": "Vehicle finder | Shoppers narrow the range to their own car or truck.\nShop by build | Segments group parts for the same kind of project.\nHelp when needed | Buyers can ask before they order.",
+            "about_heading": "A performance parts store on Shopify.",
+            "about": "<p>HPS Auto sells performance auto parts with verified fitment. Shoppers select their vehicle before they browse.</p><p>Cartmade handled design and development for this store.</p>",
+            "facts": "Industry | Performance auto parts\nServices | Design & Development\nWebsite | hpsauto.com\nPlatform | Shopify",
             "shot": "shopify://shop_images/cartmade-autoparts-store-hps-auto.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-hps-auto.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-hps-auto.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-hps-auto-box.webp",
+            "popup_lead": "A performance auto parts store on Shopify, with verified fitment for the shopper’s vehicle.",
+            "logo_cover": true
           }
         },
         "store_tre_products": {
@@ -746,18 +764,13 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "WordPress · Design & Development",
-            "about_heading": "What does a parts manufacturer need from its website?",
-            "about": "<p>A manufacturer of automotive cooling products, including pressure caps and thermostats.</p><p>TRE Products makes automotive cooling parts. The site presents the range and the company, and gives buyers the documents they need.</p>",
-            "facts": "Industry | Cooling products\nServices | Design & Development\nPlatform | WordPress\nStore | treproducts.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "Maker, not only a shop | The site has to explain the company as well as the products.\nSmall, exact parts | Caps and thermostats look alike and need clear details.\nTrade visitors | Buyers often want documents, not only product pages.",
-            "solution_heading": "The range, the documents and the company.",
-            "solutions": "Large product photography on the home page\nSeparate pages for products, downloads and the shop\nA page about the company\nContact link in the main menu",
-            "result_heading": "A clear home for a specialist manufacturer.",
-            "results": "Products in focus | Photography shows the quality of the parts.\nDocuments to hand | Downloads have their own page.\nEasy to contact | Trade buyers can get in touch from any page.",
+            "about_heading": "A site for automotive cooling products.",
+            "about": "<p>TRE Products is a supplier and manufacturer of automotive cooling products, including thermostats and pressure caps.</p><p>Cartmade handled design and development for this site.</p>",
+            "facts": "Industry | Automotive cooling products\nServices | Design & Development\nWebsite | treproducts.com\nPlatform | WordPress",
             "shot": "shopify://shop_images/cartmade-autoparts-store-tre-products.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-tre-products.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-tre-products.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-tre-products.webp",
+            "popup_lead": "A WordPress site for a supplier and manufacturer of automotive cooling products."
           }
         },
         "store_atp_speed": {
@@ -775,18 +788,13 @@
             "card_popup": true,
             "card_label": "Visit case study",
             "meta": "BigCommerce · Development",
-            "about_heading": "What if the engine matters more than the car?",
-            "about": "<p>Engines, engine components, air and fuel parts, gaskets and seals, found by year, make and engine.</p><p>For engine parts, the model name is not enough. ATP Speed lets buyers choose year, make and engine.</p>",
-            "facts": "Industry | Engines & components\nServices | Development\nPlatform | BigCommerce\nStore | atpspeed.com",
-            "challenge_heading": "Three things the store had to handle.",
-            "challenges": "The engine decides | One model can be sold with several engines.\nMany small parts | Gaskets, seals and components need clear groups.\nTrade customers | Workshops need a simple way to open an account.",
-            "solution_heading": "Search that ends with the engine.",
-            "solutions": "Search by year, make and engine on the home page\nCategories for engines, components, air and fuel, gaskets and seals\nCatalogues linked from the main menu\nTrade account details on the home page",
-            "result_heading": "Buyers search the way engine parts are sold.",
-            "results": "Exact search | The last step is the engine, not only the model.\nClear groups | Small parts are sorted by system.\nReady for trade | Workshops can see how to open an account.",
+            "about_heading": "An engines and components store on BigCommerce.",
+            "about": "<p>ATP Speed sells engines, engine components, air and fuel parts, and gaskets and seals. Shoppers select their engine by year, make and engine.</p><p>Cartmade handled development for this store.</p>",
+            "facts": "Industry | Engines & engine components\nServices | Development\nWebsite | atpspeed.com\nPlatform | BigCommerce",
             "shot": "shopify://shop_images/cartmade-autoparts-store-atp-speed.webp",
             "mockup": "shopify://shop_images/cartmade-autoparts-popup-atp-speed.webp",
-            "logo": "shopify://shop_images/cartmade-autoparts-logo-atp-speed.webp"
+            "logo": "shopify://shop_images/cartmade-autoparts-logo-atp-speed.webp",
+            "popup_lead": "A BigCommerce store for engines and engine components, with an engine selector by year, make and engine."
           }
         }
       },
