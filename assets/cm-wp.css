@@ -1307,7 +1307,7 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .blog-grid .blog-card{background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12); padding: 24px; border-radius: 16px; backdrop-filter: blur(12px); display: flex; flex-direction: column; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);}
 .cm-scope .blog-grid .blog-card:hover{transform: translateY(-6px); background: #ffffff; border-color: rgba(255, 255, 255, 0.25); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);}
 .cm-scope .blog-grid .blog-card:hover .image-item img{transform: scale(1.04);}
-.cm-scope .blog-grid .blog-card .image-item{overflow: hidden; border-radius: 10px; margin-bottom: 20px; aspect-ratio: 2/1;}
+.cm-scope .blog-grid .blog-card .image-item{overflow: hidden; border-radius: 10px; margin-bottom: 20px; aspect-ratio: 3/2;}
 .cm-scope .blog-grid .blog-card .image-item img{transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); -o-object-fit: cover; object-fit: cover; height: 100%; width: 100%;}
 .cm-scope .blog-grid .blog-card .blog-content{flex-grow: 1;}
 .cm-scope .blog-grid .blog-card .blog-content .text-grey{color: rgba(255, 255, 255, 0.7); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;}
@@ -1375,7 +1375,7 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .related-posts-section .related-grid .blog-card{display: flex; flex-direction: column; height: 100%;}
 .cm-scope .related-posts-section .related-grid .blog-card .image-item{width: 100%; overflow: hidden; border-radius: 8px;}
 .cm-scope .related-posts-section .related-grid .blog-card .image-item a{display: block; width: 100%; height: 100%;}
-.cm-scope .related-posts-section .related-grid .blog-card .image-item img{display: block; width: 100%; height: 220px; -o-object-fit: cover; object-fit: cover; transition: transform 0.3s ease;}
+.cm-scope .related-posts-section .related-grid .blog-card .image-item img{display: block; width: 100%; height: auto; aspect-ratio: 3/2; -o-object-fit: cover; object-fit: cover; transition: transform 0.3s ease;}
 .cm-scope .related-posts-section .related-grid .blog-card .image-item:hover img{transform: scale(1.03);}
 .cm-scope .related-posts-section .related-grid .blog-card .blog-content{display: flex; flex-direction: column; flex-grow: 1; padding-top: 16px;}
 .cm-scope .related-posts-section .related-grid .blog-card .blog-content h3{margin-top: 8px; margin-bottom: 8px;}
@@ -1384,7 +1384,7 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .related-posts-section .related-grid .blog-card .common-button{margin-top: auto;}
 .cm-scope .related-posts-section .no-related-posts{border: 1px dashed rgba(0, 0, 0, 0.15); border-radius: 8px; padding: 40px 20px;}
 @media screen and (max-width: 991px){.cm-scope .related-posts-section .related-grid{grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}}
-@media screen and (max-width: 640px){.cm-scope .related-posts-section .related-grid{grid-template-columns: 1fr; gap: 24px;}.cm-scope .related-posts-section .related-grid .blog-card .image-item img{height: 200px;}}
+@media screen and (max-width: 640px){.cm-scope .related-posts-section .related-grid{grid-template-columns: 1fr; gap: 24px;}}
 .cm-scope #blog-response-container{position: relative; min-height: 200px; background: #fff; padding: 32px; border-radius: 12px;}
 @media (max-width: 749px){.cm-scope #blog-response-container{padding: 32px 20px;}}
 .cm-scope #blog-response-container #blog-grid-inside{opacity: 1; transition: opacity 0.25s ease-in-out;}

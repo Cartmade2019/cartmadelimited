@@ -238,7 +238,7 @@
   flex: none;
 }
 
-.cm-scope .cmv2-pshow__details {
+.cm-scope .cmv2-pshow a.cmv2-pshow__details {
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -172,7 +172,7 @@
   border-radius: 20px;
 }
 
-.cm-scope .cmv2-abene__actions {
+.cm-scope .cmv2-abene .cmv2-abene__actions {
   justify-content: flex-start;
   margin-top: var(--v2-stack);
 }

@@ -237,10 +237,6 @@
   .cm-scope .cmv2-alead__visual {
     flex-basis: 1000px;
   }
-
-  .cm-scope h1.cmv2-alead__title {
-    font-size: 72px;
-  }
 }
 
 /* Brand style (Figma: Product – PIM Plus › 01 Brand hero) */
@@ -373,6 +369,14 @@
 .cm-scope .cmv2-alead--brand .cmv2-alead__visual img {
   max-width: 605px;
   margin-inline: auto;
+}
+
+/* Phones: full-width buttons (Figma 390) */
+@media (max-width: 767px) {
+  .cm-scope .cmv2-alead--brand a.cmv2-alead__btn {
+    width: 100%;
+    justify-content: space-evenly;
+  }
 }
 
 @media (min-width: 768px) {

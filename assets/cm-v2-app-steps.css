@@ -127,6 +127,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 16px;
   }
 
@@ -178,6 +179,10 @@
   .cm-scope .cmv2-asteps .cmv2-app-head {
     --head-title: 528px;
     align-items: flex-start;
+  }
+
+  .cm-scope .cmv2-asteps__actions {
+    justify-content: flex-start;
   }
 }
 

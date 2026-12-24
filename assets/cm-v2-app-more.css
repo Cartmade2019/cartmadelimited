@@ -4,6 +4,12 @@
   background: #fff var(--amore-bg) center top / 1440px auto no-repeat;
 }
 
+/* Grey version (Figma: Wise24 and MarketWise): multiply keeps the tile pattern on the tint */
+.cm-scope .cmv2-amore--grey {
+  background-color: #f8f8f8;
+  background-blend-mode: multiply;
+}
+
 .cm-scope .cmv2-amore__slider {
   display: flex;
   flex-direction: column;

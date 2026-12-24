@@ -223,7 +223,7 @@
 }
 
 @media (max-width: 767px) {
-  .cm-scope .cmv2-aprob__icon {
+  .cm-scope .cmv2-aprob:not(.cmv2-aprob--wide-head) .cmv2-aprob__icon {
     display: none;
   }
 }

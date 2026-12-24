@@ -198,6 +198,7 @@
       ],
       "settings": {
         "roomy_1024": true,
+        "background": "grey",
         "eyebrow": "more from cartmade",
         "heading": "Other products we build",
         "intro": "Apps and platforms designed, built and supported by the same team.",

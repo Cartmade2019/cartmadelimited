@@ -147,8 +147,8 @@
             "pill": "Live prices and stock",
             "hint": "Try: “a gift under £50”",
             "image_asset": "cm-v2-wise24-feature-wide.webp",
-            "image_width": 1498,
-            "image_height": 884,
+            "image_width": 1600,
+            "image_height": 900,
             "image_alt": "Wise24 product discovery: the chat beside a grid of matching products"
           }
         },
@@ -165,8 +165,8 @@
             "pill": "Three ways to search",
             "hint": "Try: upload a photo",
             "image_asset": "cm-v2-wise24-feature-photo.webp",
-            "image_width": 663,
-            "image_height": 518,
+            "image_width": 1200,
+            "image_height": 675,
             "image_alt": "Searching the store with a photo in Wise24"
           }
         },
@@ -183,8 +183,8 @@
             "pill": "One-step bundle add",
             "hint": "Try: “build me a starter kit”",
             "image_asset": "cm-v2-wise24-feature-bundles.webp",
-            "image_width": 663,
-            "image_height": 518,
+            "image_width": 1200,
+            "image_height": 675,
             "image_alt": "A bundle built by Wise24, ready to add to the cart"
           }
         },
@@ -201,8 +201,8 @@
             "pill": "Answers without a ticket",
             "hint": "Try: “where is my order?”",
             "image_asset": "cm-v2-wise24-feature-orders.webp",
-            "image_width": 663,
-            "image_height": 518,
+            "image_width": 1200,
+            "image_height": 675,
             "image_alt": "Wise24 answering an order status question"
           }
         },
@@ -438,6 +438,7 @@
         "product_3"
       ],
       "settings": {
+        "background": "grey",
         "eyebrow": "more from cartmade",
         "heading": "Other products we build",
         "intro": "Apps and platforms designed, built and supported by the same team.",

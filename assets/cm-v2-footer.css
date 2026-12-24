@@ -256,7 +256,7 @@
   }
 
   .cm-scope .cmv2-footer__menu {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: 20px;
   }
 
   .cm-scope .cmv2-footer__menu a {
@@ -286,6 +286,10 @@
 
 /* ---------- 1024: CTA | offices | menu ---------- */
 @media (min-width: 1024px) {
+  .cm-scope .cmv2-footer__menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .cm-scope .cmv2-footer {
     --footer-y: 52px;
     --footer-gap: 25px;
