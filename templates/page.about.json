@@ -249,6 +249,14 @@
             "role": "SEO Specialist"
           }
         },
+        "member_8gCXDA": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/645bccac-dc1c-4c5b-8327-c1704debf9b0.png",
+            "name": "Surendra Kunwar",
+            "role": "SEO Specialist"
+          }
+        },
         "member_19": {
           "type": "member",
           "settings": {
@@ -280,14 +288,6 @@
             "name": "Nasla Manandhar",
             "role": "Quality Assurance"
           }
-        },
-        "member_8gCXDA": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/645bccac-dc1c-4c5b-8327-c1704debf9b0.png",
-            "name": "Surendra Kunwar",
-            "role": "SEO Specialist"
-          }
         }
       },
       "block_order": [
@@ -309,11 +309,11 @@
         "member_16",
         "member_17",
         "member_18",
+        "member_8gCXDA",
         "member_19",
         "member_20",
         "member_21",
-        "member_22",
-        "member_8gCXDA"
+        "member_22"
       ],
       "settings": {
         "heading": "Meet the team.",
