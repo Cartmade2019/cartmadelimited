@@ -1,0 +1,187 @@
+{%- comment -%}
+  Auto parts page hero (Figma: Service – Autoparts Solution v3 › Hero – alternative). Copy on the left, five
+  animated service flows on the right. Each flow plays for 6 seconds, then the next one starts; picking a service
+  stops the loop on it. The motion lives in cm-v2-autoparts.css, the timing in cm-v2-autoparts.js.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cm-v2-autoparts.js' | asset_url }}" defer></script>
+{%- liquid
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+  assign total = section.blocks.size | prepend: '0' | slice: -2, 2
+-%}
+{%- capture href_1 -%}{%- render 'cm-ap-href', target: section.settings.button_target, section_id: section.id -%}{%- endcapture -%}
+{%- capture href_2 -%}{%- render 'cm-ap-href', target: section.settings.button_2_target, section_id: section.id -%}{%- endcapture -%}
+<section class="cmv2-aphero">
+  <div class="cmv2-container cmv2-aphero__grid">
+    <div class="cmv2-aphero__copy">
+      {%- if section.settings.chip != blank -%}
+        <p class="cmv2-aphero__chip">{{ section.settings.chip | escape }}</p>
+      {%- endif -%}
+      <h1 class="cmv2-aphero__title">{{ section.settings.heading }}</h1>
+      <p class="cmv2-aphero__lead">{{ section.settings.text }}</p>
+      <div class="cmv2-aphero__ctas">
+        {% render 'cm-button', label: section.settings.button_label, url: href_1, class: 'cmv2-btn', icon: arrow %}
+        {% render 'cm-button',
+          label: section.settings.button_2_label,
+          url: href_2,
+          class: 'cmv2-btn cmv2-btn--outline-light',
+          icon: arrow
+        %}
+      </div>
+      {%- if section.settings.tag != blank -%}
+        <p class="cmv2-aphero__tag">{{ section.settings.tag | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="cmv2-apflows" data-ap-flows>
+      <div class="cmv2-apflows__tabs" role="tablist" aria-label="{{ section.settings.flows_label | escape }}">
+        {%- for block in section.blocks -%}
+          <button
+            class="cmv2-apflows__tab{% if forloop.first %} is-active{% endif %}"
+            type="button"
+            role="tab"
+            id="ApTab-{{ block.id }}"
+            aria-controls="ApFlow-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            {% unless forloop.first %}
+              tabindex="-1"
+            {% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            <span class="cmv2-apflows__icon">
+              {%- assign icon_file = 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' -%}
+              {% render 'cm-svg', name: icon_file, width: 18, class: 'ap-ico' %}
+            </span>
+            <span class="cmv2-apflows__label">
+              <span class="cmv2-apflows__num" aria-hidden="true">
+                {{- forloop.index | prepend: '0' | slice: -2, 2 }} / {{ total -}}
+              </span>
+              {{ block.settings.title | escape }}
+            </span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} The blue curve of the active service sits in a box that widens from left to right {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- assign y = forloop.index0 | times: 112 | plus: 76 -%}
+        <span class="cmv2-apflows__line--on{% if forloop.first %} is-active{% endif %}" aria-hidden="true">
+          <svg width="56" height="600" viewBox="0 0 56 600" fill="none">
+            <path d="M0 {{ y }}C28 {{ y }} 28 300 56 300" stroke="#7dadff" stroke-width="2"/>
+          </svg>
+        </span>
+      {%- endfor -%}
+      <svg class="cmv2-apflows__lines" viewBox="0 0 56 600" fill="none" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          {%- assign y = forloop.index0 | times: 112 | plus: 76 -%}
+          <path class="cmv2-apflows__line" d="M0 {{ y }}C28 {{ y }} 28 300 56 300"/>
+          <circle cx="0" cy="{{ y }}" r="4" fill="#7dadff"/>
+        {%- endfor -%}
+        <circle cx="56" cy="300" r="4.5" fill="#7dadff" stroke="#fff" stroke-width="2"/>
+      </svg>
+
+      <div class="cmv2-apflows__panels">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign steps = block.settings.steps | newline_to_br | split: '<br />'
+            assign step_count = steps.size
+          -%}
+          <div
+            class="cmv2-apflow cmv2-apflow--{{ step_count }}{% if forloop.first %} is-active{% endif %}"
+            role="tabpanel"
+            id="ApFlow-{{ block.id }}"
+            aria-labelledby="ApTab-{{ block.id }}"
+          >
+            <div class="cmv2-apflow__head">
+              <div>
+                <p class="cmv2-apflow__title ap-fade" style="--d: 0.15s; --t: 0.35s">{{ block.settings.title | escape }}</p>
+                <p class="cmv2-apflow__summary ap-rise" style="--d: 0.3s; --t: 0.4s; --y: 8px">
+                  {{- block.settings.summary | escape -}}
+                </p>
+              </div>
+              <span class="cmv2-apflow__count" aria-hidden="true">
+                {{- forloop.index | prepend: '0' | slice: -2, 2 }} / {{ total -}}
+              </span>
+            </div>
+            <ol class="cmv2-apflow__steps" role="list">
+              {%- for row in steps -%}
+                {%- liquid
+                  assign parts = row | strip | split: '|'
+                  if step_count == 4
+                    assign delay = forloop.index0 | times: 0.85 | plus: 0.6
+                  else
+                    assign delay = forloop.index0 | times: 1.0 | plus: 0.6
+                  endif
+                -%}
+                <li class="cmv2-apflow__step ap-rise" style="--d: {{ delay }}s">
+                  <span class="cmv2-apflow__dot" aria-hidden="true">{{ forloop.index }}</span>
+                  <div class="cmv2-apflow__text">
+                    <p class="cmv2-apflow__name">{{ parts[0] | strip | escape }}</p>
+                    <p>{{ parts[1] | strip | escape }}</p>
+                  </div>
+                  <div class="cmv2-apflow__visual" aria-hidden="true">
+                    {%- render 'cm-ap-visual', service: block.settings.service, step: forloop.index -%}
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ol>
+            {%- if block.settings.outcome != blank -%}
+              <p class="cmv2-apflow__outcome ap-rise" style="--d: 4.1s; --t: 0.5s">
+                <i class="ap-check" aria-hidden="true"></i>
+                <span>{{ block.settings.outcome | escape }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts hero",
+  "class": "cm-scope",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "chip", "label": "Small title" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text is shown in coral." },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "info": "Bold text is shown in full white." },
+    { "type": "text", "id": "tag", "label": "Tag under the buttons" },
+    { "type": "text", "id": "flows_label", "label": "Service list name for screen readers", "default": "Our auto parts services" },
+    { "type": "header", "content": "Buttons", "info": "Targets take a section key of this page template, an #anchor or a URL." },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "button_target", "label": "Button target" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label" },
+    { "type": "text", "id": "button_2_target", "label": "Second button target" }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "icon_name", "label": "Icon", "info": "Name of a cm-v2-icon file, for example wrench." },
+        { "type": "text", "id": "summary", "label": "Summary" },
+        { "type": "textarea", "id": "steps", "label": "Steps", "info": "One per line: title | text. Three or four steps." },
+        { "type": "text", "id": "outcome", "label": "Note at the foot" },
+        {
+          "type": "select",
+          "id": "service",
+          "label": "Illustrations",
+          "options": [
+            { "value": "design", "label": "Design and development (4 steps)" },
+            { "value": "improve", "label": "Improvements (4 steps)" },
+            { "value": "migrate", "label": "Migration (3 steps)" },
+            { "value": "optimise", "label": "Optimisation (3 steps)" },
+            { "value": "data", "label": "Product data (3 steps)" }
+          ],
+          "default": "design"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts hero" }]
+}
+{% endschema %}

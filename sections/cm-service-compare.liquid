@@ -1,7 +1,8 @@
 {%- comment -%}
   Plan comparison table for service pages (Figma: Service – Online Store Development › 08 Compare plans). Up to four
   plan columns (one can be highlighted); each "Row" block is a feature. Cell values "yes" and "no" show the included /
-  not included icons. Below 1024px the table swipes sideways with a hint above it.
+  not included icons, and "yes: Monthly" shows the icon with text. An optional "Migration band" block sits under
+  the table. Below 1024px the table swipes sideways with a hint above it.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-compare.css' | asset_url | stylesheet_tag }}
@@ -14,9 +15,11 @@
     endif
   endfor
   assign highlight = section.settings.highlight | plus: 0
+  assign rows = section.blocks | where: 'type', 'row'
+  assign bands = section.blocks | where: 'type', 'band'
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-scompare">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-svc--updated cmv2-scompare">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-svc-head">
         <div class="cmv2-svc-head__main">
@@ -30,7 +33,7 @@
         {%- endif -%}
       </div>
 
-      {%- if columns > 0 and section.blocks.size > 0 -%}
+      {%- if columns > 0 and rows.size > 0 -%}
         {%- if section.settings.swipe_hint != blank -%}
           <p class="cmv2-scompare__hint" aria-hidden="true">{{ section.settings.swipe_hint | escape }}</p>
         {%- endif -%}
@@ -40,7 +43,7 @@
           aria-label="{{ section.settings.small_title | default: 'Plan comparison' | escape }}"
           tabindex="0"
         >
-          <table class="cmv2-scompare__table" style="--sc-cols: {{ columns }};">
+          <table class="cmv2-scompare__table{% if columns < 4 %} cmv2-scompare__table--narrow{% endif %}" style="--sc-cols: {{ columns }};">
             <thead>
               <tr>
                 <th scope="col" class="cmv2-scompare__label">{{ section.settings.label_heading | escape }}</th>
@@ -60,7 +63,7 @@
               </tr>
             </thead>
             <tbody>
-              {%- for block in section.blocks -%}
+              {%- for block in rows -%}
                 <tr {{ block.shopify_attributes }}>
                   <th scope="row" class="cmv2-scompare__label">{{ block.settings.label | escape }}</th>
                   {%- for i in (1..columns) -%}
@@ -68,16 +71,24 @@
                       assign key = 'value_' | append: i
                       assign value = block.settings[key] | strip
                       assign token = value | downcase
+                      assign token_start = token | slice: 0, 4
                     -%}
                     <td{% if i == highlight %} class="is-highlight"{% endif %}>
+                      {%- if token_start == 'yes:' -%}
+                        <span class="cmv2-scompare__mixed">
+                          {% render 'cm-svg', name: 'cm-v2-icon-check-seal.svg', width: 20, class: 'cmv2-scompare__icon', label: 'Included' %}
+                          {{ value | slice: 4, 200 | strip | escape }}
+                        </span>
+                      {%- else -%}
                       {%- case token -%}
                         {%- when 'yes', '✓', 'included' -%}
-                          {% render 'cm-svg', name: 'cm-v2-icon-circle-check.svg', width: 22, class: 'cmv2-scompare__icon', label: 'Included' %}
+                          {% render 'cm-svg', name: 'cm-v2-icon-check-seal.svg', width: 20, class: 'cmv2-scompare__icon', label: 'Included' %}
                         {%- when 'no', '-', '—', '✕', 'not included' -%}
-                          {% render 'cm-svg', name: 'cm-v2-icon-circle-x.svg', width: 20, class: 'cmv2-scompare__icon cmv2-scompare__icon--no', label: 'Not included' %}
+                          {% render 'cm-svg', name: 'cm-v2-icon-cross-solid.svg', width: 20, class: 'cmv2-scompare__icon', label: 'Not included' %}
                         {%- else -%}
                           {{- value | escape | newline_to_br -}}
                       {%- endcase -%}
+                      {%- endif -%}
                     </td>
                   {%- endfor -%}
                 </tr>
@@ -86,6 +97,36 @@
           </table>
         </div>
       {%- endif -%}
+
+      {%- for block in bands limit: 1 -%}
+        {%- assign routes = block.settings.routes | newline_to_br | split: '<br />' -%}
+        <div class="cmv2-scompare__band" {{ block.shopify_attributes }}>
+          <div class="cmv2-scompare__band-intro">
+            <div class="cmv2-scompare__band-main">
+              {%- if block.settings.small_title != blank -%}
+                <p class="cmv2-eyebrow">{{ block.settings.small_title | escape }}</p>
+              {%- endif -%}
+              <h3 class="cmv2-h2">{{ block.settings.heading | escape }}</h3>
+            </div>
+            {%- if block.settings.text != blank -%}
+              <p class="cmv2-scompare__band-text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.routes != blank -%}
+            <ul class="cmv2-scompare__routes" role="list">
+              {%- for route in routes -%}
+                {%- assign label = route | strip -%}
+                {%- if label != blank -%}
+                  <li>
+                    {% render 'cm-svg', name: 'cm-v2-icon-check-seal.svg', width: 24 %}
+                    {{ label | escape }}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
     </div>
   </section>
 </div>
@@ -118,7 +159,7 @@
       "id": "swipe_hint",
       "label": "Swipe hint",
       "info": "Shown above the table on phones and tablets.",
-      "default": "Swipe to compare all plans →"
+      "default": "← Swipe to compare all plans →"
     },
     {
       "type": "select",
@@ -178,6 +219,17 @@
   ],
   "blocks": [
     {
+      "type": "band",
+      "name": "Migration band",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "small_title", "label": "Small title" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Moving to Shopify? Add a migration to any package." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "routes", "label": "Labels", "info": "One per line." }
+      ]
+    },
+    {
       "type": "row",
       "name": "Row",
       "settings": [
@@ -191,7 +243,7 @@
           "type": "textarea",
           "id": "value_1",
           "label": "Column 1",
-          "info": "Text, or yes / no for the included and not included icons.",
+          "info": "Text, or yes / no for the included and not included icons, or yes: followed by text for both.",
           "default": "yes"
         },
         {

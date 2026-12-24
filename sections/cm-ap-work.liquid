@@ -1,0 +1,218 @@
+{%- comment -%}
+  Auto parts page: store gallery with category filters, a client review and the case study popups
+  (Figma: Service – Autoparts Solution v3 › 04 Our work, and "Case study popup – …").
+  Every "Store" block can be a gallery card, a popup or both. Images come from theme assets named after the store
+  key: cm-v2-ap-store-<key>, cm-v2-ap-mock-<key> and cm-v2-ap-logo-<key>.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cm-v2-autoparts.js' | asset_url }}" defer></script>
+{%- liquid
+  assign arrow = 'cm-v2-icon-arrow-up-right.svg'
+  assign cards = section.blocks | where: 'type', 'store'
+  assign groups = section.settings.filters | newline_to_br | split: '<br />'
+  assign card_total = 0
+  for block in cards
+    if block.settings.in_gallery
+      assign card_total = card_total | plus: 1
+    endif
+  endfor
+-%}
+<section class="cmv2-svc cmv2-svc--grey cmv2-apwork" id="stores">
+  <div class="cmv2-container">
+    <div class="cmv2-head cmv2-svc-head cmv2-aphead">
+      <div class="cmv2-svc-head__main">
+        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+        <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <p class="cmv2-svc-head__text cmv2-aplead">{{ section.settings.text | escape }}</p>
+    </div>
+  </div>
+
+  <div class="cmv2-apgallery" data-ap-gallery>
+    <div class="cmv2-container cmv2-apgallery__bar">
+      <div class="cmv2-apgallery__filters" role="group" aria-label="Filter stores by parts range">
+        <button class="cmv2-appill" type="button" data-ap-filter="all" aria-pressed="true">All stores</button>
+        {%- for group in groups -%}
+          {%- assign label = group | strip -%}
+          <button class="cmv2-appill" type="button" data-ap-filter="{{ label | handleize }}" aria-pressed="false">
+            {{- label | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+      <div class="cmv2-apgallery__arrows">
+        <span data-ap-range aria-live="polite">1–3 of {{ card_total }}</span>
+        <button type="button" data-ap-prev aria-label="Previous stores" disabled>
+          {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 18, class: 'ap-ico' %}
+        </button>
+        <button type="button" data-ap-next aria-label="Next stores">
+          {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 18, class: 'ap-ico' %}
+        </button>
+      </div>
+    </div>
+
+    <div class="cmv2-apgallery__view" data-cm-slider>
+      <ul class="swiper-wrapper cmv2-apgallery__track" role="list" data-ap-track>
+        {%- for block in cards -%}
+          {%- liquid
+            unless block.settings.in_gallery
+              continue
+            endunless
+            assign store_groups = ''
+            assign raw_groups = block.settings.groups | split: ','
+            for raw_group in raw_groups
+              assign group_key = raw_group | strip | handleize
+              assign store_groups = store_groups | append: ',' | append: group_key
+            endfor
+          -%}
+          <li
+            class="swiper-slide cmv2-apstore"
+            data-ap-key="{{ block.settings.key | escape }}"
+            data-ap-groups="{{ store_groups | remove_first: ',' }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="cmv2-apstore__browser" aria-hidden="true">
+              <i></i><i></i><i></i><span>{{ block.settings.domain | escape }}</span>
+            </div>
+            <img
+              class="cmv2-apstore__shot"
+              src="{{ 'cm-v2-ap-store-' | append: block.settings.key | append: '.webp' | asset_url }}"
+              alt="{{ block.settings.title | escape }} home page"
+              width="558"
+              height="577"
+              loading="lazy"
+              draggable="false"
+            >
+            <div class="cmv2-apstore__body">
+              <p class="cmv2-aptag">{{ block.settings.tag | escape }}</p>
+              <h3 class="cmv2-apstore__title">{{ block.settings.title | escape }}</h3>
+              <p class="cmv2-apstore__text">{{ block.settings.text }}</p>
+              {%- if block.settings.card_popup -%}
+                <button class="cmv2-btn cmv2-btn--outline cmv2-apbtn" type="button" data-ap-open="{{ block.settings.key | escape }}">
+                  {{ block.settings.card_label | default: 'Read case study' | escape }}
+                  {% render 'cm-svg', name: arrow, width: 15 %}
+                </button>
+              {%- else -%}
+                <a class="cmv2-btn cmv2-btn--outline cmv2-apbtn" href="{{ block.settings.link }}" target="_blank" rel="noopener">
+                  Visit store
+                  {% render 'cm-svg', name: arrow, width: 15 %}
+                </a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="cmv2-container cmv2-apgallery__foot">
+      <span class="cmv2-apgallery__hint" aria-hidden="true">
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 16, class: 'ap-ico' %}
+        Drag to explore more stores
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 16, class: 'ap-ico' %}
+      </span>
+      <span class="cmv2-apgallery__progress" aria-hidden="true"><i data-ap-bar></i></span>
+      <span data-ap-position aria-hidden="true">01 / {{ card_total | prepend: '0' | slice: -2, 2 }}</span>
+    </div>
+
+    <div class="cmv2-container cmv2-apgallery__jumps" role="group" aria-label="{{ section.settings.jump_label | escape }}">
+      <span>{{ section.settings.jump_label | escape }}</span>
+      {%- for block in cards -%}
+        {%- if block.settings.in_gallery -%}
+          <button type="button" data-ap-jump="{{ block.settings.key | escape }}">{{ block.settings.title | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.review != blank -%}
+    <div class="cmv2-container">
+      <figure class="cmv2-apreview">
+        <figcaption>
+          <img src="{{ 'cm-v2-ap-review-gbracing.webp' | asset_url }}" alt="" width="104" height="48" loading="lazy">
+          <span>
+            {{ section.settings.review_author | escape }}
+            <small>{{ section.settings.review_company | escape }}</small>
+          </span>
+        </figcaption>
+        <div>
+          <p class="cmv2-apreview__rating">
+            <span role="img" aria-label="5 out of 5 stars">
+              {%- for i in (1..5) -%}
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d8a979" d="m12 1.8 3 6.9 7.4.7-5.6 4.9 1.7 7.3L12 17.8l-6.5 3.8 1.7-7.3L1.6 9.4 9 8.7z"/></svg>
+              {%- endfor -%}
+            </span>
+            {{ section.settings.review_topic | escape }}
+          </p>
+          <blockquote>“{{ section.settings.review | escape }}”</blockquote>
+        </div>
+      </figure>
+    </div>
+  {%- endif -%}
+
+  {%- for block in cards -%}
+    {%- liquid
+      assign next_name = ''
+      for other in cards
+        if other.settings.key == block.settings.next_key
+          assign next_name = other.settings.title
+        endif
+      endfor
+      render 'cm-ap-popup', block: block, context_label: section.settings.heading, next_name: next_name
+    -%}
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts stores",
+  "class": "cm-scope",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "filters", "label": "Filters", "info": "One per line. Use the same names in the stores' \"Filters\" field." },
+    { "type": "text", "id": "jump_label", "label": "Label before the store links" },
+    { "type": "header", "content": "Client review" },
+    { "type": "textarea", "id": "review", "label": "Review", "info": "Without quote marks. Leave empty to hide." },
+    { "type": "text", "id": "review_topic", "label": "Text beside the stars" },
+    { "type": "text", "id": "review_author", "label": "Name" },
+    { "type": "text", "id": "review_company", "label": "Company" }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Name" },
+        { "type": "text", "id": "key", "label": "Key", "info": "Used in the image file names, for example krovor." },
+        { "type": "text", "id": "domain", "label": "Domain shown" },
+        { "type": "url", "id": "link", "label": "Store link" },
+        { "type": "text", "id": "tag", "label": "Category" },
+        { "type": "inline_richtext", "id": "text", "label": "Card text", "info": "Bold text is shown in blue." },
+        { "type": "checkbox", "id": "in_gallery", "label": "Show in the gallery", "default": true },
+        { "type": "text", "id": "groups", "label": "Filters", "info": "Separate with commas." },
+        { "type": "checkbox", "id": "card_popup", "label": "Card button opens the case study", "default": false },
+        { "type": "text", "id": "card_label", "label": "Case study button label", "info": "Leave empty for \"Read case study\"." },
+        { "type": "header", "content": "Popup" },
+        { "type": "text", "id": "meta", "label": "Line under the domain" },
+        { "type": "checkbox", "id": "logo_cover", "label": "Logo fills its box", "default": false },
+        { "type": "text", "id": "next_key", "label": "Next project (key)" },
+        { "type": "textarea", "id": "popup_lead", "label": "Intro", "info": "Leave empty to use the card text." },
+        { "type": "header", "content": "Full case study", "info": "Leave these empty to show the AutoFit AI version. Lists take one item per line, written as: title | text." },
+        { "type": "url", "id": "case_link", "label": "Case study page" },
+        { "type": "text", "id": "about_heading", "label": "Description heading" },
+        { "type": "richtext", "id": "about", "label": "Description", "info": "The second paragraph is shown as a highlighted note." },
+        { "type": "textarea", "id": "facts", "label": "Facts" },
+        { "type": "text", "id": "challenge_heading", "label": "Challenges heading" },
+        { "type": "textarea", "id": "challenges", "label": "Challenges" },
+        { "type": "text", "id": "solution_heading", "label": "Solutions heading" },
+        { "type": "textarea", "id": "solutions", "label": "Solutions", "info": "One per line, text only." },
+        { "type": "text", "id": "result_heading", "label": "Results heading" },
+        { "type": "textarea", "id": "results", "label": "Results" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts stores" }]
+}
+{% endschema %}

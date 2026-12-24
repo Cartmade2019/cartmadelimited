@@ -1,0 +1,147 @@
+{% doc %}
+  Small animated illustration beside one step of an auto parts hero flow (Figma: Five service flows › Visual / …).
+  Decorative: the step text next to it says the same. Each --d is the delay in seconds from the start of the flow.
+
+  @param {string} service - design, improve, migrate, optimise or data.
+  @param {number} step - Step number, from 1.
+
+  @example
+  {% render 'cm-ap-visual', service: 'design', step: 1 %}
+{% enddoc %}
+{%- assign key = service | append: '-' | append: step -%}
+{%- case key -%}
+  {%- when 'design-1' -%}
+    <span class="ap-page ap-page--on"><i></i><b></b><em></em><em></em><u></u></span>
+    <span class="ap-page"><i></i><b></b><em></em><em></em><u></u></span>
+    <span class="ap-page"><i></i><b></b><em></em><em></em><u></u></span>
+    <span class="ap-swatches">
+      <i class="ap-pop" style="--d: 1.62s; background: #0c4acc"></i>
+      <i class="ap-pop" style="--d: 1.74s; background: #061446"></i>
+      <i class="ap-pop" style="--d: 1.86s; background: #e18063"></i>
+      <b>Aa</b>
+    </span>
+    <span class="ap-cursor">
+      <svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 0 9 7.2 5.2 7.7 3 11.5z" fill="#0c4acc"/></svg>
+      <b>Designer</b>
+    </span>
+  {%- when 'design-2' -%}
+    <span class="ap-code">
+      <i style="--d: 1.7s"><b style="width: 22px; background: #7dadff"></b><b style="width: 44px"></b></i>
+      <i style="--d: 1.83s; margin-left: 7px"><b style="width: 28px; background: #5fc65f"></b><b style="width: 30px"></b></i>
+      <i style="--d: 1.96s; margin-left: 7px"><b style="width: 18px; background: #f0986f"></b><b style="width: 46px"></b></i>
+      <i style="--d: 2.09s; margin-left: 7px"><b style="width: 30px; background: #7dadff"></b><b style="width: 20px"></b></i>
+      <i style="--d: 2.22s"><b style="width: 12px; background: #7dadff"></b></i>
+    </span>
+    <span class="ap-list">
+      <span class="ap-tick" style="--d: 2.2s">Theme</span>
+      <span class="ap-tick" style="--d: 2.38s">Vehicle search</span>
+      <span class="ap-tick" style="--d: 2.56s">Fitment data</span>
+    </span>
+  {%- when 'design-3' -%}
+    <span class="ap-device" style="width: 56px; height: 38px"><i class="ap-check ap-pop" style="--d: 2.7s"></i></span>
+    <span class="ap-device" style="width: 30px; height: 40px"><i class="ap-check ap-pop" style="--d: 2.9s"></i></span>
+    <span class="ap-device" style="width: 19px; height: 36px"><i class="ap-check ap-pop" style="--d: 3.1s"></i></span>
+    <span class="ap-list">
+      <span class="ap-tick" style="--d: 3.3s">Test order</span>
+      <span class="ap-tick" style="--d: 3.48s">Dispatch</span>
+    </span>
+  {%- when 'design-4' -%}
+    <span class="ap-launch">{% render 'cm-svg', name: 'cm-v2-icon-rocket.svg', width: 14, class: 'ap-ico' %}</span>
+    <span class="ap-url">
+      {% render 'cm-svg', name: 'cm-v2-icon-lock.svg', width: 10, class: 'ap-ico' %}
+      yourstore.com
+      <span class="ap-status ap-pop" style="--d: 3.65s"><i></i>Live</span>
+    </span>
+  {%- when 'improve-1' -%}
+    <span class="ap-scan"><i></i><b></b><em></em><u></u></span>
+    <span class="ap-list">
+      <span class="ap-tick" style="--d: 1.1s">Search</span>
+      <span class="ap-tick" style="--d: 1.3s">Navigation</span>
+      <span class="ap-tick" style="--d: 1.5s">Checkout</span>
+    </span>
+  {%- when 'improve-2' -%}
+    <span class="ap-list ap-list--issues">
+      <span class="ap-tick" style="--d: 1.95s">Searches with no results</span>
+      <span class="ap-tick" style="--d: 2.15s">Returns for the wrong fit</span>
+      <span class="ap-tick" style="--d: 2.35s">Cancelled orders</span>
+    </span>
+  {%- when 'improve-3' -%}
+    <span class="ap-bars">
+      <span class="ap-bar ap-bar--plan ap-bar--on"><b>1</b><i style="--w: 99%; --d: 2.65s; --c: #0c4acc"></i><em>First</em></span>
+      <span class="ap-bar ap-bar--plan"><b>2</b><i style="--w: 69%; --d: 2.8s; --c: #c3cbda"></i><em>Next</em></span>
+      <span class="ap-bar ap-bar--plan"><b>3</b><i style="--w: 44%; --d: 2.95s; --c: #c3cbda"></i><em>Later</em></span>
+    </span>
+  {%- when 'improve-4' -%}
+    <span class="ap-before"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="ap-after"><i></i><b></b><em></em><u></u></span>
+    <span class="ap-list">
+      <span class="ap-tick" style="--d: 3.65s">Clearer search</span>
+      <span class="ap-tick" style="--d: 3.85s">Easier checkout</span>
+      <span class="ap-tick" style="--d: 4.05s">Built to convert</span>
+    </span>
+  {%- when 'migrate-1' -%}
+    <span class="ap-chips">
+      <span class="ap-chip" style="--c: #ee672f">Magento</span>
+      <span class="ap-chip" style="--c: #7f54b3">WooCommerce</span>
+      <span class="ap-chip" style="--c: #34313f">BigCommerce</span>
+      <span class="ap-chip" style="--c: #8a93a6">Custom store</span>
+    </span>
+  {%- when 'migrate-2' -%}
+    <span class="ap-bars">
+      <span class="ap-bar">Catalogue<i style="--w: 100%; --d: 1.95s; --c: #0c4acc"></i></span>
+      <span class="ap-bar">Customers<i style="--w: 100%; --d: 2.1s; --c: #0c4acc"></i></span>
+      <span class="ap-bar">Fitment<i style="--w: 61%; --d: 2.25s; --c: #f5a524"></i></span>
+    </span>
+  {%- when 'migrate-3' -%}
+    <span class="ap-chip ap-chip--bold" style="--c: #5e8e3e">Shopify</span>
+    <span class="ap-list">
+      <span class="ap-tick" style="--d: 3.05s">Links redirected</span>
+      <span class="ap-tick" style="--d: 3.23s">Checkout tested</span>
+      <span class="ap-tick" style="--d: 3.41s">Store live</span>
+    </span>
+  {%- when 'optimise-1' -%}
+    <span class="ap-bars">
+      <span class="ap-bar">Before<i style="--w: 89%; --d: 1.4s; --c: #f5a524"></i></span>
+      <span class="ap-bar">After<i style="--w: 35%; --d: 1.55s; --c: #10c08b"></i></span>
+    </span>
+  {%- when 'optimise-2' -%}
+    <span class="ap-discover">
+      <span class="ap-chip ap-chip--bold ap-chip--icon">
+        {%- render 'cm-svg', name: 'cm-v2-icon-car.svg', width: 11, class: 'ap-ico' -%}
+        Mercedes A-Class
+      </span>
+      <span class="ap-cats"><b>Bumpers</b><b>Headlamps</b><b>Wings</b></span>
+    </span>
+  {%- when 'optimise-3' -%}
+    <span class="ap-flowline">
+      <span class="ap-tick" style="--d: 3.05s">Basket</span>
+      <span class="ap-tick" style="--d: 3.23s">Delivery</span>
+      <span class="ap-tick" style="--d: 3.41s">Payment</span>
+    </span>
+  {%- when 'data-1' -%}
+    {%- assign files = 'Supplier files,ACES / PIES,SEMA Data,Your own files' | split: ',' -%}
+    <span class="ap-chips">
+      {%- for file in files -%}
+        <span class="ap-chip ap-chip--icon">
+          {%- render 'cm-svg', name: 'cm-v2-icon-file-text.svg', width: 11, class: 'ap-ico' -%}
+          {{ file }}
+        </span>
+      {%- endfor -%}
+    </span>
+  {%- when 'data-2' -%}
+    <span class="ap-discover">
+      <span class="ap-cats">
+        <b>M-410</b><span>+</span><b>LH82</b><span>→</span>
+        <span class="ap-status ap-pop" style="--d: 2.05s">One record</span>
+      </span>
+      <span class="ap-flowline ap-flowline--start">
+        <span class="ap-tick" style="--d: 2.23s">Fitment</span>
+        <span class="ap-tick" style="--d: 2.41s">Attributes</span>
+      </span>
+    </span>
+  {%- when 'data-3' -%}
+    <span class="ap-channels">
+      <span style="--c: #5e8e3e">Shopify<b class="ap-status ap-pop" style="--d: 3.05s">In sync</b></span>
+      <span style="--c: #0064d2">eBay &amp; eBay Motors<b class="ap-status ap-pop" style="--d: 3.23s">In sync</b></span>
+    </span>
+{%- endcase -%}

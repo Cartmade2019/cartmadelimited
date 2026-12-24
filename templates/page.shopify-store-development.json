@@ -9,22 +9,23 @@
         "breadcrumb_current": "Online Store Development",
         "heading": "A Shopify store built to sell, not just to look good.",
         "text": "We design and build custom Shopify stores from the ground up, tailored to your brand, your products and your growth goals, and obsess over every detail that drives sales: navigation, speed, product presentation and checkout.",
-        "button_label": "Get my free consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "See packages & pricing",
-        "button_2_target": "pricing"
+        "button_2_target": "pricing",
+        "look": "updated"
       },
       "blocks": {
         "tag_1": {
           "type": "tag",
           "settings": {
-            "label": "Custom Design"
+            "label": "Custom design"
           }
         },
         "tag_2": {
           "type": "tag",
           "settings": {
-            "label": "Store Setup"
+            "label": "Store setup"
           }
         },
         "tag_3": {
@@ -36,7 +37,7 @@
         "tag_4": {
           "type": "tag",
           "settings": {
-            "label": "Mobile Optimization"
+            "label": "Mobile optimisation"
           }
         },
         "tag_5": {
@@ -49,21 +50,21 @@
           "type": "stat",
           "settings": {
             "value": "4.9",
-            "label": "Client rating on Shopify"
+            "label": "client rating on Shopify Partners"
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
             "value": "150+",
-            "label": "Stores launched"
+            "label": "stores launched"
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
             "value": "20+",
-            "label": "In-house team"
+            "label": "in-house team"
           }
         },
         "stat_4": {
@@ -90,7 +91,7 @@
       "type": "cm-service-nav",
       "settings": {
         "label": "On this page",
-        "button_label": "Get my free consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -279,7 +280,7 @@
       "settings": {
         "small_title": "Proven across industries",
         "heading": "One process. Every kind of store.",
-        "text": "The stores in the banner above aren't stock images. They're brands we've built for, across wildly different catalogues and customers.",
+        "text": "The stores in the banner above aren't stock images - they're brands we've built for, across wildly different catalogues and customers.",
         "background": "white"
       },
       "blocks": {
@@ -519,9 +520,10 @@
       "type": "cm-service-features",
       "settings": {
         "small_title": "What's included",
-        "heading": "From first sketch to live store, one team, end to end.",
+        "heading": "From first sketch to live store: one team, end to end.",
         "text": "Whether you're launching from scratch, redesigning an underperforming store, or moving to Shopify from another platform, everything is handled in-house.",
-        "background": "grey"
+        "background": "grey",
+        "look": "updated"
       },
       "blocks": {
         "feature_1": {
@@ -559,9 +561,9 @@
         "feature_5": {
           "type": "feature",
           "settings": {
-            "icon_name": "database-backup",
+            "icon_name": "swap",
             "title": "Migration to Shopify",
-            "text": "Coming from WooCommerce, Magento or elsewhere? Products, customers, orders and SEO preserved. We've migrated 400,000+ customer records without loss."
+            "text": "Coming from WooCommerce, Magento or elsewhere? Products, customers, orders and SEO are preserved. We've migrated 400,000+ customer records without loss."
           }
         },
         "feature_6": {
@@ -591,8 +593,9 @@
         "eyebrow_dot": true,
         "background": "navy",
         "footnote": "<p>Typical timeline: a standard store takes <strong>3–4 weeks</strong>; complex builds with custom features or migrations run <strong>8–12 weeks</strong>. You'll have a clear timeline agreed before any work begins.</p>",
-        "button_label": "Get my free consultation",
-        "button_target": "contact"
+        "button_label": "Request Free Audit",
+        "button_target": "contact",
+        "look": "updated"
       },
       "blocks": {
         "step_1": {
@@ -658,7 +661,7 @@
       "settings": {
         "small_title": "Packages & pricing",
         "heading": "Three builds. One goal: a faster store that sells.",
-        "text": "Pick the level that matches your stage, from a fast launch to a fully custom, conversion-optimised storefront. Every package includes a premium theme, a proper store setup and free post-launch support.",
+        "text": "Pick the level that matches your stage, from a fast launch to a fully custom, conversion-optimised storefront.",
         "note": "All prices exclude VAT. After your free support ends, ongoing care starts at £400/month for 10–12 hours of monthly support from the same team.",
         "background": "grey"
       },
@@ -688,7 +691,7 @@
             "meta": "≈ 120 build hours · 4–6 week delivery · 3 months priority support",
             "features": "# Everything in Starter, plus\n5 key pages designed in Figma, desktop & mobile, then built\nUp to 250 products uploaded, plus guidelines\nUp to 10 content pages\n# Merchandising & product pages\nUp to 5 apps installed & integrated: reviews, email marketing, wishlist & more\nProduct listing & detail pages with 3 template variations\nProduct metafields & metaobjects configured\nSEO setup & Google Analytics\n# Support\n3 months post-launch priority support\nPriority tracking & updates in ClickUp",
             "featured": true,
-            "featured_label": "Most popular",
+            "featured_label": "Most Popular",
             "button_label": "Start with Growth",
             "button_target": "contact"
           }
@@ -711,16 +714,16 @@
         "enterprise": {
           "type": "enterprise",
           "settings": {
-            "label": "Custom · Shopify Plus",
+            "label": "custom · shopify plus",
             "title": "Enterprise Store",
             "price": "Custom quote",
             "detail_1": "Timeline & scope based on requirements",
             "detail_2": "Dedicated channel",
             "button_label": "Talk to us about Enterprise",
             "button_target": "contact",
-            "list_1_title": "Everything in Pro, plus",
+            "list_1_title": "everything in pro, plus",
             "list_1": "Shopify & Shopify Plus development\nHeadless (Hydrogen) builds where required\nCustom apps, features & business workflows\nData migration & platform modernisation\nERP / PIM / third-party integrations\nSubscription, loyalty & membership solutions\nCustom checkout & Shopify Functions (where supported)",
-            "list_2_title": "Ongoing partnership",
+            "list_2_title": "ongoing partnership",
             "list_2": "Custom reporting & performance dashboards\nPriority response & a dedicated channel\nOngoing optimisation & feature roadmap"
           }
         }
@@ -737,11 +740,11 @@
       "settings": {
         "small_title": "At a glance",
         "heading": "What's included in each package.",
-        "swipe_hint": "Swipe to compare all plans →",
+        "swipe_hint": "← Swipe to compare all plans →",
         "background": "white",
         "label_heading": "What's included",
         "column_1": "Starter\nFrom £2,400",
-        "column_2": "Growth\nFrom £4,800 · Most popular",
+        "column_2": "Growth\nFrom £4,800 • Most popular",
         "column_3": "Pro\nFrom £7,500",
         "column_4": "Enterprise\nCustom quote",
         "highlight": "2"
@@ -762,8 +765,8 @@
           "settings": {
             "label": "Figma design",
             "value_1": "Homepage",
-            "value_2": "5 key pages, desktop & mobile",
-            "value_3": "Full store, desktop & mobile",
+            "value_2": "5 key pages - desktop & mobile",
+            "value_3": "Full store - desktop & mobile",
             "value_4": "Fully custom"
           }
         },
@@ -906,6 +909,15 @@
             "value_3": "6–9 weeks",
             "value_4": "Scope-based"
           }
+        },
+        "migration": {
+          "type": "band",
+          "settings": {
+            "small_title": "add-on, migration & store setup",
+            "heading": "Moving to Shopify? Add a migration to any package.",
+            "text": "Zero-downtime migrations of your products, customers, orders, and content seamlessly while protecting your search rankings. Every migration includes full SEO preservation, including 301 redirects, canonical tags, and Search Console transfer.",
+            "routes": "WooCommerce → Shopify\nBigCommerce → Shopify\nWix → Shopify\nSquarespace → Shopify\nMagento → Shopify\nCustom platform → Shopify"
+          }
         }
       },
       "block_order": [
@@ -924,7 +936,8 @@
         "row_13",
         "row_14",
         "row_15",
-        "row_16"
+        "row_16",
+        "migration"
       ]
     },
     "why": {
@@ -933,7 +946,8 @@
         "small_title": "Why Cartmade",
         "heading": "The team behind 150+ Shopify stores.",
         "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results.",
-        "background": "mosaic"
+        "background": "mosaic",
+        "look": "updated"
       },
       "blocks": {
         "reason_1": {
@@ -968,14 +982,14 @@
           "type": "reason",
           "settings": {
             "title": "World-class work, competitive rates",
-            "text": "London presence, Kathmandu engineering, and quality builds priced to reflect the calibre of our work."
+            "text": "London presence, Kathmandu engineering and quality builds priced to reflect the calibre of our work."
           }
         },
         "stat_1": {
           "type": "stat",
           "settings": {
-            "value": "8+ years",
-            "label": "Designing, building and growing Shopify stores",
+            "value": "8+ Years",
+            "label": "Designing and building on Shopify",
             "stars": false
           }
         },
@@ -983,7 +997,7 @@
           "type": "stat",
           "settings": {
             "value": "150+",
-            "label": "Shopify stores launched",
+            "label": "eCommerce projects delivered",
             "stars": false
           }
         },
@@ -991,7 +1005,7 @@
           "type": "stat",
           "settings": {
             "value": "4.9",
-            "suffix": "on Shopify",
+            "suffix": "client's rating",
             "label": "",
             "stars": true
           }
@@ -1000,7 +1014,7 @@
           "type": "stat",
           "settings": {
             "value": "2",
-            "label": "Offices: London (UK) and Kathmandu (Nepal)",
+            "label": "offices - London & Kathmandu, working to your timezone",
             "stars": false
           }
         }
@@ -1033,7 +1047,7 @@
         "review_1": {
           "type": "review",
           "settings": {
-            "client": "Strengthen our bodies",
+            "client": "strengthenourbodies",
             "rating": 5,
             "text": "<p>Working with Cartmade on our website build has been an incredibly smooth and positive experience from start to finish. Their communication was clear, consistent, and thoughtful throughout the entire process. They were always available to answer questions, explain decisions, and make adjustments without ever making things feel rushed or overwhelming.</p><p>What stood out most was how patient and collaborative they were. They also helped us launch a polished “coming soon” page, which was instrumental in building early momentum and credibility for our brand.</p><p>Beyond their direct communication, it’s clear they have a strong internal design team. Everything felt intentional, elevated, and well thought through.</p><p>I would absolutely recommend them to anyone looking to build or refresh a Shopify site. They bring not only strong technical capabilities, but also professionalism, patience, and a genuine commitment to delivering great work.</p>",
             "author": "Luke Siegel",
@@ -1048,7 +1062,7 @@
           "settings": {
             "client": "GBRacing",
             "rating": 5,
-            "text": "<p>It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.</p>",
+            "text": "<p>“It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.”</p>",
             "author": "Tim Banks",
             "back_image": "shopify://shop_images/cm-wp-review-2-547x620.jpg",
             "front_image": "shopify://shop_images/cm-wp-review-1-378x413.jpg",
@@ -1091,7 +1105,16 @@
         "less_label": "Show fewer FAQs",
         "output_schema": true,
         "button_label": "Contact us",
-        "button_link": "/pages/contact-us"
+        "button_link": "/pages/contact-us",
+        "faqs": [
+          "how-long-does-it-take-to-build-a-shopify-store-2",
+          "how-much-does-a-shopify-store-cost",
+          "will-i-see-the-design-before-you-build-it",
+          "can-you-redesign-or-improve-my-existing-store-instead",
+          "can-you-migrate-my-store-from-woocommerce-magento-or-another-platform",
+          "do-i-need-shopify-plus",
+          "what-happens-after-launch"
+        ]
       }
     },
     "contact": {

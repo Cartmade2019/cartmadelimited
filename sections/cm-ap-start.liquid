@@ -1,0 +1,90 @@
+{%- comment -%}
+  Auto parts page: new store development (Figma: Service – Autoparts Solution v3 › 06 New store development).
+  Intro and example product page on the left, numbered steps on the right (an accordion on phones).
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cm-v2-autoparts.js' | asset_url }}" defer></script>
+<section class="cmv2-svc cmv2-svc--grey cmv2-section cmv2-apnew">
+  <div class="cmv2-container">
+    <div class="cmv2-apcols">
+      <div class="cmv2-apnew__copy">
+        <div>
+          <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+          <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+          <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
+        </div>
+        <div class="cmv2-apnew__example">
+          <p class="cmv2-apnew__label">{{ section.settings.example_label | escape }}</p>
+          <div class="cmv2-apnew__product">
+            <img src="{{ 'cm-v2-ap-brake-discs.webp' | asset_url }}" alt="Pair of front brake discs" width="220" height="220" loading="lazy">
+            <div>
+              <h3>{{ section.settings.example_title | escape }}</h3>
+              <ul role="list">
+                {%- assign details = section.settings.example_details | split: ',' -%}
+                {%- for detail in details -%}<li>{{ detail | strip | escape }}</li>{%- endfor -%}
+              </ul>
+            </div>
+          </div>
+          <p class="cmv2-apnew__alert"><b aria-hidden="true">!</b>{{ section.settings.example_note | escape }}</p>
+        </div>
+      </div>
+      <ol class="cmv2-apnew__steps" role="list" data-cm-accordion>
+        {%- for block in section.blocks -%}
+          {%- assign body_id = 'ApStep-' | append: block.id -%}
+          <li {{ block.shopify_attributes }}>
+            <h3>
+              <button
+                class="cmv2-apnew__toggle{% unless forloop.first %} collapsed{% endunless %}"
+                type="button"
+                data-cm-collapse
+                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="{{ body_id }}"
+              >
+                <span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                {{ block.settings.title | escape }}
+                <i aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div class="collapse{% if forloop.first %} show{% endif %}" id="{{ body_id }}">
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    {%- if section.settings.note != blank -%}
+      <p class="cmv2-apnew__note">{{ section.settings.note }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts new store",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Example product" },
+    { "type": "text", "id": "example_label", "label": "Label", "default": "Example product page" },
+    { "type": "text", "id": "example_title", "label": "Product name" },
+    { "type": "text", "id": "example_details", "label": "Details", "info": "Separate with commas." },
+    { "type": "textarea", "id": "example_note", "label": "Warning" },
+    { "type": "inline_richtext", "id": "note", "label": "Note under the columns" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts new store" }]
+}
+{% endschema %}

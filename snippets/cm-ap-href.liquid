@@ -1,0 +1,20 @@
+{% doc %}
+  Resolves a link target of the auto parts page: a section key of this template ("work"), an #anchor or a URL.
+
+  @param {string} target - Section key, #anchor or URL.
+  @param {string} section_id - The id of the current section.
+
+  @example
+  {% render 'cm-ap-href', target: 'contact', section_id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign target = target | strip
+  if target == blank
+    echo '#'
+  elsif target contains '/' or target contains '#' or target contains ':'
+    echo target
+  else
+    assign prefix = section_id | split: '__' | first
+    echo '#shopify-section-' | append: prefix | append: '__' | append: target
+  endif
+-%}

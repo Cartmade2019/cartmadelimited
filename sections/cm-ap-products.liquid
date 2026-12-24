@@ -1,0 +1,88 @@
+{%- comment -%}
+  Auto parts page: AutoFit AI and PIM Plus (Figma: Service – Autoparts Solution v3 › 10 Products by Cartmade).
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+<section class="cmv2-svc cmv2-svc--mosaic cmv2-section cmv2-approd">
+  <div class="cmv2-container">
+    <div class="cmv2-head cmv2-svc-head cmv2-aphead">
+      <div class="cmv2-svc-head__main">
+        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+        <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <p class="cmv2-svc-head__text cmv2-aplead">{{ section.settings.text | escape }}</p>
+    </div>
+    <div class="cmv2-approd__grid">
+      {%- for block in section.blocks -%}
+        {%- assign rows = block.settings.features | newline_to_br | split: '<br />' -%}
+        <article class="cmv2-apcard cmv2-apcard--large cmv2-apcard--{{ block.settings.product }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.product == 'pim' -%}{% render 'cm-ap-rings' %}{%- endif -%}
+          <p class="cmv2-approd__kind">{{ block.settings.kind | escape }}</p>
+          <h3>
+            {%- if block.settings.product == 'pim' -%}
+              <img src="{{ 'cm-v2-ap-pim.webp' | asset_url }}" alt="PIM Plus" width="176" height="56" loading="lazy">
+            {%- else -%}
+              <img src="{{ 'cm-v2-ap-autofit.webp' | asset_url }}" alt="AutoFit AI" width="263" height="56" loading="lazy">
+            {%- endif -%}
+          </h3>
+          <p class="cmv2-approd__text">{{ block.settings.text | escape }}</p>
+          <ul role="list">
+            {%- for row in rows -%}
+              <li><i class="ap-check" aria-hidden="true"></i>{{ row | strip | escape }}</li>
+            {%- endfor -%}
+          </ul>
+          <div class="cmv2-approd__links">
+            <a class="cmv2-btn cmv2-btn--dark cmv2-apbtn" href="{{ block.settings.button_link }}">
+              {{ block.settings.button_label | escape }}
+              {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 15 %}
+            </a>
+            {%- if block.settings.link_label != blank -%}
+              <a class="cmv2-approd__link" href="{{ block.settings.link }}" target="_blank" rel="noopener">
+                {{- block.settings.link_label | escape }} ↗
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts products",
+  "class": "cm-scope",
+  "max_blocks": 2,
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "select",
+          "id": "product",
+          "label": "Product",
+          "options": [
+            { "value": "autofit", "label": "AutoFit AI" },
+            { "value": "pim", "label": "PIM Plus" }
+          ],
+          "default": "autofit"
+        },
+        { "type": "text", "id": "kind", "label": "Small title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "features", "label": "Features", "info": "One per line." },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "text", "id": "link_label", "label": "Second link label" },
+        { "type": "url", "id": "link", "label": "Second link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts products" }]
+}
+{% endschema %}

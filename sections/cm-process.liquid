@@ -30,7 +30,7 @@
   endif
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}{{ modifiers }}{% if background == 'navy' %} cmv2-on-dark{% endif %}">
+  <section class="cmv2-section cmv2-process cmv2-process--{{ background }}{{ modifiers }}{% if section.settings.look == 'updated' %} cmv2-process--updated{% endif %}{% if section.settings.split_numbers %} cmv2-process--split{% endif %}{% if background == 'navy' %} cmv2-on-dark{% if section.settings.navy_gradient %} cmv2-process--gradient{% endif %}{% endif %}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-process__head">
         <div class="cmv2-process__intro">
@@ -107,6 +107,17 @@
   "max_blocks": 12,
   "settings": [
     {
+      "type": "select",
+      "id": "look",
+      "label": "Style",
+      "info": "Updated has a larger intro on wide screens.",
+      "default": "standard",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "updated", "label": "Updated" }
+      ]
+    },
+    {
       "type": "text",
       "id": "small_title",
       "label": "Small title",
@@ -142,6 +153,19 @@
         { "value": "white", "label": "White" },
         { "value": "navy", "label": "Navy (service pages)" }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "split_numbers",
+      "label": "Step numbers in their own cards on large screens",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "navy_gradient",
+      "label": "Fade navy to blue",
+      "info": "With the navy background.",
+      "default": false
     },
     {
       "type": "select",

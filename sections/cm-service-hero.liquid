@@ -34,7 +34,7 @@
   assign stats = section.blocks | where: 'type', 'stat'
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-svhero{% if section.settings.image != blank %} cmv2-svhero--media{% endif %}">
+  <section class="cmv2-svhero{% if section.settings.look == 'updated' %} cmv2-svhero--updated{% endif %}{% if section.settings.image != blank %} cmv2-svhero--media{% endif %}">
     <div class="cmv2-container cmv2-svhero__content">
       <div class="cmv2-svhero__row">
         <div class="cmv2-svhero__headline">
@@ -134,6 +134,17 @@
   "class": "cm-scope",
   "max_blocks": 14,
   "settings": [
+    {
+      "type": "select",
+      "id": "look",
+      "label": "Style",
+      "info": "Updated fades from black and has larger figures on wide screens.",
+      "default": "standard",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "updated", "label": "Updated" }
+      ]
+    },
     {
       "type": "header",
       "content": "Breadcrumb"

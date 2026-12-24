@@ -1,12 +1,12 @@
 /* Service packages (Figma: Service – Online Store Development › 07 Pricing). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
-   Plans: swipe slider below 1440 (controls below 1024), three columns from 1440. Featured plan: 4px brand border. */
+   Plans: swipe slider below 1440 (controls below 1024), three columns from 1440; "wide" cards (SEO) keep swiping to 1920.
+   Featured plan: 4px brand border, blue tint and a badge on the top edge. */
 .cm-scope .cmv2-sprice {
   --sp-w: 300px;
   --sp-gap: 12px;
   --sp-pad: 24px;
-  --sp-radius: 16px;
   --sp-rule: 20px; /* head -> divider -> features */
-  --sp-name: 24px;
+  --sp-name: 26px;
   --sp-price: 30px;
 }
 
@@ -21,6 +21,7 @@
 .cm-scope .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
   --cm-slide-gap: var(--sp-gap);
   align-items: stretch;
+  padding-top: 24px; /* room for the badge */
 }
 
 .cm-scope .cmv2-sprice__plans .swiper-slide.cmv2-sprice__card {
@@ -28,24 +29,29 @@
 }
 
 .cm-scope .cmv2-sprice__card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: var(--sp-pad);
-  border-radius: var(--sp-radius);
+  border: 1px solid #e1e1e2;
+  border-radius: 12px;
   background: #fff;
-}
-
-.cm-scope .cmv2-svc--white .cmv2-sprice__card {
-  border: 1px solid var(--v2-border);
 }
 
 .cm-scope .cmv2-sprice__card.is-featured {
   border: 4px solid var(--v2-brand);
+  background: linear-gradient(180deg, #fff, #e0f2ff);
 }
 
-/* The featured plan leads the slider on phones */
+/* The featured plan leads the slider on phones; wide cards: from tablets up to three columns */
 @media (max-width: 767px) {
-  .cm-scope .cmv2-sprice__card.is-featured {
+  .cm-scope .cmv2-sprice:not(.cmv2-sprice--wide) .cmv2-sprice__card.is-featured {
+    order: -1;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1919px) {
+  .cm-scope .cmv2-sprice--wide .cmv2-sprice__card.is-featured {
     order: -1;
   }
 }
@@ -60,23 +66,36 @@
 
 .cm-scope .cmv2-sprice__label {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--v2-body);
+  font-size: 20px;
+  line-height: 1.3;
+  text-transform: lowercase;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-sprice--wide .is-featured .cmv2-sprice__label {
+  color: var(--v2-brand);
 }
 
 .cm-scope .cmv2-sprice__badge {
-  margin-left: auto;
-  border-color: var(--v2-brand-soft);
-  background: var(--v2-brand-soft);
-  color: var(--v2-brand);
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #007bff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 .cm-scope .cmv2-sprice__name {
   margin: 12px 0 0;
   font-size: var(--sp-name);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   font-weight: 400;
   color: var(--v2-heading);
 }
@@ -93,26 +112,37 @@
   font-size: var(--sp-price);
   line-height: 1.14;
   letter-spacing: -0.02em;
+  font-weight: 700;
   color: var(--v2-heading);
 }
 
 .cm-scope .cmv2-sprice__vat {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--v2-muted);
+  font-weight: 700;
+  color: var(--v2-heading);
+}
+
+.cm-scope .is-featured :is(.cmv2-sprice__amount, .cmv2-sprice__vat) {
+  color: var(--v2-brand);
 }
 
 .cm-scope .cmv2-sprice__meta {
   margin: 12px 0 0;
   font-size: 16px;
   line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-sprice__meta--strong {
+  font-size: 18px;
   color: var(--v2-body);
 }
 
 .cm-scope .cmv2-sprice__features {
   margin-top: var(--sp-rule);
   padding-top: var(--sp-rule);
-  border-top: 1px solid var(--v2-border);
+  border-top: 1px dashed rgba(26, 26, 26, 0.2);
 }
 
 .cm-scope .cmv2-sprice__group + .cmv2-sprice__group {
@@ -122,8 +152,8 @@
 /* p. beats the legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" in cm-wp.css */
 .cm-scope p.cmv2-sprice__group-title {
   margin: 0 0 12px;
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 20px;
+  line-height: 1.3;
   color: var(--v2-heading);
 }
 
@@ -142,9 +172,53 @@
   color: var(--v2-body);
 }
 
+/* Seal ticks, centred on the line(s) */
+.cm-scope .cmv2-sprice .cmv2-svc-check::before {
+  top: calc(50% - var(--svc-check, 20px) / 2);
+  background: url('cm-v2-icon-check-seal.svg') center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Green "What to expect" note, level across the cards */
+.cm-scope .cmv2-sprice__expect {
+  margin-top: auto;
+}
+
+.cm-scope .cmv2-sprice__features + .cmv2-sprice__expect {
+  position: relative;
+  padding: calc(var(--sp-rule) + 15px) 17px 15px;
+}
+
+.cm-scope .cmv2-sprice__features + .cmv2-sprice__expect::before {
+  content: '';
+  position: absolute;
+  inset: var(--sp-rule) 0 0;
+  border: 1px solid #22c55e;
+  border-radius: 8px;
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.cm-scope .cmv2-sprice__expect p {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #554c4c;
+}
+
+.cm-scope .cmv2-sprice__expect .cmv2-sprice__expect-title {
+  font-size: 18px;
+  color: var(--v2-heading);
+}
+
 .cm-scope .cmv2-sprice__cta {
   margin-top: auto;
   padding-top: var(--sp-rule);
+}
+
+.cm-scope .cmv2-sprice__expect + .cmv2-sprice__cta {
+  margin-top: 0;
 }
 
 .cm-scope .cmv2-sprice__cta.common-button.cmv2-btn a {
@@ -152,6 +226,20 @@
   height: 60px;
   gap: 10px;
   font-size: 18px;
+}
+
+.cm-scope .cmv2-sprice__cta.common-button.cmv2-btn :is(img, svg) {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+}
+
+/* Label left, arrow right until the cards sit three across at full size */
+@media (max-width: 1919px) {
+  .cm-scope .cmv2-sprice__card .cmv2-sprice__cta.common-button.cmv2-btn a {
+    justify-content: space-between;
+  }
 }
 
 .cm-scope .cmv2-sprice__controls {
@@ -165,8 +253,8 @@
   gap: 28px;
   margin-top: var(--v2-stack);
   padding: 28px 24px;
-  border-radius: var(--sp-radius);
-  background: var(--v2-ink);
+  border-radius: 24px;
+  background: radial-gradient(41.7% 50% at 50% 50%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0)) #000;
   color: #fff;
 }
 
@@ -178,18 +266,16 @@
 
 .cm-scope .cmv2-sprice__band-label {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--v2-on-dark);
+  font-size: 17px;
+  line-height: 1.3;
+  color: #c7c7c7;
 }
 
 .cm-scope .cmv2-sprice__band-title {
   margin: 8px 0 0;
   font-size: var(--sp-name);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   font-weight: 400;
   color: #fff;
 }
@@ -216,7 +302,7 @@
   gap: 10px;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--v2-on-dark);
+  color: #c7c7c7;
 }
 
 .cm-scope .cmv2-sprice__band-details :is(img, svg) {
@@ -243,7 +329,6 @@
 
 .cm-scope .cmv2-sprice__band-list ul {
   --svc-check: 22px;
-  --svc-check-color: #fff;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -253,28 +338,46 @@
 }
 
 .cm-scope .cmv2-sprice__band-list li {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.45;
-  color: var(--v2-on-dark);
+  color: #fff;
+}
+
+.cm-scope .cmv2-sprice__band-list .cmv2-svc-check::before {
+  background-image: url('cm-v2-icon-check-solid.svg');
 }
 
 .cm-scope .cmv2-sprice__note {
   margin: var(--v2-stack) 0 0;
   font-size: 14px;
   line-height: 1.5;
-  text-align: center;
   color: var(--v2-body);
 }
 
 /* ---------- 768 ---------- */
 @media (min-width: 768px) {
+  .cm-scope .cmv2-sprice__band-list li {
+    font-size: 16px;
+  }
+
   .cm-scope .cmv2-sprice {
     --sp-w: 579px;
     --sp-pad: 28px;
-    --sp-radius: 24px;
     --sp-rule: 24px;
-    --sp-name: 28px;
+    --sp-name: 30px;
     --sp-price: 32px;
+  }
+
+  .cm-scope .cmv2-sprice--wide {
+    --sp-w: 500px;
+  }
+
+  .cm-scope .cmv2-sprice__badge {
+    font-size: 18px;
+  }
+
+  .cm-scope .cmv2-sprice__band-label {
+    font-size: 20px;
   }
 
   .cm-scope .cmv2-sprice__band {
@@ -324,13 +427,22 @@
 /* ---------- 1024: plans keep swiping (no controls); band plan in one row ---------- */
 @media (min-width: 1024px) {
   .cm-scope .cmv2-sprice {
-    --sp-w: 431px;
+    --sp-w: 432px;
     --sp-gap: 20px;
     --sp-price: 34px;
   }
 
+  .cm-scope .cmv2-sprice--wide {
+    --sp-w: 600px;
+    --sp-price: 40px;
+  }
+
+  .cm-scope .cmv2-sprice__plans {
+    margin-top: calc(var(--v2-stack) - 24px);
+  }
+
   .cm-scope .cmv2-sprice__plans .swiper-slide.cmv2-sprice__card.is-featured {
-    flex-basis: calc(var(--sp-w) + 8px);
+    flex-basis: calc(var(--sp-w) + 6px);
   }
 
   .cm-scope .cmv2-sprice__controls {
@@ -357,22 +469,26 @@
 
 @media (min-width: 1280px) {
   .cm-scope .cmv2-sprice {
-    --sp-w: 522px;
+    --sp-w: 523px;
     --sp-gap: 24px;
     --sp-pad: 40px;
-    --sp-name: 29px;
+    --sp-name: 32px;
     --sp-price: 44px;
+  }
+
+  .cm-scope .cmv2-sprice--wide {
+    --sp-w: 600px;
   }
 }
 
-/* ---------- 1440: three columns ---------- */
+/* ---------- 1440: three columns (wide cards: 1920) ---------- */
 @media (min-width: 1440px) {
-  .cm-scope .cmv2-sprice {
-    --sp-name: 32px;
+  .cm-scope .cmv2-sprice:not(.cmv2-sprice--wide) {
+    --sp-name: 34px;
     --sp-price: 48px;
   }
 
-  .cm-scope .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
+  .cm-scope .cmv2-sprice:not(.cmv2-sprice--wide) .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--sp-gap);
@@ -389,15 +505,35 @@
   }
 }
 
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-sprice--wide .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-gap);
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+}
+
 /* ---------- 1920: band in three columns (plan, list, list) ---------- */
 @media (min-width: 1920px) {
-  .cm-scope .cmv2-sprice {
-    --sp-name: 33px;
-    --sp-price: 44px;
+  .cm-scope .cmv2-sprice.cmv2-sprice {
+    --sp-rule: 28px;
+    --sp-name: 36px;
+    --sp-price: 50px;
+  }
+
+  .cm-scope .cmv2-sprice__amount {
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
 
   .cm-scope .cmv2-sprice__band {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.82fr);
+    grid-template-columns: minmax(0, 1fr) 475px 387px;
     column-gap: 64px;
     padding: 64px 56px;
   }

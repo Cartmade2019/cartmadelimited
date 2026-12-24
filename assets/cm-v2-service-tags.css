@@ -11,12 +11,10 @@
 }
 
 .cm-scope .cmv2-stags__list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(2, auto);
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  width: max-content;
+  width: 760px; /* four tags a row */
   margin: 0;
   padding: 0 var(--v2-gutter);
   list-style: none;
@@ -31,17 +29,17 @@
   }
 
   .cm-scope .cmv2-stags__list {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
     width: auto;
+    padding-inline: 28px;
   }
 }
 
 @media (min-width: 1024px) {
   .cm-scope .cmv2-stags__list {
     justify-content: flex-start;
+    padding-inline: var(--v2-gutter);
   }
 }
 
@@ -58,4 +56,46 @@
     justify-content: center;
     gap: 12px;
   }
+}
+
+/* Brand colours, one per tag (Figma: tint at 14%, solid dot) */
+.cm-scope .cmv2-stags .cmv2-svc-tag {
+  border-color: transparent;
+  background: rgba(var(--st-tint), 0.14);
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag::before {
+  background: rgb(var(--st-tint));
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 1) {
+  --st-tint: 190, 35, 53;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 2) {
+  --st-tint: 225, 128, 99;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 3) {
+  --st-tint: 128, 84, 128;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 4) {
+  --st-tint: 39, 137, 196;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 5) {
+  --st-tint: 40, 60, 128;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 6) {
+  --st-tint: 208, 63, 54;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 7) {
+  --st-tint: 111, 47, 116;
+}
+
+.cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 8) {
+  --st-tint: 20, 95, 153;
 }

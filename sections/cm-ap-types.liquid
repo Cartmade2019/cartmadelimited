@@ -1,0 +1,100 @@
+{%- comment -%}
+  Auto parts page: store types (Figma: Service – Autoparts Solution v3 › 05 Store types).
+  Photo cards: a swipe slider on phones, two columns from 768px, three from 1280px.
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+<section class="cmv2-svc cmv2-section cmv2-aptypes">
+  <div class="cmv2-container">
+    <div class="cmv2-head cmv2-svc-head cmv2-aphead">
+      <div class="cmv2-svc-head__main">
+        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+        <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <p class="cmv2-svc-head__text cmv2-aplead">{{ section.settings.text | escape }}</p>
+    </div>
+  </div>
+  <div class="cmv2-svc-slider cmv2-apslider" data-cm-slider>
+    <ul class="swiper-wrapper cmv2-svc-track cmv2-aptypes__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- capture href -%}{%- render 'cm-ap-href', target: block.settings.target, section_id: section.id -%}{%- endcapture -%}
+        <li class="swiper-slide cmv2-aptype" {{ block.shopify_attributes }}>
+          <img
+            src="{{ 'cm-v2-ap-type-' | append: block.settings.image_name | append: '.webp' | asset_url }}"
+            alt=""
+            width="569"
+            height="310"
+            loading="lazy"
+            draggable="false"
+          >
+          <div class="cmv2-aptype__body">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p class="cmv2-aptype__question">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c4acc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>
+              </svg>
+              {{ block.settings.question | escape }}
+            </p>
+            <p class="cmv2-aptype__text">{{ block.settings.text | escape }}</p>
+            <a
+              class="cmv2-aptype__link"
+              href="{{ href }}"
+              {% if block.settings.popup != blank %}
+                data-ap-open="{{ block.settings.popup | escape }}" aria-haspopup="dialog"
+              {% endif %}
+              {% if href contains 'http' %}
+                target="_blank" rel="noopener"
+              {% endif %}
+            >
+              {{ block.settings.link_label | escape }}
+              {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20, class: 'ap-ico' %}
+            </a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'cm-ap-controls', name: 'store type' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts store types",
+  "class": "cm-scope",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "type",
+      "name": "Store type",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        {
+          "type": "select",
+          "id": "image_name",
+          "label": "Photo",
+          "options": [
+            { "value": "replacement", "label": "Replacement parts" },
+            { "value": "performance", "label": "Performance" },
+            { "value": "wheels", "label": "Wheels" },
+            { "value": "motorcycles", "label": "Motorcycles" },
+            { "value": "accessories", "label": "Accessories" },
+            { "value": "distributors", "label": "Distributors" }
+          ],
+          "default": "replacement"
+        },
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "text", "id": "target", "label": "Link", "info": "Section key of this page, an #anchor or a URL." },
+        { "type": "text", "id": "popup", "label": "Store popup to open instead (key)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts store types" }]
+}
+{% endschema %}

@@ -1,6 +1,6 @@
 {%- comment -%}
   Service packages (Figma: Service – Online Store Development › 07 Pricing): section header, plan cards (a swipe
-  slider below 1440px, three columns above; the featured plan leads on phones), an optional dark "Enterprise" band
+  slider below 1440px, or below 1920px with the "Wide cards" layout, three columns above), an optional dark "Enterprise" band
   and a note. Plan features are one per line; a line starting with # is a group title.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
@@ -12,7 +12,7 @@
   assign bands = section.blocks | where: 'type', 'enterprise'
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sprice">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-svc--updated cmv2-sprice{% if section.settings.layout == 'wide' %} cmv2-sprice--wide{% endif %}">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-svc-head">
         <div class="cmv2-svc-head__main">
@@ -50,10 +50,10 @@
                   {%- if block.settings.label != blank -%}
                     <p class="cmv2-sprice__label">{{ block.settings.label | escape }}</p>
                   {%- endif -%}
-                  {%- if block.settings.featured and block.settings.featured_label != blank -%}
-                    <span class="cmv2-svc-tag cmv2-sprice__badge">{{ block.settings.featured_label | escape }}</span>
-                  {%- endif -%}
                 </div>
+                {%- if block.settings.featured and block.settings.featured_label != blank -%}
+                  <span class="cmv2-sprice__badge">{{ block.settings.featured_label | escape }}</span>
+                {%- endif -%}
                 <h3 class="cmv2-sprice__name">{{ block.settings.name | escape }}</h3>
                 {%- if block.settings.text != blank -%}
                   <p class="cmv2-sprice__meta cmv2-sprice__desc">{{ block.settings.text | escape }}</p>
@@ -65,7 +65,7 @@
                   {%- endif -%}
                 </p>
                 {%- if block.settings.meta != blank -%}
-                  <p class="cmv2-sprice__meta">{{ block.settings.meta | escape }}</p>
+                  <p class="cmv2-sprice__meta{% if block.settings.text != blank %} cmv2-sprice__meta--strong{% endif %}">{{ block.settings.meta | escape }}</p>
                 {%- endif -%}
               </div>
 
@@ -103,12 +103,21 @@
                 </div>
               {%- endif -%}
 
+              {%- if block.settings.expect_text != blank -%}
+                <div class="cmv2-sprice__expect">
+                  {%- if block.settings.expect_title != blank -%}
+                    <p class="cmv2-sprice__expect-title">{{ block.settings.expect_title | escape }}</p>
+                  {%- endif -%}
+                  <p class="cmv2-sprice__expect-text">{{ block.settings.expect_text | escape }}</p>
+                </div>
+              {%- endif -%}
+
               {%- if block.settings.button_label != blank -%}
                 {%- liquid
-                  if block.settings.featured
-                    assign button_class = 'cmv2-btn cmv2-btn--dark cmv2-sprice__cta'
+                  if block.settings.button_white
+                    assign button_class = 'cmv2-btn cmv2-sprice__cta'
                   else
-                    assign button_class = 'cmv2-btn cmv2-btn--outline cmv2-sprice__cta'
+                    assign button_class = 'cmv2-btn cmv2-btn--dark cmv2-sprice__cta'
                   endif
                 -%}
                 {% render 'cm-button', label: block.settings.button_label, url: href, class: button_class, icon: arrow %}
@@ -222,6 +231,16 @@
   "max_blocks": 6,
   "settings": [
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Card layout",
+      "default": "columns",
+      "options": [
+        { "value": "columns", "label": "Three columns from 1440px" },
+        { "value": "wide", "label": "Wide cards, three columns from 1920px" }
+      ]
+    },
+    {
       "type": "text",
       "id": "small_title",
       "label": "Small title",
@@ -301,6 +320,23 @@
           "id": "features",
           "label": "Features",
           "info": "One per line. Start a line with # to make it a group title (do not use # elsewhere)."
+        },
+        {
+          "type": "text",
+          "id": "expect_title",
+          "label": "Green note title"
+        },
+        {
+          "type": "textarea",
+          "id": "expect_text",
+          "label": "Green note text",
+          "info": "Leave empty to hide the note."
+        },
+        {
+          "type": "checkbox",
+          "id": "button_white",
+          "label": "White button",
+          "default": false
         },
         {
           "type": "checkbox",

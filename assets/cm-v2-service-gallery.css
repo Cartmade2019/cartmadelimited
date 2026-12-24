@@ -64,12 +64,12 @@
 
 .cm-scope .cmv2-sgal__tag {
   flex: none;
-  padding: 0.2em 0.6em;
+  padding: 0.24em 0.625em;
   border-radius: 999px;
-  background: var(--v2-surface-alt);
+  background: #13152e;
   font-size: var(--sg-tag);
   line-height: 1.4;
-  color: var(--v2-body);
+  color: #fff;
   white-space: nowrap;
 }
 

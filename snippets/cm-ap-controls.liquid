@@ -1,0 +1,23 @@
+{% doc %}
+  Dots and arrows under a phone slider on the auto parts page.
+
+  @param {string} name - What one slide is, for the button labels.
+
+  @example
+  {% render 'cm-ap-controls', name: 'store type' %}
+{% enddoc %}
+<div class="cmv2-slider-controls cmv2-apslider__controls">
+  <div data-cm-dots></div>
+  <div class="cmv2-slider-controls__arrows">
+    <button type="button" data-cm-prev aria-label="Previous {{ name }}">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" data-cm-next aria-label="Next {{ name }}">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>

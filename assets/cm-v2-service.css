@@ -28,6 +28,19 @@
   background: var(--v2-surface-alt);
 }
 
+/* Black panel with a soft glow (SEO › 04 Methodology) */
+.cm-scope .cmv2-svc--black {
+  background: radial-gradient(41.7% 50% at 50% 50%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0)) #000;
+}
+
+.cm-scope .cmv2-svc--black .cmv2-svc-eyebrow::before {
+  background: #fff;
+}
+
+.cm-scope .cmv2-svc--black .cmv2-svc-head__text {
+  color: #c7c7c7;
+}
+
 /* bg/logo-mosaic: the Home services tiles (32px tiles on phones and tablets, 1/24 of the width above) */
 .cm-scope .cmv2-svc--mosaic {
   --svc-mosaic: 768px;
@@ -123,6 +136,18 @@
 
   .cm-scope .cmv2-svc-head__text {
     flex-basis: 560px;
+  }
+}
+
+/* Updated style: wider heading and larger intro on wide screens */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-svc--updated .cmv2-svc-head__main {
+    flex-basis: 900px;
+  }
+
+  .cm-scope .cmv2-svc--updated .cmv2-svc-head__text {
+    flex-basis: 640px;
+    font-size: 22px;
   }
 }
 

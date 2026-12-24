@@ -10,7 +10,7 @@
   assign columns = section.blocks | where: 'type', 'column'
 -%}
 <div class="cm-page--service-page">
-  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-spoints">
+  <section class="cmv2-section cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-svc--updated cmv2-spoints">
     <div class="cmv2-container">
       <div class="cmv2-head cmv2-svc-head">
         <div class="cmv2-svc-head__main">
@@ -47,7 +47,14 @@
                 {%- for point in points -%}
                   {%- assign point_text = point | strip -%}
                   {%- if point_text != blank -%}
-                    <li class="cmv2-svc-check">{{ point_text | escape }}</li>
+                    {%- assign lead = point_text | split: ' - ' | first -%}
+                    <li class="cmv2-svc-check">
+                      {%- if block.settings.bold_lead and lead != point_text -%}
+                        <strong>{{ lead | escape }}</strong>{{ point_text | remove_first: lead | escape }}
+                      {%- else -%}
+                        {{ point_text | escape }}
+                      {%- endif -%}
+                    </li>
                   {%- endif -%}
                 {%- endfor -%}
               </ul>
@@ -141,6 +148,12 @@
           "id": "heading",
           "label": "Heading",
           "default": "What you can expect"
+        },
+        {
+          "type": "checkbox",
+          "id": "bold_lead",
+          "label": "Bold the words before \" - \" in each point",
+          "default": false
         },
         {
           "type": "textarea",

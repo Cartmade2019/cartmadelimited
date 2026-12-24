@@ -1,0 +1,58 @@
+{%- comment -%}
+  Auto parts page: store migration (Figma: Service – Autoparts Solution v3 › 08 Store migration).
+{%- endcomment -%}
+{{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
+{%- capture button_href -%}{%- render 'cm-ap-href', target: section.settings.button_target, section_id: section.id -%}{%- endcapture -%}
+<section class="cmv2-svc cmv2-svc--grey cmv2-section cmv2-apmig">
+  <div class="cmv2-container cmv2-apcols">
+    <div>
+      <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+      <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+      <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
+      <a class="cmv2-btn cmv2-btn--outline cmv2-apbtn" href="{{ button_href }}">
+        {{ section.settings.button_label | escape }}
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 15 %}
+      </a>
+    </div>
+    <ul class="cmv2-apmig__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign icon_file = 'cm-v2-icon-' | append: block.settings.icon_name | append: '.svg' -%}
+        <li {{ block.shopify_attributes }}>
+          <h3>
+            {% render 'cm-svg', name: icon_file, width: 32, class: 'ap-ico' %}
+            {{ block.settings.title | escape }}
+          </h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Auto parts migration",
+  "class": "cm-scope",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "button_target", "label": "Button target", "info": "Section key of this page, an #anchor or a URL." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "icon_name", "label": "Icon", "info": "Name of a cm-v2-icon file." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Auto parts migration" }]
+}
+{% endschema %}

@@ -1,116 +1,132 @@
 {
   "sections": {
     "hero": {
-      "type": "cm-service-hero",
+      "type": "cm-ap-hero",
       "settings": {
-        "breadcrumb_label": "Services",
-        "breadcrumb_link": "/pages/our-services",
-        "breadcrumb_current": "Autoparts Solution",
-        "heading": "Shopify Auto Parts Store Development Experts",
-        "text": "Cartmade is the Shopify agency for auto parts ecommerce. We build Shopify auto parts websites and car parts stores with Year Make Model fitment, VIN and registration lookup, supplier feed integrations and large catalogue management. As an auto parts ecommerce development agency, we also build custom automotive apps.",
-        "button_label": "Get a Free Store Audit",
-        "button_target": "contact",
-        "button_2_label": "",
-        "button_2_target": ""
+        "chip": "Auto parts solutions · Shopify Select Partner",
+        "heading": "We build and improve online auto parts <em>stores</em>",
+        "text": "Cartmade helps parts retailers, distributors and manufacturers launch their first online range, improve an existing store or move a complex catalogue to Shopify. <strong>Our team handles the catalogue, vehicle fitment, supplier feeds, trade pricing and checkout.</strong>",
+        "tag": "20+ auto parts stores built",
+        "flows_label": "Our auto parts services",
+        "button_label": "Build a store",
+        "button_target": "new_store",
+        "button_2_label": "Improve a store",
+        "button_2_target": "improve"
       },
       "blocks": {
-        "tag_1": {
-          "type": "tag",
+        "service_1": {
+          "type": "service",
           "settings": {
-            "label": "Shopify Select Partner"
+            "title": "Store Design & Development",
+            "icon_name": "layout-template",
+            "summary": "Designing, developing and launching your Shopify store.",
+            "steps": "Design | Storefront layout, colours and type, designed page by page.\nDevelopment | Your theme built in Shopify, with vehicle search and fitment data connected.\nTesting | Checked on desktop, tablet and mobile, with a test order followed to dispatch.\nLaunch | Your store goes live, with your team ready to run it.",
+            "outcome": "Before launch you can review a working category, sample product pages, missing data and a test order.",
+            "service": "design"
           }
         },
-        "tag_2": {
-          "type": "tag",
+        "service_2": {
+          "type": "service",
           "settings": {
-            "label": "20+ Auto Parts Stores Built"
+            "title": "Existing Store Improvements",
+            "icon_name": "wrench",
+            "summary": "Make it easier for customers to find and buy the right part.",
+            "steps": "Analyse the store | We review search, navigation, product pages and checkout on your current store.\nIdentify improvements | We find where buyers get stuck: failed searches, wrong-fit returns and cancelled orders.\nPlan the redesign | You get a list of fixes in priority order. We quote for the work separately.\nImprove the UI/UX | Clearer search, navigation and product pages, so more buyers reach checkout.",
+            "outcome": "Our free store audit gives you a list of fixes in priority order.",
+            "service": "improve"
           }
         },
-        "tag_3": {
-          "type": "tag",
+        "service_3": {
+          "type": "service",
           "settings": {
-            "label": "AutoFit AI - Official Developers"
+            "title": "Store Migration",
+            "icon_name": "arrow-right-left",
+            "summary": "Move from Magento or WooCommerce to Shopify.",
+            "steps": "Current store | Magento, WooCommerce, BigCommerce or a custom store.\nMove the data | Product catalogue, customer data, store information and fitment records.\nShopify | Old links redirected, checkout tested and the store live.",
+            "outcome": "Workshops reorder from bookmarks. Drivers follow links from forums. We plan the move around those buying habits.",
+            "service": "migrate"
           }
         },
-        "stat_1": {
-          "type": "stat",
+        "service_4": {
+          "type": "service",
           "settings": {
-            "value": "4.9",
-            "label": "Client rating"
+            "title": "Store Optimisation",
+            "icon_name": "gauge",
+            "summary": "Better performance, vehicle compatibility, product discovery and a seamless purchase.",
+            "steps": "Faster pages | Lighter pages that load sooner. The comparison shown is illustrative.\nEasier discovery | A vehicle filter and clear categories lead buyers to the right part.\nSeamless purchase | Basket, delivery and payment in one smooth flow.",
+            "outcome": "We check when stock updates, which warehouse can ship and whether the carrier covers the postcode.",
+            "service": "optimise"
           }
         },
-        "stat_2": {
-          "type": "stat",
+        "service_5": {
+          "type": "service",
           "settings": {
-            "value": "35m+",
-            "label": "SKUs migrated"
-          }
-        },
-        "stat_3": {
-          "type": "stat",
-          "settings": {
-            "value": "62%",
-            "label": "Avg return drop"
+            "title": "Product Data Management",
+            "icon_name": "database",
+            "summary": "One organised catalogue: enriched data, vehicle compatibility and product attributes.",
+            "steps": "Collect | Supplier files, ACES / PIES, SEMA Data and your own files.\nEnrich | Fitment and attributes brought together on one master record.\nPublish | Shopify and eBay kept in sync from the same record.",
+            "outcome": "One mirror, two supplier codes. Keep one listing, preserve the title your team wrote and update stock from the agreed feed.",
+            "service": "data"
           }
         }
       },
       "block_order": [
-        "tag_1",
-        "tag_2",
-        "tag_3",
-        "stat_1",
-        "stat_2",
-        "stat_3"
+        "service_1",
+        "service_2",
+        "service_3",
+        "service_4",
+        "service_5"
       ]
     },
     "menu": {
       "type": "cm-service-nav",
       "settings": {
+        "hide_on_scroll_up": true,
         "label": "On this page",
-        "button_label": "Get a Free Store Audit",
+        "button_label": "Contact",
         "button_target": "contact"
       },
       "blocks": {
         "link_1": {
           "type": "link",
           "settings": {
-            "label": "Everything We Do",
-            "target": "services"
+            "label": "Our work",
+            "target": "work"
           }
         },
         "link_2": {
           "type": "link",
           "settings": {
-            "label": "Our Own Technology",
-            "target": "technology"
+            "label": "Store types",
+            "target": "types"
           }
         },
         "link_3": {
           "type": "link",
           "settings": {
-            "label": "Fitment Data Expertise",
-            "target": "fitment"
+            "label": "Services",
+            "target": "new_store"
           }
         },
         "link_4": {
           "type": "link",
           "settings": {
-            "label": "Our Work",
-            "target": "work"
+            "label": "Process",
+            "target": "process"
           }
         },
         "link_5": {
           "type": "link",
           "settings": {
-            "label": "Why We're The Best",
-            "target": "best"
+            "label": "Our products",
+            "target": "products"
           }
         },
         "link_6": {
           "type": "link",
           "settings": {
-            "label": "How It Works",
-            "target": "process"
+            "label": "FAQs",
+            "target": "faq"
           }
         }
       },
@@ -123,436 +139,418 @@
         "link_6"
       ]
     },
-    "services": {
-      "type": "cm-service-features",
+    "experience": {
+      "type": "cm-ap-experience",
       "settings": {
-        "small_title": "Everything we do",
-        "heading": "Full-Stack Auto Parts Shopify Expertise",
-        "text": "From brand-new builds to complex migrations and fitment system installs, we handle every layer of an auto parts store, inside and out.",
-        "background": "grey",
-        "columns": "3",
-        "card_style": "feature",
-        "mobile_layout": "slider",
-        "note": "",
-        "button_label": "",
-        "button_target": "",
-        "button_2_label": "",
-        "button_2_target": "",
-        "button_align": "center"
-      },
-      "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "shopping-cart",
-            "title": "Custom Store Builds",
-            "text": "Custom Shopify 2.0 stores built from the ground up with integrated auto parts YMM fitment, faceted navigation, an ACES-ready catalog structure, and a mobile-first design that drives conversions."
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "database-backup",
-            "title": "Platform Migrations",
-            "text": "Moving from WooCommerce, Magento, or BigCommerce? We migrate your entire catalog, customer data, and order history with zero downtime."
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "compass",
-            "title": "YMM Fitment Systems",
-            "text": "We install, configure, and populate our own AutoFit AI app: Year/Make/Model filter, My Garage, AI fitment chat, and checkout verification set up for your exact catalog."
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "layers",
-            "title": "Fitment Data Management",
-            "text": "ACES/PIES imports, TecDoc integration, bulk fitment table uploads, data normalization, and ongoing catalog maintenance. We are the fitment data specialists."
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "pen-tool",
-            "title": "Theme Development",
-            "text": "Custom themes built for high-SKU auto stores: fast load times, robust filtering, part number SEO, and conversion-optimized product pages. Not fashion-store templates repurposed."
-          }
-        },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "code-xml",
-            "title": "Custom App Development",
-            "text": "When the app store doesn't cut it, we build bespoke Shopify apps: dealer pricing, trade account portals, custom order workflows, and mobile apps tailored to your operations."
-          }
-        }
-      },
-      "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5",
-        "feature_6"
-      ]
-    },
-    "technology": {
-      "type": "cm-service-features",
-      "settings": {
-        "small_title": "Our own technology",
-        "heading": "We Built AutoFit AI. We Install It in Your Store.",
-        "text": "AutoFit AI is the fitment app we created and maintain on the Shopify App Store. Every auto parts store we build comes with it preconfigured and ready to use, not bolted on as an afterthought.",
-        "background": "white",
-        "columns": "2",
-        "card_style": "feature",
-        "mobile_layout": "slider",
-        "note": "",
-        "button_label": "Start with Free Audit",
-        "button_target": "contact",
-        "button_2_label": "",
-        "button_2_target": "",
-        "button_align": "center",
-        "media_asset": "cm-v2-autoparts-technology-panel.webp",
-        "media_alt": "AutoFit AI vehicle lookup: registration number or make, model and year",
-        "media_below": "tablet",
-        "media_height": 892,
-        "media_max": 848
-      },
-      "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "compass",
-            "title": "Year / Make / Model Filter",
-            "text": "Customers can select their vehicle anywhere on the store, ensuring only compatible parts are displayed. Supports over 500 million vehicle records across all major markets."
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "users-round",
-            "title": "My Garage Vehicle Storage",
-            "text": "Shoppers save their vehicles so every return visit shows fitment-filtered results instantly. Higher repeat purchase rate, lower bounce rate."
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "message-square",
-            "title": "AI Fitment Chat",
-            "text": "An AI assistant answers fitment questions in natural language (\"will this fit my 2020 Silverado 5.3?\"), eliminating pre-purchase support tickets."
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "circle-check",
-            "title": "Checkout Fitment Verification",
-            "text": "A final compatibility check at checkout confirms that the part fits the customer's saved vehicle, giving them the confidence to complete their purchase and reducing return-on-delivery rates."
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "receipt-text",
-            "title": "Fitment Analytics Dashboard",
-            "text": "See exactly which vehicles drive search traffic, identify products with fitment data gaps, and understand where customers abandon their journey, all through actionable insights, not just charts."
-          }
-        },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "database-backup",
-            "title": "Pre-Filled Vehicle Data Integration",
-            "text": "AutoFit AI includes 30,000+ pre-filled vehicle records, enabling users to quickly map products to compatible vehicles and manage fitment data at scale."
-          }
-        }
-      },
-      "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5",
-        "feature_6"
-      ]
-    },
-    "fitment": {
-      "type": "cm-service-features",
-      "settings": {
-        "small_title": "Fitment data expertise",
-        "heading": "We're the Fitment Specialists.",
-        "text": "Moving platforms is only half the job. Auto parts stores live or die by fitment data accuracy. We've migrated millions of SKUs and fitment records without a single data loss or fitment gap.",
-        "background": "grey",
-        "columns": "2",
-        "card_style": "feature",
-        "mobile_layout": "slider",
-        "note": "",
-        "button_label": "Start with Free Audit",
-        "button_target": "contact",
-        "button_2_label": "",
-        "button_2_target": "",
-        "button_align": "center",
-        "media_asset": "cm-v2-autoparts-fitment-panel.webp",
-        "media_alt": "Fitment migration progress: 750k SKUs migrated, 80% complete",
-        "media_below": "tablet",
-        "media_height": 960,
-        "media_max": 848
-      },
-      "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "database-backup",
-            "title": "ACES & PIES Data Migrations",
-            "text": "We ingest your ACES fitment files and PIES product data, normalize and transform them into Shopify-compatible structures, and associate every fitment row to the correct product and vehicle combination."
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "plug",
-            "title": "Platform-to-Platform Transfers",
-            "text": "WooCommerce, Magento 1/2, BigCommerce, custom platforms: we extract catalog data, fitment tables, pricing rules, product images, and customer accounts. Nothing gets left behind."
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "badge-check",
-            "title": "Fitment Data Audit & Cleanup",
-            "text": "We review your existing fitment data for missing vehicles, duplicate records, inconsistent naming and incorrect matches. Then we clean and standardize it, so every part is linked to the right vehicles before it goes live."
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "layers",
-            "title": "Bulk Catalog Operations at Scale",
-            "text": "100,000+ SKU catalogs are routine for us. We've built pipelines that handle multi-million row fitment datasets, bulk metafield writes, and image CDN migrations without downtime."
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "globe",
-            "title": "Supplier Feed Integrations",
-            "text": "Live connections to supplier data feeds (LKQ, Turn 14, Keystone, SDC, and more) with automatic fitment sync so your catalog stays current without manual updates."
-          }
-        },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon_name": "circle-check",
-            "title": "Post-Migration Fitment QA",
-            "text": "After every migration, we run a full fitment accuracy check sampling across vehicle families, part categories, and year ranges before we sign off and you go live."
-          }
-        }
-      },
-      "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5",
-        "feature_6"
-      ]
+        "small_title": "our experience",
+        "heading": "Shopify Select Partner",
+        "text": "As we built <a href=\"#stores\">20+ auto parts stores</a>, two problems kept coming up. Shoppers needed to check which parts fit. Merchants needed to keep supplier data up to date. Our developers built a product for each.",
+        "autofit_text": "Our public Shopify app helps shoppers find parts for their vehicle.",
+        "autofit_link": "/pages/autofit-ai",
+        "pim_text": "Our catalogue software keeps listings and stock in sync across stores.",
+        "pim_link": "/pages/pim-plus"
+      }
     },
     "work": {
-      "type": "cm-service-work",
+      "type": "cm-ap-work",
       "settings": {
-        "small_title": "Our work",
-        "heading": "Auto Parts Stores We've Built & Scaled",
-        "text": "20+ auto parts stores successfully launched. Every project below is a real Shopify build, showcasing different niches, unique challenges, and consistent results.",
-        "header_style": "centered",
-        "background": "white",
-        "layout": "slider",
-        "card_style": "browser",
-        "button_label": "Start with Free Audit",
-        "button_target": "contact",
-        "caption": ""
+        "small_title": "our work",
+        "heading": "Auto parts stores we’ve built or improved",
+        "text": "Browse by parts category to see how each store helps customers find the right part.",
+        "filters": "Body panels & repair\nPerformance & diesel\nAccessories & restoration\nMotorcycles",
+        "jump_label": "All ten stores",
+        "review": "It was a pleasure to work with Suman and his team. The team were extremely responsive to our requests and the overall project was great value. I look forward to working with Cartmade again.",
+        "review_topic": "Quality of work & Communication",
+        "review_author": "Tim Banks",
+        "review_company": "GBRacing"
       },
       "blocks": {
-        "card_1": {
-          "type": "card",
+        "store_1": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/car-panels-direct.png",
-            "title": "Car panels direct",
-            "tag": "Car Parts - UK",
-            "link_label": "View store"
+            "title": "Car Panels Direct",
+            "key": "car-panels-direct",
+            "domain": "carpanelsdirect.co.uk",
+            "link": "https://www.carpanelsdirect.co.uk/",
+            "tag": "Crash repair parts",
+            "text": "We built two routes to the right panel. Drivers can use a <strong>registration or VIN</strong>. Repairers can browse <strong>more than 20 part categories</strong>.",
+            "in_gallery": true,
+            "groups": "Body panels & repair",
+            "card_popup": true,
+            "next_key": "custom-dynamics",
+            "meta": "Shopify · 1 month project",
+            "case_link": "/pages/portfolio/car-panels-direct-shopify-auto-parts-development",
+            "popup_lead": "A Shopify store for OEM-quality crash repair parts, built around vehicle fitment so trade and DIY buyers find the exact part fast.",
+            "about_heading": "Can a customer rule out the wrong bumper before ordering?",
+            "about": "<p>We gave buyers two ways into the catalogue. They can look up a vehicle by registration or VIN, or browse more than 20 parts categories, including wings, bonnets and headlamps.</p><p>Take <a href=\"https://www.carpanelsdirect.co.uk/products/a-class-w176-2015-2018-rear-bumper-no-parking-sensors-holes-not-amg-models\" target=\"_blank\">rear bumper CPD1555356</a>. It’s listed for the 2015–2018 Mercedes A-Class W176, excludes AMG models and has no holes for parking sensors. A year and model match still leaves two questions for the buyer.</p><p>CarPanels Direct has grown into one of London’s leading sellers of replacement crash repair panels, with a large, fast-moving, part-number-driven catalogue.</p><p>Its customers are trade buyers, bodyshops and individual drivers who need the exact right part for their exact vehicle: a fast, reliable parts lookup, not a browsing experience.</p>",
+            "facts": "Industry | Auto parts\nServices | Development & Design\nProject duration | 1 month\nPlatform | Shopify",
+            "challenge_heading": "Four challenges the project had to solve.",
+            "challenges": "Fitment accuracy | Car parts e-commerce lives or dies on whether the part fits the buyer’s exact vehicle.\nBeyond standard collections | A generic Shopify catalogue isn’t built for make, model, year and part logic.\nThousands of similar SKUs | Bonnets, bumpers and panels that look alike had to be instantly filterable by vehicle.\nSurfacing trust signals | OEM quality, insurance-approved sourcing and established supplier brands had to reassure buyers.",
+            "solution_heading": "Search by car or by part, from the first screen.",
+            "solutions": "A dual-entry homepage: vehicle selector above featured category tiles\nSearch by make, model and year, or by registration or VIN\nNew arrivals and sale pricing surfaced straight below\nA “My Garage” tool that stores vehicle details for return visits\nA persistent strip for next-day dispatch, 30-day returns and expert advisors\nThe family-run, since-2002 story linked directly from the homepage",
+            "result_heading": "Fitment-first shopping for a huge parts catalogue.",
+            "results": "Fitment-first shopping | A dual-path homepage, with vehicle selector and category browsing, matches how bodyshop and DIY buyers search: by car or by part.\nTrust built into browsing | Next-day dispatch, 30-day returns and dedicated parts advisors stay visible to reassure buyers on a fitment-critical purchase.\nRepeat-visit efficiency | A “My Garage” feature lets returning customers save their vehicle so fitment filtering happens automatically.\nA scalable catalogue structure | 20+ clearly defined part categories keep thousands of similar SKUs navigable as the catalogue grows."
           }
         },
-        "card_2": {
-          "type": "card",
+        "store_2": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/torque-monsta.png",
-            "title": "Torque Monsta",
-            "tag": "Performance Parts - US",
-            "link_label": "View store"
+            "title": "Custom Dynamics",
+            "key": "custom-dynamics",
+            "domain": "customdynamics.com",
+            "link": "https://customdynamics.com/",
+            "tag": "Motorcycle lighting",
+            "text": "LED headlights, turn signals, taillights and modules for <strong>Harley-Davidson and Indian motorcycles</strong>, sold to riders across the US.",
+            "in_gallery": true,
+            "groups": "Motorcycles",
+            "card_popup": true,
+            "next_key": "bcp-automotive",
+            "logo_cover": true
           }
         },
-        "card_3": {
-          "type": "card",
+        "store_3": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/BCP-Automotive.png",
             "title": "BCP Automotive",
-            "tag": "Truck & Car Parts - WooCommerce → Shopify",
-            "link_label": "View store"
+            "key": "bcp-automotive",
+            "domain": "bcpautomotive.com",
+            "link": "https://www.bcpautomotive.com/",
+            "tag": "Body panels",
+            "text": "We moved the store from <strong>WooCommerce to Shopify</strong> and added <strong>body style</strong> to vehicle search so buyers can distinguish a hatchback from an estate.",
+            "in_gallery": true,
+            "groups": "Body panels & repair",
+            "card_popup": true,
+            "next_key": "axess",
+            "meta": "Shopify · 2-month project",
+            "case_link": "/pages/portfolio/bcp-automotive",
+            "popup_lead": "A scalable, intelligent store for a large crash-repair parts catalogue, built to help customers pick the correct part for their vehicle.",
+            "about_heading": "How do you serve a repairer with a part number and a driver who only knows the car?",
+            "about": "<p>We moved BCP from WooCommerce to Shopify, reorganised its catalogue and integrated AutoFit AI. We also reworked search, filters and product pages for trade and retail customers.</p><p>The <a href=\"https://www.bcpautomotive.com/\" target=\"_blank\">BCP vehicle selector</a> asks for body style as well as make, model and year. That distinction matters when a hatchback and an estate share a model name but use different rear panels.</p><p>BCP Automotive is one of the UK’s leading independent suppliers of insurance-approved crash repair parts, serving trade professionals and individual customers with OEM-spec body panels, lighting and components.</p><p>In a competitive, accuracy-driven market, it relies on precision, speed and product reliability to keep customer trust.</p>",
+            "facts": "Industry | Automotive\nServices | Development & Design\nProject duration | 2 months\nPlatform | Shopify",
+            "challenge_heading": "Four challenges the project had to solve.",
+            "challenges": "A large, complex catalogue | Thousands of SKUs made navigation and discovery difficult.\nCompatibility and accuracy | Parts must match make, model, year and variant; mismatches mean returns and lost trust.\nTrade and retail users | Trade buyers want speed and repeat ordering; retail buyers need guidance.\nA competitive market | Shoppers compare platforms, so friction had to go.",
+            "solution_heading": "Vehicle-based matching on a restructured catalogue.",
+            "solutions": "Vehicle-based product matching with AutoFitAI\nA restructured product catalogue\nOptimised search and filtering\nOptimised product pages\nA faster, more reliable experience for trade and retail",
+            "result_heading": "Fewer wrong parts, faster discovery.",
+            "results": "Improved purchase accuracy | Fewer incorrect part orders through vehicle-based matching and clearer compatibility data.\nFaster product discovery | Better navigation, search and filtering help users find the right products quickly.\nIncreased customer confidence | Clear technical information and a guided buying experience for trade and retail users.\nReduced returns and support load | Fewer errors mean fewer returns and less dependency on customer support."
           }
         },
-        "card_4": {
-          "type": "card",
+        "store_4": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/rudy.png",
-            "title": "Rudysdiesel",
-            "tag": "Diesel & Parts - Shopify",
-            "link_label": "View store"
+            "title": "Axess",
+            "key": "axess",
+            "domain": "shop.axess.mu",
+            "link": "https://shop.axess.mu/",
+            "tag": "Spare parts & accessories",
+            "text": "Car spare parts, accessories and Liqui Moly oils, <strong>delivered across Mauritius</strong> for makes such as Peugeot, Suzuki, Ford and Mazda.",
+            "in_gallery": true,
+            "groups": "Accessories & restoration",
+            "card_popup": true,
+            "next_key": "standard-auto-part",
+            "card_label": "Visit case study"
           }
         },
-        "card_5": {
-          "type": "card",
+        "store_5": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/flex-tred.png",
-            "title": "Flextreadmats",
-            "tag": "Floor Mats - Shopify",
-            "link_label": "View store"
+            "title": "Standard Auto Part",
+            "key": "standard-auto-part",
+            "domain": "standardautopart.com",
+            "link": "https://www.standardautopart.com/",
+            "tag": "Replacement auto parts",
+            "text": "Brakes, suspension, steering, filters and key fobs for drivers in <strong>Canada and the US</strong>, with pickup in Edmonton and Calgary.",
+            "in_gallery": true,
+            "groups": "Body panels & repair",
+            "card_popup": true,
+            "next_key": "krovor",
+            "logo_cover": true,
+            "card_label": "Visit case study"
           }
         },
-        "card_6": {
-          "type": "card",
+        "store_6": {
+          "type": "store",
           "settings": {
-            "image": "shopify://shop_images/legendary.png",
-            "title": "Legendary Auto Interiors",
-            "tag": "Auto Interiors - Shopify",
-            "link_label": "View store"
+            "title": "Krovor",
+            "key": "krovor",
+            "domain": "krovor.com",
+            "link": "https://krovor.com/",
+            "tag": "Motorcycle parts & gear",
+            "text": "Helmets, riding gear, lighting, tyres and parts for <strong>motorcycles and dirt bikes</strong>, shipped across the US.",
+            "in_gallery": true,
+            "groups": "Motorcycles",
+            "card_popup": true,
+            "next_key": "custom-vette-parts",
+            "card_label": "Visit case study"
+          }
+        },
+        "store_7": {
+          "type": "store",
+          "settings": {
+            "title": "Custom Vette Parts",
+            "key": "custom-vette-parts",
+            "domain": "customvetteparts.com",
+            "link": "https://customvetteparts.com/",
+            "tag": "Corvette parts",
+            "text": "Performance, interior, lighting and restoration parts for <strong>Corvette C2 to C8</strong>, from brands such as Holley and MSD.",
+            "in_gallery": true,
+            "groups": "Performance & diesel, Accessories & restoration",
+            "card_popup": true,
+            "next_key": "guaranteed-auto-parts",
+            "card_label": "Visit case study"
+          }
+        },
+        "store_8": {
+          "type": "store",
+          "settings": {
+            "title": "Guaranteed Auto Parts",
+            "key": "guaranteed-auto-parts",
+            "domain": "gautoparts.com",
+            "link": "https://gautoparts.com/",
+            "tag": "Diesel truck parts",
+            "text": "Diesel performance and fuel system parts for <strong>Ford Powerstroke, Ram Cummins and GM Duramax</strong> trucks.",
+            "in_gallery": true,
+            "groups": "Performance & diesel",
+            "card_popup": true,
+            "next_key": "west-end-outdoors",
+            "card_label": "Visit case study"
+          }
+        },
+        "store_9": {
+          "type": "store",
+          "settings": {
+            "title": "West End Outdoors",
+            "key": "west-end-outdoors",
+            "domain": "westendoutdoors.co.uk",
+            "link": "https://www.westendoutdoors.co.uk/",
+            "tag": "Roof tents & carriers",
+            "text": "<strong>Roof tents, Thule roof boxes, bike racks</strong> and camping gear, with a showroom in Bearsden, Glasgow.",
+            "in_gallery": true,
+            "groups": "Accessories & restoration",
+            "card_popup": true,
+            "next_key": "hooroo-automotive-parts",
+            "solutions": "The customer installed AutoFit AI – Year, Make, Model, and we developed a custom solution tailored to their specific business requirements.",
+            "card_label": "Visit case study"
+          }
+        },
+        "store_10": {
+          "type": "store",
+          "settings": {
+            "title": "Hooroo Automotive Parts",
+            "key": "hooroo-automotive-parts",
+            "domain": "hoorooautomotiveparts.com.au",
+            "link": "https://hoorooautomotiveparts.com.au/",
+            "tag": "Genuine & aftermarket parts",
+            "text": "Genuine and aftermarket parts for <strong>GWM, BYD, Chery, Toyota, Ford</strong> and more, <strong>shipped Australia-wide</strong>.",
+            "in_gallery": true,
+            "groups": "Body panels & repair, Accessories & restoration",
+            "card_popup": true,
+            "next_key": "torque-monsta",
+            "logo_cover": true,
+            "card_label": "Visit case study"
+          }
+        },
+        "store_11": {
+          "type": "store",
+          "settings": {
+            "title": "Torque Monsta",
+            "key": "torque-monsta",
+            "domain": "torquemonsta.store",
+            "link": "https://www.torquemonsta.store/",
+            "tag": "Performance upgrades",
+            "text": "",
+            "in_gallery": false,
+            "groups": "Performance & diesel",
+            "card_popup": true,
+            "next_key": "gbracing",
+            "logo_cover": true,
+            "meta": "Shopify · 3-month project",
+            "case_link": "/pages/portfolio/torque-monsta",
+            "popup_lead": "A fast, conversion-driven Shopify store for an automotive performance brand, built around vehicle-based product discovery.",
+            "about_heading": "How do you make a large catalogue usable on a phone?",
+            "about": "<p>We managed more than 500,000 SKUs for Torque Monsta. We organised the store around vehicle filters and product categories. A shopper can choose a car first, then browse the relevant upgrades without scrolling past parts for other models.</p><p>One performance part may fit dozens of vehicles. Keeping the product record separate from the list of vehicles it fits lets the team update a description once while retaining every application.</p><p>Torque Monsta offers vehicle parts, upgrades and performance-focused products for car enthusiasts and professionals.</p><p>The brand needed a store that reflects its bold automotive identity and makes it easier for customers to find the right products for their vehicles.</p>",
+            "facts": "Industry | Automotive\nServices | Development & Design\nProject duration | 3 months\nPlatform | Shopify",
+            "challenge_heading": "Four challenges the project had to solve.",
+            "challenges": "Product compatibility | Customers shop by make, model, year and fitment.\nA complex catalogue | The catalogue structure had to stay clear.\nReducing wrong purchases | The experience had to cut confusion and incorrect orders.\nPerformance | Compatible products found quickly, with strong site performance.",
+            "solution_heading": "A Shopify build tailored to automotive e-commerce.",
+            "solutions": "Clear product categories\nVehicle-based filtering\nCompatibility-focused product discovery\nA design matched to the performance-driven brand\nOptimised for mobile, speed and future catalogue growth",
+            "result_heading": "The right part, found with confidence.",
+            "results": "Improved product discovery | An automotive-focused structure gives quicker product access.\nReduced compatibility confusion | Simpler vehicle compatibility helps customers choose accurately.\nScalable Shopify foundation | A flexible system for future growth and product expansion.\nPerformance-driven brand experience | A bold, dynamic brand presence aligned with performance.\nCross-device usability | A smooth experience on desktop and mobile.\nConversion-focused journey | A streamlined buying process to improve conversions."
+          }
+        },
+        "store_12": {
+          "type": "store",
+          "settings": {
+            "title": "GBRacing",
+            "key": "gbracing",
+            "domain": "gbracing.eu",
+            "link": "https://www.gbracing.eu/",
+            "tag": "Motorcycle protection",
+            "text": "",
+            "in_gallery": false,
+            "groups": "Motorcycles",
+            "card_popup": true,
+            "next_key": "car-panels-direct",
+            "meta": "Shopify · 2-month project",
+            "case_link": "/pages/portfolio/gb-racing",
+            "popup_lead": "A performance-driven Shopify experience for a world-class motorsport brand, built to perform as seamlessly as the products it sells.",
+            "about_heading": "What if the same bike takes two different cover sets?",
+            "about": "<p>We designed model-based navigation and product pages that put compatibility and technical specifications together for riders.</p><p>GBRacing lists both a <a href=\"https://www.gbracing.eu/Catalogue/BY-BIKE-MODEL/YAMAHA/YZF-R1-2009-2014/STOCK/YZF-R1-STOCK-Engine-Cover-Set-2009-2014\" target=\"_blank\">stock set</a> and a <a href=\"https://www.gbracing.eu/Catalogue/BY-BIKE-MODEL/YAMAHA/YZF-R1-2009-2014/KIT/YZF-R1-RACE-KIT-Engine-Cover-Set-2009-2014\" target=\"_blank\">race kit set</a> for the 2009–2014 Yamaha YZF-R1. The race kit requires a particular aftermarket alternator. Even a rider who races needs to check the hardware on the bike.</p><p>GB Racing is synonymous with precision-engineered motorcycle protection, trusted on racetracks across the globe. Every product reflects durability, innovation and uncompromising quality.</p><p>The brief was not just to build an online store, but to digitally embody that same level of performance and trust.</p>",
+            "facts": "Industry | Motorsport\nServices | Strategy, UX/UI Design, Shopify Development\nProject duration | 2 months\nPlatform | Shopify",
+            "challenge_heading": "Three challenges the project had to solve.",
+            "challenges": "A dense, structured catalogue | Each product is engineered for specific motorcycle makes, models and years.\nFriction in discovery | Product discovery had to be effortless while keeping the depth and precision the brand is known for.\nReflecting the brand | The site needed to feel like GB Racing: fast, reliable and engineered for performance.",
+            "solution_heading": "A Shopify experience that brings clarity to complexity.",
+            "solutions": "A structured, model-based navigation system\nProducts tailored to the rider’s motorcycle\nProduct pages that highlight compatibility, specifications and key features\nA clean, sharp, performance-oriented interface drawn from motorsport\nAn architecture designed for scalability and efficiency",
+            "result_heading": "Clarity for a complex, compatibility-driven catalogue.",
+            "results": "Improved compatibility confidence | Clearer product compatibility helps users make accurate choices.\nElevated brand perception | Stronger brand presence and credibility in the US market.\nFaster purchase experience | A more intuitive and efficient buying journey.\nScalable growth foundation | A robust platform designed to support long-term expansion.",
+            "logo_cover": true
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4",
-        "card_5",
-        "card_6"
+        "store_1",
+        "store_2",
+        "store_3",
+        "store_4",
+        "store_5",
+        "store_6",
+        "store_7",
+        "store_8",
+        "store_9",
+        "store_10",
+        "store_11",
+        "store_12"
       ]
     },
-    "best": {
-      "type": "cm-service-features",
+    "types": {
+      "type": "cm-ap-types",
       "settings": {
-        "small_title": "Why we're the best",
-        "heading": "Deeper Auto Parts Expertise. Better Shopify Results.",
-        "text": "Auto parts is one of our core specialties. We've built 20+ auto parts stores and created our own fitment app, AutoFit AI. We understand the fitment data, large catalogs and buying questions that come with selling parts online.",
-        "background": "grey",
-        "columns": "2",
-        "card_style": "feature",
-        "mobile_layout": "slider",
-        "note": "",
-        "button_label": "Start with Free Audit",
-        "button_target": "contact",
-        "button_2_label": "",
-        "button_2_target": "",
-        "button_align": "left",
-        "media_asset": "cm-v2-autoparts-best-panel.webp",
-        "media_alt": "What every auto parts build includes",
-        "media_below": "phone",
-        "media_height": 856,
-        "media_max": 654
+        "small_title": "store types",
+        "heading": "What do your customers need to check?",
+        "text": "A repairer starts with a part number. A rider starts with a bike. We shape search, filters and product pages around how people buy from you."
       },
       "blocks": {
-        "feature_1": {
-          "type": "feature",
+        "type_1": {
+          "type": "type",
           "settings": {
-            "icon_name": "rocket",
-            "title": "We created the leading fitment app",
-            "text": "AutoFit AI is our own product on the Shopify App Store. No agency knows fitment technology more deeply than the team that built the tool from scratch. You benefit from that on every project."
+            "title": "Replacement auto parts",
+            "image_name": "replacement",
+            "question": "Is it the left or right headlamp?",
+            "text": "Let buyers search by part number, then check the side, trim and sensor openings.",
+            "link_label": "See Car Panels Direct",
+            "target": "/pages/portfolio/car-panels-direct-shopify-auto-parts-development",
+            "popup": "car-panels-direct"
           }
         },
-        "feature_2": {
-          "type": "feature",
+        "type_2": {
+          "type": "type",
           "settings": {
-            "icon_name": "shopping-cart",
-            "title": "20+ auto parts stores and counting",
-            "text": "We've built stores across performance, OEM, truck accessories, lighting, off-road, and import parts niches. Every store has taught us something. That accumulated knowledge is applied to your project from day one."
+            "title": "Performance and tuning",
+            "image_name": "performance",
+            "question": "Which engine is in the truck?",
+            "text": "Narrow upgrades by engine, model year and chassis, then flag any extra hardware the installation needs.",
+            "link_label": "See Rudy’s Performance Parts",
+            "target": "https://rudysdiesel.com/",
+            "popup": ""
           }
         },
-        "feature_3": {
-          "type": "feature",
+        "type_3": {
+          "type": "type",
           "settings": {
-            "icon_name": "database-backup",
-            "title": "We've migrated millions of fitment records",
-            "text": "ACES, PIES, TecDoc, custom formats: we've processed them all at scale. When you move platforms with us, your fitment data comes across clean, complete, and correctly associated."
+            "title": "Wheels and tyres",
+            "image_name": "wheels",
+            "question": "Will these wheels clear the brakes?",
+            "text": "Show bolt pattern, offset and centre bore alongside tyre size. Flag staggered sets and different front and rear sizes.",
+            "link_label": "Explore store builds",
+            "target": "work",
+            "popup": ""
           }
         },
-        "feature_4": {
-          "type": "feature",
+        "type_4": {
+          "type": "type",
           "settings": {
-            "icon_name": "receipt-text",
-            "title": "Results, not deliverables",
-            "text": "We measure success by conversion rate, return rate, and revenue, not by whether the store \"went live.\" Every decision we make, from navigation structure to fitment UX, is driven by what actually moves the numbers."
+            "title": "Motorcycles and powersports",
+            "image_name": "motorcycles",
+            "question": "Is the bike running stock or race hardware?",
+            "text": "Show the bike generation and any equipment the kit requires before a rider adds it to the basket.",
+            "link_label": "See GBRacing",
+            "target": "/pages/portfolio/gb-racing",
+            "popup": "gbracing"
           }
         },
-        "feature_5": {
-          "type": "feature",
+        "type_5": {
+          "type": "type",
           "settings": {
-            "icon_name": "users-round",
-            "title": "A 20-person team, fully in-house",
-            "text": "No subcontracting, no freelancers. A dedicated internal team of Shopify developers, data engineers, and designers, all with auto parts ecommerce experience. Your project doesn't get handed off."
+            "title": "Vehicle-specific accessories",
+            "image_name": "accessories",
+            "question": "Does the mat cover both rows?",
+            "text": "Match the cab and floor layout first. Show how many pieces are included before offering colours and finishes.",
+            "link_label": "See FlexTread",
+            "target": "https://flextreadmats.com/",
+            "popup": ""
+          }
+        },
+        "type_6": {
+          "type": "type",
+          "settings": {
+            "title": "Distributors and wholesalers",
+            "image_name": "distributors",
+            "question": "Who can ship the order today?",
+            "text": "Show account prices, stock by warehouse and delivery cut-offs. Let trade buyers reorder by part number.",
+            "link_label": "Explore supplier sync",
+            "target": "/pages/pim-plus",
+            "popup": ""
           }
         }
       },
       "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5"
+        "type_1",
+        "type_2",
+        "type_3",
+        "type_4",
+        "type_5",
+        "type_6"
       ]
     },
-    "process": {
-      "type": "cm-process",
+    "new_store": {
+      "type": "cm-ap-start",
       "settings": {
-        "small_title": "How it works",
-        "heading": "From First Call to Record-Breaking Launch",
-        "text": "Four clear steps. Fixed pricing. Milestone-driven delivery. You always know where your store is and when it ships.",
-        "eyebrow_dot": true,
-        "background": "white",
-        "columns": "4",
-        "mobile_layout": "stack",
-        "footnote": "",
-        "button_label": "",
-        "button_target": ""
+        "small_title": "new store development",
+        "heading": "Take your first range online",
+        "text": "Start with a supplier file or the parts you already sell over the counter. We build one category and put a test order through it before rolling out the rest.",
+        "example_label": "Example product page",
+        "example_title": "Front brake discs",
+        "example_details": "288 mm diameter, 25 mm thick, Pair",
+        "example_note": "Check the disc diameter on your vehicle before ordering. The same model came with two brake sizes.",
+        "note": "<strong>Before launch</strong> you can review a working category, sample product pages, missing data and a test order that your team can track to dispatch."
       },
       "blocks": {
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "Discovery & Data Audit",
-            "text": "We audit your current catalog, fitment data format, platform, and integrations, then map a realistic scope with fixed pricing and a timeline you can hold us to."
+            "title": "Choose the first products to list",
+            "text": "We check your part numbers, photos, prices, stock and vehicle data. You get a list of products ready for sale and the details still missing."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "title": "Design & Architecture",
-            "text": "Custom UI designed around your catalog size, part category depth, and customer behavior. Technical architecture spec'd for optimal performance at your SKU volume."
+            "title": "Help drivers and workshops find parts",
+            "text": "A driver can start with a vehicle. A workshop can paste a part number, see its trade price and reorder a part it has bought before."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "title": "Build, Migrate & QA",
-            "text": "Theme development, fitment data migration, and AutoFit AI config, all on staging with milestone reviews. Full performance, SEO, and fitment accuracy testing before sign-off."
+            "title": "Show what matters for each part",
+            "text": "For brake discs, show axle, diameter, thickness and quantity per box. For headlamps, show the side, lighting type and whether a control unit is included."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "title": "Launch & Results",
-            "text": "Go-live with zero downtime, 301 redirects, and Google Shopping feeds live from day one. We stay on for 30 days post-launch measuring results, not just delivery."
+            "title": "Test an order from two locations",
+            "text": "A bumper ships by freight and a box of clips goes by post. We check delivery costs and dates at checkout, then follow both items through to dispatch."
           }
         }
       },
@@ -563,68 +561,305 @@
         "step_4"
       ]
     },
-    "reviews": {
-      "type": "cm-reviews",
+    "improve": {
+      "type": "cm-ap-help",
       "settings": {
-        "small_title": "Reviews",
-        "heading": "Merchants using AutoFit AI app.",
-        "text": "",
-        "rating_score": "4.5",
-        "rating_text": "on the Shopify App Store",
-        "button_label": "Read all reviews",
-        "button_link": "https://apps.shopify.com/autofit-ai-year-make-model"
+        "small_title": "existing store improvements",
+        "heading": "Make it easier for customers to buy the right part",
+        "text": "Show us one failed search, a part that keeps coming back or an order you had to cancel. We’ll trace the problem and tell you what to fix first.",
+        "issue_label": "What’s happening",
+        "help_label": "How we can help",
+        "track_label": "What we track",
+        "note": "Our <a href=\"#button\">free store audit</a> gives you a list of fixes in priority order. We quote for the work separately.",
+        "button_label": "Get a free store audit",
+        "button_target": "contact"
       },
       "blocks": {
-        "review_1": {
-          "type": "review",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "client": "Majesticcarmats",
-            "rating": 5,
-            "back_image": "shopify://shop_images/Majesticcarmats-Autoparts-Store.png",
-            "text": "<p>AutoFit AI has been a fantastic addition to our Shopify store. The Year/Make/Model filter works flawlessly and has made it significantly easier for our customers to find the exact products they need. Since installing it, we've seen a smoother shopping experience and better product discovery, which has positively impacted our business.</p><p>I also want to specifically highlight the outstanding support from Bipul. He was responsive, knowledgeable, and genuinely committed to helping us get everything set up properly. Any questions or adjustments we needed were handled quickly and professionally.</p><p>Overall, this app delivers real value, both in functionality and customer support. I highly recommend it to any store that relies on precise vehicle fitment filtering.</p>",
-            "author": "Majesticcarmats, Car Parts - UK"
+            "issue": "Customers can’t find a part you stock",
+            "icon_name": "rectangle-ellipsis",
+            "help": "We test the codes people type. A search for <strong>AB123 should also find AB-123</strong> from the same brand.",
+            "track": "Searches with no results"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "issue": "Parts keep coming back",
+            "icon_name": "repeat",
+            "help": "We check <strong>which detail is missing</strong>. A bumper can match the model and year but lack the right sensor holes.",
+            "track": "Returns for the wrong fit"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "issue": "Buyers call to ask what’s included",
+            "icon_name": "list-checks",
+            "help": "We show the <strong>fitting side, quantity per box and extra fittings</strong> needed on the product page.",
+            "track": "Calls about kit contents"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "issue": "Supplier updates undo your edits",
+            "icon_name": "rss",
+            "help": "We set <strong>which fields a feed can change</strong>. New stock comes through while your approved title stays in place.",
+            "track": "Manual corrections after imports"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "issue": "You have to cancel paid orders",
+            "icon_name": "shopping-cart",
+            "help": "We check <strong>when stock updates, which warehouse can ship</strong> and whether the carrier covers the postcode.",
+            "track": "Cancellations due to stock or delivery"
           }
         }
       },
       "block_order": [
-        "review_1"
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "migration": {
+      "type": "cm-ap-migration",
+      "settings": {
+        "small_title": "store migration",
+        "heading": "Move to Shopify and keep the links buyers use",
+        "text": "Workshops reorder from bookmarks. Drivers follow links from forums. We plan the move from WooCommerce, Magento, BigCommerce or a custom store around those buying habits.",
+        "button_label": "How we migrate a store",
+        "button_target": "/pages/shopify-migration-agency"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon_name": "workflow",
+            "title": "Map the catalogue",
+            "text": "Match products, vehicle applications, accounts and trade prices. Flag duplicates and discontinued parts."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon_name": "clipboard-check",
+            "title": "Try a sample move",
+            "text": "Check product totals and fitment records separately. A part can transfer with half its vehicle matches missing."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon_name": "link",
+            "title": "Keep familiar links working",
+            "text": "Redirect old product and category links. Test workshop bookmarks, part numbers and shopping feeds."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon_name": "rocket",
+            "title": "Switch over",
+            "text": "Reconcile new orders and stock, test checkout, then watch for broken links and failed searches."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "process": {
+      "type": "cm-process",
+      "settings": {
+        "small_title": "our process",
+        "heading": "What you get at each stage",
+        "text": "",
+        "eyebrow_dot": true,
+        "background": "navy",
+        "columns": "4",
+        "mobile_layout": "stack",
+        "footnote": "",
+        "button_label": "",
+        "button_target": "",
+        "navy_gradient": true
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "First review",
+            "text": "A shortlist of fixes or a first range to launch, based on real searches, parts and supplier files."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Project quote",
+            "text": "A fixed scope, price and milestones, with data licences, apps and ongoing costs itemised."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Working store",
+            "text": "Your parts team tests searches, vehicle matches and trade prices. Your dispatch team follows an order and a return."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Handover",
+            "text": "Your team practises adding products, correcting fitment and checking supplier updates. We agree who monitors each feed."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "products": {
+      "type": "cm-ap-products",
+      "settings": {
+        "small_title": "products by cartmade",
+        "heading": "Two tools we built for parts merchants",
+        "text": "Choose AutoFit AI for vehicle search on Shopify. Choose PIM Plus to manage the information behind your listings. You can use either with your existing store."
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "autofit",
+            "kind": "Public Shopify app",
+            "text": "Help shoppers find parts that fit their vehicle.",
+            "features": "Year, make and model search\nVIN and registration lookup where available\nMy Garage, fitment tables and an AI parts assistant",
+            "button_label": "Explore AutoFit AI",
+            "button_link": "/pages/autofit-ai",
+            "link_label": "Shopify App Store",
+            "link": "https://apps.shopify.com/autofit-ai-year-make-model"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "pim",
+            "kind": "Product information management",
+            "text": "Keep one trusted catalogue across suppliers and sales channels.",
+            "features": "ACES fitment and PIES product data\nSupplier feeds and approved SEMA Data exports\nProduct, price and stock sync for Shopify and eBay",
+            "button_label": "Explore PIM Plus",
+            "button_link": "/pages/pim-plus",
+            "link_label": "PIM Plus website",
+            "link": "https://pimplus.com"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2"
       ]
     },
     "faq": {
       "type": "cm-faq",
       "settings": {
         "style": "compact",
-        "small_title": "FAQs",
-        "heading": "Questions we get asked a lot.",
+        "small_title": "merchant faqs",
+        "heading": "Questions about cost, timing and parts data",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
         "category": "autoparts",
-        "visible": 5,
+        "visible": 6,
         "more_label": "View all FAQs",
         "less_label": "Show fewer FAQs",
         "output_schema": true,
         "button_label": "Contact us",
         "button_link": "/pages/contact-us"
-      }
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much does an auto parts store cost?",
+            "answer": "<p>The biggest variables are the condition of your data, the number of suppliers, the buying rules for different customers and any systems we need to connect. A small catalogue with missing fitment can take more preparation than a much larger, well-structured feed. We review a sample before quoting.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a build take?",
+            "answer": "<p>The full case studies on this page took one to three months each. Your timeline depends on the condition of your parts data and the systems we need to connect, so we agree milestones in the project quote.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What if my suppliers only send spreadsheets?",
+            "answer": "<p>That’s fine. You can start with a supplier file. We check part numbers, photos, prices, stock and vehicle data, tell you what’s missing and agree which fields each supplier update can change.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can you use ACES, PIES, SEMA Data or TecDoc?",
+            "answer": "<p>Yes. PIM Plus works with ACES fitment, PIES product data and approved SEMA Data exports, and we can connect TecDoc. Any data licences are itemised in your quote.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I sell from a warehouse and dropship the rest?",
+            "answer": "<p>Yes. We check when stock updates, which location can ship each part and what delivery costs at checkout. Before launch we follow a test order from two locations through to dispatch.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can you work on just one part of the store?",
+            "answer": "<p>Yes. Start with a free store audit. You get a list of fixes in priority order, and we quote for the work separately.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ]
     },
     "contact": {
       "type": "cm-contact",
       "settings": {
-        "small_title": "Contact Us",
-        "heading": "Great things start with a conversation.",
-        "text": "Tell us about your project and\nwe'll get back to you within one business day."
+        "small_title": "Get in touch",
+        "heading": "What’s the first problem you’d like us to solve?",
+        "text": "Tell us about your project and\nwe'll get back to you within one business day.",
+        "rich_text": "<p><strong>Opening a new store?</strong> Tell us what you sell, who buys it and where your parts data comes from. A few sample products are enough to start.</p><p><strong>Improving a store?</strong> Send us a product link, a failed search or an example of an import your team keeps correcting. Leave out customer details and vehicle identifiers.</p>"
       }
     }
   },
   "order": [
     "hero",
     "menu",
-    "services",
-    "technology",
-    "fitment",
+    "experience",
     "work",
-    "best",
+    "types",
+    "new_store",
+    "improve",
+    "migration",
     "process",
-    "reviews",
+    "products",
     "faq",
     "contact"
   ]

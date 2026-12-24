@@ -359,6 +359,10 @@
   background: #061446;
 }
 
+.cm-scope .cmv2-process--navy.cmv2-process--gradient {
+  background: linear-gradient(180deg, #061446 0%, #061446 30%, #04185f 62%, #0c4acc 100%);
+}
+
 .cm-scope .cmv2-process--navy::before {
   display: none;
 }
@@ -536,5 +540,36 @@
 @media (min-width: 1920px) {
   .cm-scope .cmv2-process--mosaic {
     --pc-min-h: 264px;
+  }
+}
+
+/* Updated style: larger intro on wide screens */
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-process--updated .cmv2-process__text {
+    font-size: 22px;
+  }
+}
+
+/* Step numbers in their own cards under the steps (Figma: SEO › 07 How it works) */
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-process--split .cmv2-process__slider .swiper-slide.cmv2-process__card {
+    gap: 24px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .cm-scope .cmv2-process--split :is(.cmv2-process__body, .cmv2-process__num) {
+    padding: var(--pc-pad);
+    border-radius: var(--pc-radius);
+    background: var(--v2-surface-alt);
+  }
+
+  .cm-scope .cmv2-process--split .cmv2-process__body {
+    flex: 1;
+  }
+
+  .cm-scope .cmv2-process--split .cmv2-process__num {
+    order: 1;
   }
 }

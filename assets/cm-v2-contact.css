@@ -460,3 +460,25 @@
     height: 66px;
   }
 }
+
+/* Text with formatting: the bold lead-ins stay full white */
+.cm-scope .cmv2-contact__text--rich {
+  padding-right: 16px;
+  opacity: 1;
+}
+
+.cm-scope .cmv2-contact__text--rich p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cm-scope .cmv2-contact__text--rich p + p {
+  margin-top: 16px;
+}
+
+.cm-scope .cmv2-contact__text--rich strong {
+  font-weight: 700;
+  color: #fff;
+}

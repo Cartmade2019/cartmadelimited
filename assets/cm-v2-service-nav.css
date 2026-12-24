@@ -105,3 +105,8 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
     gap: 40px;
   }
 }
+
+/* "Stick only while scrolling down": slide away instead, unless someone is tabbing through it */
+body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav--down-only):not(:has(:focus-visible)) {
+  top: -120px !important;
+}
