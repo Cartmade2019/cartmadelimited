@@ -13,12 +13,12 @@
     </div>
     <div class="cmv2-apexp__cards">
       <a class="cmv2-apcard cmv2-apcard--autofit" href="{{ section.settings.autofit_link | default: '/pages/autofit-ai' }}">
-        <img src="{{ 'cm-v2-ap-autofit.webp' | asset_url }}" alt="AutoFit AI" width="169" height="36" loading="lazy">
+        {% render 'cm-ap-img', image: section.settings.autofit_logo, asset: 'cm-v2-ap-autofit.webp', width: 169, height: 36, widths: '169, 338', sizes: '169px', alt: 'AutoFit AI' %}
         <span>{{ section.settings.autofit_text | escape }}</span>
       </a>
       <a class="cmv2-apcard cmv2-apcard--pim" href="{{ section.settings.pim_link | default: '/pages/pim-plus' }}">
         {% render 'cm-ap-rings' %}
-        <img src="{{ 'cm-v2-ap-pim.webp' | asset_url }}" alt="PIM Plus" width="126" height="40" loading="lazy">
+        {% render 'cm-ap-img', image: section.settings.pim_logo, asset: 'cm-v2-ap-pim.webp', width: 126, height: 40, widths: '126, 252', sizes: '126px', alt: 'PIM Plus' %}
         <span>{{ section.settings.pim_text | escape }}</span>
       </a>
     </div>
@@ -34,8 +34,10 @@
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "inline_richtext", "id": "text", "label": "Text" },
     { "type": "header", "content": "Product cards" },
+    { "type": "image_picker", "id": "autofit_logo", "label": "AutoFit AI logo" },
     { "type": "text", "id": "autofit_text", "label": "AutoFit AI text" },
     { "type": "url", "id": "autofit_link", "label": "AutoFit AI link" },
+    { "type": "image_picker", "id": "pim_logo", "label": "PIM Plus logo" },
     { "type": "text", "id": "pim_text", "label": "PIM Plus text" },
     { "type": "url", "id": "pim_link", "label": "PIM Plus link" }
   ],

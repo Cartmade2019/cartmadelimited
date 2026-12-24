@@ -1,0 +1,52 @@
+{% doc %}
+  Image of an auto parts section. Uses the picture picked in the editor (Shopify Files) in several sizes, so phones
+  load a small file and sharp screens a large one. Falls back to a theme asset while nothing is picked.
+
+  @param {object} [image] - Image from an image_picker setting.
+  @param {string} asset - File name of the fallback theme asset.
+  @param {number} width - Width attribute of the img tag.
+  @param {number} height - Height attribute of the img tag.
+  @param {string} widths - Widths to offer, for example '400, 800'.
+  @param {string} sizes - The sizes attribute.
+  @param {string} [alt] - Alt text. Empty for decorative images.
+  @param {string} [class] - Class on the img tag.
+  @param {boolean} [slide] - Set to true inside sliders, so that dragging moves the slider and not the image.
+
+  @example
+  {% render 'cm-ap-img', image: block.settings.shot, asset: 'photo.webp', width: 558, height: 420, widths: '400, 800', sizes: '400px' %}
+{% enddoc %}
+{%- liquid
+  assign alt = alt | default: ''
+  if slide
+    assign draggable = 'false'
+  endif
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: image.width
+    | image_tag:
+      width: width,
+      height: height,
+      widths: widths,
+      sizes: sizes,
+      alt: alt,
+      class: class,
+      loading: 'lazy',
+      draggable: draggable
+  }}
+{%- else -%}
+  <img
+    {% if class != blank %}
+      class="{{ class }}"
+    {% endif %}
+    src="{{ asset | asset_url }}"
+    alt="{{ alt | escape }}"
+    width="{{ width }}"
+    height="{{ height }}"
+    loading="lazy"
+    {% if slide %}
+      draggable="false"
+    {% endif %}
+  >
+{%- endif -%}

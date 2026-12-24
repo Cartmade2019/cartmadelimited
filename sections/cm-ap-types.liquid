@@ -19,14 +19,10 @@
       {%- for block in section.blocks -%}
         {%- capture href -%}{%- render 'cm-ap-href', target: block.settings.target, section_id: section.id -%}{%- endcapture -%}
         <li class="swiper-slide cmv2-aptype" {{ block.shopify_attributes }}>
-          <img
-            src="{{ 'cm-v2-ap-type-' | append: block.settings.image_name | append: '.webp' | asset_url }}"
-            alt=""
-            width="569"
-            height="310"
-            loading="lazy"
-            draggable="false"
-          >
+          {%- liquid
+            assign photo_asset = 'cm-v2-ap-type-' | append: block.settings.image_name | append: '.webp'
+            render 'cm-ap-img', image: block.settings.photo, asset: photo_asset, width: 569, height: 310, widths: '380, 570, 800, 1140', sizes: '(min-width: 1600px) 569px, (min-width: 1280px) 33vw, (min-width: 768px) 48vw, 85vw', slide: true
+          -%}
           <div class="cmv2-aptype__body">
             <h3>{{ block.settings.title | escape }}</h3>
             <p class="cmv2-aptype__question">
@@ -73,10 +69,11 @@
       "name": "Store type",
       "settings": [
         { "type": "text", "id": "title", "label": "Title" },
+        { "type": "image_picker", "id": "photo", "label": "Photo", "info": "1140 × 620 px." },
         {
           "type": "select",
           "id": "image_name",
-          "label": "Photo",
+          "label": "Photo when none is picked",
           "options": [
             { "value": "replacement", "label": "Replacement parts" },
             { "value": "performance", "label": "Performance" },

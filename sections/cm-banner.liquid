@@ -11,7 +11,7 @@
         <div class="cmv2-hero__headline">
           <div class="cmv2-hero__badge">
             {%- if section.settings.badge != blank -%}
-              {{ section.settings.badge | image_url: width: 264 | image_tag: width: 108, height: 56, alt: section.settings.badge.alt, loading: 'eager', class: 'cmv2-hero__badge-mark' }}
+              {{ section.settings.badge | image_url: width: 324 | image_tag: widths: '108, 216, 324', sizes: '108px', width: 108, height: 56, alt: section.settings.badge.alt, loading: 'eager', class: 'cmv2-hero__badge-mark' }}
             {%- else -%}
               <img src="{{ 'cm-shopify-select-partner.png' | asset_url }}" width="108" height="56" alt="Shopify Select Partner" class="cmv2-hero__badge-mark">
             {%- endif -%}
@@ -28,7 +28,7 @@
                 {%- for block in section.blocks -%}
                   {%- if block.settings.image != blank -%}
                     <span class="cmv2-hero__avatar" {{ block.shopify_attributes }}>
-                      {{ block.settings.image | image_url: width: 96, height: 96, crop: 'center' | image_tag: width: 44, height: 44, alt: '', loading: 'eager' }}
+                      {{ block.settings.image | image_url: width: 88, height: 88, crop: 'center' | image_tag: widths: '44, 88', sizes: '44px', width: 44, height: 44, alt: '', loading: 'eager' }}
                     </span>
                   {%- endif -%}
                 {%- endfor -%}

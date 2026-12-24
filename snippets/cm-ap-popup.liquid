@@ -44,14 +44,14 @@
         <h2 class="cmv2-apcase__title" id="{{ id }}-title">{{ s.title | escape }}</h2>
         <p class="cmv2-apcase__lead">{{ lead | escape }}</p>
         <div class="cmv2-apcase__store">
-          <img
-            class="cmv2-apcase__logo{% if s.logo_cover %} cmv2-apcase__logo--cover{% endif %}"
-            src="{{ 'cm-v2-ap-logo-' | append: s.key | append: '.webp' | asset_url }}"
-            alt=""
-            width="136"
-            height="52"
-            loading="lazy"
-          >
+          {%- liquid
+            assign logo_asset = 'cm-v2-ap-logo-' | append: s.key | append: '.webp'
+            assign logo_class = 'cmv2-apcase__logo'
+            if s.logo_cover
+              assign logo_class = logo_class | append: ' cmv2-apcase__logo--cover'
+            endif
+            render 'cm-ap-img', image: s.logo, asset: logo_asset, width: 136, height: 52, widths: '136, 272, 408', sizes: '136px', class: logo_class
+          -%}
           <p class="cmv2-apcase__domain">
             <b>{{ domain | escape }}</b>
             <span>{{ s.meta | default: 'Shopify · AutoFit AI vehicle fitment' | escape }}</span>
@@ -79,13 +79,15 @@
       </nav>
 
       <div class="cmv2-apcase__media">
-        <img
-          src="{{ 'cm-v2-ap-mock-' | append: s.key | append: '.webp' | asset_url }}"
-          alt="{{ s.title | escape }} store on a laptop and a phone"
-          width="1040"
-          height="{% if full %}613{% else %}587{% endif %}"
-          loading="lazy"
-        >
+        {%- liquid
+          assign mock_asset = 'cm-v2-ap-mock-' | append: s.key | append: '.webp'
+          assign mock_alt = s.title | append: ' store on a laptop and a phone'
+          assign mock_height = 587
+          if full
+            assign mock_height = 613
+          endif
+          render 'cm-ap-img', image: s.mockup, asset: mock_asset, width: 1040, height: mock_height, widths: '480, 760, 1040, 1560, 2080', sizes: '(min-width: 1200px) 1040px, 92vw', alt: mock_alt
+        -%}
       </div>
 
       <section class="cmv2-apcase__part" id="{{ id }}-1">

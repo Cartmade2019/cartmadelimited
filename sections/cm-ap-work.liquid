@@ -1,8 +1,8 @@
 {%- comment -%}
   Auto parts page: store gallery with category filters, a client review and the case study popups
   (Figma: Service – Autoparts Solution v3 › 04 Our work, and "Case study popup – …").
-  Every "Store" block can be a gallery card, a popup or both. Images come from theme assets named after the store
-  key: cm-v2-ap-store-<key>, cm-v2-ap-mock-<key> and cm-v2-ap-logo-<key>.
+  Every "Store" block can be a gallery card, a popup or both. The images are picked per store (Shopify Files); a
+  theme asset named after the store key is only the fallback.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
@@ -74,15 +74,11 @@
             <div class="cmv2-apstore__browser" aria-hidden="true">
               <i></i><i></i><i></i><span>{{ block.settings.domain | escape }}</span>
             </div>
-            <img
-              class="cmv2-apstore__shot"
-              src="{{ 'cm-v2-ap-store-' | append: block.settings.key | append: '.webp' | asset_url }}"
-              alt="{{ block.settings.title | escape }} home page"
-              width="558"
-              height="577"
-              loading="lazy"
-              draggable="false"
-            >
+            {%- liquid
+              assign shot_asset = 'cm-v2-ap-store-' | append: block.settings.key | append: '.webp'
+              assign shot_alt = block.settings.title | append: ' home page'
+              render 'cm-ap-img', image: block.settings.shot, asset: shot_asset, width: 558, height: 420, widths: '360, 560, 800, 1160', sizes: '(min-width: 1600px) 558px, (min-width: 768px) 440px, 85vw', alt: shot_alt, class: 'cmv2-apstore__shot', slide: true
+            -%}
             <div class="cmv2-apstore__body">
               <p class="cmv2-aptag">{{ block.settings.tag | escape }}</p>
               <h3 class="cmv2-apstore__title">{{ block.settings.title | escape }}</h3>
@@ -118,7 +114,14 @@
       <span>{{ section.settings.jump_label | escape }}</span>
       {%- for block in cards -%}
         {%- if block.settings.in_gallery -%}
-          <button type="button" data-ap-jump="{{ block.settings.key | escape }}">{{ block.settings.title | escape }}</button>
+          <button
+            type="button"
+            data-ap-jump="{{ block.settings.key | escape }}"
+            data-ap-open="{{ block.settings.key | escape }}"
+            aria-haspopup="dialog"
+          >
+            {{- block.settings.title | escape -}}
+          </button>
         {%- endif -%}
       {%- endfor -%}
     </div>
@@ -128,7 +131,7 @@
     <div class="cmv2-container">
       <figure class="cmv2-apreview">
         <figcaption>
-          <img src="{{ 'cm-v2-ap-review-gbracing.webp' | asset_url }}" alt="" width="104" height="48" loading="lazy">
+          {% render 'cm-ap-img', image: section.settings.review_logo, asset: 'cm-v2-ap-review-gbracing.webp', width: 112, height: 48, widths: '112, 224', sizes: '112px' %}
           <span>
             {{ section.settings.review_author | escape }}
             <small>{{ section.settings.review_company | escape }}</small>
@@ -177,7 +180,8 @@
     { "type": "textarea", "id": "review", "label": "Review", "info": "Without quote marks. Leave empty to hide." },
     { "type": "text", "id": "review_topic", "label": "Text beside the stars" },
     { "type": "text", "id": "review_author", "label": "Name" },
-    { "type": "text", "id": "review_company", "label": "Company" }
+    { "type": "text", "id": "review_company", "label": "Company" },
+    { "type": "image_picker", "id": "review_logo", "label": "Logo", "info": "224 px wide or more." }
   ],
   "blocks": [
     {
@@ -185,7 +189,8 @@
       "name": "Store",
       "settings": [
         { "type": "text", "id": "title", "label": "Name" },
-        { "type": "text", "id": "key", "label": "Key", "info": "Used in the image file names, for example krovor." },
+        { "type": "text", "id": "key", "label": "Key", "info": "Links the card, the popup and the store buttons, for example krovor." },
+        { "type": "image_picker", "id": "shot", "label": "Home page picture", "info": "1160 × 874 px. Only the top part of taller pictures is shown." },
         { "type": "text", "id": "domain", "label": "Domain shown" },
         { "type": "url", "id": "link", "label": "Store link" },
         { "type": "text", "id": "tag", "label": "Category" },
@@ -195,6 +200,8 @@
         { "type": "checkbox", "id": "card_popup", "label": "Card button opens the case study", "default": false },
         { "type": "text", "id": "card_label", "label": "Case study button label", "info": "Leave empty for \"Read case study\"." },
         { "type": "header", "content": "Popup" },
+        { "type": "image_picker", "id": "mockup", "label": "Laptop and phone picture", "info": "2080 px wide." },
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "272 px wide or more." },
         { "type": "text", "id": "meta", "label": "Line under the domain" },
         { "type": "checkbox", "id": "logo_cover", "label": "Logo fills its box", "default": false },
         { "type": "text", "id": "next_key", "label": "Next project (key)" },

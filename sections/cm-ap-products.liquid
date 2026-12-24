@@ -20,9 +20,9 @@
           <p class="cmv2-approd__kind">{{ block.settings.kind | escape }}</p>
           <h3>
             {%- if block.settings.product == 'pim' -%}
-              <img src="{{ 'cm-v2-ap-pim.webp' | asset_url }}" alt="PIM Plus" width="176" height="56" loading="lazy">
+              {% render 'cm-ap-img', image: block.settings.logo, asset: 'cm-v2-ap-pim.webp', width: 176, height: 56, widths: '176, 352', sizes: '176px', alt: 'PIM Plus' %}
             {%- else -%}
-              <img src="{{ 'cm-v2-ap-autofit.webp' | asset_url }}" alt="AutoFit AI" width="263" height="56" loading="lazy">
+              {% render 'cm-ap-img', image: block.settings.logo, asset: 'cm-v2-ap-autofit.webp', width: 263, height: 56, widths: '263, 526', sizes: '263px', alt: 'AutoFit AI' %}
             {%- endif -%}
           </h3>
           <p class="cmv2-approd__text">{{ block.settings.text | escape }}</p>
@@ -73,6 +73,7 @@
           ],
           "default": "autofit"
         },
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
         { "type": "text", "id": "kind", "label": "Small title" },
         { "type": "text", "id": "text", "label": "Text" },
         { "type": "textarea", "id": "features", "label": "Features", "info": "One per line." },

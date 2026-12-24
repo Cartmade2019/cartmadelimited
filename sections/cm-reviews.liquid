@@ -94,7 +94,7 @@
                     {{
                       b.company_image
                       | image_url: width: 96, height: 96, crop: 'center'
-                      | image_tag: width: 48, height: 48, alt: b.client, loading: 'lazy', class: 'cmv2-review__logo'
+                      | image_tag: widths: '48, 96', sizes: '48px', width: 48, height: 48, alt: b.client, loading: 'lazy', class: 'cmv2-review__logo'
                     }}
                   {%- endif -%}
                   <div>
