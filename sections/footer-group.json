@@ -22,7 +22,7 @@
         "menu": "footer",
         "copyright": "Cartmade Limited. All Rights Reserved.",
         "legal_menu": "legal",
-        "logo": "shopify://shop_images/cartmade-footer-color.png"
+        "logo": "shopify://shop_images/cartmade-logo-footer.svg"
       },
       "blocks": {
         "london": {

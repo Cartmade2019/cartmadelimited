@@ -1707,6 +1707,29 @@
   object-position: top;
 }
 
+.cm-scope .cmv2-apstore__media {
+  position: relative;
+  flex: none;
+}
+
+.cm-scope .cmv2-apstore__media :is(img, svg) {
+  display: block;
+}
+
+.cm-scope .cmv2-apstore__service {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--v2-border);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--v2-heading);
+}
+
 .cm-scope .cmv2-apstore__body {
   flex: 1;
   display: flex;
@@ -1904,6 +1927,11 @@
 
   .cm-scope .cmv2-apgallery__view .cmv2-apgallery__track .cmv2-apstore {
     --ap-card: 360px;
+  }
+
+  .cm-scope .cmv2-apstore__service {
+    bottom: 16px;
+    left: 16px;
   }
 
   .cm-scope .cmv2-apstore__title {

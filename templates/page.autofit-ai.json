@@ -409,6 +409,7 @@
           "settings": {
             "featured": false,
             "quote": "Great plugin & hats off to the support team.",
+            "logo": "shopify://shop_images/cartmade-review-logo-axess.webp",
             "logo_asset": "cm-v2-autofit-review-axess.png",
             "initial": "",
             "name": "Axess Online Shop",
@@ -421,6 +422,7 @@
           "settings": {
             "featured": false,
             "quote": "Great look up app.",
+            "logo": "shopify://shop_images/cartmade-review-logo-car-panels-direct.webp",
             "logo_asset": "cm-v2-autofit-review-carpanels.png",
             "initial": "",
             "name": "Carpanelsdirect",
@@ -676,6 +678,7 @@
         "product_1": {
           "type": "product",
           "settings": {
+            "logo": "shopify://shop_images/cartmade-logo-wise24.webp",
             "logo_asset": "cm-v2-prod-wordmark-wise24.png",
             "logo_width": 90,
             "logo_height": 40,
@@ -689,6 +692,7 @@
         "product_2": {
           "type": "product",
           "settings": {
+            "logo": "shopify://shop_images/cartmade-logo-pim-plus.webp",
             "logo_asset": "cm-v2-prod-wordmark-pim.png",
             "logo_width": 128,
             "logo_height": 40,

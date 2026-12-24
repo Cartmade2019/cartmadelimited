@@ -19,7 +19,7 @@
         "photo_2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/table-tennis-opti.webp",
+            "image": "shopify://shop_images/cartmade-team-table-tennis.webp",
             "alt": "A team member playing table tennis"
           }
         },
@@ -54,7 +54,7 @@
         "photo_7": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Cartmadedevs-opti.webp",
+            "image": "shopify://shop_images/cartmade-team-developers.webp",
             "alt": "Two developers sharing a sofa"
           }
         }

@@ -94,6 +94,9 @@
             if full
               assign mock_height = 613
             endif
+            if s.mockup != blank
+              assign mock_height = 1040 | divided_by: s.mockup.aspect_ratio | round
+            endif
             render 'cm-ap-img', image: s.mockup, asset: mock_asset, width: 1040, height: mock_height, widths: '480, 760, 1040, 1560, 2080', sizes: '(min-width: 1200px) 1040px, 92vw', alt: mock_alt
           -%}
         </div>

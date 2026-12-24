@@ -14,7 +14,8 @@
     "header": {
       "type": "cm-header",
       "settings": {
-        "logo_width": 196,
+        "logo": "shopify://shop_images/cartmade-logo-header.svg",
+        "logo_width": 176,
         "menu": "main-menu",
         "mega_text": "Ready to tell us about your project?",
         "mega_label": "Get in touch",
