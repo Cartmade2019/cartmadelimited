@@ -1,11 +1,15 @@
 {%- comment -%}
-  Port of single.php (Blog Post Detail Template): gradient header with categories, date and author,
-  featured image, sticky "In this article" table of contents (built by cm-wp.js from the post's h2s),
-  post body, topic tags, previous/next links, CTA strip and related articles.
+  Blog post in the v2 design. Figma has no blog frame, so it follows the legal pages: their dark hero and sticky
+  "On this page" menu (cm-v2-legal.css, cm-v2-toc.js), with the featured image, post meta, topics, previous / next
+  posts, a call to action and related articles added (cm-v2-blog.css).
 
   WordPress kept categories and tags apart; on Shopify both are article tags. Tags listed in the
   "Category tags" setting are shown as categories in the header, the rest as "Topics" under the post.
+  The menu lists the post's h2 headings; the loop below gives each one an id to link to.
 {%- endcomment -%}
+{{ 'cm-v2-legal.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-blog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cm-v2-toc.js' | asset_url }}" defer="defer"></script>
 {%- liquid
   assign category_names = section.settings.category_tags | newline_to_br | split: '<br />'
   assign categories = ''
@@ -30,218 +34,244 @@
 
   assign author_position = article.metafields.custom.author_position.value
   assign author_link = article.metafields.custom.author_link.value
-  assign arrow = 'cm-icon-arrowUp.svg'
 
-  assign older = blog.next_article
-  assign newer = blog.previous_article
+  # Shopify orders these by date going forward: previous_article is the older post
+  assign older = blog.previous_article
+  assign newer = blog.next_article
   assign older_url = older.url | default: older
   assign newer_url = newer.url | default: newer
+
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200.0 | ceil | at_least: 1
+  assign toc_title = section.settings.toc_title | default: 'In this article'
+
+  assign toc_titles = ''
+  assign toc_ids = '|||'
+  assign chunks = article.content | split: '<h2'
+-%}
+{%- capture post_html -%}
+  {%- for chunk in chunks -%}
+    {%- liquid
+      assign heading = ''
+      if chunk contains '</h2>'
+        assign heading = chunk | split: '</h2>' | first | prepend: '<h2' | strip_html | strip
+      endif
+      if heading != blank
+        assign anchor = heading | handleize
+        assign probe = anchor | prepend: '|||' | append: '|||'
+        if anchor == blank or toc_ids contains probe
+          assign anchor = anchor | append: '-' | append: forloop.index | prepend: 'part-'
+        endif
+        assign toc_ids = toc_ids | append: anchor | append: '|||'
+        assign toc_titles = toc_titles | append: heading | append: '|||'
+        echo '<h2 id="' | append: anchor | append: '"' | append: chunk
+      elsif chunk contains '</h2>'
+        echo '<h2' | append: chunk
+      else
+        echo chunk
+      endif
+    -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign post_html = post_html | replace: '<table', '<div class="cmv2-article__table" tabindex="0"><table' | replace: '</table>', '</table></div>'
+  assign toc_titles = toc_titles | split: '|||'
+  assign toc_ids = toc_ids | remove_first: '|||' | split: '|||'
 -%}
 
-<div class="cm-page--blog-detail-page">
+<div class="cm-page--blog-post">
   <article id="post-{{ article.id }}">
-    <section class="detail-header-section blue-gradient-bg">
-      <div class="custom-container">
-        <div class="pt-110 pb-40 mw-800 margin-auto text-center">
-          <h1 style="margin-bottom: 20px;">{{ article.title | escape }}</h1>
-
-          {%- if categories.size > 0 -%}
-            <div
-              class="post-tags pt-10"
-              style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding-bottom: 30px;"
-            >
-              <span class="text-white">Categories: </span>
-              {%- for tag in categories -%}
-                <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="tag-link" style="text-decoration: none;">
-                  {{- tag | escape -}}
+    <header class="cmv2-legal-hero cmv2-legal-hero--center cmv2-article-hero">
+      <div class="cmv2-container cmv2-legal-hero__content">
+        <nav class="cmv2-legal-hero__crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>
+            {%- if categories.size > 0 -%}
+              <li>
+                {%- comment -%} no space before the link: it would show after the "/" {%- endcomment -%}
+                <a class="cmv2-article-hero__category" href="{{ blog.url }}/tagged/{{ categories.first | handle }}">
+                  {{- categories.first | escape -}}
                 </a>
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-
-          <div class="post-meta text-white pb-3">
-            <span>Published on {{ article.published_at | date: '%B %-d, %Y' }}</span>
-            <span style="margin: 0 10px;">|</span>
-            <span
-              >By
+              </li>
+            {%- endif -%}
+          </ol>
+        </nav>
+        <h1 class="cmv2-legal-hero__title">{{ article.title | escape }}</h1>
+        <ul class="cmv2-legal-hero__pills" role="list">
+          <li class="cmv2-legal-hero__pill">
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{- article.published_at | date: '%B %-d, %Y' -}}
+            </time>
+          </li>
+          <li class="cmv2-legal-hero__pill">{{ minutes }} min read</li>
+          <li class="cmv2-legal-hero__pill">
+            <span>
+              By
               {% if author_link != blank -%}
-                <a href="{{ author_link }}" target="_blank" rel="noopener noreferrer" class="text-white">
-                  {{- article.author | escape -}}
-                </a>
+                <a href="{{ author_link }}" target="_blank" rel="noopener noreferrer">{{ article.author | escape }}</a>
               {%- else -%}
-                <span class="text-white">{{ article.author | escape }}</span>
-              {%- endif %}
-              {% if author_position != blank -%}
-                <small>- {{ author_position | escape }}</small>
+                {{- article.author | escape -}}
               {%- endif -%}
+              {%- if author_position != blank -%}, {{ author_position | escape }}{%- endif -%}
             </span>
-          </div>
-        </div>
+          </li>
+        </ul>
         {%- if article.image -%}
-          <div class="detail-media-section">
-            <div class="mw-1000 margin-auto image-item image-web-accessiblity">
-              {{
-                article.image
-                | image_url: width: 2000
-                | image_tag:
-                  class: 'w-100',
-                  style: 'border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);object-fit: cover;',
-                  loading: 'eager',
-                  fetchpriority: 'high',
-                  widths: '600, 900, 1200, 1600, 2000',
-                  sizes: '(min-width: 1100px) 1000px, 100vw',
-                  alt: article.image.alt
-                  | default: article.title
-              }}
-            </div>
+          <div class="cmv2-article-hero__media">
+            {{
+              article.image
+              | image_url: width: 2000
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                widths: '600, 900, 1200, 1600, 2000',
+                sizes: '(min-width: 1280px) 1100px, 100vw',
+                alt: article.image.alt
+                | default: article.title
+            }}
           </div>
         {%- endif -%}
       </div>
-    </section>
+    </header>
 
-    <section class="detail-body-section pb-60">
-      <div class="custom-container pt-0">
-        <div class="blog-layout-grid margin-auto">
-          <aside class="post-sidebar-col">
-            <div class="sticky-toc-wrapper">
-              <h2 class="toc-title">{{ section.settings.toc_title | escape }}</h2>
-              <nav id="table-of-contents" aria-label="{{ section.settings.toc_title | escape }}"></nav>
-            </div>
-          </aside>
+    <div class="cmv2-legal cmv2-article">
+      <div class="cmv2-container">
+        <div class="cmv2-legal__layout{% if toc_titles.size == 0 %} cmv2-legal__layout--no-toc{% endif %}">
+          {%- if toc_titles.size > 0 -%}
+            <nav class="cmv2-legal__toc" aria-label="{{ toc_title | escape }}" data-legal-toc>
+              <button
+                type="button"
+                class="cmv2-legal__toc-toggle"
+                aria-expanded="false"
+                aria-controls="ArticleToc-{{ section.id }}"
+              >
+                <span class="cmv2-legal__toc-label">{{ toc_title | escape }}</span>
+                <span class="cmv2-legal__toc-current" data-legal-current>{{ toc_titles.first }}</span>
+                <svg class="cmv2-legal__toc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                  <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="cmv2-legal__toc-panel" id="ArticleToc-{{ section.id }}">
+                <p class="cmv2-legal__toc-title">{{ toc_title | escape }}</p>
+                <ol class="cmv2-legal__toc-links" role="list">
+                  {%- for title in toc_titles -%}
+                    <li>
+                      <a class="cmv2-legal__toc-link" href="#{{ toc_ids[forloop.index0] }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                        {{- title -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ol>
+              </div>
+            </nav>
+          {%- endif -%}
 
-          <div class="post-content-col">
-            <div class="dynamic-wp-content">
-              {{ article.content }}
-            </div>
+          <div class="cmv2-legal__article">
+            <div class="cmv2-article__rte">{{ post_html }}</div>
 
             {%- if topics.size > 0 -%}
-              <div class="post-content-tags pt-40">
-                <div class="seo-tags-wrapper">
-                  <span class="tags-title">Topics:</span>
-                  <div class="tags-inline-list">
-                    {%- for tag in topics -%}
-                      <a href="{{ blog.url }}/tagged/{{ tag | handle }}" rel="tag">{{ tag | escape }}</a>
-                      {%- unless forloop.last %} {% endunless -%}
-                    {%- endfor -%}
-                  </div>
-                </div>
-              </div>
-            {%- endif -%}
-          </div>
-        </div>
-
-        <div
-          class="mw-800 margin-auto post-navigation-footer pt-60"
-          style="border-top: 1px solid #eee; display: flex; justify-content: space-between; margin-top: 40px;"
-        >
-          <div class="prev-link text-grey">
-            {%- if older_url != blank -%}
-              <a href="{{ older_url }}" rel="prev">&laquo; Previous Post</a>
-            {%- endif -%}
-          </div>
-          <div class="common-btn display-inline back-to-blog">
-            <a href="{{ blog.url }}">Back to Blog</a>
-          </div>
-          <div class="next-link text-grey">
-            {%- if newer_url != blank -%}
-              <a href="{{ newer_url }}" rel="next">Next Post &raquo;</a>
-            {%- endif -%}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {%- if section.settings.cta_text != blank -%}
-      <section class="blog-cta-strip">
-        <div class="custom-container">
-          <div class="blog-cta-inner flex items-center justify-between gap-3">
-            <p class="blog-cta-title text-white font-400">{{ section.settings.cta_text | escape }}</p>
-            {%- if section.settings.cta_label != blank -%}
-              <div class="common-button">
-                <a href="{{ section.settings.cta_link | default: '/pages/contact-us' }}">
-                  {{ section.settings.cta_label | escape }}
-                  {% render 'cm-svg', name: arrow, width: 12 %}
-                </a>
-              </div>
-            {%- endif -%}
-          </div>
-        </div>
-      </section>
-    {%- endif -%}
-
-    {%- liquid
-      # Same rule as WP: the 3 newest other posts sharing a category; any post when it has none.
-      assign related_count = 0
-    -%}
-    <section class="related-posts-section pb-80 pt-40 bg-lightGrey">
-      <div class="custom-container">
-        <div class="mw-1200 margin-auto">
-          <div class="related-section-header pb-4">
-            <h2 class="related-section-title">Related Articles</h2>
-          </div>
-
-          {%- capture related_cards -%}
-            {%- for item in blog.articles limit: 50 -%}
-              {%- if item.id == article.id or related_count >= 3 -%}{%- continue -%}{%- endif -%}
-              {%- liquid
-                assign match = false
-                if categories.size == 0
-                  assign match = true
-                else
-                  for tag in categories
-                    if item.tags contains tag
-                      assign match = true
-                      break
-                    endif
-                  endfor
-                endif
-              -%}
-              {%- if match -%}
-                {%- assign related_count = related_count | plus: 1 -%}
-                <article class="blog-card">
-                  {%- if item.image -%}
-                    <div class="image-item">
-                      <a href="{{ item.url }}">
-                        {{
-                          item.image
-                          | image_url: width: 768
-                          | image_tag:
-                            class: 'w-100',
-                            loading: 'lazy',
-                            widths: '384, 576, 768',
-                            sizes: '(min-width: 992px) 380px, (min-width: 641px) 50vw, 100vw',
-                            alt: item.image.alt
-                            | default: item.title
-                        }}
+              <div class="cmv2-article__topics">
+                <h2 class="cmv2-article__topics-title">Topics</h2>
+                <ul role="list">
+                  {%- for tag in topics -%}
+                    <li>
+                      <a class="cmv2-article__topic" href="{{ blog.url }}/tagged/{{ tag | handle }}" rel="tag">
+                        {{- tag | escape -}}
                       </a>
-                    </div>
-                  {%- endif -%}
-                  <div class="blog-content">
-                    <span class="text-black text-16">{{ item.published_at | date: '%B %-d, %Y' }}</span>
-                    <h3>
-                      <a href="{{ item.url }}">{{ item.title | escape }}</a>
-                    </h3>
-                    <p>{{ item.excerpt_or_content | strip_html | truncatewords: 18, '...' }}</p>
-                  </div>
-                  <div class="common-button black-btn pt-20">
-                    <a href="{{ item.url }}">Read Article</a>
-                  </div>
-                </article>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endcapture -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
 
-          {%- if related_count > 0 -%}
-            <div class="blog-grid related-grid">{{ related_cards }}</div>
-          {%- else -%}
-            <div class="no-related-posts text-center pt-20 pb-20">
-              <p class="empty-message">No related posts found.</p>
-            </div>
+  <nav class="cmv2-article-nav" aria-label="More posts">
+    <div class="cmv2-container cmv2-article-nav__row">
+      {%- if older_url != blank -%}
+        <a class="cmv2-article-nav__link" href="{{ older_url }}" rel="prev">
+          <span class="cmv2-article-nav__label">
+            {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 20 %}
+            Previous post
+          </span>
+          {%- if older.title != blank -%}
+            <span class="cmv2-article-nav__title">{{ older.title | escape }}</span>
           {%- endif -%}
+        </a>
+      {%- endif -%}
+      {%- if newer_url != blank -%}
+        <a class="cmv2-article-nav__link cmv2-article-nav__link--next" href="{{ newer_url }}" rel="next">
+          <span class="cmv2-article-nav__label">
+            Next post
+            {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 20 %}
+          </span>
+          {%- if newer.title != blank -%}
+            <span class="cmv2-article-nav__title">{{ newer.title | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </nav>
+
+  {%- if section.settings.cta_text != blank -%}
+    <section class="cmv2-article-cta">
+      <div class="cmv2-container">
+        <div class="cmv2-article-cta__card">
+          <p class="cmv2-article-cta__text">{{ section.settings.cta_text | escape }}</p>
+          {%- assign cta_link = section.settings.cta_link | default: '/pages/contact-us' -%}
+          {% render 'cm-button',
+            label: section.settings.cta_label,
+            url: cta_link,
+            class: 'cmv2-btn',
+            icon: 'cm-v2-icon-arrow-up-right.svg'
+          %}
         </div>
       </div>
     </section>
-  </article>
+  {%- endif -%}
+
+  {%- comment -%} Same rule as WordPress: the 3 newest other posts sharing a category; any post when it has none. {%- endcomment -%}
+  {%- assign related_count = 0 -%}
+  {%- capture related_cards -%}
+    {%- for item in blog.articles limit: 50 -%}
+      {%- if item.id == article.id or related_count >= 3 -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign match = false
+        if categories.size == 0
+          assign match = true
+        else
+          for tag in categories
+            if item.tags contains tag
+              assign match = true
+              break
+            endif
+          endfor
+        endif
+      -%}
+      {%- if match -%}
+        {%- assign related_count = related_count | plus: 1 -%}
+        <li>{% render 'cm-blog-card', article: item, categories: section.settings.category_tags %}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if related_count > 0 -%}
+    <section class="cmv2-section cmv2-related" aria-labelledby="Related-{{ section.id }}">
+      <div class="cmv2-container">
+        <div class="cmv2-head cmv2-related__head">
+          <h2 class="cmv2-h2" id="Related-{{ section.id }}">Related articles</h2>
+          <a class="cmv2-link" href="{{ blog.url }}">
+            View all posts
+            {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20 %}
+          </a>
+        </div>
+        <ul class="cmv2-blog__grid" role="list">{{ related_cards }}</ul>
+      </div>
+    </section>
+  {%- endif -%}
 </div>
 
 <script type="application/ld+json">

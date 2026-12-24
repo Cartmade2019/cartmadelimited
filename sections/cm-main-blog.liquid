@@ -1,169 +1,135 @@
 {%- comment -%}
-  Port of archive.php (Blog Archive Collection): "Our latest posts" header, post search,
-  category pills and a 9-per-page card grid. The WordPress AJAX category filter becomes plain
-  links to /blogs/<blog>/tagged/<category> (crawlable and shareable), and search uses the
+  Blog listing in the v2 design. Figma has no blog frame, so it follows the Portfolio listing: the same hero
+  (cm-v2-services-hero.css) with a post search in place of the button, category pills, then a card grid.
+  Categories are plain links to /blogs/<blog>/tagged/<category> (crawlable and shareable), and search uses the
   storefront search limited to articles.
 {%- endcomment -%}
-{%- liquid
-  assign category_names = section.settings.category_tags | newline_to_br | split: '<br />'
-  assign search_icon = '<svg width="64px" height="64px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" aria-hidden="true"><path d="M269.46,1163.45 C263.17,1163.45 258.071,1158.44 258.071,1152.25 C258.071,1146.06 263.17,1141.04 269.46,1141.04 C275.75,1141.04 280.85,1146.06 280.85,1152.25 C280.85,1158.44 275.75,1163.45 269.46,1163.45 L269.46,1163.45 Z M287.688,1169.25 L279.429,1161.12 C281.591,1158.77 282.92,1155.67 282.92,1152.25 C282.92,1144.93 276.894,1139 269.46,1139 C262.026,1139 256,1144.93 256,1152.25 C256,1159.56 262.026,1165.49 269.46,1165.49 C272.672,1165.49 275.618,1164.38 277.932,1162.53 L286.224,1170.69 C286.629,1171.09 287.284,1171.09 287.688,1170.69 C288.093,1170.3 288.093,1169.65 287.688,1169.25 L287.688,1169.25 Z" transform="translate(-256.000000, -1139.000000)" fill="#ffffff"></path></svg>'
--%}
-
-<div class="cm-page--blog-archive-page">
-  <section class="blog-section blue-gradient-bg pt-lg-0 pt-50">
-    <div class="custom-container">
-      <div class="pt-110 pb-80 mw-1200 margin-auto">
-        <div class="flex items-center justify-between flex-wrap-979 text-white gap-2 pb-lg-4 pb-3">
-          <div class="common-item w-50 pb-2-979">
-            <div class="small-title pb-2">
-              <p>{{ section.settings.small_title | escape }}</p>
-            </div>
-            <div class="main-title">
-              <h1 class="font-400">
-                {%- if current_tags -%}
-                  {{ current_tags.first | escape }}
-                {%- else -%}
-                  {{ section.settings.heading | escape }}
-                {%- endif -%}
-              </h1>
-            </div>
-          </div>
-          <div class="common-item w-50">
-            <div class="text-container">
-              <div class="text-item">{{ section.settings.text | escape }}</div>
-            </div>
-          </div>
+{{ 'cm-v2-services-hero.css' | asset_url | stylesheet_tag }}
+{{ 'cm-v2-blog.css' | asset_url | stylesheet_tag }}
+{%- assign category_names = section.settings.category_tags | newline_to_br | split: '<br />' -%}
+<div class="cm-page--blog">
+  <section class="cmv2-shero">
+    <div class="cmv2-container cmv2-shero__content">
+      <div class="cmv2-shero__row cmv2-shero__row--bottom">
+        <div class="cmv2-shero__headline">
+          {%- if section.settings.small_title != blank -%}
+            <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          {%- endif -%}
+          <h1 class="cmv2-shero__title{% if current_tags %} cmv2-blog__tag-title{% endif %}">
+            {%- if current_tags -%}
+              {{ current_tags.first | escape }}
+            {%- else -%}
+              {{ section.settings.heading | escape }}
+            {%- endif -%}
+          </h1>
         </div>
-
-        <div class="blog-header-filters pb-40">
-          <div class="search-form-wrap mw-600 margin-auto">
-            <form role="search" method="get" class="search-form" action="{{ routes.search_url }}">
-              <input type="hidden" name="type" value="article">
-              <input type="hidden" name="options[prefix]" value="last">
-              <div class="input-group" style="display: flex; gap: 10px;">
-                <label for="BlogSearch-{{ section.id }}" class="visually-hidden">Search blog posts</label>
-                <input
-                  type="search"
-                  id="BlogSearch-{{ section.id }}"
-                  class="search-field"
-                  placeholder="Search blog posts..."
-                  name="q"
-                >
-                <div class="common-button black-btn">
-                  <button type="submit" style="border: 0; background: transparent; padding: 0;" aria-label="Search">
-                    {{ search_icon }}
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <div class="blog-tags-cloud text-center pt-10">
-            <div class="tags-list ajax-filters" style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a
-                href="{{ blog.url }}"
-                class="tag-link{% unless current_tags %} active{% endunless %}"
-                style="text-decoration: none; padding: 5px 12px; border-radius: 20px;"
-                {% unless current_tags %}
-                  aria-current="page"
-                {% endunless %}
-                >All Posts</a
-              >
-              {%- for name in category_names -%}
-                {%- assign tag = name | strip -%}
-                {%- if tag == blank -%}{%- continue -%}{%- endif -%}
-                {%- unless blog.all_tags contains tag -%}{%- continue -%}{%- endunless -%}
-                {%- assign is_active = false -%}
-                {%- if current_tags contains tag -%}{%- assign is_active = true -%}{%- endif -%}
-                <a
-                  href="{{ blog.url }}/tagged/{{ tag | handle }}"
-                  class="tag-link{% if is_active %} active{% endif %}"
-                  style="text-decoration: none;"
-                  {% if is_active %}
-                    aria-current="page"
-                  {% endif %}
-                >
-                  {{- tag | escape -}}
-                </a>
-              {%- endfor -%}
-            </div>
-          </div>
-        </div>
-
-        <div id="blog-response-container">
-          <div id="blog-grid-inside">
-            {%- paginate blog.articles by 9 -%}
-              {%- if blog.articles.size > 0 -%}
-                <div class="blog-grid">
-                  {%- for article in blog.articles -%}
-                    <article class="blog-card">
-                      {%- if article.image -%}
-                        <div class="image-item">
-                          <a href="{{ article.url }}" tabindex="-1" aria-hidden="true">
-                            {{
-                              article.image
-                              | image_url: width: 768
-                              | image_tag:
-                                class: 'w-100',
-                                loading: 'lazy',
-                                widths: '384, 576, 768',
-                                sizes: '(min-width: 1200px) 370px, (min-width: 769px) 50vw, 100vw',
-                                alt: article.image.alt
-                                | default: article.title
-                            }}
-                          </a>
-                        </div>
-                      {%- endif -%}
-
-                      <div class="blog-content">
-                        <span class="text-black text-16">{{ article.published_at | date: '%B %-d, %Y' }}</span>
-                        <h3>
-                          <a href="{{ article.url }}">{{ article.title | escape }}</a>
-                        </h3>
-                        <p>{{ article.excerpt_or_content | strip_html | truncatewords: 20, '...' }}</p>
-                      </div>
-
-                      <div class="common-button black-btn pt-20">
-                        <a href="{{ article.url }}">
-                          Read Article<span class="visually-hidden">: {{ article.title | escape }}</span>
-                        </a>
-                      </div>
-                    </article>
-                  {%- endfor -%}
-                </div>
-
-                {%- if paginate.pages > 1 -%}
-                  <nav class="pagination-wrap text-center pt-50" aria-label="Blog pages">
-                    <ul class="page-numbers">
-                      {%- if paginate.previous -%}
-                        <li><a class="prev page-numbers" href="{{ paginate.previous.url }}">&laquo; Prev</a></li>
-                      {%- endif -%}
-                      {%- for part in paginate.parts -%}
-                        <li>
-                          {%- if part.is_link -%}
-                            <a class="page-numbers" href="{{ part.url }}">{{ part.title }}</a>
-                          {%- elsif part.title == paginate.current_page -%}
-                            <span aria-current="page" class="page-numbers current">{{ part.title }}</span>
-                          {%- else -%}
-                            <span class="page-numbers dots">{{ part.title }}</span>
-                          {%- endif -%}
-                        </li>
-                      {%- endfor -%}
-                      {%- if paginate.next -%}
-                        <li><a class="next page-numbers" href="{{ paginate.next.url }}">Next &raquo;</a></li>
-                      {%- endif -%}
-                    </ul>
-                  </nav>
-                {%- endif -%}
-              {%- else -%}
-                <div class="small-title text-center pt-40">
-                  <h3 class="text-black">No articles found matching your criteria.</h3>
-                </div>
-              {%- endif -%}
-            {%- endpaginate -%}
-          </div>
+        <div class="cmv2-shero__intro">
+          {%- if section.settings.text != blank -%}
+            <p class="cmv2-shero__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+          <form role="search" method="get" class="cmv2-blog__search" action="{{ routes.search_url }}">
+            <input type="hidden" name="type" value="article">
+            <input type="hidden" name="options[prefix]" value="last">
+            <label for="BlogSearch-{{ section.id }}" class="visually-hidden">Search blog posts</label>
+            <input
+              type="search"
+              id="BlogSearch-{{ section.id }}"
+              class="cmv2-blog__search-field"
+              placeholder="Search blog posts..."
+              name="q"
+              required
+            >
+            <button type="submit" class="cmv2-blog__search-button" aria-label="Search">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="m17.5 17.5-3.6-3.6m2-4.7a6.7 6.7 0 1 1-13.4 0 6.7 6.7 0 0 1 13.4 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="cmv2-section cmv2-blog" aria-label="{{ section.settings.heading | escape }}">
+    <div class="cmv2-container">
+      <nav class="cmv2-blog__filters" aria-label="Blog categories">
+        <ul role="list">
+          <li>
+            <a
+              href="{{ blog.url }}"
+              class="cmv2-blog__filter"
+              {% unless current_tags %}
+                aria-current="page"
+              {% endunless %}
+            >All posts</a>
+          </li>
+          {%- for name in category_names -%}
+            {%- assign tag = name | strip -%}
+            {%- if tag == blank -%}{%- continue -%}{%- endif -%}
+            {%- unless blog.all_tags contains tag -%}{%- continue -%}{%- endunless -%}
+            <li>
+              <a
+                href="{{ blog.url }}/tagged/{{ tag | handle }}"
+                class="cmv2-blog__filter"
+                {% if current_tags contains tag %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- tag | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      {%- paginate blog.articles by 9 -%}
+        {%- if blog.articles.size > 0 -%}
+          <h2 class="visually-hidden">Posts</h2>
+          <ul class="cmv2-blog__grid" role="list">
+            {%- for article in blog.articles -%}
+              <li>
+                {% render 'cm-blog-card', article: article, categories: section.settings.category_tags %}
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if paginate.pages > 1 -%}
+            <nav class="cmv2-blog__pages" aria-label="Blog pages">
+              <ul role="list">
+                {%- if paginate.previous -%}
+                  <li>
+                    <a class="cmv2-blog__page" href="{{ paginate.previous.url }}" rel="prev" aria-label="Previous page">
+                      {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 20 %}
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a class="cmv2-blog__page" href="{{ part.url }}" aria-label="Page {{ part.title }}">
+                        {{- part.title -}}
+                      </a>
+                    {%- elsif part.title == paginate.current_page -%}
+                      <span class="cmv2-blog__page" aria-current="page">{{ part.title }}</span>
+                    {%- else -%}
+                      <span class="cmv2-blog__dots">{{ part.title }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+                {%- if paginate.next -%}
+                  <li>
+                    <a class="cmv2-blog__page" href="{{ paginate.next.url }}" rel="next" aria-label="Next page">
+                      {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 20 %}
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- else -%}
+          <p class="cmv2-blog__empty">No articles found.</p>
+        {%- endif -%}
+      {%- endpaginate -%}
     </div>
   </section>
 </div>

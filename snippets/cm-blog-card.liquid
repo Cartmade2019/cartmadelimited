@@ -1,0 +1,55 @@
+{% doc %}
+  Blog post card: image, category and date, title, excerpt and a "Read article" link. Styles: assets/cm-v2-blog.css.
+
+  @param {object} article - The post.
+  @param {string} [categories] - Category tags, one per line; the first one the post has is shown.
+  @param {string} [loading] - Image loading, 'lazy' by default.
+
+  @example
+  {% render 'cm-blog-card', article: article, categories: section.settings.category_tags %}
+{% enddoc %}
+{%- liquid
+  assign category = ''
+  assign names = categories | newline_to_br | split: '<br />'
+  for name in names
+    assign clean = name | strip
+    if clean != blank and article.tags contains clean
+      assign category = clean
+      break
+    endif
+  endfor
+-%}
+<article class="cmv2-bcard">
+  {%- if article.image -%}
+    <div class="cmv2-bcard__media">
+      {{
+        article.image
+        | image_url: width: 1200
+        | image_tag:
+          loading: loading
+          | default: 'lazy',
+          widths: '384, 576, 768, 960, 1200',
+          sizes: '(min-width: 1920px) 560px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw',
+          alt: ''
+      }}
+    </div>
+  {%- endif -%}
+  <div class="cmv2-bcard__body">
+    <div class="cmv2-bcard__meta">
+      {%- if category != blank -%}
+        <span class="cmv2-bcard__category">{{ category | escape }}</span>
+      {%- endif -%}
+      <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{- article.published_at | date: '%B %-d, %Y' -}}
+      </time>
+    </div>
+    <h3 class="cmv2-bcard__title">
+      <a href="{{ article.url }}">{{ article.title | escape }}</a>
+    </h3>
+    <p class="cmv2-bcard__text">{{ article.excerpt_or_content | strip_html | truncatewords: 20, '...' }}</p>
+    <span class="cmv2-link cmv2-bcard__more" aria-hidden="true">
+      Read article
+      {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20 %}
+    </span>
+  </div>
+</article>
