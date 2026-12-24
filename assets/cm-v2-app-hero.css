@@ -170,6 +170,53 @@
   transform: translate(-50%, -50%) scale(1.08);
 }
 
+/* The YouTube player that replaces the picture once play is pressed */
+.cm-scope .cmv2-ahero__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* "Watch on YouTube" under the picture */
+.cm-scope a.cmv2-ahero__yt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 10px var(--v2-gutter) 0 auto;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cm-scope a.cmv2-ahero__yt:hover {
+  color: #0c4acc;
+}
+
+@media (min-width: 768px) {
+  .cm-scope a.cmv2-ahero__yt {
+    margin-right: 0;
+  }
+}
+
+/* Beside the copy it hangs below the picture, which stays centred */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ahero__visual {
+    position: relative;
+  }
+
+  .cm-scope a.cmv2-ahero__yt {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+  }
+}
+
 /* ---------- Logo marquee ---------- */
 .cm-scope .cmv2-ahero__brands {
   margin-top: 32px;
@@ -382,6 +429,60 @@
 
   .cm-scope .cmv2-ahero__visual {
     flex-basis: 1050px;
+  }
+}
+
+/* ---------- Desktop: hero and logo marquee together fill exactly one screen ----------
+   Logos sit at the bottom, extra height goes around the content. On shorter screens the spacing and the
+   player shrink first, then the text tightens, so the logos stay in view. */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: clamp(118px, 14.7vh, var(--ah-top)); /* clears the floating header */
+    padding-bottom: clamp(16px, 4vh, var(--ah-bottom));
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__body {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__visual {
+    max-width: max(440px, calc((100vh - 345px) * 16 / 9));
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__brands {
+    flex: none;
+    margin-top: clamp(18px, 4vh, 40px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__copy {
+    gap: 14px;
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) :is(p.cmv2-ahero__text, p.cmv2-ahero__label, p.cmv2-ahero__value) {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__field {
+    gap: 2px;
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) .cmv2-ahero__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) a.cmv2-ahero__btn {
+    padding-block: 12px;
+    font-size: 16px;
   }
 }
 

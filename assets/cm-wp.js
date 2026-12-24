@@ -470,6 +470,47 @@
     });
   }
 
+  /* Videos: [data-cm-video] links to YouTube play in place. The player loads only after the click;
+     without JavaScript, or for any other link, the video opens in a new tab as a normal link. */
+  function youtubeId(href) {
+    const url = new URL(href, window.location.href);
+    const host = url.hostname.replace(/^(www|m)\./, '');
+    let id = '';
+    if (host === 'youtu.be') id = url.pathname.slice(1);
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      id = url.searchParams.get('v') || (url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/) || [])[1] || '';
+    }
+    return /^[\w-]{11}$/.test(id) ? id : '';
+  }
+
+  function initVideos(root) {
+    root.querySelectorAll('[data-cm-video]').forEach((link) => {
+      if (link.dataset.cmReady) return;
+      link.dataset.cmReady = 'true';
+      link.addEventListener('click', (event) => {
+        const id = youtubeId(link.href);
+        if (!id || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+        player.title = link.textContent.trim() || 'Video';
+        player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
+        const frame = document.createElement('div');
+        frame.className = link.className;
+        frame.append(player);
+        link.replaceWith(frame);
+        player.focus();
+        // Opening the video on YouTube pauses the one in the page
+        frame.parentElement.querySelector('[data-cm-video-external]')?.addEventListener('click', () => {
+          const pause = JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] });
+          player.contentWindow?.postMessage(pause, 'https://www.youtube-nocookie.com');
+        });
+      });
+    });
+  }
+
   /* Image galleries: a thumbnail button shows the main image it controls */
   function initGalleries(root) {
     root.querySelectorAll('[data-cm-gallery]').forEach((gallery) => {
@@ -673,6 +714,7 @@
   }
 
   function init(root = document) {
+    initVideos(root);
     initNavigation(root);
     initAccordions(root);
     initLoadMore(root);
