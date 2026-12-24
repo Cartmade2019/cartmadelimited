@@ -176,7 +176,6 @@
             "in_gallery": true,
             "groups": "Body panels & repair",
             "card_popup": true,
-            "next_key": "custom-dynamics",
             "meta": "Shopify · 1 month project",
             "case_link": "/pages/portfolio/car-panels-direct-shopify-auto-parts-development",
             "popup_lead": "A Shopify store for OEM-quality crash repair parts, built around vehicle fitment so trade and DIY buyers find the exact part fast.",
@@ -203,7 +202,6 @@
             "in_gallery": true,
             "groups": "Motorcycles",
             "card_popup": true,
-            "next_key": "bcp-automotive",
             "logo_cover": true
           }
         },
@@ -219,7 +217,6 @@
             "in_gallery": true,
             "groups": "Body panels & repair",
             "card_popup": true,
-            "next_key": "axess",
             "meta": "Shopify · 2-month project",
             "case_link": "/pages/portfolio/bcp-automotive",
             "popup_lead": "A scalable, intelligent store for a large crash-repair parts catalogue, built to help customers pick the correct part for their vehicle.",
@@ -246,7 +243,6 @@
             "in_gallery": true,
             "groups": "Accessories & restoration",
             "card_popup": true,
-            "next_key": "standard-auto-part",
             "card_label": "Visit case study"
           }
         },
@@ -262,7 +258,6 @@
             "in_gallery": true,
             "groups": "Body panels & repair",
             "card_popup": true,
-            "next_key": "krovor",
             "logo_cover": true,
             "card_label": "Visit case study"
           }
@@ -279,7 +274,6 @@
             "in_gallery": true,
             "groups": "Motorcycles",
             "card_popup": true,
-            "next_key": "custom-vette-parts",
             "card_label": "Visit case study"
           }
         },
@@ -295,7 +289,6 @@
             "in_gallery": true,
             "groups": "Performance & diesel, Accessories & restoration",
             "card_popup": true,
-            "next_key": "guaranteed-auto-parts",
             "card_label": "Visit case study"
           }
         },
@@ -311,7 +304,6 @@
             "in_gallery": true,
             "groups": "Performance & diesel",
             "card_popup": true,
-            "next_key": "west-end-outdoors",
             "card_label": "Visit case study"
           }
         },
@@ -327,7 +319,6 @@
             "in_gallery": true,
             "groups": "Accessories & restoration",
             "card_popup": true,
-            "next_key": "hooroo-automotive-parts",
             "solutions": "The customer installed AutoFit AI – Year, Make, Model, and we developed a custom solution tailored to their specific business requirements.",
             "card_label": "Visit case study"
           }
@@ -344,7 +335,6 @@
             "in_gallery": true,
             "groups": "Body panels & repair, Accessories & restoration",
             "card_popup": true,
-            "next_key": "torque-monsta",
             "logo_cover": true,
             "card_label": "Visit case study"
           }
@@ -361,7 +351,6 @@
             "in_gallery": false,
             "groups": "Performance & diesel",
             "card_popup": true,
-            "next_key": "gbracing",
             "logo_cover": true,
             "meta": "Shopify · 3-month project",
             "case_link": "/pages/portfolio/torque-monsta",
@@ -389,7 +378,6 @@
             "in_gallery": false,
             "groups": "Motorcycles",
             "card_popup": true,
-            "next_key": "car-panels-direct",
             "meta": "Shopify · 2-month project",
             "case_link": "/pages/portfolio/gb-racing",
             "popup_lead": "A performance-driven Shopify experience for a world-class motorsport brand, built to perform as seamlessly as the products it sells.",

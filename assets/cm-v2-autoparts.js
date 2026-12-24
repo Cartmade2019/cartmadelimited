@@ -162,7 +162,7 @@
 
   let opener = null;
   function openDialog(key, trigger) {
-    const target = dialogs().find((dialog) => dialog.dataset.apDialog === key);
+    const target = dialogs().find((dialog) => key && [dialog.dataset.apDialog, dialog.dataset.apName].includes(key));
     if (!target || typeof target.showModal !== 'function') return false;
     const current = dialogs().find((dialog) => dialog.open);
     if (!current) opener = trigger;

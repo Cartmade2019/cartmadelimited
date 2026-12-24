@@ -7,6 +7,8 @@
   FAQs come from Content > Metaobjects > FAQ, filtered by an FAQ category handle (WP used "global").
 {%- endcomment -%}
 {{ 'cm-v2-faq.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Without paginate Shopify returns only the first 50 entries {%- endcomment -%}
+{%- paginate metaobjects.faq.values by 250 -%}
 {%- liquid
   assign category = section.settings.category | strip
   assign visible = section.settings.visible
@@ -161,6 +163,7 @@
     }
   </script>
 {%- endif -%}
+{%- endpaginate -%}
 
 {% schema %}
 {
@@ -185,7 +188,7 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact us" },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to /pages/contact-us." },
-    { "type": "metaobject_list", "id": "faqs", "metaobject_type": "faq", "limit": 50, "label": "FAQs", "info": "Pick and order FAQs. Leave empty to use the category below." },
+    { "type": "metaobject_list", "id": "faqs", "metaobject_type": "faq", "limit": 50, "label": "FAQs", "info": "Pick FAQs and drag to change their order. Leave empty to use the category below: new ones then appear by themselves." },
     { "type": "text", "id": "category", "label": "FAQ category handle", "default": "global", "info": "Handle of an FAQ category entry. Leave empty to show every FAQ." },
     { "type": "range", "id": "visible", "min": 3, "max": 15, "step": 1, "default": 5, "label": "FAQs shown before Load More" },
     { "type": "text", "id": "more_label", "label": "Load more label", "default": "View all FAQs" },

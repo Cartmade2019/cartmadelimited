@@ -3,7 +3,7 @@
   load a small file and sharp screens a large one. Falls back to a theme asset while nothing is picked.
 
   @param {object} [image] - Image from an image_picker setting.
-  @param {string} asset - File name of the fallback theme asset.
+  @param {string} [asset] - File name of the fallback theme asset. Without it an empty picture is shown.
   @param {number} width - Width attribute of the img tag.
   @param {number} height - Height attribute of the img tag.
   @param {string} widths - Widths to offer, for example '400, 800'.
@@ -35,7 +35,7 @@
       loading: 'lazy',
       draggable: draggable
   }}
-{%- else -%}
+{%- elsif asset != blank -%}
   <img
     {% if class != blank %}
       class="{{ class }}"
@@ -49,4 +49,8 @@
       draggable="false"
     {% endif %}
   >
+{%- else -%}
+  {%- comment -%} Nothing picked yet: a grey picture, so the editor shows where it goes {%- endcomment -%}
+  {%- assign placeholder_class = class | append: ' placeholder-svg' -%}
+  {{ 'image' | placeholder_svg_tag: placeholder_class }}
 {%- endif -%}

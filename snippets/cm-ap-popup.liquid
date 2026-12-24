@@ -4,7 +4,7 @@
 
   @param {object} block - The "store" block.
   @param {string} context_label - Text in the dark bar above the sheet.
-  @param {string} [next_name] - Name of the next store.
+  @param {object} [next_store] - The "store" block that "Next project" opens.
 
   @example
   {% render 'cm-ap-popup', block: block, context_label: section.settings.heading %}
@@ -12,7 +12,12 @@
 {%- liquid
   assign s = block.settings
   assign arrow = 'cm-v2-icon-arrow-up-right.svg'
-  assign id = 'ApCase-' | append: s.key
+  assign id = 'ApCase-' | append: block.id
+  assign bundled = 'car-panels-direct,custom-dynamics,bcp-automotive,axess,standard-auto-part,krovor,custom-vette-parts,guaranteed-auto-parts,west-end-outdoors,hooroo-automotive-parts,torque-monsta,gbracing' | split: ','
+  assign has_asset = false
+  if s.key != blank and bundled contains s.key
+    assign has_asset = true
+  endif
   assign full = false
   if s.challenges != blank
     assign full = true
@@ -28,7 +33,7 @@
   endif
   assign domain = s.domain
 -%}
-<dialog class="cmv2-apcase" data-ap-dialog="{{ s.key | escape }}" aria-labelledby="{{ id }}-title">
+<dialog class="cmv2-apcase" data-ap-dialog="{{ block.id }}" data-ap-name="{{ s.key | escape }}" aria-labelledby="{{ id }}-title">
   <div class="cmv2-apcase__bar">
     <span>{{ context_label | strip_html }}</span>
     <button type="button" data-ap-close aria-label="Close case study">
@@ -44,14 +49,16 @@
         <h2 class="cmv2-apcase__title" id="{{ id }}-title">{{ s.title | escape }}</h2>
         <p class="cmv2-apcase__lead">{{ lead | escape }}</p>
         <div class="cmv2-apcase__store">
-          {%- liquid
-            assign logo_asset = 'cm-v2-ap-logo-' | append: s.key | append: '.webp'
-            assign logo_class = 'cmv2-apcase__logo'
-            if s.logo_cover
-              assign logo_class = logo_class | append: ' cmv2-apcase__logo--cover'
-            endif
-            render 'cm-ap-img', image: s.logo, asset: logo_asset, width: 136, height: 52, widths: '136, 272, 408', sizes: '136px', class: logo_class
-          -%}
+          {%- if s.logo != blank or has_asset -%}
+            {%- liquid
+              assign logo_asset = 'cm-v2-ap-logo-' | append: s.key | append: '.webp'
+              assign logo_class = 'cmv2-apcase__logo'
+              if s.logo_cover
+                assign logo_class = logo_class | append: ' cmv2-apcase__logo--cover'
+              endif
+              render 'cm-ap-img', image: s.logo, asset: logo_asset, width: 136, height: 52, widths: '136, 272, 408', sizes: '136px', class: logo_class
+            -%}
+          {%- endif -%}
           <p class="cmv2-apcase__domain">
             <b>{{ domain | escape }}</b>
             <span>{{ s.meta | default: 'Shopify · AutoFit AI vehicle fitment' | escape }}</span>
@@ -78,17 +85,19 @@
         {%- endfor -%}
       </nav>
 
-      <div class="cmv2-apcase__media">
-        {%- liquid
-          assign mock_asset = 'cm-v2-ap-mock-' | append: s.key | append: '.webp'
-          assign mock_alt = s.title | append: ' store on a laptop and a phone'
-          assign mock_height = 587
-          if full
-            assign mock_height = 613
-          endif
-          render 'cm-ap-img', image: s.mockup, asset: mock_asset, width: 1040, height: mock_height, widths: '480, 760, 1040, 1560, 2080', sizes: '(min-width: 1200px) 1040px, 92vw', alt: mock_alt
-        -%}
-      </div>
+      {%- if s.mockup != blank or has_asset -%}
+        <div class="cmv2-apcase__media">
+          {%- liquid
+            assign mock_asset = 'cm-v2-ap-mock-' | append: s.key | append: '.webp'
+            assign mock_alt = s.title | append: ' store on a laptop and a phone'
+            assign mock_height = 587
+            if full
+              assign mock_height = 613
+            endif
+            render 'cm-ap-img', image: s.mockup, asset: mock_asset, width: 1040, height: mock_height, widths: '480, 760, 1040, 1560, 2080', sizes: '(min-width: 1200px) 1040px, 92vw', alt: mock_alt
+          -%}
+        </div>
+      {%- endif -%}
 
       <section class="cmv2-apcase__part" id="{{ id }}-1">
         <div class="cmv2-apcase__about">
@@ -244,11 +253,11 @@
             {% render 'cm-svg', name: arrow, width: 15 %}
           </a>
         {%- endif -%}
-        {%- if next_name != blank -%}
-          <button class="cmv2-apcase__next" type="button" data-ap-open="{{ s.next_key | escape }}">
+        {%- if next_store != blank -%}
+          <button class="cmv2-apcase__next" type="button" data-ap-open="{{ next_store.id }}">
             <span>
               <small>Next project</small>
-              {{ next_name | escape }}
+              {{ next_store.settings.title | escape }}
             </span>
             <i aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

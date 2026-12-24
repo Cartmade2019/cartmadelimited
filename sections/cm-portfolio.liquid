@@ -5,6 +5,8 @@
   tag, shows every project and reveals them a page at a time with "Load More".
 {%- endcomment -%}
 {{ 'cm-v2-portfolio.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Without paginate Shopify returns only the first 50 entries {%- endcomment -%}
+{%- paginate metaobjects.project.values by 250 -%}
 {%- liquid
   if section.settings.projects != blank
     assign projects = section.settings.projects
@@ -239,6 +241,7 @@
     );
   }
 </script>
+{%- endpaginate -%}
 
 {% schema %}
 {
@@ -250,7 +253,7 @@
     { "type": "text", "id": "small_title", "label": "Small title", "default": "portfolio" },
     { "type": "textarea", "id": "heading", "label": "Heading", "info": "Each new line starts a new line in the heading.", "default": "Stores we’ve built. Results we’ve delivered." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "A selection of stores we’ve designed, built and launched for brands across industries and markets." },
-    { "type": "metaobject_list", "id": "projects", "metaobject_type": "project", "limit": 50, "label": "Projects", "info": "Pick and order projects. Leave empty to use all (or featured) projects." },
+    { "type": "metaobject_list", "id": "projects", "metaobject_type": "project", "limit": 50, "label": "Projects", "info": "Pick projects and drag to change their order. Leave empty to show all (or featured) projects: new ones then appear by themselves." },
     { "type": "checkbox", "id": "featured_only", "default": false, "label": "Only featured projects", "info": "Applies when no projects are picked." },
     { "type": "range", "id": "limit", "min": 3, "max": 12, "step": 1, "default": 8, "label": "Maximum projects", "info": "Home page layout. Phones show the first 3, tablets and laptops the first 6, screens 1920px and wider the first 8." },
     { "type": "checkbox", "id": "show_filters", "default": true, "label": "Show filters", "info": "Buttons built from the categories or industries of the projects shown. Hidden on phones in the home page layout." },

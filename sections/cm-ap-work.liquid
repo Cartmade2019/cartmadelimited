@@ -11,6 +11,7 @@
   assign arrow = 'cm-v2-icon-arrow-up-right.svg'
   assign cards = section.blocks | where: 'type', 'store'
   assign groups = section.settings.filters | newline_to_br | split: '<br />'
+  assign bundled = 'car-panels-direct,custom-dynamics,bcp-automotive,axess,standard-auto-part,krovor,custom-vette-parts,guaranteed-auto-parts,west-end-outdoors,hooroo-automotive-parts' | split: ','
   assign card_total = 0
   for block in cards
     if block.settings.in_gallery
@@ -67,7 +68,7 @@
           -%}
           <li
             class="swiper-slide cmv2-apstore"
-            data-ap-key="{{ block.settings.key | escape }}"
+            data-ap-key="{{ block.id }}"
             data-ap-groups="{{ store_groups | remove_first: ',' }}"
             {{ block.shopify_attributes }}
           >
@@ -75,7 +76,10 @@
               <i></i><i></i><i></i><span>{{ block.settings.domain | escape }}</span>
             </div>
             {%- liquid
-              assign shot_asset = 'cm-v2-ap-store-' | append: block.settings.key | append: '.webp'
+              assign shot_asset = ''
+              if bundled contains block.settings.key
+                assign shot_asset = 'cm-v2-ap-store-' | append: block.settings.key | append: '.webp'
+              endif
               assign shot_alt = block.settings.title | append: ' home page'
               render 'cm-ap-img', image: block.settings.shot, asset: shot_asset, width: 558, height: 420, widths: '360, 560, 800, 1160', sizes: '(min-width: 1600px) 558px, (min-width: 768px) 440px, 85vw', alt: shot_alt, class: 'cmv2-apstore__shot', slide: true
             -%}
@@ -84,7 +88,7 @@
               <h3 class="cmv2-apstore__title">{{ block.settings.title | escape }}</h3>
               <p class="cmv2-apstore__text">{{ block.settings.text }}</p>
               {%- if block.settings.card_popup -%}
-                <button class="cmv2-btn cmv2-btn--outline cmv2-apbtn" type="button" data-ap-open="{{ block.settings.key | escape }}">
+                <button class="cmv2-btn cmv2-btn--outline cmv2-apbtn" type="button" data-ap-open="{{ block.id }}">
                   {{ block.settings.card_label | default: 'Read case study' | escape }}
                   {% render 'cm-svg', name: arrow, width: 15 %}
                 </button>
@@ -116,8 +120,8 @@
         {%- if block.settings.in_gallery -%}
           <button
             type="button"
-            data-ap-jump="{{ block.settings.key | escape }}"
-            data-ap-open="{{ block.settings.key | escape }}"
+            data-ap-jump="{{ block.id }}"
+            data-ap-open="{{ block.id }}"
             aria-haspopup="dialog"
           >
             {{- block.settings.title | escape -}}
@@ -154,13 +158,11 @@
 
   {%- for block in cards -%}
     {%- liquid
-      assign next_name = ''
-      for other in cards
-        if other.settings.key == block.settings.next_key
-          assign next_name = other.settings.title
-        endif
-      endfor
-      render 'cm-ap-popup', block: block, context_label: section.settings.heading, next_name: next_name
+      assign next_store = cards[forloop.index] | default: cards.first
+      if cards.size == 1
+        assign next_store = nil
+      endif
+      render 'cm-ap-popup', block: block, context_label: section.settings.heading, next_store: next_store
     -%}
   {%- endfor -%}
 </section>
@@ -169,7 +171,7 @@
 {
   "name": "Auto parts stores",
   "class": "cm-scope",
-  "max_blocks": 16,
+  "max_blocks": 50,
   "settings": [
     { "type": "text", "id": "small_title", "label": "Small title" },
     { "type": "text", "id": "heading", "label": "Heading" },
@@ -189,7 +191,7 @@
       "name": "Store",
       "settings": [
         { "type": "text", "id": "title", "label": "Name" },
-        { "type": "text", "id": "key", "label": "Key", "info": "Links the card, the popup and the store buttons, for example krovor." },
+        { "type": "text", "id": "key", "label": "Key", "info": "Only needed when a store type card opens this popup. Use a different key for each store." },
         { "type": "image_picker", "id": "shot", "label": "Home page picture", "info": "1160 × 874 px. Only the top part of taller pictures is shown." },
         { "type": "text", "id": "domain", "label": "Domain shown" },
         { "type": "url", "id": "link", "label": "Store link" },
@@ -199,12 +201,11 @@
         { "type": "text", "id": "groups", "label": "Filters", "info": "Separate with commas." },
         { "type": "checkbox", "id": "card_popup", "label": "Card button opens the case study", "default": false },
         { "type": "text", "id": "card_label", "label": "Case study button label", "info": "Leave empty for \"Read case study\"." },
-        { "type": "header", "content": "Popup" },
+        { "type": "header", "content": "Popup", "info": "\"Next project\" follows the order of the stores in this list." },
         { "type": "image_picker", "id": "mockup", "label": "Laptop and phone picture", "info": "2080 px wide." },
         { "type": "image_picker", "id": "logo", "label": "Logo", "info": "272 px wide or more." },
         { "type": "text", "id": "meta", "label": "Line under the domain" },
         { "type": "checkbox", "id": "logo_cover", "label": "Logo fills its box", "default": false },
-        { "type": "text", "id": "next_key", "label": "Next project (key)" },
         { "type": "textarea", "id": "popup_lead", "label": "Intro", "info": "Leave empty to use the card text." },
         { "type": "header", "content": "Full case study", "info": "Leave these empty to show the AutoFit AI version. Lists take one item per line, written as: title | text." },
         { "type": "url", "id": "case_link", "label": "Case study page" },

@@ -1697,6 +1697,7 @@
   color: var(--v2-muted);
 }
 
+.cm-scope .cmv2-apstore svg.cmv2-apstore__shot,
 .cm-scope .cmv2-apstore img.cmv2-apstore__shot {
   flex: none;
   width: 100%;

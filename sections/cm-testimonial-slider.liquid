@@ -4,6 +4,8 @@
   Testimonials come from Content > Metaobjects > Testimonial.
 {%- endcomment -%}
 {{ 'cm-v2-reviews.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Without paginate Shopify returns only the first 50 entries {%- endcomment -%}
+{%- paginate metaobjects.testimonial.values by 250 -%}
 {%- liquid
   if section.settings.testimonials != blank
     assign testimonials = section.settings.testimonials
@@ -138,6 +140,7 @@
     </dialog>
   {%- endif -%}
 </div>
+{%- endpaginate -%}
 
 {% schema %}
 {
@@ -182,7 +185,7 @@
       "metaobject_type": "testimonial",
       "limit": 50,
       "label": "Testimonials",
-      "info": "Leave empty to show all testimonials."
+      "info": "Pick testimonials and drag to change their order. Leave empty to show all: new ones then appear by themselves."
     },
     {
       "type": "range",
