@@ -264,14 +264,13 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
   color: var(--v2-body);
 }
 
+/* The white sits on the text half, not the card, so no light line shows on the photo's rounded corners. */
 .cm-scope .cmv2-review__media {
   flex: none;
   height: 200px;
-  background: var(--v2-surface-alt);
 }
 
 .cm-scope .cmv2-review__media img {
@@ -287,6 +286,7 @@
   flex-direction: column;
   min-width: 0;
   padding: 24px;
+  background: #fff;
 }
 
 .cm-scope .cmv2-review .cmv2-stars :is(img, svg),
