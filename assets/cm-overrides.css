@@ -31,6 +31,12 @@
   user-select: none;
 }
 
+/* After a mouse drag, until the slides have settled */
+.cm-scope [data-cm-slider] .swiper-wrapper.is-gliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
 .cm-scope [data-cm-slider] .swiper-wrapper::-webkit-scrollbar {
   display: none;
 }

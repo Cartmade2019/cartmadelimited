@@ -298,13 +298,61 @@
       /* Mouse drag (Swiper's grabCursor); touch and trackpads already scroll the track natively */
       let drag = null;
       let suppressClick = false;
+      let glideFrame = 0;
+      const stopGlide = () => {
+        cancelAnimationFrame(glideFrame);
+        glideFrame = 0;
+        track.classList.remove('is-gliding');
+      };
+      // Carries on at the speed of the hand and eases into place. Scroll-snap stays off until the end,
+      // otherwise the browser jumps to the nearest slide the moment the mouse is released.
+      const glideTo = (target, speed) => {
+        stopGlide();
+        if (reduceMotion) {
+          track.scrollLeft = target;
+          return;
+        }
+        const pull = 0.009; // per ms: settles in about a second
+        const offset = track.scrollLeft - target;
+        // Never faster than the pull can stop, so it does not swing past the slide
+        const limit = Math.abs(offset) * pull;
+        const velocity = Math.min(limit, Math.max(-limit, speed));
+        const start = performance.now();
+        track.classList.add('is-gliding');
+        const frame = (now) => {
+          const time = Math.max(0, now - start);
+          const left = (offset + (velocity + pull * offset) * time) * Math.exp(-pull * time);
+          if (Math.abs(left) < 0.5 || time > 1500) {
+            track.scrollLeft = target;
+            stopGlide();
+            return;
+          }
+          track.scrollLeft = target + left;
+          glideFrame = requestAnimationFrame(frame);
+        };
+        glideFrame = requestAnimationFrame(frame);
+      };
+      // Arrows, dots and filters take over from a glide, and so does a wheel or trackpad
+      window.addEventListener(
+        'click',
+        (event) => {
+          if (glideFrame && !track.contains(event.target)) stopGlide();
+        },
+        true
+      );
+      track.addEventListener('wheel', () => glideFrame && stopGlide(), { passive: true });
       track.addEventListener('pointerdown', (event) => {
         if (event.pointerType !== 'mouse') {
           stop();
+          stopGlide();
           return;
         }
         if (event.button !== 0) return;
-        drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, moved: false };
+        // Catching a moving slider holds it where it is
+        const caught = glideFrame !== 0;
+        cancelAnimationFrame(glideFrame);
+        glideFrame = 0;
+        drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, moved: false, caught, trail: [] };
         suppressClick = false;
       });
       track.addEventListener('pointermove', (event) => {
@@ -313,29 +361,36 @@
         if (!drag.moved) {
           if (Math.abs(dx) < 5) return;
           drag.moved = true;
+          drag.x = event.clientX; // start from here, so the slides do not skip the first 5px
           stop();
           track.setPointerCapture(drag.id);
           track.classList.add('is-dragging');
         }
-        track.scrollLeft = drag.left - dx;
+        track.scrollLeft = drag.left - (event.clientX - drag.x);
+        drag.trail.push({ time: event.timeStamp, x: event.clientX });
+        if (drag.trail.length > 20) drag.trail.shift();
       });
       const endDrag = (event) => {
         if (!drag || event.pointerId !== drag.id) return;
-        const { moved, left } = drag;
+        const { moved, left, caught, trail } = drag;
         drag = null;
-        if (!moved) return;
-        suppressClick = true;
-        // Settle on the nearest slide, leaning in the drag direction
+        if (!moved && !caught) return;
+        suppressClick = moved;
+        // Speed over the last 0.1s; holding still before letting go means no throw
+        const recent = trail.filter((point) => event.timeStamp - point.time < 100);
+        const time = recent.length > 1 ? event.timeStamp - recent[0].time : 0;
+        const speed = time > 0 ? (recent[0].x - recent[recent.length - 1].x) / time : 0;
+        // Settle on the slide the throw would reach, leaning in the drag direction
         const distance = slideStep();
         const max = track.scrollWidth - track.clientWidth;
         let target = track.scrollLeft;
         if (distance) {
-          const position = track.scrollLeft / distance;
-          const index = track.scrollLeft > left ? Math.ceil(position - 0.2) : Math.floor(position + 0.2);
+          const position = (track.scrollLeft + speed * 200) / distance;
+          const index = !moved ? Math.round(position) : track.scrollLeft > left ? Math.ceil(position - 0.2) : Math.floor(position + 0.2);
           target = Math.min(max, Math.max(0, index * distance));
         }
+        glideTo(target, speed);
         track.classList.remove('is-dragging');
-        track.scrollTo({ left: target, behavior: 'smooth' });
       };
       track.addEventListener('pointerup', endDrag);
       track.addEventListener('pointercancel', endDrag);
