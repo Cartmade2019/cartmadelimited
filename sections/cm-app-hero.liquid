@@ -109,17 +109,28 @@
   </div>
 
   {%- if logos.size > 0 -%}
-    <div class="cmv2-ahero__brands">
+    {%- liquid
+      assign logos_max = s.logos_max | default: 14
+      assign logos_shown = logos.size | at_most: logos_max
+      assign logos_width = 0
+      for block in logos limit: logos_max
+        assign logos_width = logos_width | plus: block.settings.width
+      endfor
+      assign logos_width = logos_width | at_least: 1000
+    -%}
+    {%- comment -%} 2.8s per logo keeps the pace the same for any number of logos {%- endcomment -%}
+    <div class="cmv2-ahero__brands" style="--ah-widths: {{ logos_width }}; --ah-count: {{ logos_shown }}; --ah-time: {{ logos_shown | times: 2.8 }}s;">
       {%- if s.brands_label != blank -%}
         <p class="cmv2-ahero__brands-label">{{ s.brands_label | escape }}</p>
       {%- endif -%}
+      {%- comment -%} Three copies, so very wide screens never run out of logos {%- endcomment -%}
       <div class="cmv2-ahero__marquee">
-        {%- for pass in (1..2) -%}
-          <ul class="cmv2-ahero__track"{% if pass == 2 %} aria-hidden="true"{% endif %}>
-            {%- for block in logos -%}
+        {%- for pass in (1..3) -%}
+          <ul class="cmv2-ahero__track"{% if pass > 1 %} aria-hidden="true"{% endif %}>
+            {%- for block in logos limit: logos_max -%}
               <li class="cmv2-ahero__brand" style="--w: {{ block.settings.width }}; --h: {{ block.settings.height }};" {{ block.shopify_attributes }}>
                 {%- assign alt = block.settings.alt -%}
-                {%- if pass == 2 -%}{%- assign alt = '' -%}{%- endif -%}
+                {%- if pass > 1 -%}{%- assign alt = '' -%}{%- endif -%}
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: alt }}
                 {%- elsif block.settings.image_asset != blank -%}
@@ -160,9 +171,10 @@
     { "type": "text", "id": "media_alt", "label": "Image alt text" },
     { "type": "url", "id": "video_url", "label": "Video link", "info": "Adds a play button. YouTube videos play in place; other links open in a new tab" },
     { "type": "text", "id": "video_label", "label": "Video link text (screen readers)", "default": "Watch the video" },
-    { "type": "text", "id": "video_link_label", "label": "YouTube link under the video", "info": "Opens the video on YouTube in a new tab. Leave empty to hide", "default": "Watch on YouTube" },
+    { "type": "text", "id": "video_link_label", "label": "YouTube link under the video", "info": "e.g. Watch on YouTube. Opens the video in a new tab. Leave empty to hide" },
     { "type": "header", "content": "Logo marquee" },
-    { "type": "text", "id": "brands_label", "label": "Label" }
+    { "type": "text", "id": "brands_label", "label": "Label" },
+    { "type": "range", "id": "logos_max", "label": "Maximum logos", "min": 4, "max": 30, "step": 1, "default": 14, "info": "Shows the first logos in the list, all at once on desktop. Drag the logos to change which ones appear" }
   ],
   "blocks": [
     {

@@ -7,7 +7,7 @@
           "type": "logo",
           "settings": {
             "image_asset": "cm-v2-autofit-brand-01.png",
-            "alt": "BOP Automotive",
+            "alt": "Torque Monsta",
             "width": 82,
             "height": 41
           }
@@ -16,7 +16,7 @@
           "type": "logo",
           "settings": {
             "image_asset": "cm-v2-autofit-brand-02.png",
-            "alt": "Majestic Car Mats",
+            "alt": "BCP Automotive",
             "width": 67,
             "height": 38
           }
@@ -25,7 +25,7 @@
           "type": "logo",
           "settings": {
             "image_asset": "cm-v2-autofit-brand-03.png",
-            "alt": "Custom Dynamics",
+            "alt": "Majestic Car Mats",
             "width": 58,
             "height": 39
           }
@@ -34,7 +34,7 @@
           "type": "logo",
           "settings": {
             "image_asset": "cm-v2-autofit-brand-04.png",
-            "alt": "Brand",
+            "alt": "Custom Dynamics",
             "width": 52,
             "height": 36
           }
