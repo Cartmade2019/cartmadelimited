@@ -364,8 +364,20 @@
 }
 
 /* ---------- Header (cm-header) ---------- */
-/* Pages that open on white (product detail pages): Figma gives the navbar a dark glass fill instead */
-body:has(.cmv2-light-top) .cm-scope.cm-header-section .navbar:not(.scrollBack) {
+/* Pages that open on white (product detail, search and unavailable pages): Figma gives the navbar a dark glass fill instead */
+body:has(
+    :is(
+      .cmv2-light-top,
+      .main-page-title,
+      [data-template='search'],
+      [data-template='cart'],
+      [data-template='product'],
+      [data-template='collection'],
+      [data-template='list-collections']
+    )
+  )
+  .cm-scope.cm-header-section
+  .navbar:not(.scrollBack) {
   border-color: rgba(255, 255, 255, 0.12);
   background: rgba(5, 5, 5, 0.9);
   box-shadow: 0 12px 16px rgba(5, 20, 69, 0.18);

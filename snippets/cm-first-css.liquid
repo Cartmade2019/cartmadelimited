@@ -1,0 +1,50 @@
+{% doc %}
+  Loads the stylesheet of the page's first section in the head. The header is transparent with white text, so
+  without this a first visit shows it alone on white until the banner's own stylesheet has arrived.
+  The sections keep their own link: the browser reuses this file.
+
+  @example
+  {% render 'cm-first-css' %}
+{% enddoc %}
+{%- liquid
+  assign files = ''
+  case template.name
+    when 'index'
+      assign files = 'cm-v2-hero.css'
+    when 'blog'
+      assign files = 'cm-v2-services-hero.css,cm-v2-blog.css'
+    when 'article'
+      assign files = 'cm-v2-legal.css,cm-v2-blog.css'
+    when 'metaobject'
+      assign files = 'cm-v2-service.css,cm-v2-project.css'
+    when 'search'
+      assign files = 'component-card.css,component-article-card.css,component-search.css'
+    when '404'
+      assign files = 'cm-v2-404.css'
+    when 'page'
+      case template.suffix
+        when 'autoparts-solution'
+          assign files = 'cm-v2-service.css,cm-v2-autoparts.css'
+        when 'accessibility', 'consulting', 'cro-audit', 'ecommerce-seo', 'shopify-app-development', 'shopify-migration-agency', 'shopify-mobile-app-development', 'shopify-store-development'
+          assign files = 'cm-v2-service.css,cm-v2-service-hero.css'
+        when 'autofit-ai', 'marketwise-merchandiser'
+          assign files = 'cm-v2-app.css,cm-v2-app-hero.css'
+        when 'pim-plus', 'wise24'
+          assign files = 'cm-v2-app.css,cm-v2-app-lead.css'
+        when 'our-products', 'cartmade-bound'
+          assign files = 'cm-v2-products-hero.css'
+        when 'our-services', 'portfolio-collection'
+          assign files = 'cm-v2-services-hero.css'
+        when 'about'
+          assign files = 'cm-v2-about-hero.css'
+        when 'contact-us'
+          assign files = 'cm-v2-contact-hero.css'
+        when 'privacy-policy', 'cookie-policy'
+          assign files = 'cm-v2-legal.css'
+      endcase
+  endcase
+  assign files = files | split: ','
+-%}
+{%- for file in files -%}
+  {{ file | asset_url | stylesheet_tag }}
+{%- endfor -%}
