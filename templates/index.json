@@ -525,7 +525,7 @@
         "rating_text": "from 58 verified reviews",
         "button_label": "Read all reviews",
         "button_link": "/pages/cartmade-shopify-partners-reviews",
-        "show_breakdown": false,
+        "show_breakdown": true,
         "overall_score": "4.9",
         "overall_text": "Overall rating from 58 verified reviews since December 2022",
         "score_1_label": "Quality of work",
