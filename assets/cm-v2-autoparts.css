@@ -313,6 +313,10 @@
 @media (min-width: 1024px) {
   .cm-scope .cmv2-aphero {
     padding: 146px 0 48px;
+    /* With the 73px page menu below it, fills the first screen; extra height goes evenly around the content */
+    min-height: calc(100vh - 73px);
+    min-height: calc(100svh - 73px);
+    align-content: center;
   }
 
   .cm-scope .cmv2-aphero__grid {
