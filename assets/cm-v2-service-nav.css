@@ -10,7 +10,8 @@ html:has(.cmv2-snav) .shopify-section {
   }
 }
 
-/* The site navbar slides back in when scrolling up: keep the menu below it */
+/* The site navbar slides back in when scrolling up. While someone is tabbing through the menu it stays, below the
+   navbar; otherwise it slides away (last rule in this file) */
 body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav) {
   top: 84px !important;
 }
@@ -106,7 +107,7 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
   }
 }
 
-/* "Stick only while scrolling down": slide away instead, unless someone is tabbing through it */
-body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav--down-only):not(:has(:focus-visible)) {
+/* Sticks only while scrolling down */
+body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav):not(:has(:focus-visible)) {
   top: -120px !important;
 }

@@ -1,6 +1,6 @@
 {%- comment -%}
   Sticky in-page menu for service pages (Figma: Service – … › 02 In-page menu). Links scroll sideways below 1024px;
-  the button hides on phones. Each link target is a section key of this page template (for example "pricing"),
+  the button hides on phones. It sticks while scrolling down; scrolling up brings back the site header instead. Each link target is a section key of this page template (for example "pricing"),
   an #anchor or a URL; the link of the section in view is marked with aria-current.
 {%- endcomment -%}
 {{ 'cm-v2-service-nav.css' | asset_url | stylesheet_tag }}
@@ -26,7 +26,7 @@
   }
 </style>
 <div class="cm-page--service-page">
-  <nav class="cmv2-snav{% if section.settings.hide_on_scroll_up %} cmv2-snav--down-only{% endif %}" aria-label="{{ section.settings.label | default: 'On this page' | escape }}" data-cm-snav>
+  <nav class="cmv2-snav" aria-label="{{ section.settings.label | default: 'On this page' | escape }}" data-cm-snav>
     <div class="cmv2-container cmv2-snav__inner">
       <ul class="cmv2-snav__links" role="list">
         {%- for block in section.blocks -%}
@@ -98,13 +98,6 @@
       "id": "label",
       "label": "Menu name for screen readers",
       "default": "On this page"
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_on_scroll_up",
-      "label": "Stick only while scrolling down",
-      "info": "Scrolling up brings back the site header and slides this menu away.",
-      "default": false
     },
     {
       "type": "header",

@@ -81,7 +81,6 @@
     "menu": {
       "type": "cm-service-nav",
       "settings": {
-        "hide_on_scroll_up": true,
         "label": "On this page",
         "button_label": "Contact",
         "button_target": "contact"
