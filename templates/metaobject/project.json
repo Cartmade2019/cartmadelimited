@@ -3,7 +3,7 @@
     "main": {
       "type": "cm-main-project",
       "settings": {
-        "back_label": "Back to Portfolio",
+        "back_label": "Back to portfolio",
         "back_link": "/pages/portfolio-collection"
       }
     },

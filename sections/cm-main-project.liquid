@@ -35,7 +35,19 @@
       <div class="cmv2-cs-hero__row">
         <div class="cmv2-cs-hero__headline">
           {%- if section.settings.eyebrow != blank -%}
-            <p class="cmv2-cs-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            <p class="cmv2-cs-hero__eyebrow">
+              {%- if section.settings.work_label != blank -%}
+                <a href="{{ section.settings.back_link | default: '/pages/portfolio-collection' }}">
+                  {{- section.settings.work_label | escape -}}
+                </a>
+                <span class="cmv2-cs-hero__sep" aria-hidden="true">/</span>
+              {%- endif -%}
+              {%- if specs.industry != blank -%}
+                <span>{{ specs.industry | escape }}</span>
+                <span class="cmv2-cs-hero__sep" aria-hidden="true">/</span>
+              {%- endif -%}
+              <span>{{ section.settings.eyebrow | escape }}</span>
+            </p>
           {%- endif -%}
           <h1 class="cmv2-cs-hero__title" id="cmv2-cs-title-{{ section.id }}">{{ title | escape }}</h1>
           {%- if project.desc_text != blank -%}
@@ -219,15 +231,16 @@
             class="cmv2-cs-review__shape cmv2-cs-review__shape--founder-2"
           >
         {%- endif -%}
-        {%- if review.video != blank -%}
-          <video
+        {%- if review.video contains 'sob-video' -%}
+          {%- comment -%} The old video file is no longer in the theme; Figma shows a still of it {%- endcomment -%}
+          <img
+            src="{{ 'cm-v2-sob-review-still.webp' | asset_url }}"
+            alt=""
+            width="490"
+            height="276"
+            loading="lazy"
             class="cmv2-cs-review__video"
-            src="{{ review.video | asset_url }}"
-            autoplay
-            muted
-            playsinline
-            loop
-          ></video>
+          >
         {%- endif -%}
       </div>
 
@@ -249,7 +262,7 @@
         </div>
 
         <figure class="cmv2-cs-review__card">
-          <svg class="cmv2-cs-review__quote cmv2-cs-review__quote--open" width="66" height="57" viewBox="0 0 65 57" fill="none" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.1768 56.8078C19.2954 56.0984 16.3593 54.5402 14.2347 53.1236C11.6927 51.4288 8.20018 48.1964 6.46092 45.9288C3.33687 41.8559 1.70258 37.7133 0.76348 31.4864C0.131902 27.2992 0.0869889 26.2361 0.0287178 14.0826C-0.0332429 1.15702 -0.0897339 1.96834 0.94288 0.944248C1.93923 -0.0441244 1.34977 0.000297664 13.4859 0.000298723C25.2074 0.000299745 24.7971 -0.0234201 25.7654 0.709277C26.0128 0.8963 26.3696 1.31022 26.5587 1.629L26.9022 2.20875L26.9367 13.2213L26.9713 24.2339L26.6964 24.8678C26.3736 25.6119 25.4877 26.4413 24.8186 26.6257C24.5442 26.7012 22.2584 26.7529 19.1729 26.7533L13.9882 26.754L13.9882 27.5475C13.9882 29.3543 14.5076 32.4205 15.1577 34.452C16.022 37.1529 17.3408 39.3306 19.251 41.2113C20.8095 42.7457 22.6141 43.9642 25.151 45.1954C27.0061 46.0956 27.2843 46.319 27.794 47.3173C27.929 47.5817 28.0189 48.0529 28.0234 48.5187C28.0298 49.193 27.945 49.4668 27.3184 50.797C24.9338 55.8589 24.7388 56.1801 23.7427 56.6841C23.0123 57.0538 21.9634 57.1042 21.1768 56.8078ZM58.8008 56.9003C58.0957 56.7712 54.7801 55.1619 52.9848 54.0774C47.538 50.7871 43.2863 46.3789 40.7982 41.4425C38.9789 37.8328 38.0778 34.1865 37.4431 27.8658C37.2744 26.1861 37.2261 23.6747 37.1805 14.2098C37.1176 1.14238 37.0606 1.96986 38.0946 0.944252C39.0909 -0.0439953 38.5022 0.000300905 50.631 0.000301963C62.453 0.000302994 62.0386 -0.0251907 62.9999 0.760763C63.2521 0.96697 63.6067 1.43087 63.788 1.79167L64.1175 2.44764L64.1147 13.3704C64.1119 24.0862 64.107 24.3039 63.8528 24.8611C63.5549 25.5139 63.1006 26.0223 62.4635 26.4158C62.0285 26.6846 61.8919 26.6924 56.549 26.754L51.0798 26.8171L51.1186 27.8267C51.219 30.4343 51.8537 33.5376 52.7351 35.7299C53.6414 37.984 54.7268 39.6283 56.374 41.2421C57.873 42.7107 59.4035 43.7573 61.8059 44.9562C64.1089 46.1054 64.7526 46.6351 65.0133 47.5952C65.3218 48.7316 65.1593 49.3041 63.6408 52.4351C62.7933 54.1824 62.0412 55.5582 61.7512 55.8919C61.0142 56.7395 59.9358 57.1082 58.8008 56.9003Z" fill="currentColor"/></svg>
+          <svg class="cmv2-cs-review__quote cmv2-cs-review__quote--open" width="66" height="57" viewBox="0 0 66 57" aria-hidden="true" focusable="false"><path d="M47.1412 3.35547C45.4741 3.35547 43.8753 4.01771 42.6965 5.19651C41.5177 6.37531 40.8555 7.97411 40.8555 9.64118V28.4983C40.8555 30.1654 41.5177 31.7642 42.6965 32.943C43.8753 34.1218 45.4741 34.784 47.1412 34.784C47.9747 34.784 48.7741 35.1152 49.3635 35.7046C49.9529 36.294 50.284 37.0934 50.284 37.9269V41.0698C50.284 42.7368 49.6218 44.3356 48.443 45.5144C47.2642 46.6932 45.6654 47.3555 43.9983 47.3555C43.1648 47.3555 42.3654 47.6866 41.776 48.276C41.1866 48.8654 40.8555 49.6648 40.8555 50.4983V56.784C40.8555 57.6176 41.1866 58.417 41.776 59.0064C42.3654 59.5958 43.1648 59.9269 43.9983 59.9269C48.9996 59.9269 53.7959 57.9402 57.3323 54.4038C60.8687 50.8674 62.8555 46.071 62.8555 41.0698V9.64118C62.8555 7.97411 62.1932 6.37531 61.0144 5.19651C59.8356 4.01771 58.2368 3.35547 56.5698 3.35547H47.1412ZM12.5709 3.35547C10.9038 3.35547 9.305 4.01771 8.1262 5.19651C6.9474 6.37531 6.28516 7.97411 6.28516 9.64118V28.4983C6.28516 30.1654 6.9474 31.7642 8.1262 32.943C9.305 34.1218 10.9038 34.784 12.5709 34.784C13.4044 34.784 14.2038 35.1152 14.7932 35.7046C15.3826 36.294 15.7137 37.0934 15.7137 37.9269V41.0698C15.7137 42.7368 15.0515 44.3356 13.8727 45.5144C12.6939 46.6932 11.0951 47.3555 9.42801 47.3555C8.59448 47.3555 7.79508 47.6866 7.20568 48.276C6.61628 48.8654 6.28516 49.6648 6.28516 50.4983V56.784C6.28516 57.6176 6.61628 58.417 7.20568 59.0064C7.79508 59.5958 8.59448 59.9269 9.42801 59.9269C14.4292 59.9269 19.2256 57.9402 22.762 54.4038C26.2984 50.8674 28.2852 46.071 28.2852 41.0698V9.64118C28.2852 7.97411 27.6229 6.37531 26.4441 5.19651C25.2653 4.01771 23.6665 3.35547 21.9994 3.35547H12.5709Z" fill="currentColor"/></svg>
           <blockquote class="cmv2-cs-review__text">
             {%- assign paragraphs = review.text | strip | split: '
 
@@ -261,7 +274,7 @@
               {%- endif -%}
             {%- endfor -%}
           </blockquote>
-          <svg class="cmv2-cs-review__quote cmv2-cs-review__quote--close" width="66" height="57" viewBox="0 0 65 57" fill="none" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 65.15 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.1768 56.8078C19.2954 56.0984 16.3593 54.5402 14.2347 53.1236C11.6927 51.4288 8.20018 48.1964 6.46092 45.9288C3.33687 41.8559 1.70258 37.7133 0.76348 31.4864C0.131902 27.2992 0.0869889 26.2361 0.0287178 14.0826C-0.0332429 1.15702 -0.0897339 1.96834 0.94288 0.944248C1.93923 -0.0441244 1.34977 0.000297664 13.4859 0.000298723C25.2074 0.000299745 24.7971 -0.0234201 25.7654 0.709277C26.0128 0.8963 26.3696 1.31022 26.5587 1.629L26.9022 2.20875L26.9367 13.2213L26.9713 24.2339L26.6964 24.8678C26.3736 25.6119 25.4877 26.4413 24.8186 26.6257C24.5442 26.7012 22.2584 26.7529 19.1729 26.7533L13.9882 26.754L13.9882 27.5475C13.9882 29.3543 14.5076 32.4205 15.1577 34.452C16.022 37.1529 17.3408 39.3306 19.251 41.2113C20.8095 42.7457 22.6141 43.9642 25.151 45.1954C27.0061 46.0956 27.2843 46.319 27.794 47.3173C27.929 47.5817 28.0189 48.0529 28.0234 48.5187C28.0298 49.193 27.945 49.4668 27.3184 50.797C24.9338 55.8589 24.7388 56.1801 23.7427 56.6841C23.0123 57.0538 21.9634 57.1042 21.1768 56.8078ZM58.8008 56.9003C58.0957 56.7712 54.7801 55.1619 52.9848 54.0774C47.538 50.7871 43.2863 46.3789 40.7982 41.4425C38.9789 37.8328 38.0778 34.1865 37.4431 27.8658C37.2744 26.1861 37.2261 23.6747 37.1805 14.2098C37.1176 1.14238 37.0606 1.96986 38.0946 0.944252C39.0909 -0.0439953 38.5022 0.000300905 50.631 0.000301963C62.453 0.000302994 62.0386 -0.0251907 62.9999 0.760763C63.2521 0.96697 63.6067 1.43087 63.788 1.79167L64.1175 2.44764L64.1147 13.3704C64.1119 24.0862 64.107 24.3039 63.8528 24.8611C63.5549 25.5139 63.1006 26.0223 62.4635 26.4158C62.0285 26.6846 61.8919 26.6924 56.549 26.754L51.0798 26.8171L51.1186 27.8267C51.219 30.4343 51.8537 33.5376 52.7351 35.7299C53.6414 37.984 54.7268 39.6283 56.374 41.2421C57.873 42.7107 59.4035 43.7573 61.8059 44.9562C64.1089 46.1054 64.7526 46.6351 65.0133 47.5952C65.3218 48.7316 65.1593 49.3041 63.6408 52.4351C62.7933 54.1824 62.0412 55.5582 61.7512 55.8919C61.0142 56.7395 59.9358 57.1082 58.8008 56.9003Z" fill="currentColor"/></g></svg>
+          <svg class="cmv2-cs-review__quote cmv2-cs-review__quote--close" width="66" height="57" viewBox="0 0 66 57" aria-hidden="true" focusable="false"><path d="M47.1412 3.35547C45.4741 3.35547 43.8753 4.01771 42.6965 5.19651C41.5177 6.37531 40.8555 7.97411 40.8555 9.64118V28.4983C40.8555 30.1654 41.5177 31.7642 42.6965 32.943C43.8753 34.1218 45.4741 34.784 47.1412 34.784C47.9747 34.784 48.7741 35.1152 49.3635 35.7046C49.9529 36.294 50.284 37.0934 50.284 37.9269V41.0698C50.284 42.7368 49.6218 44.3356 48.443 45.5144C47.2642 46.6932 45.6654 47.3555 43.9983 47.3555C43.1648 47.3555 42.3654 47.6866 41.776 48.276C41.1866 48.8654 40.8555 49.6648 40.8555 50.4983V56.784C40.8555 57.6176 41.1866 58.417 41.776 59.0064C42.3654 59.5958 43.1648 59.9269 43.9983 59.9269C48.9996 59.9269 53.7959 57.9402 57.3323 54.4038C60.8687 50.8674 62.8555 46.071 62.8555 41.0698V9.64118C62.8555 7.97411 62.1932 6.37531 61.0144 5.19651C59.8356 4.01771 58.2368 3.35547 56.5698 3.35547H47.1412ZM12.5709 3.35547C10.9038 3.35547 9.305 4.01771 8.1262 5.19651C6.9474 6.37531 6.28516 7.97411 6.28516 9.64118V28.4983C6.28516 30.1654 6.9474 31.7642 8.1262 32.943C9.305 34.1218 10.9038 34.784 12.5709 34.784C13.4044 34.784 14.2038 35.1152 14.7932 35.7046C15.3826 36.294 15.7137 37.0934 15.7137 37.9269V41.0698C15.7137 42.7368 15.0515 44.3356 13.8727 45.5144C12.6939 46.6932 11.0951 47.3555 9.42801 47.3555C8.59448 47.3555 7.79508 47.6866 7.20568 48.276C6.61628 48.8654 6.28516 49.6648 6.28516 50.4983V56.784C6.28516 57.6176 6.61628 58.417 7.20568 59.0064C7.79508 59.5958 8.59448 59.9269 9.42801 59.9269C14.4292 59.9269 19.2256 57.9402 22.762 54.4038C26.2984 50.8674 28.2852 46.071 28.2852 41.0698V9.64118C28.2852 7.97411 27.6229 6.37531 26.4441 5.19651C25.2653 4.01771 23.6665 3.35547 21.9994 3.35547H12.5709Z" fill="currentColor"/></svg>
         </figure>
       </div>
     </section>
@@ -270,7 +283,7 @@
   {%- comment -%} ---------- 04 The brand ---------- {%- endcomment -%}
   {%- assign brand_image = project.brand_image.value -%}
   {%- if project.brand_title != blank or brand_image != blank -%}
-    <section class="cmv2-section cmv2-svc cmv2-svc--white cmv2-cs-brand">
+    <section class="cmv2-section cmv2-svc cmv2-svc--grey cmv2-cs-brand">
       <div class="cmv2-container cmv2-cs-brand__row">
         <div class="cmv2-cs-brand__text">
           {%- liquid
@@ -288,7 +301,13 @@
             <h2 class="cmv2-h2">{{ brand_heading | escape }}</h2>
           {%- endif -%}
           {%- if project.brand_description != blank -%}
-            <div class="cmv2-cs-prose">{{ project.brand_description.value }}</div>
+            {%- liquid
+              assign brand_html = project.brand_description.value
+              unless brand_html contains '<li'
+                assign brand_html = brand_html | replace: '<br />', '<br>' | replace: '<br/>', '<br>' | replace: '<br>', '</p><p>'
+              endunless
+            -%}
+            <div class="cmv2-cs-prose">{{ brand_html }}</div>
           {%- endif -%}
         </div>
         {%- if brand_image != blank -%}
@@ -391,7 +410,7 @@
   {%- comment -%} ---------- 06 Approach (core focuses) ---------- {%- endcomment -%}
   {%- if focus_list.size > 0 -%}
     <section
-      class="cmv2-section cmv2-svc cmv2-svc--white cmv2-cs-approach"
+      class="cmv2-section cmv2-svc cmv2-svc--grey cmv2-cs-approach"
       aria-labelledby="cmv2-cs-approach-{{ section.id }}"
     >
       <div class="cmv2-container">
@@ -422,7 +441,7 @@
     {%- assign has_solution = true -%}
   {%- endif -%}
   {%- if has_solution or banner_left != blank or banner_right != blank -%}
-    <section class="cmv2-svc cmv2-svc--grey cmv2-cs-solution" aria-labelledby="cmv2-cs-solution-{{ section.id }}">
+    <section class="cmv2-svc cmv2-svc--white cmv2-cs-solution" aria-labelledby="cmv2-cs-solution-{{ section.id }}">
       {%- if has_solution -%}
         {%- liquid
           assign solution_html = project.solution_description.value
@@ -487,7 +506,7 @@
   {%- assign mockups_image = project.mockups_image.value -%}
   {%- if mockups_image != blank -%}
     <section
-      class="cmv2-section cmv2-svc cmv2-svc--white cmv2-cs-mockups"
+      class="cmv2-section cmv2-svc cmv2-svc--grey cmv2-cs-mockups"
       aria-labelledby="cmv2-cs-mockups-{{ section.id }}"
     >
       <div class="cmv2-container">
@@ -555,7 +574,14 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Small title",
+      "info": "The last part of the line above the title: work / industry / small title.",
       "default": "Case study"
+    },
+    {
+      "type": "text",
+      "id": "work_label",
+      "label": "Portfolio link label",
+      "default": "Work"
     },
     {
       "type": "text",
@@ -604,7 +630,7 @@
       "type": "text",
       "id": "results_label",
       "label": "Results",
-      "default": "Results"
+      "default": "The outcome"
     },
     {
       "type": "text",
@@ -616,7 +642,7 @@
       "type": "text",
       "id": "approach_label",
       "label": "Approach",
-      "default": "Core Focuses"
+      "default": "Our approach"
     },
     {
       "type": "text",
@@ -628,7 +654,7 @@
       "type": "text",
       "id": "mockups_label",
       "label": "Mockups small title",
-      "default": "Mockups"
+      "default": "The build"
     },
     {
       "type": "header",
@@ -662,7 +688,7 @@
       "type": "text",
       "id": "back_label",
       "label": "Back link label",
-      "default": "Back to Portfolio"
+      "default": "Back to portfolio"
     },
     {
       "type": "url",
