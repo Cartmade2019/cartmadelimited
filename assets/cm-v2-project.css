@@ -1289,10 +1289,17 @@
     gap: 24px;
   }
 
+  /* A long project title wraps instead of pushing the button off the page. */
+  .cm-scope .cmv2-cs-nav__row > .cmv2-btn,
+  .cm-scope .cmv2-cs-nav__next > .cmv2-btn {
+    flex: none;
+  }
+
   .cm-scope .cmv2-cs-nav__next {
     flex-direction: row;
     align-items: center;
     gap: 24px;
+    min-width: 0;
     padding-top: 0;
   }
 
@@ -1308,6 +1315,13 @@
 
   .cm-scope .cmv2-cs-nav__next-title {
     font-size: 30px;
+  }
+}
+
+/* A long one-word title does not fit beside both buttons at 30px. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .cm-scope .cmv2-cs-nav__next-title.is-long {
+    font-size: 26px;
   }
 }
 

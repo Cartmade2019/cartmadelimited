@@ -1,33 +1,17 @@
 {%- comment -%}
   Auto parts page: new store development (Figma: Service – Autoparts Solution v3 › 06 New store development).
-  Intro and example product page on the left, numbered steps on the right (an accordion on phones).
+  Intro, numbered steps (an accordion on phones) and four small wireframes of the same steps.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'cm-v2-autoparts.js' | asset_url }}" defer></script>
 <section class="cmv2-svc cmv2-svc--grey cmv2-section cmv2-apnew">
   <div class="cmv2-container">
-    <div class="cmv2-apcols">
+    <div class="cmv2-apnew__grid">
       <div class="cmv2-apnew__copy">
-        <div>
-          <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
-          <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
-          <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
-        </div>
-        <div class="cmv2-apnew__example">
-          <p class="cmv2-apnew__label">{{ section.settings.example_label | escape }}</p>
-          <div class="cmv2-apnew__product">
-            {% render 'cm-ap-img', image: section.settings.example_image, asset: 'cm-v2-ap-brake-discs.webp', width: 220, height: 220, widths: '220, 440, 640', sizes: '220px', alt: 'Pair of front brake discs' %}
-            <div>
-              <h3>{{ section.settings.example_title | escape }}</h3>
-              <ul role="list">
-                {%- assign details = section.settings.example_details | split: ',' -%}
-                {%- for detail in details -%}<li>{{ detail | strip | escape }}</li>{%- endfor -%}
-              </ul>
-            </div>
-          </div>
-          <p class="cmv2-apnew__alert"><b aria-hidden="true">!</b>{{ section.settings.example_note | escape }}</p>
-        </div>
+        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+        <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+        <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
       </div>
       <ol class="cmv2-apnew__steps" role="list" data-cm-accordion>
         {%- for block in section.blocks -%}
@@ -52,6 +36,7 @@
           </li>
         {%- endfor -%}
       </ol>
+      {% render 'cm-ap-wireframe', label: section.settings.wireframe_label, prefix: section.settings.wireframe_prefix %}
     </div>
     {%- if section.settings.note != blank -%}
       <p class="cmv2-apnew__note">{{ section.settings.note }}</p>
@@ -68,12 +53,8 @@
     { "type": "text", "id": "small_title", "label": "Small title" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "header", "content": "Example product" },
-    { "type": "text", "id": "example_label", "label": "Label", "default": "Example product page" },
-    { "type": "image_picker", "id": "example_image", "label": "Product picture", "info": "640 × 640 px." },
-    { "type": "text", "id": "example_title", "label": "Product name" },
-    { "type": "text", "id": "example_details", "label": "Details", "info": "Separate with commas." },
-    { "type": "textarea", "id": "example_note", "label": "Warning" },
+    { "type": "text", "id": "wireframe_prefix", "label": "Word before the label", "info": "Hidden from 1920 px wide.", "default": "Wireframe:" },
+    { "type": "text", "id": "wireframe_label", "label": "Label above the wireframes", "default": "Your first range in four steps" },
     { "type": "inline_richtext", "id": "note", "label": "Note under the columns" }
   ],
   "blocks": [

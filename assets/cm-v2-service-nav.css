@@ -107,6 +107,25 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
   }
 }
 
+/* A second button with its own label for large screens; its arrow points down */
+.cm-scope .cmv2-snav__cta--wide {
+  display: none;
+}
+
+.cm-scope .cmv2-snav__cta--wide a svg {
+  transform: rotate(90deg);
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-snav__cta--wide {
+    display: block;
+  }
+
+  .cm-scope .cmv2-snav__cta--narrow {
+    display: none;
+  }
+}
+
 /* Sticks only while scrolling down */
 body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cmv2-snav):not(:has(:focus-visible)) {
   top: -120px !important;

@@ -1,0 +1,81 @@
+{% doc %}
+  "Your first range in four steps": four small wireframes that illustrate the steps of the auto parts page's new store
+  section. Decorative (the numbered steps beside it say the same in words), so screen readers only get the label.
+
+  @param {string} [label] - Line above the wireframes.
+  @param {string} [prefix] - Word before the label, hidden from 1920 px wide.
+
+  @example
+  {% render 'cm-ap-wireframe', label: 'Your first range in four steps' %}
+{% enddoc %}
+<div class="cmv2-apwire">
+  {%- if label != blank -%}
+    <p class="cmv2-apwire__label">
+      {%- if prefix != blank %}<span class="cmv2-apwire__prefix">{{ prefix | escape }} </span>{% endif -%}
+      {{- label | escape -}}
+    </p>
+  {%- endif -%}
+  <div class="cmv2-apwire__grid" aria-hidden="true">
+    <div class="cmv2-apwire__panel">
+      <p class="cmv2-apwire__title"><b>01</b> Choose products</p>
+      {%- for i in (1..3) -%}
+        <div class="cmv2-apwire__row">
+          <i class="ap-wf-photo"></i><i class="ap-wf-line"></i><i class="ap-wf-line ap-wf-line--short"></i>
+          {%- if forloop.last -%}
+            <span class="ap-wf-chip ap-wf-chip--red">Details missing</span>
+          {%- else -%}
+            <span class="ap-wf-chip ap-wf-chip--green">Ready for sale</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="cmv2-apwire__panel">
+      <p class="cmv2-apwire__title"><b>02</b> Find parts</p>
+      <div class="cmv2-apwire__find">
+        <p>Driver: start with a vehicle</p>
+        <div>
+          {%- assign selects = 'Year,Make,Model' | split: ',' -%}
+          {%- for select in selects -%}
+            <span class="ap-wf-field ap-wf-field--select">
+              {{- select -}}
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#8a8f94" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 3.5 3 3 3-3"/></svg>
+            </span>
+          {%- endfor -%}
+        </div>
+        <p>Workshop: paste a part number</p>
+        <div>
+          <span class="ap-wf-field">Part number</span>
+          <span class="ap-wf-button ap-wf-button--soft">Trade price</span>
+          <span class="ap-wf-button">Reorder</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmv2-apwire__panel">
+      <p class="cmv2-apwire__title"><b>03</b> Product details</p>
+      <div class="cmv2-apwire__product">
+        <span class="ap-wf-image">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a9adb1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L6 20"/></svg>
+        </span>
+        <ul role="list">
+          {%- assign specs = 'Axle,Diameter,Thickness,Quantity per box' | split: ',' -%}
+          {%- for spec in specs -%}<li>{{ spec }}<i class="ap-wf-line ap-wf-line--spec"></i></li>{%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+    <div class="cmv2-apwire__panel">
+      <p class="cmv2-apwire__title"><b>04</b> Test order</p>
+      {%- assign orders = 'Bumper|Ships by freight,Box of clips|Goes by post' | split: ',' -%}
+      {%- for order in orders -%}
+        {%- assign parts = order | split: '|' -%}
+        <div class="cmv2-apwire__row cmv2-apwire__row--order">
+          <p><b>{{ parts[0] }}</b>{{ parts[1] }}</p>
+          <span class="ap-wf-chip">Cost</span><span class="ap-wf-chip">Date</span>
+          <span class="ap-wf-chip ap-wf-chip--green">Dispatch</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>

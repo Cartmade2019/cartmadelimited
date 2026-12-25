@@ -43,18 +43,21 @@
           </li>
         {%- endfor -%}
       </ul>
-      {% render 'cm-button',
-        label: section.settings.button_label,
-        url: button_href,
-        class: 'cmv2-btn cmv2-btn--dark cmv2-snav__cta',
-        icon: arrow
-      %}
+      {%- liquid
+        assign cta_class = 'cmv2-btn cmv2-btn--dark cmv2-snav__cta'
+        if section.settings.button_label_wide != blank
+          render 'cm-button', label: section.settings.button_label_wide, url: button_href, class: 'cmv2-btn cmv2-btn--dark cmv2-snav__cta cmv2-snav__cta--wide', icon: arrow
+          assign cta_class = cta_class | append: ' cmv2-snav__cta--narrow'
+        endif
+        render 'cm-button', label: section.settings.button_label, url: button_href, class: cta_class, icon: arrow
+      -%}
     </div>
   </nav>
 </div>
 
 <script>
-  (() => {
+  // The linked sections come after this script, so it waits until the whole page is there
+  document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('#shopify-section-{{ section.id }} [data-cm-snav]');
     if (!nav || !('IntersectionObserver' in window)) return;
     const links = [...nav.querySelectorAll('.cmv2-snav__link')].filter((link) => link.hash.length > 1);
@@ -66,7 +69,14 @@
     if (!targets.size) return;
     const visible = new Set();
     const update = () => {
-      const current = [...targets.keys()].find((target) => visible.has(target));
+      let current = [...targets.keys()].find((target) => visible.has(target));
+      {%- if section.settings.always_mark %}
+      // Between two linked sections the last one passed stays marked; above them all it is the first link
+      if (!current) {
+        const passed = [...targets.keys()].filter((target) => target.getBoundingClientRect().top < 80);
+        current = passed.pop() || targets.keys().next().value;
+      }
+      {%- endif %}
       links.forEach((link) => link.removeAttribute('aria-current'));
       const link = current && targets.get(current);
       if (!link) return;
@@ -84,7 +94,7 @@
       { rootMargin: '-80px 0px -55% 0px' }
     );
     targets.forEach((_, target) => observer.observe(target));
-  })();
+  });
 </script>
 
 {% schema %}
@@ -100,6 +110,13 @@
       "default": "On this page"
     },
     {
+      "type": "checkbox",
+      "id": "always_mark",
+      "label": "Always highlight a link",
+      "info": "At the top of the page the first link is highlighted.",
+      "default": false
+    },
+    {
       "type": "header",
       "content": "Button",
       "info": "Hidden on phones. The target takes a section key of this page template, an #anchor or a URL."
@@ -109,6 +126,12 @@
       "id": "button_label",
       "label": "Button label",
       "default": "Get a free consultation"
+    },
+    {
+      "type": "text",
+      "id": "button_label_wide",
+      "label": "Button label on large screens",
+      "info": "From 1920 px wide, with an arrow pointing down. Leave empty to use the same button everywhere."
     },
     {
       "type": "text",

@@ -1,5 +1,5 @@
 {%- comment -%}
-  Auto parts page: store gallery with category filters, a client review and the case study popups
+  Auto parts page: store gallery with category filters, client logos, a client review and the case study popups
   (Figma: Service – Autoparts Solution v3 › 04 Our work, and "Case study popup – …").
   Every "Store" block can be a gallery card, a popup or both. The images are picked per store (Shopify Files); a
   theme asset named after the store key is only the fallback.
@@ -68,7 +68,6 @@
           -%}
           <li
             class="swiper-slide cmv2-apstore"
-            data-ap-key="{{ block.id }}"
             data-ap-groups="{{ store_groups | remove_first: ',' }}"
             {{ block.shopify_attributes }}
           >
@@ -111,36 +110,57 @@
 
     <div class="cmv2-container cmv2-apgallery__foot">
       <span class="cmv2-apgallery__hint" aria-hidden="true">
-        {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 16, class: 'ap-ico' %}
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-left.svg', width: 18, class: 'ap-ico' %}
         Drag to explore more stores
-        {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 16, class: 'ap-ico' %}
+        {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 18, class: 'ap-ico' %}
       </span>
       <span class="cmv2-apgallery__progress" aria-hidden="true"><i data-ap-bar></i></span>
       <span data-ap-position aria-hidden="true">01 / {{ card_total | prepend: '0' | slice: -2, 2 }}</span>
     </div>
 
-    <div class="cmv2-container cmv2-apgallery__jumps" role="group" aria-label="{{ section.settings.jump_label | escape }}">
-      <span>{{ section.settings.jump_label | escape }}</span>
-      {%- for block in cards -%}
-        {%- if block.settings.in_gallery -%}
-          <button
-            type="button"
-            data-ap-jump="{{ block.id }}"
-            data-ap-open="{{ block.id }}"
-            aria-haspopup="dialog"
-          >
-            {{- block.settings.title | escape -}}
-          </button>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
   </div>
+
+  {%- comment -%} Client logos: one set, then hidden copies, so that the loop has no gap on wide screens {%- endcomment -%}
+  {%- capture brand_logos -%}
+    {%- for block in cards -%}
+      {%- assign logo = block.settings.brand_logo -%}
+      {%- if logo != blank -%}
+        <li style="--r: {{ logo.aspect_ratio }}">
+          {{- logo | image_url: width: 500 | image_tag: loading: 'lazy', alt: block.settings.title, sizes: '125px', widths: '250, 375, 500' -}}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if brand_logos contains '<li' -%}
+    {%- liquid
+      assign brand_total = brand_logos | split: '<li' | size | minus: 1
+      assign show_phone = section.settings.logos_phone | at_most: brand_total
+      assign show_tablet = section.settings.logos_tablet | at_most: brand_total
+      assign show_laptop = section.settings.logos_laptop | at_most: brand_total
+      assign show_desktop = section.settings.logos_desktop | at_most: brand_total
+      assign show_wide = section.settings.logos_wide | at_most: brand_total
+    -%}
+    <div
+      class="cmv2-apbrands"
+      style="--ap-total: {{ brand_total }}; --ap-show-1: {{ show_phone }}; --ap-show-2: {{ show_tablet }}; --ap-show-3: {{ show_laptop }}; --ap-show-4: {{ show_desktop }}; --ap-show-5: {{ show_wide }};"
+    >
+      <div class="cmv2-container">
+        <p class="cmv2-apbrands__label">{{ section.settings.brands_label | escape }}</p>
+      </div>
+      <div class="cmv2-apbrands__view">
+        <ul role="list">{{ brand_logos }}</ul>
+        {%- for i in (1..3) -%}
+          <ul role="list" aria-hidden="true">{{ brand_logos }}</ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
 
   {%- if section.settings.review != blank -%}
     <div class="cmv2-container">
       <figure class="cmv2-apreview">
         <figcaption>
-          {% render 'cm-ap-img', image: section.settings.review_logo, asset: 'cm-v2-ap-review-gbracing.webp', width: 112, height: 48, widths: '112, 224', sizes: '112px' %}
+          {% render 'cm-ap-img', image: section.settings.review_logo, asset: 'cm-v2-ap-review-gbracing.webp', width: 120, height: 60, widths: '120, 240', sizes: '120px' %}
           <span>
             {{ section.settings.review_author | escape }}
             <small>{{ section.settings.review_company | escape }}</small>
@@ -182,7 +202,13 @@
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "textarea", "id": "filters", "label": "Filters", "info": "One per line. Use the same names in the stores' \"Filters\" field." },
-    { "type": "text", "id": "jump_label", "label": "Label before the store links" },
+    { "type": "text", "id": "brands_label", "label": "Label above the client logos", "info": "The logos come from the stores below." },
+    { "type": "header", "content": "Client logos shown at once", "info": "The space between the logos follows from these numbers. With more logos than this, the others slide in." },
+    { "type": "range", "id": "logos_phone", "label": "Phone", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "range", "id": "logos_tablet", "label": "Tablet", "min": 3, "max": 8, "step": 1, "default": 6 },
+    { "type": "range", "id": "logos_laptop", "label": "Small laptop (1024 px and wider)", "min": 4, "max": 10, "step": 1, "default": 8 },
+    { "type": "range", "id": "logos_desktop", "label": "Desktop (1280 px and wider)", "min": 4, "max": 13, "step": 1, "default": 10 },
+    { "type": "range", "id": "logos_wide", "label": "Large desktop (1920 px and wider)", "min": 4, "max": 18, "step": 1, "default": 14 },
     { "type": "header", "content": "Client review" },
     { "type": "textarea", "id": "review", "label": "Review", "info": "Without quote marks. Leave empty to hide." },
     { "type": "text", "id": "review_topic", "label": "Text beside the stars" },
@@ -213,6 +239,7 @@
         { "type": "text", "id": "groups", "label": "Filters", "info": "Separate with commas." },
         { "type": "checkbox", "id": "card_popup", "label": "Card button opens the case study", "default": false },
         { "type": "text", "id": "card_label", "label": "Case study button label", "info": "Leave empty for \"Read case study\"." },
+        { "type": "image_picker", "id": "brand_logo", "label": "White logo for the logo band", "info": "White on a transparent background, 500 px wide or more. Leave empty to leave this store out." },
         { "type": "header", "content": "Popup", "info": "\"Next project\" follows the order of the stores in this list." },
         { "type": "image_picker", "id": "mockup", "label": "Laptop and phone picture", "info": "2080 px wide." },
         { "type": "image_picker", "id": "logo", "label": "Logo", "info": "272 px wide or more." },

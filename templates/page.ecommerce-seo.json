@@ -546,7 +546,7 @@
         "button_label": "",
         "button_target": "",
         "look": "updated",
-        "split_numbers": true
+        "split_numbers": false
       },
       "blocks": {
         "step_1": {

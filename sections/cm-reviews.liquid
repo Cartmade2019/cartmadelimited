@@ -55,6 +55,7 @@
             {%- liquid
               assign b = block.settings
               assign image = b.back_image | default: b.front_image
+              assign image_alt = image.alt | default: ''
             -%}
             <article class="cmv2-review{% if forloop.first %} cmv2-review--lead{% endif %}" {{ block.shopify_attributes }}>
               {%- if forloop.first and image != blank -%}
@@ -66,7 +67,7 @@
                       widths: '400, 700, 1000, 1400',
                       sizes: '(min-width: 1920px) 360px, (min-width: 1024px) 1px, 100vw',
                       loading: 'lazy',
-                      alt: image.alt
+                      alt: image_alt
                   }}
                 </div>
               {%- endif -%}

@@ -29,8 +29,17 @@
           icon: arrow
         %}
       </div>
-      {%- if section.settings.tag != blank -%}
-        <p class="cmv2-aphero__tag">{{ section.settings.tag | escape }}</p>
+      {%- assign stat_image = section.settings.stat_image -%}
+      {%- if stat_image != blank or section.settings.stat_number != blank -%}
+        <p class="cmv2-aphero__stat">
+          {%- if stat_image != blank -%}
+            {{- stat_image | image_url: width: 600 | image_tag: loading: 'eager', alt: section.settings.stat_number, sizes: '190px', widths: '190, 380, 600', class: 'cmv2-aphero__stat-image' -}}
+          {%- else -%}
+            <b>{{ section.settings.stat_number | remove: '+' | strip | escape }}</b>
+            {%- if section.settings.stat_number contains '+' -%}<i><span class="visually-hidden">+</span></i>{%- endif -%}
+          {%- endif -%}
+          <span class="cmv2-aphero__stat-label">{{ section.settings.stat_label | escape }}</span>
+        </p>
       {%- endif -%}
     </div>
 
@@ -148,7 +157,9 @@
     { "type": "text", "id": "chip", "label": "Small title" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text is shown in coral." },
     { "type": "inline_richtext", "id": "text", "label": "Text", "info": "Bold text is shown in full white." },
-    { "type": "text", "id": "tag", "label": "Tag under the buttons" },
+    { "type": "image_picker", "id": "stat_image", "label": "Large number under the buttons", "info": "An SVG without empty space around it. Leave empty to write the number below in the site font." },
+    { "type": "text", "id": "stat_number", "label": "The number as text", "info": "For example 20+. Read out by screen readers, and shown when there is no image. Keep it the same as the image." },
+    { "type": "text", "id": "stat_label", "label": "Text beside the number" },
     { "type": "text", "id": "flows_label", "label": "Service list name for screen readers", "default": "Our auto parts services" },
     { "type": "header", "content": "Buttons", "info": "Targets take a section key of this page template, an #anchor or a URL." },
     { "type": "text", "id": "button_label", "label": "Button label" },

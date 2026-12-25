@@ -546,7 +546,7 @@
         <div class="cmv2-cs-nav__next">
           <p class="cmv2-cs-nav__next-text">
             <span class="cmv2-cs-nav__next-label">{{ section.settings.next_label | escape }}</span>
-            <span class="cmv2-cs-nav__next-title">{{ next.title.value | escape }}</span>
+            <span class="cmv2-cs-nav__next-title{% if next.title.value.size > 16 %} is-long{% endif %}">{{ next.title.value | escape }}</span>
           </p>
           <div class="common-button cmv2-btn cmv2-btn--dark">
             <a href="{{ next.system.url }}">

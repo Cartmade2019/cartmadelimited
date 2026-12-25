@@ -131,13 +131,6 @@
       );
       prev.addEventListener('click', () => scrollTo(track.scrollLeft - step()));
       next.addEventListener('click', () => scrollTo(track.scrollLeft + step()));
-      gallery.querySelectorAll('[data-ap-jump]').forEach((button) =>
-        button.addEventListener('click', () => {
-          filter('all');
-          const index = cards.findIndex((card) => card.dataset.apKey === button.dataset.apJump);
-          scrollTo(index * step());
-        })
-      );
       track.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update, { passive: true });
       update();
