@@ -384,7 +384,7 @@
 }
 
 .cm-scope a.cmv2-ashow__demo.cmv2-app-btn {
-  min-height: 44px;
+  min-height: var(--v2-btn-h);
   padding: 10px 21px;
   border-radius: 4px;
 }

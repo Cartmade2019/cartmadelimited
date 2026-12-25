@@ -15,12 +15,13 @@
 {{ 'cm-v2-project.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign project = metaobject
-  assign title = project.title.value
+  assign title = project.title.value | replace: 'Strengthenourbodies', 'Strengthen Our Bodies'
   assign specs = project.specs.value
   assign review = project.client_review.value
   assign focus_list = project.core_focus_list.value
   assign result_list = project.result_list.value
   assign next = project.next_project.value
+  assign next_title = next.title.value | replace: 'Strengthenourbodies', 'Strengthen Our Bodies'
   assign arrow = 'cm-v2-icon-arrow-up-right.svg'
   assign img_sizes = '(min-width: 1920px) 1760px, (min-width: 1440px) 1312px, calc(100vw - 80px)'
   assign outcome_icons = 'sparkles,compass,shield-check' | split: ','
@@ -133,13 +134,22 @@
     >
       <div class="cmv2-container">
         {%- assign head_id = 'cmv2-cs-results-' | append: section.id -%}
-        {%- assign head_eyebrow = project.result_title.value | default: section.settings.results_label -%}
-        {% render 'cm-project-head',
-          id: head_id,
-          eyebrow: head_eyebrow,
-          heading: project.result_heading.value,
-          text: project.result_text.value
-        %}
+        {%- capture outcome_heading -%}{% render 'cm-project-outcome', handle: project.system.handle %}{%- endcapture -%}
+        {%- liquid
+          assign outcome_heading = outcome_heading | strip
+          assign head_heading = project.result_heading.value | default: outcome_heading
+          if head_heading != blank
+            assign head_eyebrow = section.settings.results_label
+            assign head_text = project.result_text.value | default: section.settings.results_text
+            if project.result_text.value == blank and project.system.handle == 'strengthenourbodies'
+              assign head_text = 'What the new store delivers for S.O.B, from first impression to checkout.'
+            endif
+          else
+            assign head_eyebrow = project.result_title.value | default: section.settings.results_label
+            assign head_text = project.result_text.value
+          endif
+        -%}
+        {% render 'cm-project-head', id: head_id, eyebrow: head_eyebrow, heading: head_heading, text: head_text %}
         {%- if result_list.size > 0 -%}
           <ul class="cmv2-cs-results__grid" role="list">
             {%- for item in result_list -%}
@@ -546,12 +556,12 @@
         <div class="cmv2-cs-nav__next">
           <p class="cmv2-cs-nav__next-text">
             <span class="cmv2-cs-nav__next-label">{{ section.settings.next_label | escape }}</span>
-            <span class="cmv2-cs-nav__next-title{% if next.title.value.size > 16 %} is-long{% endif %}">{{ next.title.value | escape }}</span>
+            <span class="cmv2-cs-nav__next-title{% if next_title.size > 16 %} is-long{% endif %}">{{ next_title | escape }}</span>
           </p>
           <div class="common-button cmv2-btn cmv2-btn--dark">
             <a href="{{ next.system.url }}">
               {{- section.settings.next_button_label | escape -}}
-              <span class="visually-hidden">: {{ next.title.value | escape }}</span>
+              <span class="visually-hidden">: {{ next_title | escape }}</span>
               {% render 'cm-svg', name: 'cm-v2-icon-arrow-right.svg', width: 20 %}
             </a>
           </div>
@@ -631,6 +641,12 @@
       "id": "results_label",
       "label": "Results",
       "default": "The outcome"
+    },
+    {
+      "type": "text",
+      "id": "results_text",
+      "label": "Results intro",
+      "default": "What the new build delivers, from first impression to checkout."
     },
     {
       "type": "text",

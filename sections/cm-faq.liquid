@@ -33,7 +33,7 @@
     <div class="cmv2-container cmv2-faq__grid">
       <div class="cmv2-faq__intro">
         {%- if section.settings.small_title != blank -%}
-          <p class="cmv2-eyebrow">{{ section.settings.small_title | escape }}</p>
+          <p class="cmv2-eyebrow{% if section.settings.small_title contains 'FAQ' %} cmv2-eyebrow--as-typed{% endif %}">{{ section.settings.small_title | escape }}</p>
         {%- endif -%}
         <h2 class="cmv2-h2">{{ section.settings.heading }}</h2>
         {%- if section.settings.text != blank -%}

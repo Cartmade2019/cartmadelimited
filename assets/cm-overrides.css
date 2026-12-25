@@ -382,3 +382,119 @@ div:empty:where(.cm-scope *) {
     transition: none;
   }
 }
+
+/* Popup fields: only the bottom line marks the focused field */
+.cm-scope .cm-audit-dialog .custom-form :is(input:not([type='checkbox']), textarea):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Popup "Audit Area": a dropdown of checkboxes, so several areas can be picked */
+.cm-scope .cm-audit-areas {
+  position: relative;
+}
+.cm-scope .cm-audit-areas__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #111;
+}
+.cm-scope .cm-audit-areas__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0 4px 12px 0;
+  border: 0;
+  border-bottom: 1px solid #d1d1d1;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: #000;
+  cursor: pointer;
+}
+.cm-scope .cm-audit-areas__toggle.is-empty span {
+  color: rgba(0, 0, 0, 0.45);
+}
+.cm-scope .cm-audit-areas__toggle::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid #666;
+  border-bottom: 1.5px solid #666;
+  transform: rotate(45deg);
+}
+.cm-scope .cm-audit-areas__toggle:is(:focus-visible, [aria-expanded='true']) {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: #000;
+}
+.cm-scope .cm-audit-areas__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  gap: 2px 16px;
+  max-height: 232px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid #d1d1d1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+.cm-scope .cm-audit-areas__panel[hidden] {
+  display: none;
+}
+@media (min-width: 768px) {
+  .cm-scope .cm-audit-areas__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cm-scope .custom-form label.cm-audit-areas__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.cm-scope .custom-form label.cm-audit-areas__option:hover {
+  background: #f5f5f5;
+}
+.cm-scope .custom-form .cm-audit-areas__option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  appearance: auto;
+  accent-color: #000;
+  cursor: pointer;
+}
+
+/* While the captcha is needed the popup leaves the browser's top layer (cm-theme.js), so the captcha can sit on it */
+.cm-scope .cm-audit-dialog.is-under-captcha {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  transition: none;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.7);
+}
+@starting-style {
+  .cm-scope .cm-audit-dialog.is-under-captcha[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

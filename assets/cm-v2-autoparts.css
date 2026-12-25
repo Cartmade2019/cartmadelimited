@@ -116,7 +116,7 @@
 
 .cm-scope :is(a, button).cmv2-btn.cmv2-apbtn {
   gap: 10px;
-  height: 48px;
+  height: var(--v2-btn-h);
   padding: 0 22px;
   font-size: 18px;
 }
@@ -399,7 +399,7 @@
 .cm-scope .cmv2-aphero__ctas .common-button.cmv2-btn a {
   gap: 10px;
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   padding: 0 28px;
   font-size: 18px;
 }
@@ -2616,12 +2616,13 @@
 
 .cm-scope .cmv2-apnew__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--v2-stack);
+  gap: 32px;
+  margin-top: var(--v2-stack);
 }
 
 .cm-scope .cmv2-apnew__steps,
-.cm-scope .cmv2-apwire {
+.cm-scope .cmv2-apbuild {
+  min-width: 0;
   border: 1px solid var(--v2-border);
   border-radius: 24px;
   background: #fff;
@@ -2645,14 +2646,15 @@
 
 .cm-scope .cmv2-apnew__toggle {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 13px;
+  gap: 16px;
   width: 100%;
   padding: 20px 0;
   border: 0;
   background: none;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: 0.03em;
   text-align: left;
   color: #000;
@@ -2680,7 +2682,7 @@
 
 .cm-scope .cmv2-apnew__steps li p {
   margin: 0;
-  padding: 0 0 20px 39px;
+  padding: 0 8px 20px 39px;
   font-size: var(--ap-body);
   line-height: 1.6;
   color: var(--v2-body);
@@ -2698,261 +2700,691 @@
   background: #fff;
   font-size: var(--ap-body);
   line-height: 1.6;
-  color: var(--v2-body);
+  color: var(--v2-heading);
 }
 
 .cm-scope .cmv2-apnew__note strong {
   font-weight: 700;
-  color: var(--v2-heading);
 }
 
-/* Wireframes of the four steps (snippet cm-ap-wireframe) */
-.cm-scope .cmv2-apwire {
-  display: grid;
-  gap: 24px;
-  padding: 20px;
-  box-shadow: 0 12px 32px rgba(13, 26, 64, 0.08);
+/* Store build workflow (snippet cm-ap-workflow). Sizes are in --w: 1px, or 1/1920 of the window where the
+   1920 layout is scaled down */
+.cm-scope .cmv2-apbuild {
+  --w: 1px;
+  --fl-gap: calc(12 * var(--w));
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--w));
+  padding: calc(20 * var(--w));
+  box-shadow: 0 calc(12 * var(--w)) calc(32 * var(--w)) rgba(13, 26, 64, 0.08);
 }
 
-.cm-scope .cmv2-apwire :is(p, ul) {
+.cm-scope .cmv2-apbuild :is(p, ul, ol) {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cm-scope .cmv2-apwire p.cmv2-apwire__label {
-  font-size: 14px;
+.cm-scope .cmv2-apbuild b {
+  font-weight: 400;
+}
+
+.cm-scope .cmv2-apbuild__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--w));
+}
+
+.cm-scope .cmv2-apbuild p.cmv2-apbuild__label {
+  font-size: calc(14 * var(--w));
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--v2-muted);
 }
 
-.cm-scope .cmv2-apwire__grid {
-  display: grid;
-  gap: 16px;
-}
-
-.cm-scope .cmv2-apwire__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  min-height: 157px;
-  padding: 12px;
-  border: 1px solid var(--v2-border);
-  border-radius: 14px;
-  background: #f8f8f8;
-  font-size: 11px;
-  line-height: 14px;
-  color: var(--v2-body);
-}
-
-.cm-scope .cmv2-apwire__panel p {
-  font-size: inherit;
-  line-height: inherit;
-  color: var(--v2-muted);
-}
-
-.cm-scope .cmv2-apwire__panel p.cmv2-apwire__title {
-  font-size: 13px;
-  line-height: 17px;
-  font-weight: 700;
-  color: var(--v2-heading);
-}
-
-.cm-scope .cmv2-apwire__title b {
-  margin-right: 5px;
+.cm-scope .cmv2-apbuild p.cmv2-apbuild__pill {
+  display: none;
+  align-items: center;
+  gap: calc(6 * var(--w));
+  padding: calc(4 * var(--w)) calc(10 * var(--w));
+  border-radius: 999px;
+  background: #e7eefb;
+  font-size: calc(13 * var(--w));
+  line-height: 1.3;
   color: var(--v2-brand);
 }
 
-.cm-scope .cmv2-apwire__row {
+.cm-scope .cmv2-apbuild__pill::before {
+  content: '';
+  width: calc(6 * var(--w));
+  height: calc(6 * var(--w));
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cm-scope .cmv2-apbuild__canvas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(14 * var(--w));
+  padding: calc(14 * var(--w));
+  overflow: hidden;
+  border: 1px solid var(--v2-border);
+  border-radius: calc(16 * var(--w));
+  background: radial-gradient(circle, var(--v2-border) var(--w), transparent calc(1.2 * var(--w))) 0 0 / calc(22 * var(--w)) calc(22 * var(--w)) #f8f8f8;
+}
+
+.cm-scope .cmv2-apbuild .cmv2-apbuild__stages.swiper-wrapper {
+  --cm-slide-gap: var(--fl-gap);
+  gap: var(--fl-gap);
+  margin: -14px;
+  padding: 14px;
+  scroll-padding-inline: 14px;
+}
+
+.cm-scope .cmv2-apbuild .cmv2-apbuild__stages > .cmv2-apbuild__stage {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(238px, 100%);
+  flex-direction: column;
+  min-width: 0;
+  padding: calc(12 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: calc(14 * var(--w));
+  background: #fff;
+  box-shadow: 0 calc(2 * var(--w)) calc(8 * var(--w)) rgba(15, 23, 51, 0.06);
+}
+
+/* Blue outline that moves from card to card */
+.cm-scope .cmv2-apbuild__stage::after,
+.cm-scope .cmv2-apbuild__launch::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: calc(2 * var(--w)) solid var(--v2-brand);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cm-scope .cmv2-apbuild p.cmv2-apbuild__title {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--w));
+  margin-top: calc(10 * var(--w));
+  font-size: calc(16 * var(--w));
+  line-height: 1.3;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-apbuild__title span {
+  font-size: calc(12 * var(--w));
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-apbuild ul.cmv2-apbuild__points {
+  display: grid;
+  gap: calc(4 * var(--w));
+  margin-top: calc(8 * var(--w));
+}
+
+.cm-scope .cmv2-apbuild__points li {
+  position: relative;
+  padding-left: calc(12 * var(--w));
+  font-size: calc(13 * var(--w));
+  line-height: 1.4;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-apbuild__points li::before {
+  content: '';
+  position: absolute;
+  top: calc(6.5 * var(--w));
+  left: 0;
+  width: calc(5 * var(--w));
+  height: calc(5 * var(--w));
+  border-radius: 50%;
+  background: var(--v2-brand);
+}
+
+/* Round arrow between two cards; a blue copy fades in over it */
+.cm-scope .cmv2-apbuild__next,
+.cm-scope .cmv2-apbuild__next::after {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230c4acc' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.6 7.2 2.8 2.8-2.8 2.8'/%3E%3C/svg%3E");
+  position: absolute;
+  z-index: 1;
+  top: calc(50 * var(--w));
+  right: calc(var(--fl-gap) / -2 - 11 * var(--w));
+  width: calc(20 * var(--w));
+  height: calc(20 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: 50%;
+  background: var(--arrow) center / calc(20 * var(--w)) #fff;
+}
+
+.cm-scope .cmv2-apbuild__next::after {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.6 7.2 2.8 2.8-2.8 2.8'/%3E%3C/svg%3E");
+  content: '';
+  inset: -1px;
+  border-color: var(--v2-brand);
+  background-color: var(--v2-brand);
+  opacity: 0;
+}
+
+.cm-scope .cmv2-apbuild__link {
+  display: none;
+}
+
+.cm-scope .cmv2-apbuild .cmv2-slider-controls {
+  padding: 0;
+}
+
+.cm-scope .cmv2-apbuild__launch {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid var(--v2-border);
-  border-radius: 8px;
-  background: #fff;
+  gap: calc(12 * var(--w));
+  padding: calc(14 * var(--w));
+  border: 1px solid #c5dfd6;
+  border-radius: calc(14 * var(--w));
+  background: #eaf5f1;
 }
 
-.cm-scope .cmv2-apwire__row .ap-wf-chip--green:last-child,
-.cm-scope .cmv2-apwire__row .ap-wf-chip--red {
-  margin-left: auto;
+.cm-scope .cmv2-apbuild__launch::after {
+  border-color: var(--ap-green);
 }
 
-.cm-scope .ap-wf-photo {
+.cm-scope .cmv2-apbuild__launch > i {
   flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  background: #e6e6e6;
-}
-
-.cm-scope .ap-wf-line {
-  flex: 0 1 58px;
-  height: 6px;
-  border-radius: 3px;
-  background: #d1d1d1;
-}
-
-.cm-scope .ap-wf-line--short {
-  flex-basis: 28px;
-  background: #e6e6e6;
-}
-
-.cm-scope .ap-wf-chip {
-  flex: none;
-  padding: 3px 8px;
-  border: 1px solid var(--v2-border);
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--w));
+  height: calc(36 * var(--w));
+  border-radius: calc(10 * var(--w));
   background: #fff;
+  color: var(--ap-green);
+}
+
+.cm-scope .cmv2-apbuild__launch svg {
+  width: calc(20 * var(--w));
+  height: calc(20 * var(--w));
+}
+
+.cm-scope .cmv2-apbuild__launch p {
+  font-size: calc(13 * var(--w));
+  line-height: 1.4;
+  color: var(--v2-body);
+}
+
+.cm-scope .cmv2-apbuild__launch p:first-child {
+  margin-bottom: calc(2 * var(--w));
+  font-size: calc(16 * var(--w));
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ap-green);
+}
+
+/* ---------- Workflow pictures ---------- */
+.cm-scope .cmv2-apbuild__scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  justify-content: center;
+  height: calc(96 * var(--w));
+  overflow: hidden;
+  padding: 0 calc(10 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: calc(10 * var(--w));
+  background: #f8f8f8;
+  font-size: calc(11 * var(--w));
+  line-height: 1.3;
+  color: var(--v2-body);
   white-space: nowrap;
 }
 
-.cm-scope .ap-wf-chip--green {
-  border-color: transparent;
-  background: #eaf5f1;
-  color: #198666;
+.cm-scope .ap-fl-tick {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--w));
 }
 
-.cm-scope .ap-wf-chip--red {
-  border-color: transparent;
+.cm-scope .ap-fl-tick::before {
+  content: '';
+  flex: none;
+  width: calc(12 * var(--w));
+  height: calc(12 * var(--w));
+  border-radius: 50%;
+  background: var(--ap-tick) center / contain no-repeat;
+}
+
+.cm-scope .cmv2-apbuild__scene--1 {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(8 * var(--w));
+}
+
+.cm-scope .ap-fl-call {
+  display: grid;
+  place-content: center;
+  gap: calc(4 * var(--w));
+  width: calc(46 * var(--w));
+  height: calc(78 * var(--w));
+  border-radius: calc(8 * var(--w));
+  background: var(--v2-brand);
+}
+
+.cm-scope .ap-fl-call i {
+  width: calc(20 * var(--w));
+  height: calc(20 * var(--w));
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cm-scope .ap-fl-list {
+  display: grid;
+  gap: calc(7 * var(--w));
+}
+
+.cm-scope .ap-fl-page {
+  position: absolute;
+  inset: calc(8 * var(--w)) calc(10 * var(--w));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(41 * var(--w)) calc(10 * var(--w));
+  padding: calc(8 * var(--w)) calc(4 * var(--w)) 0 calc(14 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: calc(6 * var(--w));
+  background: #fff;
+}
+
+.cm-scope .ap-fl-page i {
+  height: calc(18 * var(--w));
+  border-radius: calc(3 * var(--w));
+  background: #f8f8f8;
+}
+
+.cm-scope .ap-fl-page i:first-child {
+  grid-column: 1 / -1;
+  width: 32.5%;
+  height: calc(5 * var(--w));
+  background: var(--v2-border);
+}
+
+.cm-scope .ap-fl-select {
+  position: absolute;
+  inset: calc(27 * var(--w)) calc(23 * var(--w)) auto calc(24 * var(--w));
+  height: calc(26 * var(--w));
+  border: calc(1.5 * var(--w)) solid var(--v2-brand);
+  border-radius: calc(4 * var(--w));
+  background: #e7eefb;
+}
+
+.cm-scope .ap-fl-select i {
+  position: absolute;
+  top: calc(-4 * var(--w));
+  left: calc(-10 * var(--w));
+  width: calc(5 * var(--w));
+  height: calc(5 * var(--w));
+  border: var(--w) solid var(--v2-brand);
+  border-radius: var(--w);
+  background: #fff;
+}
+
+.cm-scope .ap-fl-select i:nth-child(even) {
+  right: calc(-4 * var(--w));
+  left: auto;
+}
+
+.cm-scope .ap-fl-select i:nth-child(n + 3) {
+  top: auto;
+  bottom: calc(-4 * var(--w));
+}
+
+.cm-scope .ap-fl-cursor {
+  position: absolute;
+  top: calc(44 * var(--w));
+  left: 51.5%;
+  width: calc(14 * var(--w));
+  height: calc(14 * var(--w));
+}
+
+.cm-scope .ap-fl-comment,
+.cm-scope .ap-fl-tool {
+  position: absolute;
+  top: calc(56 * var(--w));
+  right: calc(53 * var(--w));
+  padding: calc(2 * var(--w)) calc(7 * var(--w));
+  border-radius: calc(8 * var(--w));
+  background: var(--v2-brand);
+  font-size: calc(10 * var(--w));
+  color: #fff;
+}
+
+.cm-scope .ap-fl-tool {
+  top: calc(10 * var(--w));
+  right: calc(15 * var(--w));
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--w));
+  padding: calc(3 * var(--w)) calc(8 * var(--w)) calc(3 * var(--w)) calc(4 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: calc(10.5 * var(--w));
+  color: var(--v2-heading);
+}
+
+.cm-scope .ap-fl-tool i {
+  width: calc(14 * var(--w));
+  height: calc(14 * var(--w));
+  border: var(--w) dashed var(--v2-brand);
+  border-radius: calc(4 * var(--w));
+  background: #e7eefb;
+}
+
+.cm-scope .cmv2-apbuild__scene--3 {
+  justify-content: flex-start;
+  padding: 0;
+  font-size: calc(10.5 * var(--w));
+}
+
+.cm-scope .ap-fl-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--w));
+  height: calc(18 * var(--w));
+  padding: 0 calc(8 * var(--w));
+  background: #fff;
+}
+
+.cm-scope .ap-fl-bar i {
+  width: calc(5 * var(--w));
+  height: calc(5 * var(--w));
+  border-radius: 50%;
+  background: var(--v2-border);
+}
+
+.cm-scope .ap-fl-bar i:last-child {
+  flex: 1;
+  height: calc(6 * var(--w));
+  border-radius: calc(3 * var(--w));
+  background: #f8f8f8;
+}
+
+.cm-scope .ap-fl-rows {
+  display: grid;
+  grid-template-columns: calc(75 * var(--w)) 1fr;
+  align-items: center;
+  gap: calc(4 * var(--w)) calc(6 * var(--w));
+  padding: calc(4 * var(--w)) calc(10 * var(--w));
+}
+
+.cm-scope .ap-fl-rows i {
+  height: calc(4 * var(--w));
+  border-radius: calc(2 * var(--w));
+  background: var(--ap-green);
+}
+
+.cm-scope .ap-fl-rows i:last-child {
+  background: linear-gradient(90deg, var(--v2-brand) 22%, var(--v2-border) 0);
+}
+
+.cm-scope .ap-fl-rows .ap-fl-tick::before {
+  width: calc(11 * var(--w));
+  height: calc(11 * var(--w));
+}
+
+.cm-scope .ap-fl-rows .ap-fl-tick--open::before {
+  border: calc(1.5 * var(--w)) solid var(--v2-brand);
+  background: none;
+}
+
+.cm-scope .cmv2-apbuild__scene--4 {
+  align-items: flex-start;
+  gap: calc(6 * var(--w));
+}
+
+.cm-scope .ap-fl-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: calc(14 * var(--w));
+  border-bottom: var(--w) solid var(--v2-border);
+  color: var(--v2-muted);
+}
+
+.cm-scope .ap-fl-tabs b {
+  padding-bottom: calc(4 * var(--w));
+}
+
+.cm-scope .ap-fl-tabs b:first-child {
+  margin-bottom: calc(-1 * var(--w));
+  border-bottom: calc(2 * var(--w)) solid var(--v2-brand);
+  font-weight: 700;
+  color: var(--v2-brand);
+}
+
+.cm-scope .ap-fl-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  gap: calc(5 * var(--w));
+}
+
+.cm-scope .ap-fl-fields b,
+.cm-scope .ap-fl-part {
+  display: flex;
+  align-items: center;
+  height: calc(24 * var(--w));
+  border: 1px solid var(--v2-border);
+  border-radius: calc(6 * var(--w));
+  background: #fff;
+}
+
+.cm-scope .ap-fl-fields b {
+  flex: none;
+  justify-content: space-between;
+  gap: calc(5 * var(--w));
+  padding: 0 calc(8 * var(--w)) 0 calc(7 * var(--w));
+  color: var(--v2-heading);
+}
+
+.cm-scope .ap-fl-fields b:nth-child(n + 2) {
+  flex: 1 0 calc(100% - 80 * var(--w));
+}
+
+.cm-scope .ap-fl-fields b::after {
+  content: '';
+  width: calc(4 * var(--w));
+  height: calc(4 * var(--w));
+  margin-top: calc(-2 * var(--w));
+  border: solid var(--v2-muted);
+  border-width: 0 calc(0.8 * var(--w)) calc(0.8 * var(--w)) 0;
+  transform: rotate(45deg);
+}
+
+.cm-scope .ap-fl-fields i {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--w));
+  height: calc(24 * var(--w));
+  border-radius: calc(6 * var(--w));
+  background: var(--v2-brand);
+}
+
+.cm-scope .ap-fl-fields svg {
+  width: calc(12 * var(--w));
+  height: calc(12 * var(--w));
+}
+
+.cm-scope .ap-fl-fit {
+  display: none;
+  padding: calc(3 * var(--w)) calc(9 * var(--w)) calc(3 * var(--w)) calc(6 * var(--w));
+  border: 1px solid #c5dfd6;
+  border-radius: 999px;
+  background: #eaf5f1;
+  color: var(--ap-green);
+}
+
+.cm-scope .ap-fl-fit b {
+  font-weight: 700;
+}
+
+.cm-scope .cmv2-apbuild__scene--5 {
+  gap: calc(5 * var(--w));
+}
+
+.cm-scope .ap-fl-part {
+  gap: calc(6 * var(--w));
+  height: calc(25 * var(--w));
+  padding: 0 calc(6 * var(--w));
+}
+
+.cm-scope .ap-fl-part i {
+  width: calc(10 * var(--w));
+  height: calc(10 * var(--w));
+  border-radius: calc(2 * var(--w));
+  background: #e7eefb;
+}
+
+.cm-scope .ap-fl-part i + i {
+  flex: 1;
+  height: calc(4 * var(--w));
+  background: var(--v2-border);
+}
+
+.cm-scope .ap-fl-part b {
+  padding: var(--w) calc(6 * var(--w));
+  border: 1px solid #c5dfd6;
+  border-radius: 999px;
+  background: #eaf5f1;
+  font-size: calc(10 * var(--w));
+  color: var(--ap-green);
+}
+
+.cm-scope .ap-fl-part--gap b {
+  border-color: #f3dad7;
   background: #fdf4f3;
   color: #d03f36;
 }
 
-.cm-scope .cmv2-apwire__row:not(.cmv2-apwire__row--order) .ap-wf-chip {
-  border: 0;
+.cm-scope .ap-fl-part em {
+  font-style: normal;
 }
 
-.cm-scope .cmv2-apwire__find {
-  display: grid;
-  gap: 6px;
+.cm-scope .ap-fl-store {
+  align-self: center;
+  width: calc(140 * var(--w));
+  height: calc(78 * var(--w));
+  overflow: visible;
 }
 
-.cm-scope .cmv2-apwire__find > p:nth-of-type(2) {
-  margin-top: 4px;
+.cm-scope .ap-fl-store__desktop {
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 51, 0.1));
 }
 
-.cm-scope .cmv2-apwire__find > div {
-  display: flex;
-  gap: 6px;
+.cm-scope .ap-fl-store__toast {
+  filter: drop-shadow(0 1.5px 2px rgba(15, 23, 51, 0.12));
 }
 
-.cm-scope .ap-wf-field,
-.cm-scope .ap-wf-button {
-  display: flex;
-  align-items: center;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 6px;
-  white-space: nowrap;
+.cm-scope .ap-fl-store__mobile {
+  filter: drop-shadow(0 4px 5px rgba(15, 23, 51, 0.16));
 }
 
-.cm-scope .ap-wf-field {
-  flex: 1;
-  justify-content: space-between;
-  min-width: 0;
-  border: 1px solid var(--v2-border);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--v2-muted);
+.cm-scope .ap-fl-store__scan {
+  opacity: 0;
 }
 
-.cm-scope .ap-wf-field--select {
-  color: var(--v2-body);
+/* ---------- Workflow animation: one 10s round, 1.2s per card (times from the Figma prototype) ---------- */
+@keyframes ap-fl-ring {
+  0%, 13%, 100% { opacity: 0; }
+  2%, 9% { opacity: 1; }
 }
 
-.cm-scope .ap-wf-field svg {
-  flex: none;
+@keyframes ap-fl-launch {
+  0%, 77%, 95%, 100% { opacity: 0; }
+  79%, 92% { opacity: 1; }
 }
 
-.cm-scope .ap-wf-button {
-  flex: none;
-  background: var(--v2-brand);
-  color: #fff;
+@keyframes ap-fl-next-1 {
+  0%, 13%, 95%, 100% { opacity: 0; }
+  15%, 92% { opacity: 1; }
 }
 
-.cm-scope .ap-wf-button--soft {
-  background: #edf2fc;
-  color: var(--v2-brand);
+@keyframes ap-fl-next-3 {
+  0%, 37%, 95%, 100% { opacity: 0; }
+  39%, 92% { opacity: 1; }
 }
 
-.cm-scope .cmv2-apwire__product {
-  display: grid;
-  grid-template-columns: 106px minmax(0, 1fr);
-  gap: 12px;
+@keyframes ap-fl-next-5 {
+  0%, 61%, 95%, 100% { opacity: 0; }
+  63%, 92% { opacity: 1; }
 }
 
-.cm-scope .ap-wf-image {
-  display: grid;
-  place-items: center;
-  height: 106px;
-  border-radius: 8px;
-  background: #e6e6e6;
+@keyframes ap-fl-dot {
+  0% { top: 0; left: 100%; opacity: 1; }
+  0.8% { top: 50%; left: 100%; }
+  3.7% { top: 50%; left: 0; }
+  4.5% { top: 100%; left: 0; opacity: 1; }
+  4.6%, 100% { top: 100%; left: 0; opacity: 0; }
 }
 
-.cm-scope .cmv2-apwire__product ul {
-  display: grid;
-  gap: 6px;
-  padding: 0;
-  list-style: none;
+@keyframes ap-fl-drop {
+  0% { top: 0; opacity: 1; }
+  4.5% { top: 100%; opacity: 1; }
+  4.6%, 100% { top: 100%; opacity: 0; }
 }
 
-.cm-scope .cmv2-apwire__product li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 0 8px;
-  border: 1px solid var(--v2-border);
-  border-radius: 6px;
-  background: #fff;
-  white-space: nowrap;
+@keyframes ap-fl-scan {
+  0% { opacity: 0; transform: none; }
+  2%, 11% { opacity: 1; }
+  13%, 100% { opacity: 0; transform: translateY(51px); }
 }
 
-.cm-scope .ap-wf-line--spec {
-  flex-basis: 30px;
+@keyframes ap-fl-spot {
+  0% { opacity: 0; }
+  2%, 25.5% { opacity: 1; }
+  28.5%, 100% { opacity: 0; }
 }
 
-.cm-scope .cmv2-apwire__row--order {
-  gap: 5px;
-  height: 48px;
-  padding: 0 10px;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .cm-scope .cmv2-apbuild__stage::after {
+    animation: ap-fl-ring 10s calc(0.5s + var(--n) * 1.2s) ease-out infinite;
+  }
 
-.cm-scope .cmv2-apwire__row--order + .cmv2-apwire__row--order {
-  margin-top: 2px;
-}
+  .cm-scope .cmv2-apbuild__launch::after {
+    animation: ap-fl-launch 10s ease-out infinite;
+  }
 
-.cm-scope .cmv2-apwire__row--order p {
-  margin-right: auto;
-}
+  .cm-scope .ap-fl-store__scan {
+    animation: ap-fl-scan 10s 6.5s ease-in-out infinite;
+  }
 
-.cm-scope .cmv2-apwire__row--order b {
-  display: block;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--v2-heading);
-}
-
-.cm-scope .cmv2-apwire .cmv2-apwire__row--order .ap-wf-chip {
-  margin-left: 0;
+  .cm-scope .ap-fl-store__spot {
+    animation: ap-fl-spot 10s calc(6.65s + var(--n) * 0.2s) ease-out infinite backwards;
+  }
 }
 
 @media (min-width: 768px) {
+  .cm-scope .cmv2-apnew__grid {
+    gap: 40px;
+  }
+
   .cm-scope .cmv2-apnew__steps {
-    grid-row: 3;
+    grid-row: 2;
     padding: 16px 28px;
   }
 
   .cm-scope .cmv2-apnew__steps li {
-    padding: 28px 0;
+    padding: 20px 0;
   }
 
   /* Every step is open: the heading is plain text (the script disables the button) */
   .cm-scope .cmv2-apnew__steps .cmv2-apnew__toggle {
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: 23px minmax(0, 1fr);
     gap: 28px;
     align-items: start;
     padding: 0;
@@ -2974,23 +3406,219 @@
   }
 
   .cm-scope .cmv2-apnew__steps li p {
-    padding: 10px 0 0 52px;
+    padding: 10px 0 0 51px;
   }
 
   .cm-scope .cmv2-apnew__note {
     padding: 24px 32px;
   }
 
-  .cm-scope .cmv2-apwire {
-    padding: 32px;
+  /* The workflow in two columns, with dashed lines from row to row */
+  .cm-scope .cmv2-apbuild {
+    --fl-gap: calc(16 * var(--w));
+    padding: calc(32 * var(--w));
   }
 
-  .cm-scope .cmv2-apwire__grid {
+  .cm-scope .cmv2-apbuild p.cmv2-apbuild__pill {
+    display: flex;
+  }
+
+  .cm-scope .cmv2-apbuild__canvas {
+    gap: calc(34 * var(--w));
+    padding: calc(20 * var(--w));
+    overflow: visible;
+  }
+
+  .cm-scope .cmv2-apbuild .cmv2-apbuild__stages.swiper-wrapper {
+    display: grid;
+    flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(40 * var(--w)) var(--fl-gap);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    cursor: auto;
+  }
+
+  .cm-scope .cmv2-apbuild p.cmv2-apbuild__title {
+    gap: calc(7 * var(--w));
+    font-size: calc(15 * var(--w));
+    font-weight: 700;
+  }
+
+  .cm-scope .cmv2-apbuild__title span {
+    font-weight: 400;
+  }
+
+  .cm-scope .cmv2-apbuild__stage:nth-child(even) > .cmv2-apbuild__next,
+  .cm-scope .cmv2-apbuild .cmv2-slider-controls {
+    display: none;
+  }
+
+  .cm-scope .cmv2-apbuild__link {
+    --fl-line: var(--v2-brand);
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 50%;
+    display: block;
+    width: calc(100% + var(--fl-gap));
+    height: calc(37 * var(--w));
+  }
+
+  /* Down and left, then down into the next card */
+  .cm-scope .cmv2-apbuild__link::before,
+  .cm-scope .cmv2-apbuild__link::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto calc(10 * var(--w));
+    height: calc(20 * var(--w));
+    border: calc(1.5 * var(--w)) dashed var(--fl-line);
+    border-width: 0 calc(1.5 * var(--w)) calc(1.5 * var(--w)) 0;
+    border-radius: 0 0 calc(10 * var(--w));
+  }
+
+  .cm-scope .cmv2-apbuild__link::after {
+    inset: calc(18.5 * var(--w)) auto var(--w) 0;
+    width: calc(10 * var(--w));
+    height: auto;
+    border-width: calc(1.5 * var(--w)) 0 0 calc(1.5 * var(--w));
+    border-radius: calc(10 * var(--w)) 0 0;
+  }
+
+  /* Ring where a line starts, arrow head where it ends, dot that travels along it */
+  .cm-scope .cmv2-apbuild__link > i::before,
+  .cm-scope .cmv2-apbuild__link > i::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(-4 * var(--w));
+    right: calc(-3.5 * var(--w));
+    width: calc(8 * var(--w));
+    height: calc(8 * var(--w));
+    border: calc(1.5 * var(--w)) solid var(--fl-line);
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .cm-scope .cmv2-apbuild__link > i::after {
+    inset: auto auto var(--w) calc(-2.5 * var(--w));
+    width: calc(6.5 * var(--w));
+    height: calc(6.5 * var(--w));
+    border-width: 0 calc(1.5 * var(--w)) calc(1.5 * var(--w)) 0;
+    border-radius: 0;
+    background: none;
+    transform: rotate(45deg);
+  }
+
+  .cm-scope .cmv2-apbuild__link > i {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cm-scope .cmv2-apbuild .cmv2-apbuild__link--launch {
+    --fl-line: var(--ap-green);
+    width: 0;
+    height: calc(32 * var(--w));
+  }
+
+  .cm-scope .cmv2-apbuild__link--launch::before {
+    display: none;
+  }
+
+  .cm-scope .cmv2-apbuild__link--launch::after {
+    inset: calc(4 * var(--w)) auto var(--w) calc(-0.75 * var(--w));
+    border-top: 0;
+    border-radius: 0;
+  }
+
+  .cm-scope .cmv2-apbuild__launch {
+    padding: calc(12 * var(--w)) calc(14 * var(--w));
+  }
+
+  .cm-scope .cmv2-apbuild__launch p:first-child {
+    font-size: calc(15 * var(--w));
+  }
+
+  .cm-scope .ap-fl-call {
+    width: calc(32 * var(--w));
+  }
+
+  .cm-scope .ap-fl-call i {
+    width: calc(14 * var(--w));
+    height: calc(14 * var(--w));
+  }
+
+  .cm-scope .ap-fl-call {
+    gap: calc(6 * var(--w));
+  }
+
+  .cm-scope .ap-fl-fields {
+    flex-wrap: nowrap;
+  }
+
+  .cm-scope .ap-fl-fields b:nth-child(2) {
+    flex: 1;
+  }
+
+  .cm-scope .ap-fl-fields b:nth-child(3) {
+    flex: none;
+  }
+
+  .cm-scope .ap-fl-fit {
+    display: block;
+  }
+
+  .cm-scope .ap-fl-part em {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cm-scope .cmv2-apbuild__next::after {
+    animation: ap-fl-next-1 10s infinite;
+  }
+
+  .cm-scope .cmv2-apbuild__stage:nth-child(3) .cmv2-apbuild__next::after {
+    animation-name: ap-fl-next-3;
+  }
+
+  .cm-scope .cmv2-apbuild__stage:nth-child(5) .cmv2-apbuild__next::after {
+    animation-name: ap-fl-next-5;
+  }
+
+  .cm-scope .cmv2-apbuild__dot {
+    position: absolute;
+    z-index: 2;
+    width: calc(8 * var(--w));
+    height: calc(8 * var(--w));
+    margin: calc(-4 * var(--w));
+    border-radius: 50%;
+    background: var(--fl-line);
+    opacity: 0;
+    animation: ap-fl-dot 10s calc(2.55s + (var(--n) - 1) * 1.2s) linear infinite;
+  }
+
+  .cm-scope .cmv2-apbuild__link--launch .cmv2-apbuild__dot {
+    animation-name: ap-fl-drop;
+    animation-delay: 7.35s;
   }
 }
 
 @media (min-width: 1024px) {
+  /* Intro beside the heading */
+  .cm-scope .cmv2-apnew__copy {
+    display: grid;
+    grid-template-columns: minmax(0, 367fr) minmax(0, 537fr);
+    gap: 0 40px;
+  }
+
+  .cm-scope .cmv2-apnew__copy > .cmv2-aplead.cmv2-aplead {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    margin: 0;
+  }
+
   .cm-scope .cmv2-apnew__steps {
     padding-inline: 32px;
   }
@@ -3000,73 +3628,96 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cm-scope .ap-fl-call {
+    width: calc(46 * var(--w));
+  }
+
+  .cm-scope .ap-fl-call i {
+    width: calc(18 * var(--w));
+    height: calc(18 * var(--w));
+  }
+
+  .cm-scope .ap-fl-part em {
+    display: inline;
+  }
+}
+
+/* The 1920 layout, scaled to the window below 1920px: workflow and steps share one card */
 @media (min-width: 1280px) {
-  .cm-scope .cmv2-apnew__grid {
-    grid-template-columns: minmax(0, 467fr) minmax(0, 645fr);
-    column-gap: 56px;
+  .cm-scope .cmv2-apnew,
+  .cm-scope .cmv2-apnew .cmv2-apbuild {
+    --w: min(1px, 100vw / 1920);
   }
 
   .cm-scope .cmv2-apnew__copy {
+    grid-template-columns: minmax(0, 688fr) minmax(0, 1008fr);
+    column-gap: calc(64 * var(--w));
+  }
+
+  .cm-scope .cmv2-apnew__copy > .cmv2-aplead.cmv2-aplead {
     align-self: center;
   }
 
+  .cm-scope .cmv2-apnew__grid {
+    grid-template-columns: minmax(0, 700fr) minmax(0, 1058fr);
+    gap: 0;
+    border: 1px solid var(--v2-border);
+    border-radius: 24px;
+    background: #fff;
+  }
+
+  .cm-scope .cmv2-apnew__steps,
+  .cm-scope .cmv2-apbuild {
+    border: 0;
+    background: none;
+  }
+
+  .cm-scope .cmv2-apbuild {
+    border-radius: 24px 0 0 24px;
+  }
+
   .cm-scope .cmv2-apnew__steps {
+    position: relative;
+    display: grid;
     grid-row: 1;
     grid-column: 2;
-    padding-inline: 28px;
+    grid-auto-rows: 1fr;
+    padding: 0;
+    border-radius: 0 24px 24px 0;
+    background: #fff;
+  }
+
+  .cm-scope .cmv2-apnew__steps li {
+    padding: calc(30 * var(--w)) calc(32 * var(--w));
+  }
+
+  .cm-scope .cmv2-apbuild__stage {
+    min-height: calc(218 * var(--w));
+  }
+
+  .cm-scope .cmv2-apbuild .cmv2-apbuild__points li {
+    letter-spacing: -0.01em;
+  }
+
+  .cm-scope .cmv2-apnew__steps .cmv2-apnew__toggle {
+    grid-template-columns: calc(28 * var(--w)) minmax(0, 1fr);
+    gap: calc(28 * var(--w));
   }
 
   .cm-scope .cmv2-apnew__toggle > span {
-    font-size: 24px;
+    padding-top: calc(2 * var(--w));
+    font-size: calc(24 * var(--w));
   }
 
-  .cm-scope .cmv2-apwire {
-    grid-column: 1 / -1;
-  }
-
-  .cm-scope .cmv2-apwire__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .cm-scope .cmv2-apnew__steps li p {
+    padding: calc(10 * var(--w)) 0 0 calc(56 * var(--w));
   }
 }
 
-@media (min-width: 1440px) {
-  .cm-scope .cmv2-apnew__grid {
-    grid-template-columns: minmax(0, 524fr) minmax(0, 724fr);
-    column-gap: 64px;
-  }
-
-  .cm-scope .cmv2-apnew__steps {
-    padding-inline: 32px;
-  }
-}
-
-/* 1920 frame: the wireframes sit under the intro, beside the steps */
 @media (min-width: 1920px) {
   .cm-scope .cmv2-apnew {
     --v2-h2: 52px;
-  }
-
-  .cm-scope .cmv2-apnew__grid {
-    grid-template: auto 1fr / minmax(0, 700fr) minmax(0, 964fr);
-    gap: 40px 96px;
-  }
-
-  .cm-scope .cmv2-apnew__steps {
-    grid-row: 1 / 3;
-    padding-inline: 40px;
-  }
-
-  .cm-scope .cmv2-apwire {
-    grid-column: 1;
-    align-self: start;
-  }
-
-  .cm-scope .cmv2-apwire__prefix {
-    display: none;
-  }
-
-  .cm-scope .cmv2-apwire__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3077,7 +3728,7 @@
 
 .cm-scope .cmv2-aphelp__row {
   display: grid;
-  grid-template-rows: auto 1fr minmax(115px, auto);
+  grid-template-rows: minmax(154px, auto) 1fr minmax(115px, auto);
   overflow: hidden;
   border: 1px solid var(--v2-border);
   border-radius: 16px;
@@ -3124,8 +3775,19 @@
   color: var(--v2-heading);
 }
 
-.cm-scope .cmv2-aphelp__issue h3 span {
+.cm-scope .cmv2-aphelp__issue h3 b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9f2f27;
+}
+
+.cm-scope .cmv2-aphelp__num {
   flex: none;
+  min-width: 18px;
   font-size: 14px;
   color: var(--v2-muted);
 }
@@ -3179,17 +3841,23 @@
 
 .cm-scope .cmv2-aphelp__track p:not(.cmv2-aphelp__label) {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
 }
 
 .cm-scope .cmv2-aphelp__track p:not(.cmv2-aphelp__label)::before {
   content: '';
   flex: none;
+  position: relative;
+  top: -3px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--ap-green);
+}
+
+.cm-scope .cmv2-aphelp__slider.cmv2-svc-slider {
+  gap: 20px;
 }
 
 .cm-scope .cmv2-aphelp__foot {
@@ -3203,12 +3871,20 @@
 }
 
 @media (min-width: 768px) {
+  .cm-scope .cmv2-aphelp__slider.cmv2-svc-slider {
+    gap: 24px;
+  }
+
+  .cm-scope .cmv2-svc-slider .cmv2-aphelp__rows.cmv2-svc-track.swiper-wrapper {
+    --cm-slide-gap: 16px;
+  }
+
   .cm-scope .cmv2-svc-slider .cmv2-aphelp__rows.swiper-wrapper > .cmv2-aphelp__row {
     flex-basis: 340px;
   }
 
   .cm-scope .cmv2-aphelp__row {
-    grid-template-rows: auto 1fr minmax(125px, auto);
+    grid-template-rows: minmax(164px, auto) 1fr minmax(125px, auto);
   }
 
   .cm-scope .cmv2-aphelp__row > div {
@@ -3232,6 +3908,14 @@
 }
 
 @media (min-width: 1024px) {
+  .cm-scope .cmv2-aphelp__num {
+    min-width: 0;
+  }
+
+  .cm-scope .cmv2-aphelp__slider.cmv2-svc-slider {
+    gap: 0;
+  }
+
   .cm-scope .cmv2-aphelp__slider {
     --ap-help-l: 27%;
     --ap-help-r: 23%;
@@ -3241,7 +3925,6 @@
     --ap-pad-r: 14px;
     --ap-pad-l-end: 14px;
     --ap-pad-r-end: 30px;
-    gap: 0;
     margin-inline: var(--ap-edge);
     padding-bottom: 28px;
     position: relative;
@@ -3330,7 +4013,7 @@
   .cm-scope .cmv2-aphelp__row > div {
     display: flex;
     align-items: center;
-    padding: 28px var(--ap-pad-l-end) 28px var(--ap-pad-l);
+    padding: 22px var(--ap-pad-l-end) 22px var(--ap-pad-l);
     border-top: 1px solid var(--v2-border);
   }
 
@@ -3371,7 +4054,7 @@
   }
 
   .cm-scope .cmv2-aphelp__row > .cmv2-aphelp__track {
-    padding: 38px var(--ap-pad-r-end) 38px calc(var(--ap-pad-r) + 14px);
+    padding-inline: calc(var(--ap-pad-r) + 14px) var(--ap-pad-r-end);
     border-right: 1px solid var(--v2-border);
     background: #fff;
   }
@@ -3396,6 +4079,27 @@
 }
 
 @media (min-width: 1280px) {
+  /* Line breaks as in the 1920 frame */
+  .cm-scope .cmv2-aphelp :is(.cmv2-aphelp__issue h3, .cmv2-aphelp__help p, .cmv2-aphelp__track p) {
+    text-wrap: balance;
+  }
+
+  .cm-scope .cmv2-aphelp .cmv2-h2 {
+    max-width: 11.6em;
+  }
+
+  .cm-scope .cmv2-aphelp__issue h3 > span:last-child {
+    max-width: 12.1em;
+  }
+
+  .cm-scope .cmv2-aphelp__issue h3 b {
+    white-space: nowrap;
+  }
+
+  .cm-scope .cmv2-aphelp__track p:not(.cmv2-aphelp__label) {
+    max-width: 13.5em;
+  }
+
   .cm-scope .cmv2-aphelp__slider {
     --ap-help-l: 25%;
     --ap-help-r: 22%;
@@ -3469,7 +4173,7 @@
     --ap-pad-m: 40px;
     --ap-pad-r: 24px;
     --ap-pad-l-end: 24px;
-    --ap-pad-r-end: 20px;
+    --ap-pad-r-end: 48px;
   }
 
   .cm-scope .cmv2-aphelp__issue h3 {
@@ -5016,7 +5720,6 @@ html:has(.cmv2-apcase[open]) {
 
   .cm-scope :is(a, button).cmv2-btn.cmv2-apbtn,
   .cm-scope .cmv2-faq .common-button.cmv2-faq__contact.cmv2-faq__contact a {
-    height: 44px;
     padding: 0 20px;
     font-size: 16px;
   }
@@ -5091,43 +5794,6 @@ html:has(.cmv2-apcase[open]) {
     font-size: max(15px, calc(20 * var(--ap-u)));
   }
 
-  /* New store development: the wireframes sit under the intro, beside the steps */
-  .cm-scope .cmv2-apnew__grid {
-    grid-template: auto 1fr / minmax(0, 700fr) minmax(0, 964fr);
-    gap: calc(40 * var(--ap-u)) calc(96 * var(--ap-u));
-  }
-
-  .cm-scope .cmv2-apnew__steps {
-    grid-row: 1 / 3;
-    padding-inline: var(--ap-pad);
-  }
-
-  .cm-scope .cmv2-apnew__steps li {
-    padding-block: calc(28 * var(--ap-u));
-  }
-
-  .cm-scope .cmv2-apnew__toggle > span {
-    font-size: calc(24 * var(--ap-u));
-  }
-
-  .cm-scope .cmv2-apwire {
-    zoom: 0.75;
-    grid-column: 1;
-    align-self: start;
-  }
-
-  .cm-scope .cmv2-apwire p.cmv2-apwire__label {
-    font-size: 16px;
-  }
-
-  .cm-scope .cmv2-apwire__prefix {
-    display: none;
-  }
-
-  .cm-scope .cmv2-apwire__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   /* Existing store improvements */
   .cm-scope .cmv2-aphelp__slider {
     --ap-help-l: 23.9%;
@@ -5136,7 +5802,7 @@ html:has(.cmv2-apcase[open]) {
     --ap-pad-m: calc(40 * var(--ap-u));
     --ap-pad-r: calc(24 * var(--ap-u));
     --ap-pad-l-end: calc(24 * var(--ap-u));
-    --ap-pad-r-end: calc(20 * var(--ap-u));
+    --ap-pad-r-end: calc(48 * var(--ap-u));
   }
 
   .cm-scope .cmv2-aphelp__row > div {
@@ -5148,8 +5814,17 @@ html:has(.cmv2-apcase[open]) {
   }
 
   .cm-scope .cmv2-aphelp__issue h3 {
-    gap: 12px;
+    gap: calc(16 * var(--ap-u));
     font-size: var(--ap-body);
+  }
+
+  .cm-scope .cmv2-aphelp__issue h3 i {
+    width: max(34px, calc(44 * var(--ap-u)));
+    height: max(34px, calc(44 * var(--ap-u)));
+  }
+
+  .cm-scope .cmv2-aphelp__issue h3 b {
+    font-size: max(11px, calc(13 * var(--ap-u)));
   }
 
   .cm-scope .cmv2-aphelp__row .cmv2-aphelp__help div p {
@@ -5245,14 +5920,4 @@ html:has(.cmv2-apcase[open]) {
   }
 }
 
-@media (min-width: 1280px) and (max-width: 1439.98px) {
-  .cm-scope .cmv2-apwire {
-    zoom: 0.66;
-  }
-}
 
-@media (min-width: 1600px) and (max-width: 1919.98px) {
-  .cm-scope .cmv2-apwire {
-    zoom: 0.86;
-  }
-}

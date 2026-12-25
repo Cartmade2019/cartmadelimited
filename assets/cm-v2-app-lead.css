@@ -89,8 +89,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
-  padding: 16px 30px;
+  min-height: var(--v2-btn-h);
+  padding: 4px 30px;
   border: 1px solid #161616;
   border-radius: 999px;
   font-size: 18px;
@@ -186,10 +186,6 @@
   .cm-scope .cmv2-alead__actions {
     flex-direction: row;
     align-self: flex-start;
-  }
-
-  .cm-scope a.cmv2-alead__btn {
-    min-height: 52px;
   }
 
   .cm-scope ul.cmv2-alead__stats {
@@ -321,7 +317,7 @@
   justify-content: space-between;
   gap: 10px;
   min-width: 233px;
-  min-height: 60px;
+  min-height: var(--v2-btn-h);
   padding: 0 28px;
 }
 

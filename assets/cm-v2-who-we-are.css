@@ -2,7 +2,6 @@
 .cm-scope .cmv2-who {
   --who-top: 40px;
   --who-gap: 32px;
-  --who-btn-h: 52px;
   display: flex;
   flex-direction: column;
   gap: var(--who-gap);
@@ -38,7 +37,7 @@
 }
 
 .cm-scope .cmv2-who__buttons .common-button.cmv2-btn a {
-  height: var(--who-btn-h);
+  height: var(--v2-btn-h);
   font-size: 16px;
 }
 
@@ -117,7 +116,6 @@
   .cm-scope .cmv2-who {
     --who-top: 56px;
     --who-gap: 60px;
-    --who-btn-h: 60px;
   }
 
   .cm-scope .cmv2-who__buttons .common-button.cmv2-btn a {
@@ -210,7 +208,6 @@
   .cm-scope .cmv2-who {
     --who-top: 104px;
     --who-gap: 48px;
-    --who-btn-h: 52px;
   }
 
   .cm-scope .cmv2-who__header {
@@ -275,7 +272,6 @@
   .cm-scope .cmv2-who {
     --who-top: 128px;
     --who-gap: 64px;
-    --who-btn-h: 60px;
   }
 
   .cm-scope .cmv2-who__header {

@@ -436,6 +436,12 @@
   stroke-width: 2;
 }
 
+/* 2.8px lines on every icon, whichever grid its file uses */
+.cm-scope .cmv2-svc--updated:not(.cmv2-sfeat--accordion) .cmv2-sfeat__icon svg :is(path, circle, rect, line, polyline) {
+  stroke-width: 2.8px;
+  vector-effect: non-scaling-stroke;
+}
+
 /* ---------- Black panel (SEO › Methodology): white cards, plain plus ---------- */
 .cm-scope .cmv2-svc--black.cmv2-sfeat {
   --sf-pad: 24px;
@@ -567,5 +573,12 @@
 
   .cm-scope .cmv2-sfeat--media .cmv2-sfeat__title {
     font-size: max(18px, calc(24 * var(--v2-u)));
+  }
+}
+
+/* Phones show the first button only */
+@media (max-width: 767px) {
+  .cm-scope .cmv2-sfeat .cmv2-svc-actions__row > .common-button + .common-button {
+    display: none;
   }
 }

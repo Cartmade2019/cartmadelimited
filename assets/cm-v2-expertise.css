@@ -20,8 +20,8 @@
   inset: 0;
   z-index: -1;
   opacity: 0.48;
-  background: url('cm-v2-mosaic-top.svg') right top / var(--exp-mosaic) auto no-repeat,
-    url('cm-v2-mosaic-bottom.svg') left bottom / var(--exp-mosaic) auto no-repeat;
+  background: url('cm-v2-tiles-top.svg') right top / var(--exp-mosaic) auto no-repeat,
+    url('cm-v2-tiles-bottom.svg') left bottom / var(--exp-mosaic) auto no-repeat;
   pointer-events: none;
 }
 
@@ -199,7 +199,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
+  height: var(--v2-btn-h);
   padding: 12px 18px 12px 22px;
   border: 1px solid #000;
   border-radius: 999px;

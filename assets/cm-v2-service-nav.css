@@ -27,7 +27,7 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
   justify-content: space-between;
   gap: 24px;
   min-height: 49px;
-  padding-block: 12px;
+  padding-block: 10px;
 }
 
 /* Links: a swipeable row until they fit */
@@ -66,13 +66,28 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
   color: var(--v2-brand);
 }
 
+/* Bold marker: the label keeps room for its bold width, so the row does not shift */
+.cm-scope .cmv2-snav--bold .cmv2-snav__link::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.cm-scope .cmv2-snav--bold .cmv2-snav__link[aria-current] {
+  font-weight: 700;
+  color: var(--v2-heading);
+}
+
 .cm-scope .cmv2-snav__cta {
   display: none;
   flex: none;
 }
 
 .cm-scope .cmv2-snav .common-button.cmv2-btn a {
-  height: 48px;
+  height: var(--v2-btn-h);
   padding: 0 20px;
   font-size: 16px;
 }

@@ -90,6 +90,8 @@
     "menu": {
       "type": "cm-service-nav",
       "settings": {
+        "always_mark": true,
+        "current_style": "bold",
         "label": "On this page",
         "button_label": "Request Free Audit",
         "button_target": "contact"
@@ -1100,7 +1102,7 @@
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
         "category": "onlinestore",
-        "visible": 5,
+        "visible": 15,
         "more_label": "View all FAQs",
         "less_label": "Show fewer FAQs",
         "output_schema": true,

@@ -3,17 +3,18 @@
     "hero": {
       "type": "cm-service-hero",
       "settings": {
+        "look": "updated",
         "stats_center_phone": true,
         "breadcrumb_label": "Services",
         "breadcrumb_link": "/pages/our-services",
         "breadcrumb_current": "Platform & Data Migration",
         "heading": "Move to Shopify without losing data, orders or rankings.",
         "text": "We migrate stores from WooCommerce, Magento, BigCommerce, Wix, Squarespace and custom platforms: products and variants, customers, full order history and SEO, using purpose-written scripts with failsafes at every step. Nothing left behind, nothing silently lost.",
-        "button_label": "Get my free migration plan",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
-        "image": "shopify://shop_images/Migration-bannerimage.png",
+        "image": "shopify://shop_images/cartmade-migration-hero.webp",
         "image_small_asset": "cm-v2-migration-hero-stacked.webp"
       },
       "blocks": {
@@ -21,7 +22,7 @@
           "type": "stat",
           "settings": {
             "value": "4.9",
-            "label": "Client rating"
+            "label": "Client's rating"
           }
         },
         "stat_2": {
@@ -41,50 +42,50 @@
       "type": "cm-service-nav",
       "settings": {
         "label": "On this page",
-        "button_label": "Get my free consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
         "link_1": {
           "type": "link",
           "settings": {
-            "label": "Platforms We Migrate From",
-            "target": "platforms"
+            "label": "Migration Banner",
+            "target": "hero"
           }
         },
         "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Platforms",
+            "target": "platforms"
+          }
+        },
+        "link_3": {
           "type": "link",
           "settings": {
             "label": "What Gets Migrated",
             "target": "migrated"
           }
         },
-        "link_3": {
+        "link_4": {
           "type": "link",
           "settings": {
             "label": "SEO Preservation",
             "target": "seo"
           }
         },
-        "link_4": {
-          "type": "link",
-          "settings": {
-            "label": "Your Design, Your Call",
-            "target": "design"
-          }
-        },
         "link_5": {
           "type": "link",
           "settings": {
-            "label": "Our Approach",
-            "target": "approach"
+            "label": "Design options",
+            "target": "design"
           }
         },
         "link_6": {
           "type": "link",
           "settings": {
-            "label": "FAQ",
-            "target": "faq"
+            "label": "Our Approach",
+            "target": "approach"
           }
         }
       },
@@ -100,31 +101,32 @@
     "proof": {
       "type": "cm-service-proof",
       "settings": {
-        "background": "grey"
+        "background": "grey",
+        "icon": "check"
       },
       "blocks": {
         "point_1": {
           "type": "point",
           "settings": {
-            "label": "Migrations handled end to end by one in-house team"
+            "label": "Certified: Shopify Select Partner"
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
-            "label": "Certified Shopify Select Partner"
+            "label": "Non-negotiable: SEO preserved"
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
-            "label": "SEO preserved, non-negotiable"
+            "label": "Planned for: Zero downtime"
           }
         },
         "point_4": {
           "type": "point",
           "settings": {
-            "label": "Planned for zero downtime"
+            "label": "Migrations handled end to end by one in-house team"
           }
         }
       },
@@ -138,6 +140,7 @@
     "platforms": {
       "type": "cm-service-features",
       "settings": {
+        "look": "updated",
         "small_title": "Platforms we migrate from",
         "heading": "Whatever you're on now, we've moved a store off it.",
         "text": "Every platform stores its data differently, which is exactly why generic import apps break. We map your data structure to Shopify's properly, whichever system you're leaving behind.",
@@ -146,7 +149,7 @@
         "card_style": "feature",
         "mobile_layout": "slider",
         "note": "Also migrating from PrestaShop, OpenCart, Salesforce Commerce, Volusion, Shopware or something in-house? We've almost certainly seen it: tell us what you're on.",
-        "button_label": "Check if my store can be migrated",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "See how we do it",
         "button_2_target": "approach",
@@ -220,6 +223,7 @@
     "migrated": {
       "type": "cm-service-features",
       "settings": {
+        "look": "updated",
         "small_title": "What gets migrated",
         "heading": "Your whole store, not just the product list.",
         "text": "Most cheap migrations move products and stop there. Order history, customer accounts and redirects are where the real business value sits, and where the real work is.",
@@ -228,7 +232,7 @@
         "card_style": "rich",
         "mobile_layout": "slider",
         "note": "Not sure what's possible with your data? Send us the details and we'll tell you straight.",
-        "button_label": "Get my free migration plan",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
@@ -302,13 +306,15 @@
     "seo": {
       "type": "cm-service-why",
       "settings": {
+        "look": "updated",
         "small_title": "SEO preservation",
         "heading": "Keep the rankings you spent years earning.",
         "text": "The single biggest risk in replatforming isn't losing data, it's losing traffic. A migration done without a proper redirect map can wipe out organic rankings overnight. For us, SEO preservation isn't an add-on. It's non-negotiable.",
-        "background": "white",
-        "button_label": "Protect my rankings - talk to us",
+        "background": "mosaic",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
-        "image": "shopify://shop_images/SEO-preservation.jpg"
+        "image": "shopify://shop_images/SEO-preservation.jpg",
+        "list_spacing": "tight"
       },
       "blocks": {
         "reason_1": {
@@ -358,6 +364,7 @@
     "design": {
       "type": "cm-service-features",
       "settings": {
+        "look": "updated",
         "small_title": "Your design, your call",
         "heading": "Keep the look you have, or use the move to upgrade it.",
         "text": "A migration doesn't have to mean a redesign, and a redesign doesn't have to wait for one. Both routes are on the table, and we'll tell you honestly which makes more sense for your brand.",
@@ -366,7 +373,7 @@
         "card_style": "rich",
         "mobile_layout": "stack",
         "note": "Not sure which route fits? That's exactly what the free consultation is for.",
-        "button_label": "Ask us which route suits my store",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
@@ -379,7 +386,7 @@
             "icon_name": "",
             "title": "Keep your current design",
             "text": "We rebuild your existing look and feel on Shopify, so customers barely notice anything changed except the speed.",
-            "list": "Your layout, branding and structure recreated on Shopify\nFamiliar experience for returning customers\nFaster, lower-cost route to launch\nBuilt on a clean, maintainable Shopify theme\nPerformance improvements are included as standard"
+            "list": "Option A: like for like\nYour layout, branding and structure recreated on Shopify\nFamiliar experience for returning customers\nFaster, lower-cost route to launch\nBuilt on a clean, maintainable Shopify theme\nPerformance improvements are included as standard\nBest if you want to keep your existing design while moving to Shopify."
           }
         },
         "feature_2": {
@@ -387,8 +394,8 @@
           "settings": {
             "icon_name": "",
             "title": "Redesign as part of the move",
-            "text": "You're rebuilding anyway. Use the opportunity to fix the UX problems that have been costing you sales for years.",
-            "list": "Fresh, custom design in Figma, approved before we build\nUX and navigation rethought around how customers shop\nProduct pages and checkout tuned for conversion\nMobile-first, speed-optimised build\nOne project instead of two: less disruption overall"
+            "text": "You're rebuilding anyway. Use the opportunity to fix the UX problems that have been costing you sales for years.\nBest if your current store looks dated, converts poorly, or no longer reflects the brand.",
+            "list": "Option B: migrate & redesign\nFresh, custom design in Figma, approved before we build\nUX and navigation rethought around how customers shop\nProduct pages and checkout tuned for conversion\nMobile-first, speed-optimised build\nOne project instead of two: less disruption overall"
           }
         }
       },
@@ -400,6 +407,7 @@
     "approach": {
       "type": "cm-process",
       "settings": {
+        "look": "updated",
         "small_title": "Our approach",
         "heading": "How we migrate a store, step by step.",
         "text": "Migrations go wrong when people start moving data before they understand it. We investigate first, script second, and verify everything before anything goes live.",
@@ -408,7 +416,7 @@
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
-        "button_label": "Start with a free store investigation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -473,6 +481,7 @@
     "hold_up": {
       "type": "cm-service-features",
       "settings": {
+        "look": "updated",
         "small_title": "Why our migrations hold up",
         "heading": "Custom scripts. Failsafes at every step.",
         "text": "Off-the-shelf migration apps work fine for simple stores. They quietly fail on complex catalogues, unusual variant structures and large order histories, which is where our approach is different.",
@@ -481,7 +490,7 @@
         "card_style": "feature",
         "mobile_layout": "stack",
         "note": "Large catalogue or years of order history? That's the kind we like.",
-        "button_label": "Get my free migration plan",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
@@ -491,7 +500,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "code-xml",
+            "icon_name": "file-code",
             "title": "Scripts, not plugins",
             "text": "Migration code written for your specific data structure, so unusual fields and custom setups move properly instead of being dropped."
           }
@@ -499,7 +508,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "circle-check",
+            "icon_name": "clipboard-check",
             "title": "Validation & reconciliation",
             "text": "Record counts checked source against destination, with spot-checks on real records, so we can prove nothing was left behind."
           }
@@ -507,7 +516,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "database-backup",
+            "icon_name": "history",
             "title": "Rollback points",
             "text": "Every stage is reversible. If something doesn't look right, we roll back to a known-good state rather than patching over a broken import."
           }
@@ -515,7 +524,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "badge-check",
+            "icon_name": "shield-check",
             "title": "Your source stays untouched",
             "text": "We read from your existing platform, never write to it. Your current store keeps trading normally until the day you decide to switch."
           }
@@ -531,6 +540,7 @@
     "why": {
       "type": "cm-service-why",
       "settings": {
+        "look": "updated",
         "panel_spacing": "roomy",
         "small_title": "Why Cartmade",
         "heading": "Migrations at a scale most agencies avoid.",
@@ -538,7 +548,8 @@
         "background": "mosaic",
         "button_label": "",
         "button_target": "",
-        "mark": "shopify://shop_images/cartmade-shopify-select-partner.webp"
+        "mark": "shopify://shop_images/cartmade-shopify-select-partner.webp",
+        "list_spacing": "tight"
       },
       "blocks": {
         "reason_1": {
@@ -581,7 +592,7 @@
           "settings": {
             "value": "400k+",
             "suffix": "",
-            "label": "Customer records migrated",
+            "label": "Customer records migrated on a single project",
             "stars": false
           }
         },
@@ -590,7 +601,7 @@
           "settings": {
             "value": "150+",
             "suffix": "",
-            "label": "Shopify projects delivered",
+            "label": "Shopify projects delivered in 8+ years",
             "stars": false
           }
         },
@@ -598,7 +609,7 @@
           "type": "stat",
           "settings": {
             "value": "4.9",
-            "suffix": "on Shopify",
+            "suffix": "client's rating",
             "label": "",
             "stars": true
           }
@@ -684,12 +695,22 @@
         "heading": "Questions we get asked a lot.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
         "category": "migration",
-        "visible": 5,
+        "visible": 15,
         "more_label": "View all FAQs",
         "less_label": "Show fewer FAQs",
         "output_schema": true,
         "button_label": "Contact us",
-        "button_link": "/pages/contact-us"
+        "button_link": "/pages/contact-us",
+        "faqs": [
+          "will-i-lose-my-google-rankings",
+          "can-you-migrate-my-past-orders-and-customers-not-just-products",
+          "how-do-you-make-sure-no-data-is-lost",
+          "will-my-store-go-down-during-the-migration",
+          "can-i-keep-my-current-design-or-should-i-redesign",
+          "how-long-does-a-migration-take",
+          "what-do-you-need-from-me-to-get-started",
+          "what-does-a-migration-cost"
+        ]
       }
     },
     "contact": {

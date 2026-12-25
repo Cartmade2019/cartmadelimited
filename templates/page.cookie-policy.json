@@ -127,7 +127,7 @@
             "open": false,
             "usage": "<p>We use Google Ads for advertising.</p>",
             "sharing": "<p>For more information, please read the <a href=\"https://policies.google.com/privacy\" target=\"_blank\">Google Ads Privacy Statement</a>.</p>",
-            "cookies": "# Marketing\n_gcl_ls | — | Stores ad click information to measure conversions\n_gcl_au | 3 months | —"
+            "cookies": "# Marketing\n_gcl_ls | persistent | Stores ad click information to measure conversions\n_gcl_au | 3 months | Store and track ad conversions"
           }
         },
         "cookie_service_3": {
@@ -246,7 +246,7 @@
           "type": "section",
           "settings": {
             "title": "9. Your rights with respect to personal data",
-            "text": "<p>You have the following rights with respect to your personal data:</p><ul><li>You have the right to know why your personal data is needed, what will happen to it, and how long it will be retained for.</li><li>Right of access: You have the right to access your personal data that is known to us.</li><li>Right to rectification: you have the right to supplement, correct, have deleted or blocked your personal data whenever you wish.</li><li>If you give us your consent to process your data, you have the right to revoke that consent and to have your personal data deleted.</li><li>Right to transfer your data: you have the right to request all your personal data from the controller and transfer it in its entirety to another controller.</li><li>Right to object: you may object to the processing of your data. We comply with this, unless there are justified grounds for processing.</li></ul><p>To exercise these rights, please contact us. Please refer to the contact details at the bottom of this Cookie Policy. If you have a complaint about how we handle your data, we would like to hear from you, but you also have the right to submit a complaint to the supervisory authority (the Information Commissioner's Office (ICO)).</p>"
+            "text": "<p>You have the following rights with respect to your personal data:</p><ul><li>You have the right to know why your personal data is needed, what will happen to it, and how long it will be retained for.</li><li><strong>Right of access:</strong> You have the right to access your personal data that is known to us.</li><li><strong>Right to rectification:</strong> you have the right to supplement, correct, have deleted or blocked your personal data whenever you wish.</li><li>If you give us your consent to process your data, you have the right to revoke that consent and to have your personal data deleted.</li><li><strong>Right to transfer your data:</strong> you have the right to request all your personal data from the controller and transfer it in its entirety to another controller.</li><li><strong>Right to object:</strong> you may object to the processing of your data. We comply with this, unless there are justified grounds for processing.</li></ul><p>To exercise these rights, please contact us. Please refer to the contact details at the bottom of this Cookie Policy. If you have a complaint about how we handle your data, we would like to hear from you, but you also have the right to submit a complaint to the supervisory authority (the Information Commissioner's Office (ICO)).</p>"
           }
         },
         "section_10": {
@@ -314,7 +314,7 @@
         "text": "This Cookie Policy was last updated on November 4, 2026 and applies to citizens and legal permanent residents of the United Kingdom.",
         "pill_1": "Last updated: November 4, 2026",
         "pill_2": "Applies to UK residents",
-        "hero_align": "center"
+        "hero_align": "left"
       }
     },
     "contact": {

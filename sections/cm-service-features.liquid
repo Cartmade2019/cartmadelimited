@@ -143,9 +143,13 @@
                   {{- icon_markup -}}
                   <h3 class="cmv2-sfeat__title">{{ block.settings.title | escape }}</h3>
                 </div>
-                {%- if block.settings.text != blank -%}
-                  <p class="cmv2-sfeat__text">{{ block.settings.text | escape }}</p>
-                {%- endif -%}
+                {%- assign paragraphs = block.settings.text | newline_to_br | split: '<br />' -%}
+                {%- for paragraph in paragraphs -%}
+                  {%- assign paragraph_text = paragraph | strip -%}
+                  {%- if paragraph_text != blank -%}
+                    <p class="cmv2-sfeat__text">{{ paragraph_text | escape }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
                 {%- if block.settings.list != blank -%}
                   <ul class="cmv2-sfeat__list" role="list">
                     {%- for item in list_items -%}
@@ -415,6 +419,11 @@
           "options": [
             { "value": "", "label": "Uploaded image" },
             { "value": "badge-check", "label": "Badge check" },
+            { "value": "file-code", "label": "File with code" },
+            { "value": "clipboard-check", "label": "Clipboard check" },
+            { "value": "history", "label": "History" },
+            { "value": "shield-check", "label": "Shield check" },
+            { "value": "bell-ring", "label": "Bell" },
             { "value": "blocks", "label": "Blocks" },
             { "value": "calendar", "label": "Calendar" },
             { "value": "circle-check", "label": "Circle check" },
@@ -429,6 +438,7 @@
             { "value": "image-off", "label": "Image off" },
             { "value": "keyboard", "label": "Keyboard" },
             { "value": "layers", "label": "Layers" },
+            { "value": "maximize", "label": "Full screen" },
             { "value": "message-square", "label": "Message" },
             { "value": "mig-code", "label": "Code brackets (migration)" },
             { "value": "mig-content-pages", "label": "Page layout (migration)" },
@@ -441,6 +451,7 @@
             { "value": "pen-tool", "label": "Pen tool" },
             { "value": "plug", "label": "Plug" },
             { "value": "receipt-text", "label": "Receipt" },
+            { "value": "repeat", "label": "Repeat" },
             { "value": "rocket", "label": "Rocket" },
             { "value": "shopping-cart", "label": "Shopping cart" },
             { "value": "smartphone", "label": "Smartphone" },
@@ -463,7 +474,8 @@
         {
           "type": "textarea",
           "id": "text",
-          "label": "Text"
+          "label": "Text",
+          "info": "Start a new line for a second paragraph (not in accordions)."
         },
         {
           "type": "textarea",

@@ -29,7 +29,7 @@
 
 .cm-scope .cmv2-audit__actions .common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   padding-inline: 28px;
   font-size: 18px;

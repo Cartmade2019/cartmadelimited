@@ -130,6 +130,10 @@
   text-decoration: underline;
 }
 
+.cm-scope .cmv2-offices__contact :is(svg, svg [stroke]) {
+  stroke: var(--v2-brand);
+}
+
 .cm-scope .cmv2-offices__contact :is(img, svg) {
   flex: none;
   width: 22px;

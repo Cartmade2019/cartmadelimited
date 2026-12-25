@@ -1,0 +1,35 @@
+{% doc %}
+  Default heading of the "The outcome" section on a case study page (sections/cm-main-project.liquid).
+  The project entry's own result_heading field, when it has one, is used instead.
+
+  @param {string} handle - Handle of the project entry.
+
+  @example
+  {% render 'cm-project-outcome', handle: metaobject.system.handle %}
+{% enddoc %}
+{%- case handle -%}
+  {%- when 'one-cart' -%}One marketplace, many sellers, a single smooth experience.
+  {%- when 'imperial-dental-group' -%}One brand, nineteen doors.
+  {%- when 'car-panels-direct-shopify-auto-parts-development' -%}Fitment-first shopping for a huge parts catalogue.
+  {%- when 'rosa-mae' -%}A brand moment that never interrupts the sale.
+  {%- when 'faster-way' -%}A guided path from first visit to membership.
+  {%- when 'ttogs' -%}A storefront that matches how parents shop.
+  {%- when 'thrive-plus' -%}One page that carries the whole sales journey.
+  {%- when 'dukeshill' -%}A platform built for hampers, gifting and Christmas peaks.
+  {%- when 'stan-ray' -%}Workwear heritage, with a modern shopping experience.
+  {%- when 'aue-natural' -%}A premium clean-beauty store that educates and converts.
+  {%- when 'camellia-tea-house' -%}A seamless migration and a modern, luxury storefront.
+  {%- when 'gb-racing' -%}Clarity for a complex, compatibility-driven catalogue.
+  {%- when 'freckle' -%}A fluid journey from base piece to finished design.
+  {%- when 'solar-garden' -%}A striking store with a faster path to purchase.
+  {%- when 'the-signal-source' -%}Technical products, made simple to find and buy.
+  {%- when 'torque-monsta' -%}The right part, found with confidence.
+  {%- when 'wheyhey' -%}Orders brought in-house, and direct sales up.
+  {%- when 'bcp-automotive' -%}Fewer wrong parts, faster discovery.
+  {%- when 'little-bird' -%}A site as charming as the salon.
+  {%- when 'imperial-mailbox-system' -%}A 20-year legacy, with a modern storefront.
+  {%- when 'use-manly' -%}Science-led grooming, sold through a sleek store.
+  {%- when 'choir-clergy' -%}A familiar store on a better platform.
+  {%- when 'saltrock' -%}Surf culture, translated into a fast store.
+  {%- when 'strengthenourbodies' -%}A wellness brand that stands apart in a crowded market.
+{%- endcase -%}

@@ -7,39 +7,56 @@
 .cm-scope .cmv2-sproof__list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .cm-scope .cmv2-sproof__item {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
-  color: var(--v2-heading);
+  color: var(--v2-body);
 }
 
 @media (min-width: 768px) {
   .cm-scope .cmv2-sproof {
-    padding-block: 32px;
+    padding-block: 40px;
+  }
+
+  .cm-scope .cmv2-sproof__item {
+    font-size: 16px;
   }
 
   .cm-scope .cmv2-sproof__list {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px 40px;
+    gap: 14px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-sproof__list {
+    column-gap: 28px;
   }
 }
 
 @media (min-width: 1280px) {
-  .cm-scope .cmv2-sproof {
-    padding-block: 40px;
+  .cm-scope .cmv2-sproof__list {
+    column-gap: 40px;
   }
 }
 
 @media (min-width: 1920px) {
-  .cm-scope .cmv2-sproof__item {
-    font-size: 18px;
+  .cm-scope .cmv2-sproof {
+    padding-block: 48px;
   }
+}
+
+/* Plain green check instead of the circled blue one */
+.cm-scope .cmv2-sproof--check .cmv2-svc-check::before {
+  background: #10c08b;
+  -webkit-mask-image: url('cm-v2-icon-check.svg');
+  mask-image: url('cm-v2-icon-check.svg');
 }

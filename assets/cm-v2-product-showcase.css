@@ -209,7 +209,8 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 16px 24px;
+  height: var(--v2-btn-h);
+  padding: 0 24px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 16px;
@@ -511,12 +512,12 @@
   }
 
   .cm-scope .cmv2-pshow__btn {
-    padding: 13px 18px;
+    padding-inline: 18px;
     font-size: 16px;
   }
 
   .cm-scope .cmv2-pshow a.cmv2-pshow__details {
-    height: 48px;
+    height: var(--v2-btn-h);
     font-size: 15px;
   }
 }

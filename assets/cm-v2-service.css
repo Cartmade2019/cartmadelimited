@@ -53,8 +53,8 @@
   inset: 0;
   z-index: -1;
   opacity: 0.48;
-  background: url('cm-v2-mosaic-top.svg') right top / var(--svc-mosaic) auto no-repeat,
-    url('cm-v2-mosaic-bottom.svg') left bottom / var(--svc-mosaic) auto no-repeat;
+  background: url('cm-v2-tiles-top.svg') right top / var(--svc-mosaic) auto no-repeat,
+    url('cm-v2-tiles-bottom.svg') left bottom / var(--svc-mosaic) auto no-repeat;
   pointer-events: none;
 }
 
@@ -151,6 +151,27 @@
   }
 }
 
+/* Updated style: smaller note, the section gap above the buttons */
+.cm-scope .cmv2-svc--updated .cmv2-svc-note {
+  font-size: 15px;
+}
+
+.cm-scope .cmv2-svc--updated .cmv2-svc-note + .cmv2-svc-actions {
+  margin-top: var(--v2-stack);
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-svc--updated .cmv2-svc-note {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-svc--updated .cmv2-svc-note {
+    font-size: 18px;
+  }
+}
+
 /* ---------- Tag pill (Figma "Tag"): dot + label ---------- */
 .cm-scope .cmv2-svc-tag {
   display: inline-flex;
@@ -240,7 +261,7 @@
 
 .cm-scope .cmv2-svc-actions .common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   padding-inline: 28px;
   font-size: 18px;

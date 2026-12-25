@@ -8,7 +8,7 @@
         "breadcrumb_current": "Mobile App Development",
         "heading": "Put your Shopify store in your customers' pocket.",
         "text": "We design and build native iOS and Android apps that sync in real time with your Shopify store, so your best customers buy more often, check out faster, and never lose you in a crowded inbox.",
-        "button_label": "Get my free app consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact",
         "button_2_label": "",
         "button_2_target": "",
@@ -68,7 +68,7 @@
       "type": "cm-service-nav",
       "settings": {
         "label": "On this page",
-        "button_label": "Get my free app consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -127,6 +127,7 @@
     "why_app": {
       "type": "cm-service-features",
       "settings": {
+        "look": "updated",
         "small_title": "Why a mobile app",
         "heading": "Your mobile site is doing a job an app does better.",
         "text": "A responsive store is great for getting found. An app is how you keep customers: direct access to the people who already love your brand, without paying for the click twice.",
@@ -145,7 +146,7 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "icon_name": "message-square",
+            "icon_name": "bell-ring",
             "title": "Push that gets seen",
             "text": "Land a new drop or sale straight on the lock screen: direct attention email and social rarely get."
           }
@@ -153,7 +154,7 @@
         "feature_2": {
           "type": "feature",
           "settings": {
-            "icon_name": "smartphone",
+            "icon_name": "repeat",
             "title": "Repeat orders, on tap",
             "text": "One icon on the home screen brings loyal customers back: no algorithm, no ad spend in between."
           }
@@ -161,7 +162,7 @@
         "feature_3": {
           "type": "feature",
           "settings": {
-            "icon_name": "shopping-cart",
+            "icon_name": "smartphone",
             "title": "A checkout for thumbs",
             "text": "Accessible markup is cleaner markup, easier for screen readers and search engines alike."
           }
@@ -169,7 +170,7 @@
         "feature_4": {
           "type": "feature",
           "settings": {
-            "icon_name": "layers",
+            "icon_name": "maximize",
             "title": "Your brand, full-screen",
             "text": "No browser bar, no competitor tabs one swipe away. Just an immersive space that's entirely yours."
           }
@@ -185,6 +186,7 @@
     "build": {
       "type": "cm-process",
       "settings": {
+        "look": "updated",
         "small_title": "What we build",
         "heading": "Everything your store needs to live on a phone.",
         "text": "From the storefront itself to the systems that bring people back, we build the full mobile experience and handle the launch on both stores for you.",
@@ -193,7 +195,7 @@
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
-        "button_label": "Get my free app consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -270,7 +272,8 @@
             "image": "shopify://shop_images/healthy-tiffin.png",
             "title": "Healthy Tiffin: Meals & More",
             "text": "Fresh Meals. Real Ingredients. Never Frozen. Not your typical takeout.",
-            "link_label": "View project"
+            "link_label": "View project",
+            "link": "/pages/portfolio-collection"
           }
         },
         "card_2": {
@@ -279,7 +282,8 @@
             "image": "shopify://shop_images/ht-scanner.png",
             "title": "HT Scanner",
             "text": "Path finder and order verification.",
-            "link_label": "View project"
+            "link_label": "View project",
+            "link": "/pages/portfolio-collection"
           }
         },
         "card_3": {
@@ -288,7 +292,8 @@
             "image": "shopify://shop_images/one-cart.png",
             "title": "One Cart",
             "text": "Multi-vendor ecommerce.",
-            "link_label": "View project"
+            "link_label": "View project",
+            "link": "/pages/portfolio/one-cart"
           }
         }
       },
@@ -305,7 +310,7 @@
         "heading": "A Shopify team that ships and stays.",
         "text": "We combine deep Shopify expertise with straightforward communication and a team that genuinely cares about your results.",
         "background": "mosaic",
-        "button_label": "Get my free app consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -404,7 +409,7 @@
         "columns": "3",
         "mobile_layout": "slider",
         "footnote": "",
-        "button_label": "Get my free app consultation",
+        "button_label": "Request Free Audit",
         "button_target": "contact"
       },
       "blocks": {
@@ -464,16 +469,16 @@
       "type": "cm-faq",
       "settings": {
         "style": "compact",
-        "small_title": "Questions, answered",
+        "small_title": "FAQs",
         "heading": "Before you book a call.",
         "text": "<p>Can’t find what you’re looking for? Contact us and we’ll get back to you.</p>",
         "category": "mobileapp",
-        "visible": 5,
+        "visible": 15,
         "more_label": "View all FAQs",
         "less_label": "Show fewer FAQs",
         "output_schema": true,
-        "button_label": "Explore All Services",
-        "button_link": "/pages/our-services"
+        "button_label": "Contact us",
+        "button_link": "/pages/contact-us"
       }
     },
     "contact": {

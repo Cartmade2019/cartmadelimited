@@ -79,7 +79,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 54px;
+  height: var(--v2-btn-h);
   padding: 15px 30px;
   border: 1.5px solid transparent;
   border-radius: 999px;

@@ -1,18 +1,18 @@
 {%- comment -%}
   Auto parts page: new store development (Figma: Service – Autoparts Solution v3 › 06 New store development).
-  Intro, numbered steps (an accordion on phones) and four small wireframes of the same steps.
+  Intro, numbered steps (an accordion on phones) and an illustrated workflow of the same steps.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-autoparts.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'cm-v2-autoparts.js' | asset_url }}" defer></script>
 <section class="cmv2-svc cmv2-svc--grey cmv2-section cmv2-apnew">
   <div class="cmv2-container">
+    <div class="cmv2-apnew__copy">
+      <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
+      <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
+      <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
+    </div>
     <div class="cmv2-apnew__grid">
-      <div class="cmv2-apnew__copy">
-        <p class="cmv2-eyebrow cmv2-svc-eyebrow">{{ section.settings.small_title | escape }}</p>
-        <h2 class="cmv2-h2">{{ section.settings.heading | escape }}</h2>
-        <p class="cmv2-aplead">{{ section.settings.text | escape }}</p>
-      </div>
       <ol class="cmv2-apnew__steps" role="list" data-cm-accordion>
         {%- for block in section.blocks -%}
           {%- assign body_id = 'ApStep-' | append: block.id -%}
@@ -36,7 +36,7 @@
           </li>
         {%- endfor -%}
       </ol>
-      {% render 'cm-ap-wireframe', label: section.settings.wireframe_label, prefix: section.settings.wireframe_prefix %}
+      {% render 'cm-ap-workflow', section: section %}
     </div>
     {%- if section.settings.note != blank -%}
       <p class="cmv2-apnew__note">{{ section.settings.note }}</p>
@@ -53,8 +53,12 @@
     { "type": "text", "id": "small_title", "label": "Small title" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "wireframe_prefix", "label": "Word before the label", "info": "Hidden from 1920 px wide.", "default": "Wireframe:" },
-    { "type": "text", "id": "wireframe_label", "label": "Label above the wireframes", "default": "Your first range in four steps" },
+    { "type": "header", "content": "Workflow" },
+    { "type": "text", "id": "wireframe_label", "label": "Label", "default": "store build workflow" },
+    { "type": "text", "id": "wireframe_pill", "label": "Badge", "info": "Hidden on phones.", "default": "Planning to launch" },
+    { "type": "text", "id": "launch_title", "label": "Last card title", "default": "Launch and handover" },
+    { "type": "text", "id": "launch_text", "label": "Last card text" },
+    { "type": "header", "content": "Note" },
     { "type": "inline_richtext", "id": "note", "label": "Note under the columns" }
   ],
   "blocks": [
@@ -63,7 +67,9 @@
       "name": "Step",
       "settings": [
         { "type": "text", "id": "title", "label": "Title" },
-        { "type": "textarea", "id": "text", "label": "Text" }
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "flow_title", "label": "Workflow card title", "info": "Leave empty to hide the card. The pictures belong to steps 1 to 6 in order." },
+        { "type": "textarea", "id": "flow_points", "label": "Workflow card points", "info": "One per line." }
       ]
     }
   ],

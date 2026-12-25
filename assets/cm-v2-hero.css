@@ -187,7 +187,7 @@
   justify-content: space-between;
   gap: 6px;
   width: 171px;
-  height: 48px;
+  height: var(--v2-btn-h);
   padding: 8px 14px;
   border-radius: 999px;
   background: #fff;
@@ -241,10 +241,6 @@
   .cm-scope .cmv2-hero__text {
     font-size: 20px;
   }
-
-  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
-    height: 60px;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -285,10 +281,6 @@
 
   .cm-scope .cmv2-hero__text {
     font-size: 22px;
-  }
-
-  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
-    height: 52px;
   }
 
   .cm-scope .cmv2-hero__media {
@@ -357,9 +349,5 @@
 
   .cm-scope .cmv2-hero__title {
     font-size: 72px;
-  }
-
-  .cm-scope .cmv2-hero__ctas .cmv2-btn a {
-    height: 60px;
   }
 }

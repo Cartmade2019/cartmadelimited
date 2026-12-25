@@ -78,7 +78,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  height: 54px;
+  height: var(--v2-btn-h);
   padding: 0 24px;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -440,7 +440,7 @@
 }
 
 .cm-scope .cmv2-phero--steps .cmv2-phero__btn {
-  height: 52px;
+  height: var(--v2-btn-h);
   padding: 0 29px;
 }
 

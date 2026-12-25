@@ -68,7 +68,7 @@
 
 .cm-scope .common-button.cmv2-faq__contact a,
 .cm-scope a.cmv2-btn.cmv2-faq__more {
-  height: 60px;
+  height: var(--v2-btn-h);
   padding: 0 28px;
   font-size: 16px;
 }
@@ -88,13 +88,6 @@
   .cm-scope .cmv2-faq__text {
     font-size: 18px;
     line-height: 1.6;
-  }
-}
-
-@media (min-width: 1280px) and (max-width: 1919px) {
-  .cm-scope .common-button.cmv2-faq__contact a,
-  .cm-scope a.cmv2-btn.cmv2-faq__more {
-    height: 52px;
   }
 }
 
@@ -138,7 +131,6 @@
   cursor: pointer;
   transition: padding-bottom 0.3s ease;
 }
-
 
 .cm-scope .cmv2-faq__toggle:not(.collapsed) {
   padding-bottom: 16px;
@@ -200,9 +192,11 @@
 
 .cm-scope .cmv2-faq__answer p {
   margin: 0 0 0.75em;
+  line-height: inherit;
 }
 
-.cm-scope .cmv2-faq__answer > :last-child {
+.cm-scope .cmv2-faq__answer > :last-child,
+.cm-scope .cmv2-faq__answer > :last-child > :last-child {
   margin-bottom: 0;
 }
 
@@ -277,7 +271,7 @@
 }
 
 .cm-scope .cmv2-faq--compact .common-button.cmv2-faq__contact a {
-  height: 48px;
+  height: var(--v2-btn-h);
   padding: 0 22px;
   font-size: 18px;
 }
@@ -358,10 +352,6 @@
 
   .cm-scope .cmv2-faq--compact .cmv2-faq__toggle {
     font-size: 22px;
-  }
-
-  .cm-scope .cmv2-faq--compact .common-button.cmv2-faq__contact a {
-    height: 48px;
   }
 }
 

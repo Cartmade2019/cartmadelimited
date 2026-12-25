@@ -5,7 +5,7 @@
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-service-proof.css' | asset_url | stylesheet_tag }}
 <div class="cm-page--service-page">
-  <section class="cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sproof">
+  <section class="cmv2-svc cmv2-svc--{{ section.settings.background }} cmv2-sproof{% if section.settings.icon == 'check' %} cmv2-sproof--check{% endif %}">
     <div class="cmv2-container">
       {%- if section.blocks.size > 0 -%}
         <ul class="cmv2-sproof__list" role="list">
@@ -34,6 +34,16 @@
       "options": [
         { "value": "white", "label": "White" },
         { "value": "grey", "label": "Light grey" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "default": "circle",
+      "options": [
+        { "value": "circle", "label": "Blue circle check" },
+        { "value": "check", "label": "Green check" }
       ]
     }
   ],

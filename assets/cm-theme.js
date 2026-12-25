@@ -595,6 +595,48 @@
     if (!dialog.open) dialog.showModal();
   });
 
+  /* Audit areas: a dropdown of checkboxes whose ticked values are sent as one field */
+  function initAuditAreas(dialog) {
+    const wrap = dialog.querySelector('[data-cm-audit-areas]');
+    if (!wrap) return;
+    const toggle = wrap.querySelector('.cm-audit-areas__toggle');
+    const label = toggle.querySelector('span');
+    const panel = wrap.querySelector('.cm-audit-areas__panel');
+    const value = wrap.querySelector('[data-cm-audit-value]');
+    const boxes = [...panel.querySelectorAll('input[type="checkbox"]')];
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    const update = () => {
+      const picked = boxes.filter((box) => box.checked).map((box) => box.value);
+      value.value = picked.join(', ');
+      label.textContent = value.value || label.dataset.placeholder;
+      toggle.classList.toggle('is-empty', !picked.length);
+      boxes[0].setCustomValidity(picked.length ? '' : 'Please select at least one audit area.');
+    };
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('change', update);
+    // The browser can only point at a visible field, so a missing choice opens the list
+    boxes[0].addEventListener('invalid', () => setOpen(true));
+    dialog.addEventListener('click', (event) => {
+      if (!wrap.contains(event.target)) setOpen(false);
+    });
+    wrap.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      // Pressing a label moves the focus to the dialog around the list for a moment: that is not leaving it
+      if (next && !wrap.contains(next) && !next.contains(wrap)) setOpen(false);
+    });
+    wrap.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || panel.hidden) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+      toggle.focus();
+    });
+    update();
+  }
+
   function initAuditDialog(root) {
     const dialog = root.id === 'CmFreeAudit' ? root : root.querySelector('#CmFreeAudit');
     if (!dialog || dialog.dataset.cmReady) return;
@@ -609,6 +651,25 @@
       const inside =
         event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
       if (!inside) dialog.close();
+    });
+    initAuditAreas(dialog);
+    // The captcha opens in the page body. A modal dialog covers it and blocks clicks on it, so on submit the
+    // popup is reopened as a plain (not modal) dialog. Escape then has to be handled here.
+    const form = dialog.querySelector('form');
+    form?.querySelector('[type="submit"]')?.addEventListener('click', () => {
+      if (dialog.classList.contains('is-under-captcha') || !form.checkValidity()) return;
+      const scroll = dialog.scrollTop;
+      dialog.classList.add('is-under-captcha');
+      dialog.close();
+      dialog.show();
+      dialog.scrollTop = scroll;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && dialog.open && dialog.classList.contains('is-under-captcha')) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      // The close event arrives late: after a switch the popup is open again and keeps the class
+      if (!dialog.open) dialog.classList.remove('is-under-captcha');
     });
     // A submission with errors reloads the page; reopen the popup so the errors are seen
     if (dialog.querySelector('[data-cm-audit-error]') && !dialog.open) dialog.showModal();

@@ -99,7 +99,8 @@
         "stat_3_sub": "Design, development & growth",
         "stat_4_value": "4.9/5",
         "stat_4_label": "Average client rating",
-        "stat_4_sub": "58 verified reviews"
+        "stat_4_sub": "58 verified reviews",
+        "stat_4_info": "on Shopify Partners portal"
       }
     },
     "team": {
@@ -607,7 +608,7 @@
           "settings": {
             "icon": "shopify://shop_images/cm-wp-dollar-39x68.svg",
             "icon_name": "receipt-text",
-            "title": "Fair, fixed pricing",
+            "title": "Fair Pricing",
             "content": "World-class Shopify development at competitive rates without compromising on quality, speed, or communication."
           }
         }

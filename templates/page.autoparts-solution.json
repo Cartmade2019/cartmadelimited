@@ -932,39 +932,67 @@
       "type": "cm-ap-start",
       "settings": {
         "small_title": "new store development",
-        "heading": "Take your first range online",
-        "text": "Start with a supplier file or the parts you already sell over the counter. We build one category and put a test order through it before rolling out the rest.",
-        "wireframe_prefix": "Wireframe:",
-        "wireframe_label": "Your first range in four steps",
-        "note": "<strong>Before launch</strong> you can review a working category, sample product pages, missing data and a test order that your team can track to dispatch."
+        "heading": "How we build your auto parts store",
+        "text": "From the first call to the final walkthrough, we work with you to build a store where customers can find the right part and check that it fits before they buy.",
+        "wireframe_label": "store build workflow",
+        "wireframe_pill": "Planning to launch",
+        "launch_title": "Launch and handover",
+        "launch_text": "Documentation and step-by-step walkthroughs for your team",
+        "note": "<strong>At handover,</strong> your team gets documentation and step-by-step walkthroughs for adding products, updating fitment and processing orders."
       },
       "blocks": {
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "Choose the first products to list",
-            "text": "We check your part numbers, photos, prices, stock and vehicle data. You get a list of products ready for sale and the details still missing."
+            "title": "Start with a planning call",
+            "text": "We meet with you to discuss your customers, suppliers and order process. Together, we agree on the features your store needs.",
+            "flow_title": "Planning call",
+            "flow_points": "Discuss customers, suppliers and orders\nAgree on the features your store needs"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "title": "Help drivers and workshops find parts",
-            "text": "A driver can start with a vehicle. A workshop can paste a part number, see its trade price and reorder a part it has bought before."
+            "title": "Review the design in Figma",
+            "text": "We design your homepage, search results and product pages in Figma. You review the layouts and tell us what you’d like to change.",
+            "flow_title": "Design in Figma",
+            "flow_points": "Homepage, search results and product pages\nYou review and request changes"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "title": "Show what matters for each part",
-            "text": "For brake discs, show axle, diameter, thickness and quantity per box. For headlamps, show the side, lighting type and whether a control unit is included."
+            "title": "Build your Shopify store",
+            "text": "Once you approve the design, we build your storefront and set up navigation, payments, shipping and checkout.",
+            "flow_title": "Shopify build",
+            "flow_points": "Storefront built from the approved design\nNavigation, payments, shipping and checkout"
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "title": "Test an order from two locations",
-            "text": "A bumper ships by freight and a box of clips goes by post. We check delivery costs and dates at checkout, then follow both items through to dispatch."
+            "title": "Set up search and fitment checks",
+            "text": "Shoppers can search by vehicle or part number. On the product page, they can check the fit down to details like engine size or disc diameter.",
+            "flow_title": "Search and fitment",
+            "flow_points": "Search by vehicle or part number\nFit checks down to engine size or disc diameter"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Get your catalogue ready for sale",
+            "text": "We import supplier files or organise your existing product data. We link each part to the vehicles it fits and flag any gaps in the fitment data.",
+            "flow_title": "Catalogue",
+            "flow_points": "Supplier files or existing product data\nParts linked to the vehicles they fit\nGaps in fitment data flagged"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Test the store before launch",
+            "text": "We test search, fitment and checkout on desktop and mobile. We place test orders to verify payments, shipping costs and stock updates.",
+            "flow_title": "Testing",
+            "flow_points": "Search, fitment and checkout tested\nOn desktop and mobile\nTest orders for payments, shipping and stock"
           }
         }
       },
@@ -972,19 +1000,21 @@
         "step_1",
         "step_2",
         "step_3",
-        "step_4"
+        "step_4",
+        "step_5",
+        "step_6"
       ]
     },
     "improve": {
       "type": "cm-ap-help",
       "settings": {
         "small_title": "existing store improvements",
-        "heading": "Make it easier for customers to buy the right part",
-        "text": "Show us one failed search, a part that keeps coming back or an order you had to cancel. We’ll trace the problem and tell you what to fix first.",
+        "heading": "Turn more visits into orders and reduce returns",
+        "text": "Our team searches for a part, checks that it fits and goes through checkout on mobile and desktop. We show you where shoppers get stuck and what to fix first.",
         "issue_label": "What’s happening",
         "help_label": "How we can help",
         "track_label": "What we track",
-        "note": "Our <a href=\"#button\">free store audit</a> gives you a list of fixes in priority order. We quote for the work separately.",
+        "note": "Our <a href=\"#button\">free store audit</a> gives you a list of fixes ranked by impact and effort. We quote separately for the changes you choose.",
         "button_label": "Get a free store audit",
         "button_target": "contact"
       },
@@ -992,46 +1022,81 @@
         "row_1": {
           "type": "row",
           "settings": {
-            "issue": "Customers can’t find a part you stock",
-            "icon_name": "rectangle-ellipsis",
-            "help": "We test the codes people type. A search for <strong>AB123 should also find AB-123</strong> from the same brand.",
-            "track": "Searches with no results"
+            "category": "Store design · UI/UX",
+            "issue": "Visitors browse but don’t buy",
+            "icon_name": "layout-template",
+            "help": "We test <strong>page layouts</strong> that put “Check fit” and “Add to cart” beside the price so shoppers can find both buttons without scrolling.",
+            "track": "Add-to-cart rate and orders per 100 visits"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "issue": "Parts keep coming back",
-            "icon_name": "repeat",
-            "help": "We check <strong>which detail is missing</strong>. A bumper can match the model and year but lack the right sensor holes.",
-            "track": "Returns for the wrong fit"
+            "category": "Vehicle fitment",
+            "issue": "Customers return parts that don’t fit",
+            "icon_name": "car",
+            "help": "We check your fitment data and set up <strong>year, make and model filters</strong>. Apps like AutoFit AI show buyers if a part fits before they order.",
+            "track": "Returns for incorrect fit per 100 orders"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "issue": "Buyers call to ask what’s included",
-            "icon_name": "list-checks",
-            "help": "We show the <strong>fitting side, quantity per box and extra fittings</strong> needed on the product page.",
-            "track": "Calls about kit contents"
+            "category": "SEO · AEO · GEO",
+            "issue": "Your parts are hard to find in search and AI answers",
+            "icon_name": "globe",
+            "help": "We fix broken links and structure <strong>part numbers, specs and FAQs</strong> so search engines and AI tools can answer buyers’ fitment questions.",
+            "track": "Organic search clicks and visits from AI tools"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "issue": "Supplier updates undo your edits",
-            "icon_name": "rss",
-            "help": "We set <strong>which fields a feed can change</strong>. New stock comes through while your approved title stays in place.",
-            "track": "Manual corrections after imports"
+            "category": "Supplier & catalogue sync",
+            "issue": "Stock, prices and listings go out of date",
+            "icon_name": "repeat",
+            "help": "We use PIM Plus to <strong>sync supplier stock and prices</strong> in one catalogue. We flag missing photos, specs and fitment details before parts go live.",
+            "track": "Incomplete listings and stock or price errors"
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "issue": "You have to cancel paid orders",
+            "category": "Part number search",
+            "issue": "Buyers can’t find a part you have in stock",
+            "icon_name": "search",
+            "help": "We link supplier codes to original part numbers and make sure searches for <strong>AB123</strong> and <strong>AB-123</strong> bring up the same part.",
+            "track": "Share of searches with no results"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "category": "Product pages",
+            "issue": "Customers expect a pair but receive one part",
+            "icon_name": "package",
+            "help": "We show whether brake discs are sold <strong>individually or in pairs</strong>, list what’s in each kit and link to any fitting clips sold separately.",
+            "track": "Returns linked to pack size or kit contents"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "category": "Mobile shopping",
+            "issue": "Shoppers leave while pages load on their phones",
+            "icon_name": "smartphone",
+            "help": "We resize images and remove unused scripts so pages load faster. We also make <strong>vehicle filters</strong> easier to use on small screens.",
+            "track": "Mobile load time and mobile conversion rate"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "category": "Checkout & delivery",
+            "issue": "You have to cancel orders after payment",
             "icon_name": "shopping-cart",
-            "help": "We check <strong>when stock updates, which warehouse can ship</strong> and whether the carrier covers the postcode.",
-            "track": "Cancellations due to stock or delivery"
+            "help": "We check <strong>stock and delivery options</strong> for the buyer’s postcode and show extra shipping costs for bulky parts like bumpers before payment.",
+            "track": "Orders cancelled due to stock or delivery issues"
           }
         }
       },
@@ -1040,7 +1105,10 @@
         "row_2",
         "row_3",
         "row_4",
-        "row_5"
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8"
       ]
     },
     "migration": {

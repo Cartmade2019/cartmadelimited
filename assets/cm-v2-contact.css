@@ -211,9 +211,9 @@
   width: 100%;
   min-width: 0;
   max-width: none;
-  height: 52px;
+  height: var(--v2-btn-h);
   margin: 0;
-  padding: 16px 50px;
+  padding: 0 50px;
   border-radius: 24px;
   background: #000;
   color: #fff;
@@ -319,13 +319,12 @@
 
   .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
     width: auto;
-    height: 66px;
     padding-inline: 36px;
     border-radius: 50px;
   }
 
   .cm-scope .cmv2-contact__card.custom-form .button-container {
-    min-height: 132px;
+    min-height: calc(var(--v2-btn-h) + 66px);
   }
 }
 
@@ -403,10 +402,6 @@
     font-size: 32px;
     line-height: 39px;
   }
-
-  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
-    height: 52px;
-  }
 }
 
 @media (min-width: 1440px) {
@@ -454,10 +449,6 @@
   .cm-scope .cmv2-contact__card-title {
     font-size: 36px;
     line-height: 44px;
-  }
-
-  .cm-scope .cmv2-contact__card.custom-form button.pill-btn {
-    height: 66px;
   }
 }
 

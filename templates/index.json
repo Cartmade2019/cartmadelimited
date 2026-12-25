@@ -135,7 +135,8 @@
         "stat_3_sub": "Design, development & growth",
         "stat_4_value": "4.9/5",
         "stat_4_label": "Average client rating",
-        "stat_4_sub": "58 verified reviews"
+        "stat_4_sub": "58 verified reviews",
+        "stat_4_info": "on Shopify Partners portal"
       }
     },
     "clients": {
@@ -446,7 +447,7 @@
           "settings": {
             "icon": "shopify://shop_images/cm-wp-dollar-39x68.svg",
             "icon_name": "receipt-text",
-            "title": "Fair, fixed pricing",
+            "title": "Fair Pricing",
             "content": "World-class Shopify development at competitive rates without compromising on quality, speed, or communication."
           }
         }
@@ -559,8 +560,8 @@
         "autofit": {
           "type": "product",
           "settings": {
-            "logo": "shopify://shop_images/cm-wpt-products-logos-autofit-ai.svg",
-            "logo_bg": "linear-gradient(120deg, #2563eb, #3b82f6 55%, #60a5fa)",
+            "logo": "shopify://shop_images/cartmade-logo-autofit-ai.webp",
+            "logo_bg": "",
             "tag": "Shopify app",
             "name": "AutoFit AI - Year Make Model",
             "text": "Year, make and model search, registration and VIN lookup, and fitment checks for auto parts stores.",
@@ -571,8 +572,8 @@
         "wise24": {
           "type": "product",
           "settings": {
-            "logo": "shopify://shop_images/cm-wpt-products-logos-wise24.svg",
-            "logo_bg": "linear-gradient(120deg, #52a960, #3a86e9)",
+            "logo": "shopify://shop_images/cartmade-logo-wise24.webp",
+            "logo_bg": "",
             "tag": "AI shopping assistant",
             "name": "Wise24: AI Shopping Assistant",
             "text": "An AI assistant for Shopify stores that answers shopper questions, recommends and compares products, and adds them to the cart.",
@@ -585,7 +586,7 @@
           "settings": {
             "logo": "shopify://shop_images/cm-wpt-products-logos-logo-pim-new.svg",
             "logo_bg": "",
-            "tag": "Product information platform",
+            "tag": "Product information management platform",
             "name": "PIMplus",
             "text": "Brings supplier product data into one catalogue, checks and enriches it, and publishes listings to Shopify, eBay, Amazon and Walmart.",
             "link_label": "pimplus.com",
@@ -607,8 +608,8 @@
         "outbound": {
           "type": "product",
           "settings": {
-            "logo": "shopify://shop_images/cm-wpt-products-logos-cartmade-bound.svg",
-            "logo_bg": "#b6e551",
+            "logo": "shopify://shop_images/cartmade-logo-outbound.png",
+            "logo_bg": "",
             "tag": "Lead pipeline tool",
             "name": "Cartmade Outbound",
             "text": "Tracks every lead through the outreach pipeline, from first added to meeting booked.",
@@ -619,6 +620,7 @@
         "catalog2cart": {
           "type": "product",
           "settings": {
+            "logo": "shopify://shop_images/cartmade-logo-catalog2cart.png",
             "logo_bg": "",
             "tag": "Shopify app",
             "name": "CM: Catalog2Cart-Shoppable PDF",

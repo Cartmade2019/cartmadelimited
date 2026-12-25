@@ -127,7 +127,7 @@
 }
 
 .cm-scope .cmv2-swork__actions .common-button.cmv2-btn a {
-  height: 48px;
+  height: var(--v2-btn-h);
   gap: 8px;
   font-size: 16px;
 }

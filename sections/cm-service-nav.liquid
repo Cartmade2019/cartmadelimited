@@ -26,7 +26,7 @@
   }
 </style>
 <div class="cm-page--service-page">
-  <nav class="cmv2-snav" aria-label="{{ section.settings.label | default: 'On this page' | escape }}" data-cm-snav>
+  <nav class="cmv2-snav{% if section.settings.current_style == 'bold' %} cmv2-snav--bold{% endif %}" aria-label="{{ section.settings.label | default: 'On this page' | escape }}" data-cm-snav>
     <div class="cmv2-container cmv2-snav__inner">
       <ul class="cmv2-snav__links" role="list">
         {%- for block in section.blocks -%}
@@ -39,7 +39,7 @@
             endif
           -%}
           <li {{ block.shopify_attributes }}>
-            <a class="cmv2-snav__link" href="{{ href }}">{{ block.settings.label | escape }}</a>
+            <a class="cmv2-snav__link" href="{{ href }}" data-label="{{ block.settings.label | escape }}">{{ block.settings.label | escape }}</a>
           </li>
         {%- endfor -%}
       </ul>
@@ -115,6 +115,16 @@
       "label": "Always highlight a link",
       "info": "At the top of the page the first link is highlighted.",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "current_style",
+      "label": "Highlighted link",
+      "default": "brand",
+      "options": [
+        { "value": "brand", "label": "Blue" },
+        { "value": "bold", "label": "Bold" }
+      ]
     },
     {
       "type": "header",

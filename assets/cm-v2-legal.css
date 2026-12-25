@@ -151,10 +151,9 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   width: 100%;
   min-height: 72px;
   padding: 15px 19px;
-  border: 1px solid var(--v2-border);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--v2-card-shadow);
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  background: var(--v2-surface-alt);
   color: var(--v2-heading);
   font: inherit;
   text-align: left;
@@ -192,9 +191,8 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   flex-direction: column;
   gap: 16px;
   padding: 20px 19px;
-  border: 1px solid var(--v2-border);
   border-radius: 16px;
-  background: #fff;
+  background: #061446;
 }
 
 .cm-scope .cmv2-legal__toc[data-ready] .cmv2-legal__toc-panel {
@@ -218,7 +216,7 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   margin: 0;
   font-size: 20px;
   line-height: 1.3;
-  color: var(--v2-heading);
+  color: #fff;
 }
 
 .cm-scope .cmv2-legal__toc-links {
@@ -230,7 +228,7 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   list-style: none;
 }
 
-/* Link with a 3px bar: grey, brand blue for the part in view */
+/* Link with a 3px bar: dimmed, white for the part in view */
 .cm-scope .cmv2-legal__toc-link {
   position: relative;
   display: flex;
@@ -239,7 +237,7 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   padding-left: 15px;
   font-size: 16px;
   line-height: 1.4;
-  color: var(--v2-body);
+  color: #c7c7c7;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -252,18 +250,18 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   width: 3px;
   height: 20px;
   border-radius: 2px;
-  background: var(--v2-border);
+  background: rgba(255, 255, 255, 0.18);
   transform: translateY(-50%);
   transition: background-color 0.2s;
 }
 
 .cm-scope .cmv2-legal__toc-link:hover,
 .cm-scope .cmv2-legal__toc-link[aria-current] {
-  color: var(--v2-heading);
+  color: #fff;
 }
 
 .cm-scope .cmv2-legal__toc-link[aria-current]::before {
-  background: var(--v2-brand);
+  background: #fff;
 }
 
 /* ---------- Article ---------- */
@@ -355,7 +353,7 @@ html:has(.cmv2-legal) .cmv2-legal__part {
 
 .cm-scope .cmv2-legal__rte strong,
 .cm-scope .cmv2-legal__rte b {
-  font-weight: 400;
+  font-weight: 700;
   color: var(--v2-heading);
 }
 
@@ -435,9 +433,8 @@ html:has(.cmv2-legal) .cmv2-legal__part {
 
 /* ---------- Cookie services (accordion) ---------- */
 .cm-scope .cmv2-legal__svc {
-  border: 1px solid var(--v2-border);
   border-radius: 20px;
-  background: #fff;
+  background: var(--v2-surface-alt);
 }
 
 .cm-scope .cmv2-legal__svc-head {
@@ -476,22 +473,22 @@ html:has(.cmv2-legal) .cmv2-legal__part {
   height: 36px;
   padding: 0 14px;
   border-radius: 999px;
-  background: var(--v2-surface-alt);
+  background: var(--v2-brand-soft);
   font-size: 14px;
   line-height: 1.43;
   color: var(--v2-brand);
   white-space: nowrap;
 }
 
-/* 32px round toggle: grey ring with a plus, black with a minus when open (as the FAQ) */
+/* 32px round toggle: grey with a plus, black with a minus when open (as the FAQ) */
 .cm-scope .cmv2-legal__svc-icon {
   position: relative;
   flex: none;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--v2-border);
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: #fff;
+  background: #f2f2f2;
   color: var(--v2-heading);
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -558,12 +555,13 @@ html:has(.cmv2-legal) .cmv2-legal__part {
   margin: 0;
   font-size: 13px;
   line-height: 1.4;
+  font-weight: 700;
   color: var(--v2-muted);
 }
 
 .cm-scope .cmv2-legal__purpose-title {
   font-size: 14px;
-  color: var(--v2-heading);
+  color: var(--v2-brand);
 }
 
 .cm-scope .cmv2-legal__svc-text p {
@@ -581,6 +579,7 @@ html:has(.cmv2-legal) .cmv2-legal__part {
   border-radius: 12px;
   border-collapse: separate;
   border-spacing: 0;
+  background: #fff;
   overflow: hidden;
 }
 
@@ -621,6 +620,7 @@ html:has(.cmv2-legal) .cmv2-legal__part {
 .cm-scope .cmv2-legal__cookies .cmv2-legal__cookie-name {
   font-size: 15px;
   line-height: 1.4;
+  font-weight: 700;
   color: var(--v2-heading);
 }
 
@@ -662,6 +662,7 @@ html:has(.cmv2-legal) .cmv2-legal__part {
   flex: none;
   font-size: 14px;
   line-height: 1.43;
+  font-weight: 700;
   color: var(--v2-brand);
 }
 
@@ -798,9 +799,7 @@ html:has(.cmv2-legal) .cmv2-legal__part {
     position: static;
     max-height: none;
     padding: 28px;
-    border: 0;
-    border-radius: 20px;
-    background: var(--v2-surface-alt);
+    border-radius: 24px;
     box-shadow: none;
   }
 

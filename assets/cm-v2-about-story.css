@@ -1,10 +1,10 @@
 /* About "our story" (Figma: About › 02 Our story). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920. */
 .cm-scope .cmv2-story {
-  --story-mosaic: 768px;
+  --story-tile: 32px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--v2-surface-alt);
+  background: #fff;
 }
 
 @media (max-width: 767px) {
@@ -13,15 +13,16 @@
   }
 }
 
-/* bg/logo-mosaic: the Home services tiles (32px tiles on phones and tablets, 1/24 of the width above) */
+/* bg/logo-mosaic: faint tiles in the top-right corner and down the left edge
+   (32px tiles on phones and tablets, 1/24 of the width above) */
 .cm-scope .cmv2-story::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.48;
-  background: url('cm-v2-mosaic-top.svg') right top / var(--story-mosaic) auto no-repeat,
-    url('cm-v2-mosaic-bottom.svg') left bottom / var(--story-mosaic) auto no-repeat;
+  opacity: 0.04;
+  background: url('cm-v2-mosaic-story-right.svg') right top / calc(14 * var(--story-tile)) auto no-repeat,
+    url('cm-v2-mosaic-story-left.svg') left top / var(--story-tile) auto no-repeat;
   pointer-events: none;
 }
 
@@ -50,7 +51,7 @@
 
 .cm-scope .cmv2-story__buttons .common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   padding-inline: 28px;
   font-size: 18px;
 }
@@ -141,7 +142,7 @@
 /* ---------- 1024: header and text side by side ---------- */
 @media (min-width: 1024px) {
   .cm-scope .cmv2-story {
-    --story-mosaic: 100%;
+    --story-tile: calc(100% / 24);
   }
 
   .cm-scope .cmv2-story__intro {

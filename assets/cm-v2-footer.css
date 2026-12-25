@@ -29,7 +29,7 @@
 
 /* ---------- CTA + "Let's talk" ---------- */
 .cm-scope .cmv2-footer .common-button.cmv2-btn a {
-  height: 50px;
+  height: var(--v2-btn-h);
   font-size: 16px;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .cm-scope .cmv2-footer__talk a {
-  color: #fff;
+  color: #4585e0;
   text-decoration: none;
 }
 
@@ -234,7 +234,6 @@
   }
 
   .cm-scope .cmv2-footer .common-button.cmv2-btn a {
-    height: 52px;
     font-size: 18px;
   }
 

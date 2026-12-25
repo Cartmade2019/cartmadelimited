@@ -1,0 +1,84 @@
+{% doc %}
+  "Store build workflow" on the auto parts page: one small card per step (picture, title, points), joined by arrows,
+  and a green "Launch and handover" card. Two columns from 768px, a swipeable row on phones.
+  The pictures belong to steps 1 to 6 in order; a card without a short title is left out.
+
+  @param {object} section - The section, for its settings and step blocks.
+
+  @example
+  {% render 'cm-ap-workflow', section: section %}
+{% enddoc %}
+<div class="cmv2-apbuild">
+  <div class="cmv2-apbuild__head">
+    <p class="cmv2-apbuild__label">{{ section.settings.wireframe_label | escape }}</p>
+    {%- if section.settings.wireframe_pill != blank -%}
+      <p class="cmv2-apbuild__pill">{{ section.settings.wireframe_pill | escape }}</p>
+    {%- endif -%}
+  </div>
+  <div class="cmv2-apbuild__canvas" data-cm-slider>
+    <ol class="swiper-wrapper cmv2-apbuild__stages" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.flow_title == blank -%}{%- continue -%}{%- endif -%}
+        <li class="swiper-slide cmv2-apbuild__stage" style="--n:{{ forloop.index0 }}">
+          <div class="cmv2-apbuild__scene cmv2-apbuild__scene--{{ forloop.index }}" aria-hidden="true">
+            {%- case forloop.index -%}
+              {%- when 1 -%}
+                <span class="ap-fl-call"><i></i><i></i></span>
+                <span class="ap-fl-list">
+                  <b class="ap-fl-tick">Customers</b><b class="ap-fl-tick">Suppliers</b><b class="ap-fl-tick">Order process</b>
+                </span>
+              {%- when 2 -%}
+                <span class="ap-fl-page"><i></i><i></i><i></i><i></i></span>
+                <span class="ap-fl-select"><i></i><i></i><i></i><i></i></span>
+                <svg class="ap-fl-cursor" viewBox="0 0 14 14"><path d="m2.9 1.8 8.2 4.6-3.5 1.2-1.2 3.5Z" fill="#161616" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></svg>
+                <span class="ap-fl-comment">Your requirement</span>
+                <span class="ap-fl-tool"><i></i>Figma</span>
+              {%- when 3 -%}
+                <span class="ap-fl-bar"><i></i><i></i><i></i><i></i></span>
+                <span class="ap-fl-rows">
+                  <b class="ap-fl-tick">Navigation</b><i></i>
+                  <b class="ap-fl-tick">Payments</b><i></i>
+                  <b class="ap-fl-tick">Shipping</b><i></i>
+                  <b class="ap-fl-tick ap-fl-tick--open">Checkout</b><i></i>
+                </span>
+              {%- when 4 -%}
+                <span class="ap-fl-tabs"><b>By vehicle</b><b>By part number</b></span>
+                <span class="ap-fl-fields"><b>2018</b><b>Volkswagen</b><b>Golf</b>
+                  <i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"><circle cx="5.5" cy="5.5" r="3.5"/><path d="m10 10-1.8-1.8"/></svg></i>
+                </span>
+                <span class="ap-fl-fit"><b class="ap-fl-tick">Matches your selection</b></span>
+              {%- when 5 -%}
+                <span class="ap-fl-part"><i></i><i></i><b>Linked</b></span>
+                <span class="ap-fl-part"><i></i><i></i><b>Linked</b></span>
+                <span class="ap-fl-part ap-fl-part--gap"><i></i><i></i><b>Gap<em> flagged</em></b></span>
+              {%- when 6 -%}
+                {%- render 'cm-ap-workflow-store' -%}
+            {%- endcase -%}
+          </div>
+          <p class="cmv2-apbuild__title"><span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.flow_title | escape }}</p>
+          {%- assign points = block.settings.flow_points | newline_to_br | strip_newlines | split: '<br />' -%}
+          <ul class="cmv2-apbuild__points" role="list">
+            {%- for point in points -%}
+              {%- if point != blank %}<li>{{ point | strip | escape }}</li>{% endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- unless forloop.last -%}<i class="cmv2-apbuild__next" aria-hidden="true"></i>{%- endunless -%}
+          {%- assign even = forloop.index | modulo: 2 -%}
+          {%- if even == 0 or forloop.last -%}
+            <i class="cmv2-apbuild__link{% if forloop.last %} cmv2-apbuild__link--launch{% endif %}" aria-hidden="true"><i></i><b class="cmv2-apbuild__dot"></b></i>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    {% render 'cm-ap-controls', name: 'step' %}
+    {%- if section.settings.launch_title != blank -%}
+      <div class="cmv2-apbuild__launch">
+        <i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 17.5V3.3H15l-2.5 3.8 2.5 3.7H4.2"/></svg></i>
+        <div>
+          <p>{{ section.settings.launch_title | escape }}</p>
+          <p>{{ section.settings.launch_text | escape }}</p>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

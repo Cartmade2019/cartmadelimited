@@ -71,13 +71,29 @@
             <input type="text" id="CmFreeAudit-website" name="contact[Website]" placeholder="What's your web address" autocomplete="url">
           </div>
           <div class="form-group full-width">
-            <label for="CmFreeAudit-area">Audit Area <span class="cm-required" aria-hidden="true">*</span></label>
-            <select id="CmFreeAudit-area" name="contact[Audit Area]" required>
-              <option value="" disabled selected>Select Audit Focus Areas</option>
-              {%- for area in audit_areas -%}
-                <option value="{{ area | escape }}">{{ area | escape }}</option>
-              {%- endfor -%}
-            </select>
+            <span class="cm-audit-areas__label" id="CmFreeAudit-area-label">Audit Area <span class="cm-required" aria-hidden="true">*</span></span>
+            {%- comment -%} Checkboxes without a name; cm-theme.js joins the ticked ones in the one field that is sent {%- endcomment -%}
+            <div class="cm-audit-areas" data-cm-audit-areas>
+              <input type="hidden" name="contact[Audit Area]" value="" data-cm-audit-value>
+              <button
+                type="button"
+                class="cm-audit-areas__toggle"
+                id="CmFreeAudit-area"
+                aria-expanded="false"
+                aria-controls="CmFreeAudit-areas"
+                aria-labelledby="CmFreeAudit-area-label CmFreeAudit-area-text"
+              >
+                <span id="CmFreeAudit-area-text" data-placeholder="Select Audit Focus Areas">Select Audit Focus Areas</span>
+              </button>
+              <div class="cm-audit-areas__panel" id="CmFreeAudit-areas" role="group" aria-labelledby="CmFreeAudit-area-label" hidden>
+                {%- for area in audit_areas -%}
+                  <label class="cm-audit-areas__option">
+                    <input type="checkbox" value="{{ area | escape }}">
+                    <span>{{ area | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </div>
           </div>
           <div class="form-group full-width">
             <label for="CmFreeAudit-message">Message <span class="cm-required" aria-hidden="true">*</span></label>

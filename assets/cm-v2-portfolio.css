@@ -203,7 +203,7 @@
 
 .cm-scope .cmv2-portfolio__cta .common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   font-size: 16px;
 }
 
@@ -330,10 +330,6 @@
     grid-template-columns: minmax(0, 716px) minmax(0, 532px);
     column-gap: 64px;
   }
-
-  .cm-scope .cmv2-portfolio__cta .common-button.cmv2-btn a {
-    height: 52px;
-  }
 }
 
 /* ---------- 1920: filters under the title, four columns, every second one taller ---------- */
@@ -367,10 +363,6 @@
 
   .cm-scope .cmv2-portfolio__card:nth-child(even) .cmv2-portfolio__media {
     height: var(--pf-img-h-tall);
-  }
-
-  .cm-scope .cmv2-portfolio__cta .common-button.cmv2-btn a {
-    height: 60px;
   }
 }
 
@@ -475,7 +467,7 @@
 
 .cm-scope .cmv2-portfolio--listing .cmv2-portfolio__cta .cmv2-portfolio__more {
   width: auto;
-  height: 52px;
+  height: var(--v2-btn-h);
   padding-inline: 38px;
   font-size: 16px;
   line-height: 1.5;

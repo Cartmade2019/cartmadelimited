@@ -261,8 +261,8 @@
 @media all and (max-width: 1499px){.cm-scope .custom-container{padding: 60px 0px;}}
 @media all and (max-width: 1199px){.cm-scope .custom-container{padding: 40px 0px;}}
 @media all and (max-width: 979px){.cm-scope .custom-container{padding: 30px 0px;}}
-.cm-scope .common-button a,.cm-scope .common-button button{background-color: #fff; color: #000; padding: 15px 30px; border-radius: 999px; text-decoration: none; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; transition: transform 0.2s; white-space: nowrap;}
-@media all and (max-width: 1399px){.cm-scope .common-button a,.cm-scope .common-button button{font-size: 16px; padding: 14px 20px;}}
+.cm-scope .common-button a,.cm-scope .common-button button{background-color: #fff; color: #000; height: var(--v2-btn-h, 52px); padding: 0 30px; border-radius: 999px; text-decoration: none; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; transition: transform 0.2s; white-space: nowrap;}
+@media all and (max-width: 1399px){.cm-scope .common-button a,.cm-scope .common-button button{font-size: 16px; padding: 0 20px;}}
 @media all and (max-width: 767px){.cm-scope .common-button a,.cm-scope .common-button button{font-size: 14px;}}
 .cm-scope .common-button a:hover,.cm-scope .common-button button:hover{transform: scale(1.02);}
 .cm-scope .common-button.outlined-btn a,.cm-scope .common-button.outlined-btn button{outline: 1px solid #454343;}
@@ -424,7 +424,7 @@
 .cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children.active .sub-menu{height: auto; opacity: 1;}
 .cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children.active:after{background-image: url("cm-icon-minus.svg"); background-size: contain; transform: rotate(180deg);}
 .cm-scope .mobile-navigation-wrapper .common-button{margin-top: 20px;}
-.cm-scope .mobile-navigation-wrapper .common-button a{font-size: 18px; height: 56px;}
+.cm-scope .mobile-navigation-wrapper .common-button a{font-size: 18px; height: var(--v2-btn-h, 52px);}
 @media (max-width: 450px){.cm-scope .mobile-navigation-wrapper .common-button a{width: 100%;}}
 .cm-scope .cm-page--home-page .banner-section{position: relative; z-index: 1; padding-top: 108px;}
 .cm-scope .cm-page--home-page .banner-section .select-partner-icon svg{width: 145px; height: auto;}
@@ -785,8 +785,8 @@ to { opacity: 1; transform: translateY(0); }}
 @media (max-width: 575px){.cm-scope .contact-section-v2 .main-title .h1{font-size: 30px;}}
 .cm-scope .contact-section-v2 .contact-wrapper .common-item:first-child{max-width: 675px;}
 .cm-scope .contact-section-v2 .contact-wrapper .custom-form .form-footer{justify-content: space-between; gap: 30px; flex-direction: column;}
-.cm-scope .contact-section-v2 .contact-wrapper .custom-form button.pill-btn{display: flex; justify-content: center; max-width: -moz-fit-content; max-width: fit-content; margin: 0 auto; height: 66px; font-weight: 400; padding: 16px 50px;}
-@media (max-width: 575px){.cm-scope .contact-section-v2 .contact-wrapper .custom-form button.pill-btn{height: 44px; padding: 16px 24px; font-size: 12px;}}
+.cm-scope .contact-section-v2 .contact-wrapper .custom-form button.pill-btn{display: flex; justify-content: center; max-width: -moz-fit-content; max-width: fit-content; margin: 0 auto; height: var(--v2-btn-h, 52px); font-weight: 400; padding: 16px 50px;}
+@media (max-width: 575px){.cm-scope .contact-section-v2 .contact-wrapper .custom-form button.pill-btn{height: var(--v2-btn-h, 52px); padding: 16px 24px; font-size: 12px;}}
 .cm-scope .contact-section-v2 .contact-wrapper .custom-form .contact-info{font-weight: 400; font-size: 14px; line-height: 28px; color: #554C4C; margin-top: 10px;}
 @media (max-width: 575px){.cm-scope .contact-section-v2 .contact-wrapper .custom-form .contact-info{line-height: 21px;}}
 .cm-scope .contact-section-v2 .contact-wrapper .custom-form .contact-info a:hover{color: #000;}
@@ -798,8 +798,8 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .contact-section-v3 .contact-wrapper .custom-form .small-title{font-size: 18px; line-height: 28px; color: #554C4C; display: block; text-transform: unset;}
 @media (max-width: 979px){.cm-scope .contact-section-v3 .contact-wrapper .custom-form .small-title{font-size: 16px; line-height: 24px;}}
 .cm-scope .contact-section-v3 .contact-wrapper .custom-form .form-footer{justify-content: space-between; gap: 30px; flex-direction: column;}
-.cm-scope .contact-section-v3 .contact-wrapper .custom-form button.pill-btn{display: flex; justify-content: center; max-width: -moz-fit-content; max-width: fit-content; margin: 0 auto; height: 66px; font-weight: 400; padding: 16px 50px;}
-@media (max-width: 575px){.cm-scope .contact-section-v3 .contact-wrapper .custom-form button.pill-btn{height: 44px; padding: 16px 24px;}}
+.cm-scope .contact-section-v3 .contact-wrapper .custom-form button.pill-btn{display: flex; justify-content: center; max-width: -moz-fit-content; max-width: fit-content; margin: 0 auto; height: var(--v2-btn-h, 52px); font-weight: 400; padding: 16px 50px;}
+@media (max-width: 575px){.cm-scope .contact-section-v3 .contact-wrapper .custom-form button.pill-btn{height: var(--v2-btn-h, 52px); padding: 16px 24px;}}
 .cm-scope .contact-section-v3 .contact-wrapper .custom-form .contact-info{font-weight: 400; font-size: 14px; line-height: 28px; color: #554C4C; margin-top: 10px;}
 @media (max-width: 575px){.cm-scope .contact-section-v3 .contact-wrapper .custom-form .contact-info{line-height: 21px;}}
 .cm-scope .contact-section-v3 .contact-wrapper .custom-form .contact-info a:hover{color: #000;}
@@ -1277,7 +1277,7 @@ to { opacity: 1; transform: translateY(0); }}
 .cm-scope .custom-form input:focus,.cm-scope .custom-form select:focus,.cm-scope .custom-form textarea:focus{outline: none; border-bottom: 1px solid #000000;}
 .cm-scope .custom-form select{background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 0px center; background-size: 16px; cursor: pointer; padding-left: 5px;}
 .cm-scope .custom-form .submit-wrapper{text-align: left;}
-.cm-scope .custom-form button.pill-btn{display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; background-color: #000000; color: #ffffff; border: none; border-radius: 50px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; height: 40px; min-width: 170px;}
+.cm-scope .custom-form button.pill-btn{display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; background-color: #000000; color: #ffffff; border: none; border-radius: 50px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; height: var(--v2-btn-h, 52px); min-width: 170px;}
 .cm-scope .custom-form button.pill-btn:hover{background-color: #333333;}
 .cm-scope .custom-form button.pill-btn:active{transform: translateY(1px);}
 .cm-scope .custom-form button.pill-btn:disabled{background-color: #666666; cursor: not-allowed; transform: none;}

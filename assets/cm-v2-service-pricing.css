@@ -223,7 +223,7 @@
 
 .cm-scope .cmv2-sprice__cta.common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   font-size: 18px;
 }
@@ -233,13 +233,6 @@
   height: 20px;
   max-width: 20px;
   max-height: 20px;
-}
-
-/* Label left, arrow right until the cards sit three across at full size */
-@media (max-width: 1439px) {
-  .cm-scope .cmv2-sprice__card .cmv2-sprice__cta.common-button.cmv2-btn a {
-    justify-content: space-between;
-  }
 }
 
 .cm-scope .cmv2-sprice__controls {
@@ -314,7 +307,7 @@
 
 .cm-scope .cmv2-sprice__band-cta.common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   font-size: 18px;
 }
@@ -602,7 +595,6 @@
 
   .cm-scope .cmv2-sprice__cta.common-button.cmv2-btn a,
   .cm-scope .cmv2-sprice__band-cta.common-button.cmv2-btn a {
-    height: 52px;
     font-size: 17px;
   }
 }

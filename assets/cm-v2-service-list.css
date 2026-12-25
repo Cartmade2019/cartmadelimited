@@ -316,7 +316,7 @@
 .cm-scope .cmv2-slist__more {
   display: inline-flex;
   align-items: center;
-  height: 48px;
+  height: var(--v2-btn-h);
   margin-top: 20px;
   padding: 0 20px;
   border: 1px solid var(--v2-heading);

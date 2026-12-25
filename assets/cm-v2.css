@@ -24,6 +24,9 @@
   --v2-gutter: 20px;
   --v2-max: 1760px;
 
+  /* Height of every button: 48px on phones and tablets, 52px from 1024px */
+  --v2-btn-h: 48px;
+
   /* Type scale shared by most sections */
   --v2-eyebrow: 17px;
   --v2-h2: 32px;
@@ -49,6 +52,7 @@
 
 @media (min-width: 1024px) {
   .cm-scope {
+    --v2-btn-h: 52px;
     --v2-eyebrow: 18px;
     --v2-section-y: 60px;
   }
@@ -178,7 +182,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px; /* Figma "Component 2": label, 16px gap, 15px arrow */
-  height: 52px;
+  height: var(--v2-btn-h);
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -432,7 +436,7 @@ body:has(
 }
 
 .cm-scope.cm-header-section .navbar .common-button a {
-  height: 52px;
+  height: var(--v2-btn-h);
   padding: 15px 30px;
   gap: 16px;
   font-size: 18px;
@@ -528,4 +532,67 @@ body:has(
   .cm-scope.cm-header-section .navbar .menu {
     gap: 40px;
   }
+}
+
+/* Eyebrow kept as typed (abbreviations such as "FAQs") */
+.cm-scope .cmv2-eyebrow.cmv2-eyebrow--as-typed {
+  text-transform: none;
+}
+
+/* Button to a section further down the same page */
+.cm-scope .common-button.cmv2-btn--down a svg {
+  transform: rotate(135deg);
+}
+
+/* ---------- (i) icon with a tooltip (snippets/cm-info-tip.liquid) ---------- */
+.cm-scope .cmv2-tip {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  vertical-align: -0.15em;
+  cursor: help;
+}
+
+/* Larger tap area than the 16px icon */
+.cm-scope .cmv2-tip::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.cm-scope .cmv2-tip__bubble {
+  position: absolute;
+  right: -12px;
+  bottom: calc(100% + 10px);
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--v2-heading);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+
+.cm-scope .cmv2-tip__bubble::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: var(--v2-heading);
+  border-bottom: 0;
+}
+
+.cm-scope .cmv2-tip:is(:hover, :focus) .cmv2-tip__bubble {
+  opacity: 1;
+  visibility: visible;
 }

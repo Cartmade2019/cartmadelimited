@@ -64,7 +64,7 @@
 
 .cm-scope .cmv2-sgal__tag {
   flex: none;
-  padding: 0.24em 0.625em;
+  padding: var(--sg-tag-pad, 0.31em 0.62em);
   border-radius: 999px;
   background: #13152e;
   font-size: var(--sg-tag);
@@ -80,6 +80,7 @@
     --sg-gap: 16px;
     --sg-name: 13px;
     --sg-tag: 11px;
+    --sg-tag-pad: 0.31em 1.6em;
     padding-top: 48px;
   }
 
@@ -94,6 +95,7 @@
     --sg-h: 382px;
     --sg-name: 14px;
     --sg-tag: 13px;
+    --sg-tag-pad: 0.42em 0.83em;
   }
 
   .cm-scope .cmv2-sgal__image {
@@ -118,6 +120,7 @@
     --sg-h: 358px;
     --sg-gap: 15px;
     --sg-tag: 12px;
+    --sg-tag-pad: 0.31em 0.62em;
   }
 }
 

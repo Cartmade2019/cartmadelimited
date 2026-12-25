@@ -465,7 +465,7 @@
 }
 
 .cm-scope .cmv2-rating__bar strong {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--v2-heading);
 }
 
@@ -495,7 +495,7 @@
   align-self: flex-start;
   margin-top: var(--rating-space);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--v2-brand);
   text-decoration: none;
 }

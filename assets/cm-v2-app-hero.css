@@ -94,7 +94,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 24px 15px 28px;
+  height: var(--v2-btn-h);
+  padding: 0 24px 0 28px;
   border: 1px solid #161616;
   border-radius: 999px;
   font-size: 16px;
@@ -501,7 +502,6 @@
   }
 
   .cm-scope .cmv2-ahero:not(.cmv2-ahero--no-brands) a.cmv2-ahero__btn {
-    padding-block: 12px;
     font-size: 16px;
   }
 }

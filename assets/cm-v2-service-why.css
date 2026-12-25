@@ -57,7 +57,7 @@
   color: var(--v2-body);
 }
 
-/* ---------- Stats panel: brand gradient with tiles in two corners ---------- */
+/* ---------- Stats panel: brand gradient; faint tiles along the top on tablets, in two corners from 1440px ---------- */
 .cm-scope .cmv2-swhy__panel {
   display: flex;
   flex-direction: column;
@@ -66,9 +66,7 @@
   padding: var(--sw-pad);
   overflow: hidden;
   border-radius: 24px;
-  background: url('cm-v2-pattern-top.svg') right top / 372px auto no-repeat,
-    url('cm-v2-pattern-bottom.svg') left bottom / 248px auto no-repeat,
-    linear-gradient(119.58deg, #04185f 0%, #06319c 50%, var(--v2-brand) 100%);
+  background: linear-gradient(119.58deg, #04185f 0%, #06319c 50%, var(--v2-brand) 100%);
   list-style: none;
   color: #fff;
 }
@@ -146,6 +144,14 @@
   }
 }
 
+/* Tablets: tiles along the top right only */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cm-scope .cmv2-swhy__panel {
+    background: url('cm-v2-stats-tiles-top.svg') right -59px top 0 / 372px auto no-repeat,
+      linear-gradient(119.58deg, #04185f 0%, #06319c 50%, var(--v2-brand) 100%);
+  }
+}
+
 @media (min-width: 1024px) {
   .cm-scope .cmv2-swhy {
     --sw-panel: 378px;
@@ -181,6 +187,12 @@
     gap: 56px;
   }
 
+  .cm-scope .cmv2-swhy__panel {
+    background: url('cm-v2-stats-tiles-top.svg') right top / 49.8% auto no-repeat,
+      url('cm-v2-stats-tiles-bottom.svg') left bottom / 33.2% auto no-repeat,
+      linear-gradient(119.58deg, #04185f 0%, #06319c 50%, var(--v2-brand) 100%);
+  }
+
   .cm-scope .cmv2-swhy__value {
     line-height: 1.14;
   }
@@ -211,12 +223,30 @@
   }
 }
 
+/* "Tight" list setting (Migration, CRO, Consulting) */
+.cm-scope .cmv2-swhy--tight .cmv2-swhy__reasons {
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cm-scope .cmv2-swhy--tight .cmv2-swhy__reasons {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cm-scope .cmv2-swhy .cmv2-swhy__reasons {
+    gap: 36px;
+  }
+}
+
 /* ---------- Optional: partner mark, photo panel ---------- */
 .cm-scope .cmv2-swhy__mark img {
   display: block;
   width: auto;
   max-width: 100%;
-  height: 80px;
+  height: 93px;
+  margin-block: 7.5px;
   object-fit: contain;
   object-position: left center;
 }
@@ -239,8 +269,9 @@
   }
 }
 
-@media (min-width: 1280px) {
-  .cm-scope .cmv2-swhy__mark img {
-    height: 108px;
+/* Tight list: starts level with the image until the wide layout centres it */
+@media (min-width: 1024px) and (max-width: 1919px) {
+  .cm-scope .cmv2-swhy--tight .cmv2-swhy__body--image {
+    align-items: start;
   }
 }

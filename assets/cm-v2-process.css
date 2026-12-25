@@ -20,8 +20,8 @@
   inset: 0;
   z-index: -1;
   opacity: 0.48;
-  background: url('cm-v2-mosaic-top.svg') right top / var(--pc-mosaic) auto no-repeat,
-    url('cm-v2-mosaic-bottom.svg') left bottom / var(--pc-mosaic) auto no-repeat;
+  background: url('cm-v2-tiles-top.svg') right top / var(--pc-mosaic) auto no-repeat,
+    url('cm-v2-tiles-bottom.svg') left bottom / var(--pc-mosaic) auto no-repeat;
   pointer-events: none;
 }
 
@@ -231,7 +231,7 @@
 
 .cm-scope .cmv2-process__cta.common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   font-size: 18px;
 }
@@ -546,6 +546,7 @@
 /* Updated style: larger intro on wide screens */
 @media (min-width: 1920px) {
   .cm-scope .cmv2-process--updated .cmv2-process__text {
+    flex-basis: 640px;
     font-size: 22px;
   }
 }
@@ -572,4 +573,28 @@
   .cm-scope .cmv2-process--split .cmv2-process__num {
     order: 1;
   }
+}
+
+/* Navy, 768 to 1023: the button sits right under the footnote */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cm-scope .cmv2-process--navy .cmv2-process__foot {
+    gap: 0;
+  }
+}
+
+/* Navy: white previous arrow, black next arrow */
+.cm-scope .cmv2-process--navy .cmv2-slider-controls__arrows button[data-cm-next] {
+  border-color: var(--v2-heading);
+  background: var(--v2-heading);
+  color: #fff;
+}
+
+.cm-scope .cmv2-process--navy .cmv2-slider-controls__arrows button[data-cm-prev] {
+  border-color: rgba(22, 22, 22, 0.2);
+  background: #fff;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-process--navy .cmv2-slider-controls__arrows button:disabled {
+  opacity: 0.6;
 }

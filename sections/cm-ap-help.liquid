@@ -27,7 +27,7 @@
           <div class="cmv2-aphelp__issue">
             <p class="cmv2-aphelp__label">{{ section.settings.issue_label | escape }}</p>
             <h3>
-              <span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="cmv2-aphelp__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
               <i aria-hidden="true">
                 {%- if block.settings.icon_name == 'repeat' -%}
                   <svg class="ap-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>
@@ -36,7 +36,10 @@
                   {%- render 'cm-svg', name: icon_file, width: 18, class: 'ap-ico' -%}
                 {%- endif -%}
               </i>
-              {{ block.settings.issue | escape }}
+              <span>
+                {%- if block.settings.category != blank %}<b>{{ block.settings.category | escape }}</b>{% endif -%}
+                {{- block.settings.issue | escape -}}
+              </span>
             </h3>
           </div>
           <div class="cmv2-aphelp__help">
@@ -86,6 +89,7 @@
       "type": "row",
       "name": "Row",
       "settings": [
+        { "type": "text", "id": "category", "label": "Small red label" },
         { "type": "text", "id": "issue", "label": "Problem" },
         { "type": "text", "id": "icon_name", "label": "Icon", "info": "repeat, or the name of a cm-v2-icon file." },
         { "type": "inline_richtext", "id": "help", "label": "How we help", "info": "Bold text is shown in green." },

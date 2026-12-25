@@ -58,7 +58,10 @@
                 <p class="cmv2-who__stat-label">
                   <span>{{ section.settings[label_key] | escape }}</span>
                   {%- if section.settings[sub_key] != blank -%}
-                    <span class="cmv2-who__stat-sub">{{ section.settings[sub_key] | escape }}</span>
+                    <span class="cmv2-who__stat-sub">
+                        {{- section.settings[sub_key] | escape -}}
+                        {%- if i == 4 %} {% render 'cm-info-tip', text: section.settings.stat_4_info %}{% endif -%}
+                      </span>
                   {%- endif -%}
                 </p>
               </div>
@@ -215,6 +218,13 @@
       "id": "stat_4_sub",
       "label": "Stat 4 detail",
       "default": "58 verified reviews"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_info",
+      "label": "Stat 4 info icon",
+      "info": "Shown when someone points at the (i) icon. Leave empty to hide the icon.",
+      "default": "on Shopify Partners portal"
     }
   ],
   "blocks": [

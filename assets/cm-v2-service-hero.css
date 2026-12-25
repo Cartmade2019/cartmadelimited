@@ -109,7 +109,7 @@
 
 .cm-scope .cmv2-svhero__ctas .common-button.cmv2-btn a {
   width: 100%;
-  height: 60px;
+  height: var(--v2-btn-h);
   gap: 10px;
   padding-inline: 28px;
   font-size: 18px;
@@ -142,11 +142,13 @@
 }
 
 /* Centred and up to 3 stats: a centred row sized to the stats (Migration) */
-.cm-scope .cmv2-svhero__stats--phone-center:not(.cmv2-svhero__stats--phone-grid) {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 32px;
+@media (max-width: 767px) {
+  .cm-scope .cmv2-svhero__stats--phone-center:not(.cmv2-svhero__stats--phone-grid) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 32px;
+  }
 }
 
 .cm-scope .cmv2-svhero__stat {
@@ -344,11 +346,12 @@
   }
 
   .cm-scope .cmv2-svhero__headline {
-    flex-basis: 876px;
+    flex: none;
+    width: 876px;
   }
 
   .cm-scope .cmv2-svhero__text {
-    flex-basis: 860px;
+    flex-basis: 844px;
   }
 
   .cm-scope .cmv2-svhero__crumbs ol {
@@ -387,6 +390,15 @@
   .cm-scope .cmv2-svhero--updated .cmv2-svhero__stat-value {
     font-size: 50px;
     line-height: 1;
+  }
+
+  /* With an image the lead takes half the row */
+  .cm-scope .cmv2-svhero--updated.cmv2-svhero--media .cmv2-svhero__headline {
+    width: 860px;
+  }
+
+  .cm-scope .cmv2-svhero--updated.cmv2-svhero--media .cmv2-svhero__text {
+    flex-basis: 860px;
   }
 }
 

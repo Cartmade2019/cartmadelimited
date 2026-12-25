@@ -3,9 +3,9 @@
     "hero": {
       "type": "cm-services-hero",
       "settings": {
-        "small_title": "Recent Works",
+        "small_title": "Portfolio",
         "heading": "Stores built. Brands grown.",
-        "text": "Browse our portfolio of Shopify stores designed, developed, and launched for brands across industries and markets worldwide.",
+        "text": "Browse Shopify stores we have designed, developed and launched across industries and markets, built on clean design, solid development and business results.",
         "row_align": "bottom",
         "button_label": "Start a project",
         "button_link": "/pages/contact-us",

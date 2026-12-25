@@ -18,10 +18,17 @@
             <div class="cmv2-lead cmv2-story__text">{{ section.settings.text }}</div>
           {%- endif -%}
           <div class="cmv2-story__buttons">
+            {%- comment -%} A link to a section of this page gets a down arrow {%- endcomment -%}
+            {%- liquid
+              assign button_1_class = 'cmv2-btn cmv2-btn--dark'
+              if section.settings.button_1_link contains '#'
+                assign button_1_class = 'cmv2-btn cmv2-btn--dark cmv2-btn--down'
+              endif
+            -%}
             {% render 'cm-button',
               label: section.settings.button_1_label,
               url: section.settings.button_1_link,
-              class: 'cmv2-btn cmv2-btn--dark',
+              class: button_1_class,
               icon: arrow
             %}
             {% render 'cm-button',
@@ -63,7 +70,10 @@
                 <p class="cmv2-story__stat-label">
                   <span>{{ section.settings[label_key] | escape }}</span>
                   {%- if section.settings[sub_key] != blank -%}
-                    <span class="cmv2-story__stat-sub">{{ section.settings[sub_key] | escape }}</span>
+                    <span class="cmv2-story__stat-sub">
+                        {{- section.settings[sub_key] | escape -}}
+                        {%- if i == 4 %} {% render 'cm-info-tip', text: section.settings.stat_4_info %}{% endif -%}
+                      </span>
                   {%- endif -%}
                 </p>
               </div>
@@ -199,6 +209,13 @@
       "id": "stat_4_sub",
       "label": "Stat 4 detail",
       "default": "58 verified reviews"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_info",
+      "label": "Stat 4 info icon",
+      "info": "Shown when someone points at the (i) icon. Leave empty to hide the icon.",
+      "default": "on Shopify Partners portal"
     }
   ],
   "presets": [

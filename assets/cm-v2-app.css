@@ -258,8 +258,8 @@
   align-items: center;
   justify-content: center;
   gap: 18.5px;
-  min-height: 52px;
-  padding: 14px 24px 14px 28px;
+  min-height: var(--v2-btn-h);
+  padding: 4px 24px 4px 28px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 18px;
@@ -322,7 +322,6 @@
   .cm-scope .cmv2-app-actions--stack a.cmv2-app-btn,
   .cm-scope .cmv2-asteps__actions a.cmv2-app-btn {
     justify-content: space-between;
-    min-height: 54px;
   }
 
   .cm-scope a.cmv2-app-btn {

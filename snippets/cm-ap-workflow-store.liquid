@@ -1,0 +1,68 @@
+{% doc %}
+  Picture of the "Testing" card in the store build workflow (snippet cm-ap-workflow): a shop on desktop and mobile
+  with green ticks where it was checked. Decorative; its parts are animated in cm-v2-autoparts.css.
+
+  @example
+  {% render 'cm-ap-workflow-store' %}
+{% enddoc %}
+<svg class="ap-fl-store" viewBox="0 0 140 78" fill="none" focusable="false">
+  <g class="ap-fl-store__desktop">
+    <rect x=".5" y="1" width="122.9" height="68.8" rx="3" fill="#fff" stroke="#e2e2e2" stroke-width=".5"/>
+    <path d="M.8 6.5V4a2.8 2.8 0 0 1 2.8-2.8h116.7a2.8 2.8 0 0 1 2.8 2.8v2.5Z" fill="#f8f8f8"/>
+    <path d="M3 3.8h1.5M5.4 3.8h1.5M7.9 3.8h1.5M46.6 10.5h8.6M58.9 10.5h8.6M71.2 10.5h8.6" stroke="#e2e2e2" stroke-width="1.3"/>
+    <rect x="12.8" y="2.5" width="55.3" height="2.5" rx="1.2" fill="#fff"/>
+    <rect x="4.2" y="9.3" width="10.4" height="2.5" rx="1" fill="#0c4acc"/>
+    <rect x="4.2" y="14.5" width="115.5" height="23.4" rx="1.8" fill="#061446"/>
+    <path d="M9 19.3h44M9 23h31.7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="7.9" y="28" width="79.9" height="6.1" rx="1.5" fill="#fff"/>
+    <path d="M9.1 31.2h19M29.4 31.2h19M49.7 31.2h19" stroke="#f8f8f8" stroke-width="3.7"/>
+    <rect x="71.2" y="29.3" width="15.4" height="3.7" rx=".9" fill="#0c4acc"/>
+    {%- for i in (0..3) -%}
+      {%- assign x = i | times: 29.5 | plus: 4.4 -%}
+      <g transform="translate({{ x }} 40.6)">
+        <rect width="26.5" height="25.9" rx="1.3" fill="#fff" stroke="#e2e2e2" stroke-width=".5"/>
+        <rect x="1.3" y="1.3" width="24" height="12.3" rx=".9" fill="#e7eefb"/>
+        <path d="M1.3 16h19.2M1.3 18.8h12" stroke="#e2e2e2" stroke-width="1.2"/>
+        <rect x="1.3" y="21.2" width="24" height="3.1" rx=".9" fill="#e7eefb"/>
+      </g>
+    {%- endfor -%}
+    <rect class="ap-fl-store__scan" x="1" y="6.5" width="122" height="12.3" fill="url(#ApScan)"/>
+  </g>
+  <g class="ap-fl-store__toast">
+    <rect x="45.5" y="54.4" width="58" height="12.2" rx="4.1" fill="#fff" stroke="#c5dfd6" stroke-width=".5"/>
+    <circle cx="52.2" cy="60.5" r="3.1" fill="#198666"/>
+    <path d="m51 60.6.8.8 1.6-1.7" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="57.9" y="62.4" fill="#161616" font-size="5.42">Test order placed</text>
+  </g>
+  <g class="ap-fl-store__mobile">
+    <rect x="105.9" y="15" width="31.7" height="60.9" rx="4.8" fill="#fff" stroke="#161616"/>
+    <rect x="108.9" y="19.2" width="8" height="1.8" rx=".9" fill="#0c4acc"/>
+    <path d="M131 19.2h3.7M131 20.7h3.7" stroke="#161616" stroke-width=".6"/>
+    <rect x="108.2" y="23.5" width="27" height="15.4" rx="1.5" fill="#061446"/>
+    <path d="M110.9 26.7h14.4M110.9 29.4h10.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="110.1" y="32.7" width="23.4" height="4" rx=".9" fill="#fff"/>
+    {%- for i in (0..1) -%}
+      {%- assign y = i | times: 16 | plus: 41.5 -%}
+      <g transform="translate(108.5 {{ y }})">
+        <rect width="26.5" height="13.6" rx="1.3" fill="#fff" stroke="#e2e2e2" stroke-width=".5"/>
+        <rect x="1.3" y="1.3" width="11" height="11" rx=".9" fill="#e7eefb"/>
+        <path d="M14.2 3.2h10.4M14.2 5.9h7.4" stroke="#e2e2e2" stroke-width="1.2"/>
+        <rect x="14.2" y="9" width="10.4" height="2.8" rx=".9" fill="#0c4acc"/>
+      </g>
+    {%- endfor -%}
+  </g>
+  {%- assign spots = '60.7 18.8,87.8 28.7,134.6 16.1,17.8 47.1,44.5 53.3' | split: ',' -%}
+  {%- for spot in spots -%}
+    <g transform="translate({{ spot }})">
+      <g class="ap-fl-store__spot" style="--n:{{ forloop.index0 }}">
+        <circle r="4.6" fill="#198666" stroke="#fff"/>
+        <path d="m-1.7.1 1.1 1.1 2.2-2.3" stroke="#fff" stroke-width=".76" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  {%- endfor -%}
+  <defs>
+    <linearGradient id="ApScan" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#0c4acc" stop-opacity="0"/><stop offset="1" stop-color="#0c4acc" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+</svg>
