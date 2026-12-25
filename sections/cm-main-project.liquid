@@ -1,10 +1,10 @@
 {%- comment -%}
   Case study page (Figma: Portfolio details › "Case study – …"), the project metaobject's web page.
-  Every block reads the project metaobject fields imported from the WordPress ACF fields:
+  Every block reads the project metaobject fields:
   specs (json), banner_image, desc_title/desc_text/desc_images, custom_class, client_review (json),
   brand_*, challenge_*, core_focus_list (json), solution_*, result_title/result_list (json),
   site_url, banner_left/banner_right, mockups_title/mockups_image and next_project.
-  A block is skipped when its fields are empty, as in WordPress.
+  A block is skipped when its fields are empty.
 
   Optional fields, used when the project definition has them (the Figma headings):
   result_heading, result_text, brand_heading, challenge_heading, core_focus_heading, solution_heading
@@ -78,7 +78,7 @@
               <dt>{{ section.settings.service_label | escape }}</dt>
               <dd>
                 {%- if specs.service_link != blank -%}
-                  {%- comment -%} WordPress service URLs (https://cartmade.com/<slug>/) -> Shopify page /pages/<slug>, so the link skips the redirect {%- endcomment -%}
+                  {%- comment -%} Old service URLs (https://cartmade.com/<slug>/) -> Shopify page /pages/<slug>, so the link skips the redirect {%- endcomment -%}
                   {%- assign service_url = specs.service_link | remove: 'https://www.cartmade.com' | remove: 'https://cartmade.com' -%}
                   {%- assign service_slug = service_url | split: '?' | first | remove: '/' -%}
                   {%- if service_url contains '://' or service_url contains '/pages/' or service_slug == blank -%}
@@ -163,7 +163,7 @@
     </section>
   {%- endif -%}
 
-  {%- comment -%} ---------- Project description images (WordPress "desc_images") ---------- {%- endcomment -%}
+  {%- comment -%} ---------- Project description images (desc_images) ---------- {%- endcomment -%}
   {%- assign desc_images = project.desc_images.value -%}
   {%- if desc_images.size > 0 -%}
     <section class="cmv2-cs-gallery {{ project.custom_class.value | escape }}">

@@ -316,7 +316,7 @@
   color: var(--v2-body);
 }
 
-/* line-height: inherit beats the legacy ".cm-scope p { line-height: 1.4 }" in cm-wp.css */
+/* line-height: inherit beats the legacy ".cm-scope p { line-height: 1.4 }" in cm-base.css */
 .cm-scope .cmv2-review__quote p {
   margin: 0;
   line-height: inherit;
@@ -642,6 +642,36 @@
 
   .cm-scope .cmv2-rating {
     padding: 28px 32px;
+  }
+}
+
+/* ---------- Laptops (1440 to 1919): the 1920 layout with the photo beside the lead review ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-reviews__featured {
+    grid-template-columns: minmax(0, 1040fr) minmax(0, 696fr);
+  }
+
+  .cm-scope .cmv2-review--lead {
+    flex-direction: row-reverse;
+  }
+
+  .cm-scope .cmv2-review--lead .cmv2-review__media {
+    display: block;
+    width: calc(360 * var(--v2-u));
+    height: auto;
+  }
+
+  .cm-scope .cmv2-review__body,
+  .cm-scope .cmv2-review--lead .cmv2-review__body {
+    padding: calc(40 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-rating {
+    padding: calc(28 * var(--v2-u)) calc(32 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-review__quote {
+    font-size: 15px;
   }
 }
 

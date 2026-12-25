@@ -50,9 +50,9 @@
     <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'standard-actions-override.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'cm-wp.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'cm-theme.js' | asset_url }}" defer="defer"></script>
     {%- if template.name == 'page' and template.suffix != blank -%}
-      <script src="{{ 'cm-wp-pages.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'cm-pages.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
     {%- if settings.animations_reveal_on_scroll -%}
@@ -263,7 +263,7 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    {{ 'cm-wp.css' | asset_url | stylesheet_tag }}
+    {{ 'cm-base.css' | asset_url | stylesheet_tag }}
     {{ 'cm-overrides.css' | asset_url | stylesheet_tag }}
     {{ 'cm-v2.css' | asset_url | stylesheet_tag }}
     {% render 'cm-first-css' %}

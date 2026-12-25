@@ -99,3 +99,25 @@
 .cm-scope .cmv2-stags .cmv2-svc-tag:nth-child(8n + 8) {
   --st-tint: 20, 95, 153;
 }
+
+/* ---------- Laptops (1440 to 1919): one row of tags ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-stags {
+    padding-block: calc(96 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-stags__scroller {
+    margin-top: calc(48 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-stags__list {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cm-scope .cmv2-stags .cmv2-svc-tag {
+    height: 38px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}

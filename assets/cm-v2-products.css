@@ -43,12 +43,12 @@
   position: relative;
 }
 
-/* Figma: 12px between eyebrow and heading (cm-wp.css `p:last-of-type` would zero it) */
+/* Figma: 12px between eyebrow and heading (cm-base.css `p:last-of-type` would zero it) */
 .cm-scope .cmv2-products__title-block .cmv2-eyebrow {
   margin-bottom: 12px;
 }
 
-/* Keep the heading's line break on every width (legacy cm-wp.css hides h2 <br> below 980px) */
+/* Keep the heading's line break on every width (legacy cm-base.css hides h2 <br> below 980px) */
 .cm-scope .cmv2-products__head .cmv2-h2 br {
   display: inline;
 }

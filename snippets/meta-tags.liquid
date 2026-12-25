@@ -22,7 +22,7 @@
   endif
 %}
 
-{%- comment -%} WordPress (Yoast) used the site name "Cartmade"; the Shopify shop name is lowercase. {%- endcomment -%}
+{%- comment -%} The site name is "Cartmade"; the Shopify shop name is lowercase. {%- endcomment -%}
 <meta property="og:site_name" content="Cartmade">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="{{ og_url }}">
@@ -36,7 +36,7 @@
   <meta property="og:image:width" content="{{ page_image.width }}">
   <meta property="og:image:height" content="{{ page_image.height }}">
 {%- else -%}
-  {%- comment -%} Same default share image the WordPress site used {%- endcomment -%}
+  {%- comment -%} Default share image {%- endcomment -%}
   <meta property="og:image" content="https:{{ 'cm-og-image.jpg' | asset_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">

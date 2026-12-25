@@ -104,9 +104,9 @@
   height: 38px;
   margin-right: -10px;
   border-radius: 50%;
+  /* Ring and background share one colour, so no light line shows around dark logos */
   box-shadow: 0 0 0 2px #061446;
-  overflow: hidden;
-  background: #fff;
+  background: #061446;
 }
 
 .cm-scope .cmv2-hero__avatar:last-child {
@@ -124,6 +124,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 50%;
 }
 
 .cm-scope .cmv2-hero__rating {

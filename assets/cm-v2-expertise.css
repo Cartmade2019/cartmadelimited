@@ -26,7 +26,7 @@
 }
 
 /* ---------- Header ---------- */
-/* Figma: 18px under the eyebrow (cm-wp.css `p:last-of-type` would zero it) */
+/* Figma: 18px under the eyebrow (cm-base.css `p:last-of-type` would zero it) */
 .cm-scope .cmv2-expertise .cmv2-eyebrow {
   margin-bottom: 18px;
 }
@@ -351,5 +351,22 @@
 @media (min-width: 1920px) {
   .cm-scope .cmv2-expertise {
     --exp-explore-gap: 40px;
+  }
+}
+
+/* ---------- Laptops (1440 to 1919): tags break as in the 1920 frame ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-expertise__tags {
+    gap: 6px;
+  }
+
+  .cm-scope .cmv2-expertise__tag {
+    padding: 4px 9px 4px 6px;
+    font-size: max(13px, calc(16 * var(--v2-u)));
+  }
+
+  .cm-scope .cmv2-expertise__tag :is(img, svg) {
+    width: 16px;
+    height: 16px;
   }
 }

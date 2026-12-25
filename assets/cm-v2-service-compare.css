@@ -313,3 +313,26 @@
     font-size: 22px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): routes on one row ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-scompare__routes {
+    gap: 10px;
+  }
+
+  .cm-scope .cmv2-scompare__routes li {
+    gap: 7px;
+    height: 38px;
+    padding-inline: 13px;
+    font-size: 14px;
+  }
+
+  .cm-scope .cmv2-scompare__routes svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cm-scope .cmv2-scompare {
+    --sc-text: 16px;
+  }
+}

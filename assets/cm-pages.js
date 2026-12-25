@@ -1,7 +1,6 @@
 /**
- * Behaviours for the pages ported from WordPress by setup/port-wp-pages.py (service pages, products,
- * about, contact ...). Plain-JS ports of the WordPress theme's js/thescripts.js and the inline scripts of
- * its page templates, working on the unchanged WordPress markup:
+ * Behaviours for the pages of the page templates (service pages, products,
+ * about, contact ...). Plain JavaScript:
  *
  * - accordions: button[data-toggle="custom-collapse" | "custom-expertise-collapse" | "common-custom-collapse"]
  * - FAQ "Load More": #faqToggleBtn shows/hides .faq-extra-item
@@ -10,7 +9,7 @@
  * - image loading states (#bentoGrid, .masonry-image)
  * - pricing cards tabs (#pricing-slider + .tab-btn) and the mobile comparison table (.seo-comparison-table)
  * - product pages: .op-page .reveal gets .in when scrolled into view
- * Sliders use cm-wp.js ([data-cm-slider], added by the converter).
+ * Sliders use cm-theme.js ([data-cm-slider], added by the converter).
  */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -289,7 +288,7 @@
     items.forEach((item) => observer.observe(item));
   }
 
-  /* Portfolio: every project card is in the page (WP fetched them through admin-ajax).
+  /* Portfolio: every project card is in the page.
      Filter pills pick a term, Load More reveals the next data-ppp cards. */
   function initPortfolio(root) {
     const grid = root.querySelector('#collection-grid');
@@ -302,7 +301,7 @@
     const buttonBox = button.closest('.button-item') || button;
     let term = 'all';
     let shown = perPage;
-    let filtered = false; // WP keeps the page order until a filter pill is used
+    let filtered = false; // keep the page order until a filter pill is used
 
     const render = () => {
       const rank = (item) => {
@@ -351,7 +350,7 @@
     });
   }
 
-  /* Product pages lead form (WP template-parts/op-footer.php): same checks before the
+  /* Product pages lead form: same checks before the
      native Shopify contact post; after a successful post the inline success panel shows. */
   function initLeadForm(root) {
     const form = root.querySelector('.op-page #leadForm');
@@ -430,7 +429,7 @@
   document.addEventListener('shopify:section:load', (event) => init(event.target));
 })();
 
-/* Shopify Partner Reviews page: copied unchanged from the WordPress theme (js/partner-reviews.js) */
+/* Shopify Partner Reviews page: filters and sorting */
 /* Shopify Partner Reviews page: filter pills, sort, infinite scroll, masonry columns, read more.
    Plain JS, no dependencies. Without JS the page still shows every review (CSS columns). */
 (function () {

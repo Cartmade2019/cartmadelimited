@@ -1,6 +1,6 @@
 /*
  * Cartmade v2 design (Figma "Cartmade new" › Final Design-Cartmade).
- * Loaded after cm-wp.css and cm-overrides.css. Mobile first; the steps match the
+ * Loaded after cm-base.css and cm-overrides.css. Mobile first; the steps match the
  * Figma frames: 390 (default), 768, 1024, 1280, 1440 and 1920.
  * Section-specific rules live in assets/cm-v2-<section>.css, loaded by each section.
  */
@@ -82,6 +82,13 @@
   }
 }
 
+/* One pixel of the 1920 frame. Between 1440 and 1919 sections keep the layout of that frame and shrink with it */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope {
+    --v2-u: calc(100vw / 1920);
+  }
+}
+
 /* ---------- Layout ---------- */
 .cm-scope .cmv2-container {
   width: 100%;
@@ -126,7 +133,7 @@
   color: var(--v2-heading);
 }
 
-/* The legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" (cm-wp.css) strips this gap when the
+/* The legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" (cm-base.css) strips this gap when the
    eyebrow is the only <p> above its heading; restore it in the block-layout headers */
 .cm-scope :is(.cmv2-reviews__title, .cmv2-faq__intro, .cmv2-portfolio__title-block) > .cmv2-eyebrow {
   margin-bottom: 18px;

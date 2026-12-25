@@ -292,3 +292,20 @@
     width: calc(100% - 80px * var(--stage));
   }
 }
+
+/* ---------- Laptops (1440 to 1919): smaller pills, so that rows break as in the 1920 frame ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope ul.cmv2-asplit__pills {
+    gap: 8px;
+  }
+
+  .cm-scope ul.cmv2-asplit__pills li {
+    padding: 7px 11px 7px 29px;
+    font-size: 13px;
+  }
+
+  .cm-scope ul.cmv2-asplit__pills li::before {
+    width: 13px;
+    height: 13px;
+  }
+}

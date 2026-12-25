@@ -1,6 +1,5 @@
 /**
- * Cartmade interactions, ported from the WordPress theme's js/thescripts.js
- * (jQuery, Swiper and Bootstrap JS replaced with plain browser APIs).
+ * Cartmade interactions in plain browser APIs.
  *
  * - .navbar gets .scrollBack when scrolling up past 120px
  * - mobile menu (.burger-nav / .close-icon / .menu-item-has-children)
@@ -584,7 +583,7 @@
     });
   }
 
-  /* "Request Free Audit" popup (WordPress #freeAudit). Delegated, so buttons in any section, including
+  /* "Request Free Audit" popup. Delegated, so buttons in any section, including
      ones the theme editor re-renders, open it; the link's own URL is the no-JavaScript fallback. */
   const auditDialog = () => document.getElementById('CmFreeAudit');
   document.addEventListener('click', (event) => {
@@ -621,7 +620,7 @@
       if (toc.dataset.cmReady) return;
       toc.dataset.cmReady = 'true';
       const page = toc.closest('.cm-page--blog-detail-page');
-      const content = page?.querySelector('.dynamic-wp-content');
+      const content = page?.querySelector('.dynamic-content');
       if (!content) return;
       const headings = [...content.querySelectorAll('h2')].filter((heading) => heading.textContent.trim());
 
@@ -675,8 +674,8 @@
     });
   }
 
-  /* Masonry grids (WP used masonry.js): absolute positions, each card goes into the
-     shortest column, column count from the CSS item width. Below 768px WP stacks them. */
+  /* Masonry grids: absolute positions, each card goes into the
+     shortest column, column count from the CSS item width. Below 768px they stack. */
   function layoutMasonry(grid) {
     const items = [...grid.querySelectorAll(':scope > .masonry-grid-item')].filter((item) => !item.hidden);
     const stacked = window.matchMedia('(max-width: 767px)').matches;

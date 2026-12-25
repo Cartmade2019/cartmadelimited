@@ -2,7 +2,7 @@
   Title, description, robots and social meta for every layout (theme, cm-standalone).
 {%- endcomment -%}
 {%- liquid
-  # Same rule as Yoast on WordPress: a custom SEO title is used as-is,
+  # A custom SEO title is used as-is,
   # otherwise "Title - Cartmade" (title template %%title%% %%sep%% %%sitename%%, separator "-").
   # Tag listings (the old category/tag archives) use Yoast's "Term Archives - Cartmade".
   assign site_name = 'Cartmade'
@@ -33,7 +33,7 @@
 
   # Home page: the homepage title/description in Online Store > Preferences win. While they are empty
   # Shopify gives the shop name ("cartmade") and no description, so use the theme settings instead
-  # (pre-filled with the WordPress/Yoast front-page values).
+  # (pre-filled with the site's front-page values).
   assign social_title = page_title
   assign document_description = page_description
   if request.page_type == 'index' and page_title == shop.name and settings.home_seo_title != blank

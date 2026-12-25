@@ -50,7 +50,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1919px) {
+@media (min-width: 768px) and (max-width: 1439px) {
   .cm-scope .cmv2-sprice--wide .cmv2-sprice__card.is-featured {
     order: -1;
   }
@@ -149,7 +149,7 @@
   margin-top: 24px;
 }
 
-/* p. beats the legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" in cm-wp.css */
+/* p. beats the legacy ".cm-scope p:last-of-type { margin-bottom: 0 }" in cm-base.css */
 .cm-scope p.cmv2-sprice__group-title {
   margin: 0 0 12px;
   font-size: 20px;
@@ -236,7 +236,7 @@
 }
 
 /* Label left, arrow right until the cards sit three across at full size */
-@media (max-width: 1919px) {
+@media (max-width: 1439px) {
   .cm-scope .cmv2-sprice__card .cmv2-sprice__cta.common-button.cmv2-btn a {
     justify-content: space-between;
   }
@@ -544,5 +544,65 @@
     align-items: flex-start;
     justify-content: flex-start;
     gap: 28px;
+  }
+}
+
+/* ---------- Laptops (1440 to 1919): three plans across and the band in three columns ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-sprice.cmv2-sprice {
+    --sp-pad: calc(40 * var(--v2-u));
+    --sp-gap: 18px;
+    --sp-rule: calc(28 * var(--v2-u));
+    --sp-name: max(27px, calc(36 * var(--v2-u)));
+    --sp-price: calc(50 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-sprice--wide .cmv2-sprice__plans .swiper-wrapper.cmv2-sprice__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-gap);
+    width: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin-inline: auto;
+    overflow: visible;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+
+  .cm-scope .cmv2-sprice__amount {
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .cm-scope .cmv2-sprice__list li {
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-sprice__band {
+    grid-template-columns: minmax(0, 1fr) calc(475 * var(--v2-u)) calc(387 * var(--v2-u));
+    column-gap: calc(64 * var(--v2-u));
+    padding: calc(64 * var(--v2-u)) calc(56 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-sprice__band-plan {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: calc(28 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-sprice__band-list li {
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-sprice__band-details li {
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-sprice__cta.common-button.cmv2-btn a,
+  .cm-scope .cmv2-sprice__band-cta.common-button.cmv2-btn a {
+    height: 52px;
+    font-size: 17px;
   }
 }

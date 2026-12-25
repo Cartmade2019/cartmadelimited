@@ -1,7 +1,7 @@
 {
   "sections": {
     "wp_01": {
-      "type": "cm-wp-page-cartmade-shopify-partners-reviews-01",
+      "type": "cm-partner-reviews",
       "settings": {}
     }
   },

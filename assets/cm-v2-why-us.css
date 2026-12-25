@@ -9,7 +9,7 @@
 }
 
 /* ---------- Header ---------- */
-/* Figma: 18px under the eyebrow (cm-wp.css `p:last-of-type` would zero it) */
+/* Figma: 18px under the eyebrow (cm-base.css `p:last-of-type` would zero it) */
 .cm-scope .cmv2-why .cmv2-eyebrow {
   margin-bottom: 18px;
 }
@@ -176,5 +176,33 @@
   .cm-scope .cmv2-why__card:nth-child(5n + 4),
   .cm-scope .cmv2-why__card:nth-child(5n + 5) {
     grid-column: auto;
+  }
+}
+
+/* ---------- Laptops (1440 to 1919): five in a row ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-why {
+    --why-pad: calc(32 * var(--v2-u));
+    --why-radius: calc(24 * var(--v2-u));
+    --why-icon: calc(56 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-why__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cm-scope .cmv2-why__card,
+  .cm-scope .cmv2-why__card:nth-child(5n + 4),
+  .cm-scope .cmv2-why__card:nth-child(5n + 5) {
+    grid-column: auto;
+  }
+
+  .cm-scope .cmv2-why__title {
+    font-size: max(19px, calc(24 * var(--v2-u)));
+  }
+
+  .cm-scope .cmv2-why__desc {
+    font-size: 15px;
   }
 }

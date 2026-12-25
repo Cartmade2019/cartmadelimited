@@ -1,5 +1,5 @@
 /* Home clients marquee (Figma: Home › 02b Client logos). Frames 390 / 768 / 1024 / 1280 / 1440 / 1920.
-   The marquee animation itself comes from cm-wp.css (.clients-marquee / .clients-inner / .opposite). */
+   The marquee animation itself comes from cm-base.css (.clients-marquee / .clients-inner / .opposite). */
 .cm-scope .cmv2-clients {
   --v2-h2: 28.8px;
   --clients-head-top: 30px;

@@ -160,3 +160,35 @@
     flex-basis: 760px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): three tags a row ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-audit {
+    --au-stack: calc(24 * var(--v2-u));
+    --au-actions: calc(32 * var(--v2-u));
+    --au-pad: calc(48 * var(--v2-u));
+    --au-title: max(20px, calc(24 * var(--v2-u)));
+  }
+
+  .cm-scope .cmv2-audit__row {
+    gap: calc(96 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-audit__intro {
+    flex-basis: calc(760 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-audit__tags {
+    gap: 6px;
+  }
+
+  .cm-scope .cmv2-audit__tag {
+    padding: 4px 8px 4px 6px;
+    font-size: 13px;
+  }
+
+  .cm-scope .cmv2-audit__tag::before {
+    width: 15px;
+    height: 15px;
+  }
+}

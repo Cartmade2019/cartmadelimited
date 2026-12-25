@@ -3,7 +3,7 @@
   "On this page" menu (cm-v2-legal.css, cm-v2-toc.js), with the featured image, post meta, topics, previous / next
   posts, a call to action and related articles added (cm-v2-blog.css).
 
-  WordPress kept categories and tags apart; on Shopify both are article tags. Tags listed in the
+  Categories and tags are both article tags. Tags listed in the
   "Category tags" setting are shown as categories in the header, the rest as "Topics" under the post.
   The menu lists the post's h2 headings; the loop below gives each one an id to link to.
 {%- endcomment -%}
@@ -234,7 +234,7 @@
     </section>
   {%- endif -%}
 
-  {%- comment -%} Same rule as WordPress: the 3 newest other posts sharing a category; any post when it has none. {%- endcomment -%}
+  {%- comment -%} The 3 newest other posts sharing a category; any post when it has none. {%- endcomment -%}
   {%- assign related_count = 0 -%}
   {%- capture related_cards -%}
     {%- for item in blog.articles limit: 50 -%}

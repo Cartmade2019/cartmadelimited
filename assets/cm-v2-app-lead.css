@@ -421,3 +421,15 @@
     max-width: 453px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): chips on one row ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-alead__chips ul {
+    gap: 5px;
+  }
+
+  .cm-scope .cmv2-alead__chips li {
+    padding: 5px 5px;
+    font-size: 10px;
+  }
+}

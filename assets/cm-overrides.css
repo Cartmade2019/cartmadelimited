@@ -1,7 +1,7 @@
 /*
- * Hand-written companions to the generated cm-wp.css: they replace the Swiper,
- * Masonry and Bootstrap modal JavaScript the WordPress theme used. Values are px
- * because cm sections reproduce the WordPress 24px-root design.
+ * Hand-written companions to the generated cm-base.css: sliders, masonry
+ * grids and popups. Values are px
+ * because cm sections use a 24px-root design.
  */
 
 /* Sliders (Swiper replacement): scroll-snap track, slide widths match Swiper breakpoints */
@@ -74,7 +74,7 @@
 @media (min-width: 1024px) { .cm-scope .work-cards-slider { --cm-per-view: 4; } }
 @media (min-width: 1921px) { .cm-scope .work-cards-slider { --cm-per-view: 5; --cm-slide-gap: 24px; } }
 
-/* Masonry grids are laid out by cm-wp.js (initMasonry) with the WP item widths */
+/* Masonry grids are laid out by cm-theme.js (initMasonry) with the item widths */
 .cm-scope .masonry-grid { opacity: 1; transform: none; }
 .cm-scope .masonry-grid::after { content: ''; display: block; clear: both; }
 
@@ -115,14 +115,14 @@
   cursor: pointer;
 }
 
-/* Native buttons styled as WP links inside .common-button */
+/* Native buttons styled as links inside .common-button */
 .cm-scope .common-button button {
   border: 0;
   cursor: pointer;
   font-family: inherit;
 }
 
-/* Keyboard focus, which the WP theme did not style */
+/* Keyboard focus */
 .cm-scope a:focus-visible,
 .cm-scope button:focus-visible,
 .cm-scope [role='button']:focus-visible {
@@ -131,8 +131,8 @@
 }
 
 /*
- * Neutralise Dawn base.css rules that the WP theme never had.
- * :where() keeps these at element specificity, so any WP class rule still wins.
+ * Neutralise Dawn base.css rules that this design does not use.
+ * :where() keeps these at element specificity, so any class rule still wins.
  */
 .cm-scope {
   height: auto;
@@ -149,13 +149,13 @@
   word-break: normal;
 }
 
-/* Dawn hides empty divs; WP uses them for overlays and image wrappers */
+/* Dawn hides empty divs; the design uses them for overlays and image wrappers */
 div:empty:where(.cm-scope *) {
   display: block;
 }
 
 /*
- * WordPress paints its section backgrounds with ::after layers at z-index -1 behind the page (the body
+ * Section backgrounds are painted with ::after layers at z-index -1 behind the page (the body
  * background is on the canvas). Here each section wrapper has its own white background, which would hide
  * those layers, so the white moves to <main> (a stacking context) and the wrappers inside it are transparent.
  */
@@ -168,33 +168,33 @@ div:empty:where(.cm-scope *) {
   background-color: transparent;
 }
 
-/* WordPress core helpers used inside ported page content (cookie policy) */
+/* Helpers used inside page content (cookie policy) */
 .cm-scope .screen-reader-text { border: 0; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; word-wrap: normal; }
 .cm-scope .cmplz-hidden { display: none; }
 
-/* Dawn's .field (flex + pseudo-element border) must not style ported WordPress form fields */
+/* Dawn's .field (flex + pseudo-element border) must not style the site's form fields */
 .cm-scope .field { display: block; position: static; width: auto; transition: none; }
 .cm-scope .field::before,
 .cm-scope .field::after { content: none; }
 
 
-/* Project detail: image_tag adds width/height attributes, WordPress images had none. */
+/* Project detail: image_tag adds width/height attributes; the design sizes them in CSS. */
 .cm-scope .cm-page--projectDetailPage img { height: auto; }
 
-/* WordPress form controls kept the browser line-height (normal); Dawn base.css gives them font: inherit (28.8px). */
+/* Form controls keep the browser line-height (normal); Dawn base.css gives them font: inherit (28.8px). */
 .cm-scope input,
 .cm-scope textarea,
 .cm-scope select,
 .cm-scope button { line-height: normal; }
 
-/* WordPress body used line-height: inherit from html (normal); here .cm-scope would inherit Dawn body line-height 1.8. */
+/* The body uses the normal line-height; .cm-scope would inherit Dawn body line-height 1.8. */
 .cm-scope { line-height: normal; }
 
-/* Ported WordPress images given width/height by setup/port-wp-pages.py (data-cm-size): keep their aspect ratio
-   when CSS sets only a width. :where() keeps this at zero specificity, so every WordPress rule still wins. */
+/* Images given width/height (data-cm-size): keep their aspect ratio
+   when CSS sets only a width. :where() keeps this at zero specificity, so every other rule still wins. */
 :where(.cm-scope img[data-cm-size]) { height: auto; }
 
-/* "Request Free Audit" popup: WordPress #freeAudit rules (thestyles.css "Modal") on a native <dialog>,
+/* "Request Free Audit" popup on a native <dialog>,
    which brings the backdrop, focus trap and Escape-to-close. */
 .cm-scope .cm-audit-dialog {
   width: 90%;
@@ -320,15 +320,15 @@ div:empty:where(.cm-scope *) {
   }
 }
 
-/* Season Sans everywhere: Bootstrap's own font variables (from the WordPress CSS) still name the system
+/* Season Sans everywhere: Bootstrap's own font variables still name the system
    font stack; point them at the brand font so no component falls back to Segoe UI / Roboto. */
 .cm-scope {
   --bs-font-sans-serif: 'Season Sans', sans-serif;
   --bs-body-font-family: 'Season Sans', sans-serif;
 }
 
-/* Mobile menu open state. WordPress shows it with `body.open-nav .mobile-navigation-wrapper`,
-   which the CSS build drops (it targets body outside .cm-scope); cm-wp.js adds .mobile-menu-open. */
+/* Mobile menu open state. It shows with `body.open-nav .mobile-navigation-wrapper`,
+   which the CSS build drops (it targets body outside .cm-scope); cm-theme.js adds .mobile-menu-open. */
 /* Closed: slide up and fade, then hide once the slide has finished */
 .cm-scope .mobile-navigation-wrapper {
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0s linear 0.45s;
@@ -364,7 +364,7 @@ div:empty:where(.cm-scope *) {
 .cm-scope .mobile-navigation-wrapper.mobile-menu-open .menu > li:nth-child(n + 6) { transition-delay: 0.4s; }
 .cm-scope .mobile-navigation-wrapper.mobile-menu-open > .common-button { transition-delay: 0.45s; }
 
-/* Submenus: cm-wp.js animates the height; the fade and the +/- icon follow */
+/* Submenus: cm-theme.js animates the height; the fade and the +/- icon follow */
 .cm-scope .mobile-navigation-wrapper .menu .menu-item-has-children .sub-menu {
   transition: opacity 0.3s ease;
 }

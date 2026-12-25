@@ -524,3 +524,38 @@
     font-size: 24px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): three columns, preview fills the card width ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-afeat__slider .swiper-wrapper.cmv2-afeat__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) .cmv2-afeat__media {
+    height: calc(440 * var(--v2-u));
+    padding-top: 0;
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) .cmv2-afeat__media img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) .cmv2-afeat__body {
+    padding: 24px 26px 28px;
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) h3.cmv2-afeat__title {
+    font-size: max(19px, calc(24 * var(--v2-u)));
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) p.cmv2-afeat__subtitle {
+    font-size: max(16px, calc(20 * var(--v2-u)));
+  }
+
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) p.cmv2-afeat__text,
+  .cm-scope .cmv2-afeat:not(.cmv2-afeat--bullets) li.cmv2-afeat__benefit {
+    font-size: 15px;
+  }
+}

@@ -116,7 +116,7 @@ body:has(.navbar.scrollBack) .shopify-section:has(> .cm-page--service-page > .cm
   transform: rotate(90deg);
 }
 
-@media (min-width: 1920px) {
+@media (min-width: 1280px) {
   .cm-scope .cmv2-snav__cta--wide {
     display: block;
   }

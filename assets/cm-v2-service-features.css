@@ -524,3 +524,48 @@
     padding-block: 23px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): the media panel sits beside the cards ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(64 * var(--v2-u));
+    align-items: center;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-gutter));
+    margin: var(--v2-stack) auto 0;
+    padding-inline: var(--v2-gutter);
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body > :is(.cmv2-container, .cmv2-svc-slider) {
+    max-width: none;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .cmv2-sfeat__grid,
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .swiper-wrapper.cmv2-svc-track {
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__body .cmv2-sfeat__media-wrap {
+    display: block;
+    margin-top: 0;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__media {
+    max-width: var(--sf-media-max, 848px);
+  }
+
+  .cm-scope .cmv2-sfeat--media {
+    --sf-pad: 22px;
+    --sf-gap: 16px;
+    --sf-text: 15px;
+    --sf-icon: 32px;
+  }
+
+  .cm-scope .cmv2-sfeat--media .cmv2-sfeat__title {
+    font-size: max(18px, calc(24 * var(--v2-u)));
+  }
+}

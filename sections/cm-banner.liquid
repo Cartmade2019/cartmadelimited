@@ -28,7 +28,7 @@
                 {%- for block in section.blocks -%}
                   {%- if block.settings.image != blank -%}
                     <span class="cmv2-hero__avatar" {{ block.shopify_attributes }}>
-                      {{ block.settings.image | image_url: width: 88, height: 88, crop: 'center' | image_tag: widths: '44, 88', sizes: '44px', width: 44, height: 44, alt: '', loading: 'eager' }}
+                      {{ block.settings.image | image_url: width: 88, height: 88, crop: 'center' | image_tag: widths: '88', sizes: '44px', width: 44, height: 44, alt: '', loading: 'eager' }}
                     </span>
                   {%- endif -%}
                 {%- endfor -%}

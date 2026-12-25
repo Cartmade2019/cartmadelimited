@@ -179,3 +179,19 @@
     --team-justify: flex-start;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): five columns ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-team {
+    --team-cols: 5;
+    --team-gap-x: calc(32 * var(--v2-u));
+    --team-gap-y: calc(32 * var(--v2-u));
+    --team-card-h: calc(509 * var(--v2-u));
+    --team-fade-h: calc(240 * var(--v2-u));
+    --team-pad-x: calc(35 * var(--v2-u));
+    --team-pad-b: calc(35 * var(--v2-u));
+    --team-name: max(18px, calc(24 * var(--v2-u)));
+    --team-role: 14px;
+    --team-justify: flex-start;
+  }
+}

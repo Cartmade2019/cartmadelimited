@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds assets/cm-wp.css: the WordPress theme's own CSS, reduced to what the Shopify
+Builds assets/cm-base.css: the WordPress theme's own CSS, reduced to what the Shopify
 cm-* sections use, scoped under .cm-scope and converted from rem to px.
 
 Why:
@@ -36,17 +36,17 @@ SOURCES = [  # same order WordPress loads them
     WP_THEME / 'css/partner-reviews.css',  # .cmpr-page
     WP_THEME.parent.parent.parent / 'plugins/complianz-gdpr/assets/css/document.min.css',  # cookie policy document
 ]
-OUTPUT = ROOT / 'assets/cm-wp.css'
+OUTPUT = ROOT / 'assets/cm-base.css'
 SCOPE = '.cm-scope'
 REM_PX = 24
 
-# Classes added at runtime by assets/cm-wp.js or used only as state hooks.
+# Classes added at runtime by assets/cm-theme.js or used only as state hooks.
 SAFELIST = {
     'show', 'collapsed', 'collapsing', 'active', 'scrollBack', 'is-visible', 'revealed',
     'is-playing', 'menu-open', 'open',
-    # inside blog post bodies (article.content) and the contents list cm-wp.js builds
+    # inside blog post bodies (article.content) and the contents list cm-theme.js builds
     'cm-table-wrapper', 'cm-table', 'toc-h2', 'toc-h3', 'active-tag',
-    # added by assets/cm-wp-pages.js and the partner reviews script on ported WordPress pages
+    # added by assets/cm-pages.js and the partner reviews script on ported WordPress pages
     'op-body', 'in', 'invalid', 'state-frozen', 'is-loading', 'modal-backdrop', 'modal-open', 'd-none',
     'cmpr-col', 'is-clamped', 'is-entering', 'is-js', 'is-active', 'is-done', 'open',
 }
@@ -60,7 +60,7 @@ PAGE_IDS = {
 }
 
 # url(...) targets in the WP CSS, mapped to files in the Shopify assets folder
-# (relative URLs resolve next to cm-wp.css on the CDN).
+# (relative URLs resolve next to cm-base.css on the CDN).
 URL_MAP = {
     '../img/icons/add.svg': 'cm-icon-add.svg',
     '../img/icons//minus.svg': 'cm-icon-minus.svg',

@@ -749,3 +749,15 @@
     max-width: 1240px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): smaller filters ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-blog__filters ul {
+    gap: 9px;
+  }
+
+  .cm-scope .cmv2-blog__filter {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}

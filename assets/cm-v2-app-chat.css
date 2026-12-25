@@ -1,7 +1,7 @@
 /* Animated chat in the light split hero (Figma: Product – Wise24 › Shop with AI – multi-industry chat).
    Sizes are Figma's 728px canvas in --u units, so the whole mock-up scales with its column.
    One 36s loop: six chats of 6s, each running the same keyframes 6s after the previous one.
-   A click on a category or topic (cm-wp.js, data-cm-chat) adds .is-manual: the loop stops and that chat plays once. */
+   A click on a category or topic (cm-theme.js, data-cm-chat) adds .is-manual: the loop stops and that chat plays once. */
 .cm-scope .cmv2-achat {
   container-type: inline-size;
   width: 100%;

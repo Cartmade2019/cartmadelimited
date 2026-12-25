@@ -9,7 +9,7 @@
   assign arrow = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.5002 0H2.10004C1.74029 0 1.44833 0.291968 1.44833 0.651714C1.44833 1.01146 1.74029 1.30343 2.10004 1.30343H8.92652L0.190952 10.039C-0.0636507 10.2936 -0.0636507 10.7064 0.190952 10.961C0.445555 11.2156 0.858307 11.2156 1.11291 10.961L9.84848 2.22539V9.05187C9.84848 9.41161 10.1396 9.70358 10.5002 9.70358C10.8599 9.70358 11.1519 9.41161 11.1519 9.05187V0.651714C11.1519 0.291968 10.8599 0 10.5002 0Z" fill="white"/></svg>'
   assign project_types = section.settings.project_types | newline_to_br | split: '<br />'
   assign lead_sources = section.settings.lead_sources | newline_to_br | split: '<br />'
-  # Field names: the theme's own, or the ones the WordPress Contact Us page form posted (kept for that page)
+  # Field names: the theme's own, or the ones of the Contact Us page form
   if section.settings.field_names == 'contact_page'
     assign f_name = 'contact[fullName]'
     assign f_phone = 'contact[phoneNo]'
@@ -61,7 +61,7 @@
     <div class="cmv2-contact__card custom-form">
       <p class="cmv2-contact__card-title">{{ section.settings.form_title | escape }}</p>
       <p class="cmv2-contact__card-text">{{ section.settings.form_text | escape }}</p>
-      {%- form 'contact', id: 'wpClickupContact', return_to: '/pages/thank-you' -%}
+      {%- form 'contact', id: 'cmContactForm', return_to: '/pages/thank-you' -%}
         <input type="hidden" name="contact[Request Type]" value="{{ section.settings.request_type | default: 'Contact Form' | escape }}">
         {%- if form.posted_successfully? -%}
           <p class="form-group full-width" role="status" tabindex="-1" autofocus>{{ section.settings.success_text | escape }}</p>
@@ -91,9 +91,9 @@
           </select>
         </div>
         <div class="form-group full-width">
-          <label for="leadSource">How did you find us? <span style="color: #e74c3c;">*</span></label>
-          <select id="leadSource" name="{{ f_source }}" required>
-            <option value="" disabled selected>Select an option</option>
+          <label for="leadSource">How did you find us?</label>
+          <select id="leadSource" name="{{ f_source }}">
+            <option value="" selected>Select an option</option>
             {%- for option in lead_sources -%}
               {%- assign option = option | strip -%}
               {%- if option != blank -%}<option value="{{ option | escape }}">{{ option | escape }}</option>{%- endif -%}

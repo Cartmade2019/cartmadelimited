@@ -45,7 +45,7 @@
   color: #fff;
 }
 
-/* cm-wp.css hides heading line breaks below 1200px; Figma keeps this one at every width */
+/* cm-base.css hides heading line breaks below 1200px; Figma keeps this one at every width */
 .cm-scope .cmv2-phero__title br {
   display: inline;
 }

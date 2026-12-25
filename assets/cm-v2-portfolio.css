@@ -374,6 +374,54 @@
   }
 }
 
+/* ---------- Laptops (1440 to 1919): four columns, as in the 1920 frame ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-portfolio {
+    --pf-cols: 4;
+    --pf-col-gap: calc(40 * var(--v2-u));
+    --pf-row-gap: calc(48 * var(--v2-u));
+    --pf-img-h: calc(492 * var(--v2-u));
+    --pf-img-h-tall: calc(600 * var(--v2-u));
+    --pf-text-gap: calc(34 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-portfolio__head {
+    grid-template-columns: minmax(0, 820fr) minmax(0, 560fr);
+    grid-template-areas: 'title intro' 'filters intro';
+    column-gap: calc(80 * var(--v2-u));
+  }
+
+  .cm-scope .cmv2-portfolio__tag {
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-portfolio__card:nth-child(n + 7) {
+    display: block;
+  }
+
+  .cm-scope .cmv2-portfolio__card[hidden],
+  .cm-scope .cmv2-portfolio__card:nth-child(n + 9) {
+    display: none;
+  }
+
+  .cm-scope .cmv2-portfolio__card:nth-child(3n + 2) .cmv2-portfolio__media {
+    height: var(--pf-img-h);
+  }
+
+  .cm-scope .cmv2-portfolio__card:nth-child(even) .cmv2-portfolio__media {
+    height: var(--pf-img-h-tall);
+  }
+
+  .cm-scope .cmv2-portfolio__client {
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-portfolio__title {
+    font-size: max(19px, calc(24 * var(--v2-u)));
+  }
+}
+
 /* ======================================================================
    Portfolio listing layout (Figma: Portfolio › 02 Portfolio).
    Centred title over industry filters, every project, "Load More".
@@ -496,5 +544,14 @@
     --pf-text-gap: 34px;
     --v2-h2: 62px;
     --v2-section-y: 64px;
+  }
+}
+
+/* ---------- Laptops (1440 to 1919): listing gaps ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope .cmv2-portfolio--listing {
+    --pf-col-gap: calc(40 * var(--v2-u));
+    --pf-row-gap: calc(40 * var(--v2-u));
+    --pf-text-gap: calc(34 * var(--v2-u));
   }
 }

@@ -58,7 +58,7 @@
                     | image_tag:
                       loading: 'lazy',
                       widths: '400, 600, 800, 1000, 1200',
-                      sizes: '(min-width: 1920px) 420px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 40px)',
+                      sizes: '(min-width: 1920px) 420px, (min-width: 1440px) 23vw, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 40px)',
                       alt: ''
                   }}
                 {%- else -%}
@@ -186,7 +186,7 @@
 
         pageSize() {
           const steps = [
-            [1920, 12],
+            [1440, 12],
             [1024, 9],
             [768, 8],
           ];

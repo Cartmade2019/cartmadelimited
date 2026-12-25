@@ -212,7 +212,7 @@ body:has(.navbar.scrollBack) .cm-scope .cmv2-legal__toc {
   display: flex;
 }
 
-/* cm-wp.css zeroes p:last-of-type margins: spacing in this file uses flex gaps instead */
+/* cm-base.css zeroes p:last-of-type margins: spacing in this file uses flex gaps instead */
 .cm-scope .cmv2-legal__toc-title {
   display: none;
   margin: 0;

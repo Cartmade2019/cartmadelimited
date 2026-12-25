@@ -289,3 +289,33 @@
     margin-top: 48px;
   }
 }
+
+/* ---------- Laptops (1440 to 1919): the 1920 columns ---------- */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .cm-scope ul.cmv2-acards__grid {
+    grid-template-columns: repeat(var(--cols-wide, 4), minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cm-scope li.cmv2-acards__card {
+    padding: 26px;
+  }
+
+  .cm-scope h3.cmv2-acards__title {
+    font-size: max(19px, calc(24 * var(--v2-u)));
+  }
+
+  .cm-scope p.cmv2-acards__text {
+    font-size: 15px;
+  }
+
+  .cm-scope .cmv2-acards__tags li {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+
+  .cm-scope .cmv2-acards__tags ul {
+    gap: 8px;
+    max-width: calc(1400 * var(--v2-u));
+  }
+}
