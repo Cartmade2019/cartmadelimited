@@ -3374,7 +3374,6 @@
   }
 
   .cm-scope .cmv2-apnew__steps {
-    grid-row: 2;
     padding: 16px 28px;
   }
 
@@ -3448,6 +3447,10 @@
 
   .cm-scope .cmv2-apbuild__title span {
     font-weight: 400;
+  }
+
+  .cm-scope .cmv2-apbuild ul.cmv2-apbuild__points {
+    margin-top: calc(9.5 * var(--w));
   }
 
   .cm-scope .cmv2-apbuild__stage:nth-child(even) > .cmv2-apbuild__next,
@@ -3626,6 +3629,10 @@
   .cm-scope .cmv2-apnew__toggle > span {
     font-size: 22px;
   }
+
+  .cm-scope .ap-fl-comment {
+    right: calc(95 * var(--w));
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -3643,7 +3650,7 @@
   }
 }
 
-/* The 1920 layout, scaled to the window below 1920px: workflow and steps share one card */
+/* The 1920 layout, scaled to the window below 1920px: steps and workflow share one card */
 @media (min-width: 1280px) {
   .cm-scope .cmv2-apnew,
   .cm-scope .cmv2-apnew .cmv2-apbuild {
@@ -3660,8 +3667,9 @@
   }
 
   .cm-scope .cmv2-apnew__grid {
-    grid-template-columns: minmax(0, 700fr) minmax(0, 1058fr);
+    grid-template-columns: minmax(0, 823fr) minmax(0, 935fr);
     gap: 0;
+    overflow: hidden;
     border: 1px solid var(--v2-border);
     border-radius: 24px;
     background: #fff;
@@ -3670,26 +3678,17 @@
   .cm-scope .cmv2-apnew__steps,
   .cm-scope .cmv2-apbuild {
     border: 0;
-    background: none;
-  }
-
-  .cm-scope .cmv2-apbuild {
-    border-radius: 24px 0 0 24px;
+    border-radius: 0;
   }
 
   .cm-scope .cmv2-apnew__steps {
-    position: relative;
     display: grid;
-    grid-row: 1;
-    grid-column: 2;
     grid-auto-rows: 1fr;
     padding: 0;
-    border-radius: 0 24px 24px 0;
-    background: #fff;
   }
 
   .cm-scope .cmv2-apnew__steps li {
-    padding: calc(30 * var(--w)) calc(32 * var(--w));
+    padding: calc(32 * var(--w)) calc(32 * var(--w)) calc(28 * var(--w));
   }
 
   .cm-scope .cmv2-apbuild__stage {
@@ -3697,7 +3696,23 @@
   }
 
   .cm-scope .cmv2-apbuild .cmv2-apbuild__points li {
-    letter-spacing: -0.01em;
+    font-size: max(11px, calc(14 * var(--w)));
+  }
+
+  .cm-scope .ap-fl-comment {
+    right: calc(112 * var(--w));
+  }
+
+  .cm-scope .ap-fl-fields b:first-child {
+    flex: 91 0 0;
+  }
+
+  .cm-scope .ap-fl-fields b:nth-child(2) {
+    flex: 150 0 0;
+  }
+
+  .cm-scope .ap-fl-fields b:nth-child(3) {
+    flex: 79 0 0;
   }
 
   .cm-scope .cmv2-apnew__steps .cmv2-apnew__toggle {
@@ -3706,7 +3721,6 @@
   }
 
   .cm-scope .cmv2-apnew__toggle > span {
-    padding-top: calc(2 * var(--w));
     font-size: calc(24 * var(--w));
   }
 
