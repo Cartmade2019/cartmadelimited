@@ -39,7 +39,7 @@
         <p>{{ text | escape }}</p>
       {%- endif -%}
       <div class="custom-form aduit-form">
-        {%- form 'contact', id: 'CmFreeAuditForm', return_to: '/pages/thank-you' -%}
+        {%- form 'contact', id: 'CmFreeAuditForm', return_to: '/pages/thank-you?view=thank-you-audit' -%}
           {%- if form.errors -%}
             <div class="form-group full-width" role="alert" data-cm-audit-error>
               {{ form.errors | default_errors }}

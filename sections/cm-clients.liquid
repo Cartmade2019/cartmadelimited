@@ -1,8 +1,13 @@
-{%- comment -%} Home page clients section, two opposite logo marquees (Figma: Home › 02b Client logos). {%- endcomment -%}
+{%- comment -%} Home page clients section, one line of moving logos (Figma: Home › 02b Client logos). {%- endcomment -%}
 {{ 'cm-v2-clients.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign top_logos = section.blocks | where: 'type', 'logo_top'
-  assign bottom_logos = section.blocks | where: 'type', 'logo_bottom'
+  assign logos = section.blocks
+  assign visible = section.settings.logos_visible
+  # The strip moves by half its length: each half repeats the logos until it is wider than any screen
+  assign logo_count = logos.size | at_least: 1
+  assign repeats = 16.0 | divided_by: logo_count | ceil
+  assign loop_logos = logo_count | times: repeats
+  assign passes = repeats | times: 2
 -%}
 <div class="cm-page--home-page">
   <section class="cmv2-clients cmv2-on-dark black-gradient-bg">
@@ -19,42 +24,33 @@
         </div>
       {%- endif -%}
     </div>
-    <div class="clients-marquee-wrapper">
-      {%- for row in (1..2) -%}
-        {%- liquid
-          if row == 1
-            assign logos = top_logos
-          else
-            assign logos = bottom_logos
-          endif
-        -%}
-        {%- if logos.size > 0 -%}
-          <div class="clients-marquee{% if row == 2 %} opposite{% endif %}">
-            <div class="clients-inner">
-              {%- for pass in (1..2) -%}
-                {%- for block in logos -%}
-                  <div class="clients-item"{% if pass == 2 %} aria-hidden="true"{% else %} {{ block.shopify_attributes }}{% endif %}>
-                    <div class="clients-item-wrapper">
-                      {%- if block.settings.image != blank -%}
-                        {%- liquid
-                          assign alt = block.settings.image.alt | default: block.settings.name
-                          if pass == 2
-                            assign alt = ''
-                          endif
-                        -%}
-                        {% render 'cm-image', image: block.settings.image, width: 400, alt: alt %}
-                      {%- else -%}
-                        <span class="cmv2-clients__name">{{ block.settings.name | escape }}</span>
-                      {%- endif -%}
-                    </div>
+    {%- if logos.size > 0 -%}
+      <div class="clients-marquee-wrapper">
+        <div class="clients-marquee">
+          <div class="clients-inner" style="--clients-visible: {{ visible }}; --clients-loop: {{ loop_logos }}">
+            {%- for pass in (1..passes) -%}
+              {%- for block in logos -%}
+                <div class="clients-item"{% if pass > 1 %} aria-hidden="true"{% else %} {{ block.shopify_attributes }}{% endif %}>
+                  <div class="clients-item-wrapper">
+                    {%- if block.settings.image != blank -%}
+                      {%- liquid
+                        assign alt = block.settings.image.alt | default: block.settings.name
+                        if pass > 1
+                          assign alt = ''
+                        endif
+                      -%}
+                      {% render 'cm-image', image: block.settings.image, width: 400, alt: alt %}
+                    {%- else -%}
+                      <span class="cmv2-clients__name">{{ block.settings.name | escape }}</span>
+                    {%- endif -%}
                   </div>
-                {%- endfor -%}
+                </div>
               {%- endfor -%}
-            </div>
+            {%- endfor -%}
           </div>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
+        </div>
+      </div>
+    {%- endif -%}
   </section>
 </div>
 
@@ -81,28 +77,22 @@
       "id": "text",
       "label": "Text",
       "default": "From fast-growing startups to established retailers we've helped 150+ businesses build and scale on Shopify."
+    },
+    {
+      "type": "range",
+      "id": "logos_visible",
+      "label": "Logos visible at once",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "info": "On desktop. The logos resize to fit; the others slide in. Phones and tablets show fewer, larger logos."
     }
   ],
   "blocks": [
     {
-      "type": "logo_top",
-      "name": "Logo (top row)",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Logo"
-        },
-        {
-          "type": "text",
-          "id": "name",
-          "label": "Brand name"
-        }
-      ]
-    },
-    {
-      "type": "logo_bottom",
-      "name": "Logo (bottom row)",
+      "type": "logo",
+      "name": "Logo",
       "settings": [
         {
           "type": "image_picker",

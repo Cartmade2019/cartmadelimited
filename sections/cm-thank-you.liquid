@@ -1,57 +1,182 @@
 {%- comment -%}
-  Thank-you page (contact forms return here). It is
-  kept out of search with the page's custom.noindex metafield instead.
+  Thank-you page (Figma: Thank You › Message sent / Free audit requested). The contact form returns to
+  /pages/thank-you, the free audit popup to the same page with ?view=thank-you-audit (its own template and text).
+  The page is kept out of search with its custom.noindex metafield.
 {%- endcomment -%}
-<div id="thank-you-page">
-  <section class="thankyou-section blue-gradient-bg">
-    <div class="custom-container">
-      <div class="pb-80 mw-800 margin-auto text-center pt-110">
-        <div class="image-item" style="margin-bottom: 25px; margin-top: 45px;">
-          <svg width="100" height="100" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block;" aria-hidden="true">
-            <circle cx="60" cy="60" r="56" stroke="#28a745" stroke-width="8" fill="transparent" />
-            <path d="M35 60L52 77L85 43" stroke="#28a745" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+{{ 'cm-v2-thank-you.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign email = s.email | default: settings.organization_email | default: shop.email
+  assign steps = section.blocks | where: 'type', 'step'
+  assign cards = section.blocks | where: 'type', 'card'
+-%}
+<div class="cmv2-ty">
+  <section class="cmv2-ty__hero">
+    <div class="cmv2-container cmv2-ty__hero-grid">
+      <div class="cmv2-ty__intro">
+        <span class="cmv2-ty__badge">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+            <path d="M23.337 7 10.504 19.833 4.67 14" stroke="#198666" stroke-width="2.333" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
+        </span>
+        <div class="cmv2-ty__headline">
+          {%- if s.small_title != blank -%}
+            <p class="cmv2-ty__eyebrow">{{ s.small_title | escape }}</p>
+          {%- endif -%}
+          <h1 class="cmv2-ty__h1">{{ s.heading | escape }}</h1>
         </div>
+        {%- if s.text != blank -%}
+          <p class="cmv2-ty__lead">{{ s.text | escape }}</p>
+        {%- endif -%}
+        <div class="cmv2-ty__ctas">
+          {% render 'cm-button', label: s.button_label, url: routes.root_url, class: 'cmv2-btn' %}
+          {% render 'cm-button', label: s.button_2_label, url: s.button_2_link, class: 'cmv2-btn cmv2-btn--outline-light' %}
+        </div>
+      </div>
 
-        <div class="pt-20 text-white text-center">
-          <h1 class="pb-2 custom-h1">{{ section.settings.heading | escape }}</h1>
-          <p class="text-grey">{{ section.settings.text | escape }}</p>
+      {%- if steps.size > 0 -%}
+        <div class="cmv2-ty__next">
+          <h2 class="cmv2-ty__eyebrow">{{ s.steps_title | escape }}</h2>
+          <ol class="cmv2-ty__steps" role="list">
+            {%- for block in steps -%}
+              <li class="cmv2-ty__step{% if forloop.first %} cmv2-ty__step--done{% endif %}" {{ block.shopify_attributes }}>
+                <span class="cmv2-ty__marker" aria-hidden="true">
+                  {%- if forloop.first -%}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" focusable="false">
+                      <path d="M16.667 5 7.5 14.167 3.333 10" stroke="#fff" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- else -%}
+                    {{- forloop.index -}}
+                  {%- endif -%}
+                </span>
+                <div class="cmv2-ty__step-text">
+                  <h3 class="cmv2-ty__h3">{{ block.settings.title | escape }}</h3>
+                  <p class="cmv2-ty__text">{{ block.settings.text | escape }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
         </div>
-        <div class="common-button black-btn text-center pt-20">
-          <a href="{{ routes.root_url }}">
-            {{ section.settings.button_label | escape }}
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M12.0837 0H2.41675C2.00275 0 1.66675 0.336 1.66675 0.75C1.66675 1.164 2.00275 1.5 2.41675 1.5H10.2727L0.21975 11.553C-0.07325 11.846 -0.07325 12.321 0.21975 12.614C0.51275 12.907 0.98775 12.907 1.28075 12.614L11.3337 2.561V10.417C11.3337 10.831 11.6687 11.167 12.0837 11.167C12.4977 11.167 12.8337 10.831 12.8337 10.417V0.75C12.8337 0.336 12.4977 0 12.0837 0Z" fill="white" />
-            </svg>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="cmv2-ty__help">
+    <div class="cmv2-container">
+      <div class="cmv2-ty__headline">
+        <p class="cmv2-ty__eyebrow">{{ s.help_small_title | escape }}</p>
+        <h2 class="cmv2-ty__h2-small">{{ s.help_heading | escape }}</h2>
+      </div>
+      <div class="cmv2-ty__contacts">
+        {%- if email != blank -%}
+          <a class="cmv2-ty__contact" href="mailto:{{ email }}">
+            <span class="cmv2-ty__round cmv2-ty__round--mail">{% render 'cm-svg', name: 'cm-v2-icon-ty-mail.svg', width: 24 %}</span>
+            <span class="cmv2-ty__contact-text">
+              <span class="cmv2-ty__contact-label">{{ s.email_label | escape }}</span>
+              <span class="cmv2-ty__h3">{{ email | escape }}</span>
+            </span>
+            {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20, class: 'cmv2-ty__arrow' %}
           </a>
-        </div>
+        {%- endif -%}
+        {%- if s.phone_display != blank -%}
+          <a class="cmv2-ty__contact" href="{{ s.phone_link | escape }}" target="_blank" rel="noopener">
+            <span class="cmv2-ty__round">{% render 'cm-svg', name: 'cm-icon-whatsapp.svg', width: 24 %}</span>
+            <span class="cmv2-ty__contact-text">
+              <span class="cmv2-ty__contact-label">{{ s.phone_label | escape }}</span>
+              <span class="cmv2-ty__h3">{{ s.phone_display | escape }}</span>
+            </span>
+            {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20, class: 'cmv2-ty__arrow' %}
+          </a>
+        {%- endif -%}
       </div>
     </div>
   </section>
+
+  {%- if cards.size > 0 -%}
+    <section class="cmv2-ty__explore">
+      <div class="cmv2-container">
+        <div class="cmv2-ty__headline">
+          <p class="cmv2-ty__eyebrow">{{ s.cards_small_title | escape }}</p>
+          <h2 class="cmv2-ty__h2">{{ s.cards_heading | escape }}</h2>
+        </div>
+        <ul class="cmv2-ty__cards" role="list">
+          {%- for block in cards -%}
+            {%- assign icon = 'cm-v2-icon-ty-' | append: block.settings.icon | append: '.svg' -%}
+            <li class="cmv2-ty__card{% if block.settings.open_audit %} free-audit-btn{% endif %}" {{ block.shopify_attributes }}>
+              <span class="cmv2-ty__square">{% render 'cm-svg', name: icon, width: 24 %}</span>
+              <h3 class="cmv2-ty__h3">{{ block.settings.title | escape }}</h3>
+              <p class="cmv2-ty__text">{{ block.settings.text | escape }}</p>
+              <a class="cmv2-ty__link" href="{{ block.settings.link | default: '/pages/contact-us' }}">
+                {{- block.settings.link_label | escape -}}
+                {% render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20, class: 'cmv2-ty__arrow' %}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
 </div>
+<script>
+  /* Shopify adds the id of the sent form to the address (#cmContactForm): leave a clean link */
+  if (window.location.hash) history.replaceState(history.state, '', window.location.pathname + window.location.search);
+</script>
 
 {% schema %}
 {
   "name": "Thank you",
   "class": "cm-scope",
   "settings": [
+    { "type": "text", "id": "small_title", "label": "Small title", "default": "message received" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Thank you. Your message is with our team." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "We’ll get back to you within one business day. For urgent matters, WhatsApp us directly." },
+    { "type": "text", "id": "button_label", "label": "Home button label", "default": "Back to home" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "See our work" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" },
+    { "type": "text", "id": "steps_title", "label": "Steps title", "default": "what happens next" },
+    { "type": "header", "content": "Contact details" },
+    { "type": "text", "id": "help_small_title", "label": "Small title", "default": "need a faster answer?" },
+    { "type": "text", "id": "help_heading", "label": "Heading", "default": "For urgent matters, WhatsApp us directly." },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email us" },
+    { "type": "text", "id": "email", "label": "Email", "info": "Defaults to the organization email in theme settings." },
+    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Call or WhatsApp" },
+    { "type": "text", "id": "phone_display", "label": "Phone (displayed)", "default": "(+44) 07585579353" },
+    { "type": "text", "id": "phone_link", "label": "Phone link", "default": "https://wa.me/447585579353", "info": "Opens a WhatsApp chat. Use tel:+447585579353 for a phone call." },
+    { "type": "header", "content": "Explore cards" },
+    { "type": "text", "id": "cards_small_title", "label": "Small title", "default": "while you wait" },
+    { "type": "text", "id": "cards_heading", "label": "Heading", "default": "Explore more from Cartmade." }
+  ],
+  "blocks": [
     {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Thank You! Your enquiry has been received"
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "We read your message" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
     },
     {
-      "type": "textarea",
-      "id": "text",
-      "label": "Text",
-      "default": "We appreciate you reaching out. A strategy expert from our team will review your project requirements and connect with you shortly."
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "Button label",
-      "default": "Go to Home"
+      "type": "card",
+      "name": "Explore card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "work", "label": "Work" },
+            { "value": "services", "label": "Services" },
+            { "value": "message", "label": "Message" },
+            { "value": "audit", "label": "Audit" }
+          ],
+          "default": "work"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "See our work" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "View all projects" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "open_audit", "label": "Open the free audit popup", "default": false }
+      ]
     }
   ],
   "presets": [{ "name": "Thank you" }]

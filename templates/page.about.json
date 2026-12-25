@@ -325,140 +325,140 @@
       "type": "cm-clients",
       "blocks": {
         "top_1": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-dukeshil-155x50.png",
             "name": "Dukeshil"
           }
         },
         "top_2": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-frkl-white-logo-109x50.png",
             "name": "Frkl"
           }
         },
         "top_3": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-chewy-white-logo-125x75.png",
             "name": "Chewy"
           }
         },
         "top_4": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-manly-white-logo-242x75.png",
             "name": "Manly"
           }
         },
         "top_5": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-camellia-157x50.png",
             "name": "Camellia"
           }
         },
         "top_6": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-sob-white-logo-135x50.png",
             "name": "Sob"
           }
         },
         "top_7": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-saltrock-white-logo-167x29.png",
             "name": "Saltrock"
           }
         },
         "top_8": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-stanray-white-logo-117x50.png",
             "name": "Stanray"
           }
         },
         "top_9": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-solargarden-white-logo-155x29.png",
             "name": "Solargarden"
           }
         },
         "top_10": {
-          "type": "logo_top",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-imperial-white-logo-113x65.png",
             "name": "Imperial"
           }
         },
         "bottom_1": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-signal-white-logo-167x38.png",
             "name": "Signal"
           }
         },
         "bottom_2": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-gb-racing-white-logo-170x80.png",
             "name": "Gb Racing"
           }
         },
         "bottom_3": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-torque-monsta-white-logo-67x50.png",
             "name": "Torque Monsta"
           }
         },
         "bottom_4": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-wheyhey-white-logo-123x50.png",
             "name": "Wheyhey"
           }
         },
         "bottom_5": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-aue-white-808x309.png",
             "name": "Aue White"
           }
         },
         "bottom_6": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-little-bird-white-logo-89x50.png",
             "name": "Little Bird"
           }
         },
         "bottom_7": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-choi-clergy-white-logo-93x50.png",
             "name": "Choi Clergy"
           }
         },
         "bottom_8": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-bcp-white-logo-90x50.png",
             "name": "Bcp"
           }
         },
         "bottom_9": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-carpanel-white-logo-255x60.png",
             "name": "Carpanel"
           }
         },
         "bottom_10": {
-          "type": "logo_bottom",
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/cm-wp-hdp-white-logo-131x50.png",
             "name": "Hdp"

@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "main": {
+      "type": "cm-thank-you",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "We receive your request",
+            "text": "Your request goes straight to our in-house team in London and Kathmandu."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "We review your store",
+            "text": "A complimentary review of your store’s strengths and the areas to improve."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "You get your report",
+            "text": "Delivered as a comprehensive report with actionable insights."
+          }
+        },
+        "work": {
+          "type": "card",
+          "settings": {
+            "icon": "work",
+            "title": "See our work",
+            "text": "150+ projects delivered. Browse the stores we’ve designed and built.",
+            "link_label": "View all projects",
+            "link": "/pages/portfolio-collection"
+          }
+        },
+        "services": {
+          "type": "card",
+          "settings": {
+            "icon": "services",
+            "title": "Explore our services",
+            "text": "Store development, migration, SEO, CRO, accessibility and more.",
+            "link_label": "View services",
+            "link": "/pages/our-services"
+          }
+        },
+        "last": {
+          "type": "card",
+          "settings": {
+            "icon": "message",
+            "title": "Tell us about your project",
+            "text": "Great things start with a conversation. Send us a message and we’ll get back to you within one business day.",
+            "link_label": "Contact us",
+            "link": "/pages/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "work",
+        "services",
+        "last"
+      ],
+      "settings": {
+        "small_title": "audit request received",
+        "heading": "Thank you. Your free audit request is in.",
+        "text": "We’ll review your store’s strengths and the areas to improve, and send you a comprehensive report with actionable insights.",
+        "button_label": "Back to home",
+        "button_2_label": "See our work",
+        "button_2_link": "/pages/portfolio-collection"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

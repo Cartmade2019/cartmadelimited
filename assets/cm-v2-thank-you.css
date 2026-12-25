@@ -1,0 +1,430 @@
+/* Thank-you page (Figma: Thank You › Message sent / Free audit requested).
+   Frames 390 / 768 / 1024 / 1280 / 1440 / 1920; sizes run evenly from the 1440 frame to the 1920 one. */
+.cm-scope .cmv2-ty {
+  --ty-top: 120px;
+  --ty-bottom: 48px;
+  --ty-y: 40px;
+  --ty-h: 30px;
+  --ty-h-small: 24px;
+  --ty-h3: 20px;
+  --ty-lead: 18px;
+  --ty-text: 16px;
+  --ty-pad: 24px;
+  --ty-stack: 32px;
+  --ty-stack-help: 32px;
+  --ty-gap: 16px;
+  color: var(--v2-body);
+}
+
+/* ---------- Shared type ---------- */
+.cm-scope .cmv2-ty :is(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.cm-scope .cmv2-ty__headline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__eyebrow {
+  font-size: var(--v2-eyebrow);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-ty :is(.cmv2-ty__h1, .cmv2-ty__h2) {
+  font-size: var(--ty-h);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__h2-small {
+  font-size: var(--ty-h-small);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__h3 {
+  font-size: var(--ty-h3);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--v2-heading);
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__text {
+  font-size: var(--ty-text);
+  line-height: 1.6;
+  color: var(--v2-body);
+}
+
+/* ---------- Hero ---------- */
+.cm-scope .cmv2-ty__hero {
+  padding: var(--ty-top) 0 var(--ty-bottom);
+  background: linear-gradient(180deg, #0b2466 0%, #103a9e 55%, #1f5bd6 100%);
+}
+
+.cm-scope .cmv2-ty__hero-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.cm-scope .cmv2-ty__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cm-scope .cmv2-ty__intro :is(.cmv2-ty__eyebrow, .cmv2-ty__h1, .cmv2-ty__lead) {
+  color: #fff;
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__lead {
+  font-size: var(--ty-lead);
+  line-height: 1.6;
+}
+
+.cm-scope .cmv2-ty__badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cm-scope .cmv2-ty__badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cm-scope .cmv2-ty__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.cm-scope .cmv2-ty__ctas .common-button.cmv2-btn a {
+  gap: 10px;
+  width: 100%;
+  height: 60px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+/* ---------- What happens next ---------- */
+.cm-scope .cmv2-ty__next {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--ty-pad);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--v2-card-shadow);
+}
+
+.cm-scope .cmv2-ty__steps {
+  list-style: none;
+}
+
+.cm-scope .cmv2-ty__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.cm-scope .cmv2-ty__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 48px;
+  bottom: 8px;
+  left: 19px;
+  width: 2px;
+  background: var(--v2-border);
+}
+
+.cm-scope .cmv2-ty__marker {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--v2-brand-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-ty__step--done .cmv2-ty__marker {
+  background: #198666;
+}
+
+.cm-scope .cmv2-ty__step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.cm-scope .cmv2-ty__step:not(:last-child) .cmv2-ty__step-text {
+  padding-bottom: 28px;
+}
+
+/* ---------- Need a faster answer ---------- */
+.cm-scope .cmv2-ty__help {
+  padding-block: var(--ty-y);
+  background: var(--v2-surface-alt);
+}
+
+.cm-scope .cmv2-ty__contacts {
+  display: grid;
+  gap: var(--ty-gap);
+  margin-top: var(--ty-stack-help);
+}
+
+.cm-scope .cmv2-ty__contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--v2-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--v2-card-shadow);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.cm-scope .cmv2-ty__round,
+.cm-scope .cmv2-ty__square {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--v2-brand-soft);
+  color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-ty__round--mail {
+  color: #000;
+}
+
+.cm-scope .cmv2-ty__round path[fill] {
+  fill: var(--v2-brand);
+}
+
+.cm-scope .cmv2-ty__contact-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cm-scope .cmv2-ty__contact-label {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.cm-scope .cmv2-ty__arrow {
+  flex: none;
+}
+
+.cm-scope .cmv2-ty__arrow path {
+  stroke: var(--v2-brand);
+  stroke-width: 1.667;
+}
+
+/* ---------- Explore cards ---------- */
+.cm-scope .cmv2-ty__explore {
+  padding-block: var(--ty-y);
+  background: #fff;
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__cards {
+  display: grid;
+  gap: var(--ty-gap);
+  margin-top: var(--ty-stack);
+  list-style: none;
+}
+
+.cm-scope .cmv2-ty__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--ty-pad);
+  border: 1px solid var(--v2-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--v2-card-shadow);
+  transition: border-color 0.2s;
+}
+
+.cm-scope .cmv2-ty__square {
+  margin-bottom: 24px;
+  border-radius: 16px;
+}
+
+.cm-scope .cmv2-ty .cmv2-ty__card .cmv2-ty__text {
+  margin: 8px 0 32px;
+}
+
+.cm-scope .cmv2-ty__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 18px;
+  line-height: 20px;
+  color: var(--v2-brand);
+  text-decoration: none;
+}
+
+/* The whole card is clickable */
+.cm-scope .cmv2-ty__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+
+.cm-scope :is(.cmv2-ty__contact, .cmv2-ty__card):hover {
+  border-color: var(--v2-brand);
+}
+
+.cm-scope .cmv2-ty__contact:focus-visible,
+.cm-scope .cmv2-ty__link:focus-visible::after {
+  outline: 2px solid var(--v2-brand);
+  outline-offset: 2px;
+}
+
+.cm-scope .cmv2-ty__link:focus-visible {
+  outline: 0;
+}
+
+/* ---------- 768 ---------- */
+@media (min-width: 768px) {
+  .cm-scope .cmv2-ty {
+    --ty-top: 172px;
+    --ty-bottom: 72px;
+    --ty-y: 56px;
+    --ty-h: 40px;
+    --ty-h-small: 28px;
+    --ty-h3: 22px;
+    --ty-lead: 20px;
+    --ty-text: 18px;
+    --ty-pad: 32px;
+    --ty-stack: 40px;
+    --ty-gap: 24px;
+  }
+
+  .cm-scope .cmv2-ty__hero-grid {
+    gap: 40px;
+  }
+
+  .cm-scope .cmv2-ty__badge {
+    width: 88px;
+    height: 88px;
+  }
+
+  .cm-scope .cmv2-ty__badge svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cm-scope .cmv2-ty__ctas {
+    flex-flow: row wrap;
+  }
+
+  .cm-scope .cmv2-ty__step {
+    gap: 20px;
+  }
+
+  .cm-scope .cmv2-ty__contact {
+    gap: 20px;
+    padding: 32px;
+  }
+
+  .cm-scope .cmv2-ty__contact-label {
+    font-size: 16px;
+  }
+}
+
+/* ---------- 1024: text beside the steps, cards in rows ---------- */
+@media (min-width: 1024px) {
+  .cm-scope .cmv2-ty {
+    --ty-top: 178px;
+    --ty-bottom: 76px;
+    --ty-y: 60px;
+  }
+
+  .cm-scope .cmv2-ty__hero-grid {
+    grid-template-columns: minmax(0, 420fr) minmax(0, 484fr);
+    align-items: center;
+  }
+
+  .cm-scope .cmv2-ty__next {
+    gap: 32px;
+  }
+
+  .cm-scope .cmv2-ty__contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-scope .cmv2-ty__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cm-scope .cmv2-ty {
+    --ty-top: 194px;
+    --ty-bottom: 96px;
+    --ty-y: 80px;
+    --ty-h: 44px;
+    --ty-h-small: 30px;
+    --ty-h3: 24px;
+    --ty-lead: 22px;
+    --ty-pad: 40px;
+    --ty-stack: 64px;
+    --ty-stack-help: 48px;
+  }
+
+  .cm-scope .cmv2-ty__hero-grid {
+    grid-template-columns: minmax(0, 520fr) minmax(0, 600fr);
+    gap: 48px;
+  }
+}
+
+/* 1440 to 1920: --ty-k grows from 0 to 1px, so every size reaches the 1920 frame evenly */
+@media (min-width: 1440px) {
+  .cm-scope .cmv2-ty {
+    --ty-k: min(1px, (100vw - 1440px) / 480);
+    --ty-top: calc(202px + 24 * var(--ty-k));
+    --ty-bottom: calc(96px + 32 * var(--ty-k));
+    --ty-y: calc(80px + 48 * var(--ty-k));
+    --ty-h: calc(48px + 14 * var(--ty-k));
+    --ty-h-small: calc(32px + 4 * var(--ty-k));
+    --ty-pad: calc(40px + 8 * var(--ty-k));
+  }
+
+  .cm-scope .cmv2-ty__hero-grid {
+    grid-template-columns: minmax(0, 588fr) minmax(0, 668fr);
+    gap: calc(56px + 40 * var(--ty-k));
+  }
+}
