@@ -34,7 +34,8 @@
       </div>
     {%- endif -%}
     <div class="common-item">
-      <h3 id="CmFreeAudit-title">{{ heading | escape }}</h3>
+      {%- comment -%} Not a heading tag: the popup comes before the page's h1. {%- endcomment -%}
+      <div class="cm-audit-title" id="CmFreeAudit-title">{{ heading | escape }}</div>
       {%- if text != blank -%}
         <p>{{ text | escape }}</p>
       {%- endif -%}

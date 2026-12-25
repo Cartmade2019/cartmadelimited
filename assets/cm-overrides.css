@@ -265,9 +265,26 @@ div:empty:where(.cm-scope *) {
   max-width: 100%;
   height: auto;
 }
-.cm-scope .cm-audit-dialog .common-item h3 {
+.cm-scope .cm-audit-dialog .cm-audit-title {
   margin-bottom: 10px;
+  font-size: 33.6px;
   font-weight: 400;
+  line-height: 1.2;
+}
+@media (min-width: 1200px) {
+  .cm-scope .cm-audit-dialog .cm-audit-title {
+    font-size: 38.4px;
+  }
+}
+@media (min-width: 1400px) {
+  .cm-scope .cm-audit-dialog .cm-audit-title {
+    font-size: 43.2px;
+  }
+}
+@media (min-width: 1601px) {
+  .cm-scope .cm-audit-dialog .cm-audit-title {
+    font-size: 46.008px;
+  }
 }
 .cm-scope .cm-audit-dialog .common-item p {
   font-size: 14px;

@@ -2,6 +2,7 @@
   Renders the "common-button" pill link with its arrow icon.
 
   @param {string} label - Button text.
+  @param {string} [hidden_text] - Words after the label for search engines and screen readers only.
   @param {string} [url] - Link target. Defaults to '#'.
   @param {string} [class] - Extra classes on the wrapper, for example 'black-btn' or 'grey-btn free-audit-btn'.
   @param {string} [icon] - Asset file name of the SVG icon, inlined. Defaults to 'cm-icon-arrowUp.svg'.
@@ -13,6 +14,7 @@
   <div class="common-button {{ class }}">
     <a href="{{ url | default: '#' }}">
       {{- label | escape -}}
+      {%- if hidden_text != blank %}<span class="visually-hidden"> {{ hidden_text | escape }}</span>{% endif -%}
       {%- assign icon_file = icon | default: 'cm-icon-arrowUp.svg' -%}
       {% render 'cm-svg', name: icon_file, width: 15 %}
     </a>

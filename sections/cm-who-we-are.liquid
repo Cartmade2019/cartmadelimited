@@ -16,6 +16,7 @@
         <div class="cmv2-who__buttons">
           {% render 'cm-button',
             label: section.settings.button_1_label,
+            hidden_text: section.settings.button_1_hidden_text,
             url: section.settings.button_1_link,
             class: 'cmv2-btn cmv2-btn--dark'
           %}
@@ -122,6 +123,13 @@
       "id": "button_1_label",
       "label": "First button label",
       "default": "Learn More"
+    },
+    {
+      "type": "text",
+      "id": "button_1_hidden_text",
+      "label": "First button hidden text",
+      "info": "Added after the label for Google and screen readers. Visitors don't see it.",
+      "default": "about Cartmade"
     },
     {
       "type": "url",
