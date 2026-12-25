@@ -30,9 +30,9 @@
           "settings": {
             "title": "London office",
             "company": "Cartmade Limited",
-            "address_1": "5th Floor 167-169 Great Portland St",
+            "address_1": "5th Floor, 167-169 Great Portland St,",
             "address_2": "London W1W 5PF",
-            "phone": "(+44) 07585 579353",
+            "phone": "(+44) 07585579353",
             "email": "suman@cartmade.com",
             "company_reg": "Company Reg No: 15811181",
             "vat_reg": "VAT Reg No: 507038903"
@@ -43,8 +43,8 @@
           "settings": {
             "title": "Kathmandu office",
             "company": "Cartmade eCommerce Pvt. Ltd",
-            "address_1": "Sanepa - 02",
-            "address_2": "Lalitpur Nepal",
+            "address_1": "Sanepa-02,",
+            "address_2": "Lalitpur, Nepal",
             "phone": "(+977) 9843309042",
             "email": "info@cartmade.com",
             "company_reg": "Company Reg No: 217397/75/076",

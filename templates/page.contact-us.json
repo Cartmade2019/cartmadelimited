@@ -27,8 +27,8 @@
       "type": "cm-offices",
       "settings": {
         "small_title": "Our offices",
-        "heading": "Two offices, one team.",
-        "text": "Client services from London, design and development from Kathmandu, working together on every project.",
+        "heading": "Two offices. One in-house team.",
+        "text": "Work with us from London or Kathmandu. Either way, your project is run by the same in-house team.",
         "background": "mosaic"
       },
       "blocks": {
@@ -37,13 +37,17 @@
           "settings": {
             "city": "London",
             "company": "Cartmade Limited",
-            "address": "5th Floor 167-169 Great Portland St, London W1W 5PF",
+            "address": "5th Floor, 167-169 Great Portland St, London W1W 5PF",
             "company_reg_label": "Company Reg No",
             "company_reg": "15811181",
             "vat_reg_label": "VAT Reg No",
             "vat_reg": "507038903",
-            "phone": "(+44) 07585 579353",
-            "email": "suman@cartmade.com"
+            "phone": "(+44) 07585579353",
+            "email": "suman@cartmade.com",
+            "photo": "shopify://shop_images/cartmade-office-london.webp",
+            "photo_position": 50,
+            "photo_position_phone": 70,
+            "photo_large": "shopify://shop_images/cartmade-office-london-large.webp"
           }
         },
         "kathmandu": {
@@ -51,13 +55,16 @@
           "settings": {
             "city": "Kathmandu",
             "company": "Cartmade eCommerce Pvt. Ltd",
-            "address": "Sanepa - 02, Lalitpur Nepal",
+            "address": "Sanepa-02, Lalitpur, Nepal",
             "company_reg_label": "Company Reg No",
             "company_reg": "217397/75/076",
             "vat_reg_label": "VAT Reg No",
             "vat_reg": "609557662",
             "phone": "(+977) 9843309042",
-            "email": "info@cartmade.com"
+            "email": "info@cartmade.com",
+            "photo": "shopify://shop_images/cartmade-office-kathmandu.webp",
+            "photo_position": 10,
+            "photo_position_phone": 10
           }
         }
       },

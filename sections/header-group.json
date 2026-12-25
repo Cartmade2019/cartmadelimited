@@ -27,7 +27,26 @@
         "audit_heading": "Free Ecommerce Audit",
         "audit_text": "Unlock the full potential of your eCommerce store with our complimentary audit. Our expert team will thoroughly analyze your website, identifying strengths and pinpointing areas for improvement.",
         "audit_footer_text": "You'll receive a comprehensive report detailing actionable insights to enhance your site's performance, boost conversions, and drive growth. Fill out the form to get started on your free audit today!"
-      }
+      },
+      "blocks": {
+        "services": {
+          "type": "large_menu",
+          "settings": {
+            "menu_item": "Services",
+            "banner_label": "Flagship service",
+            "banner_title": "Auto Parts Solutions",
+            "banner_text": "Build or improve your auto parts store with vehicle fitment, parts search and supplier data sync.",
+            "banner_link": "/pages/autoparts-solution",
+            "banner_image": "shopify://shop_images/cartmade-menu-auto-parts.webp",
+            "column_1_heading": "Development",
+            "column_1_links": "Online Store Development\nShopify App Development\nPlatform & Data Migration\nMobile App Design and Development",
+            "column_2_heading": "Optimisation & strategy",
+            "column_2_links": "SEO\nCRO\nAccessibility\nConsulting",
+            "view_all_label": "View all services"
+          }
+        }
+      },
+      "block_order": ["services"]
     }
   },
   "order": ["header"]

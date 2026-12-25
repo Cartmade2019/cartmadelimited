@@ -37,6 +37,15 @@
           {%- for link in menu.links -%}
             {%- liquid
               assign count = 0
+              assign large = nil
+              assign link_title = link.title | downcase | strip
+              for block in section.blocks
+                assign block_title = block.settings.menu_item | downcase | strip
+                if block_title == link_title and block_title != blank
+                  assign large = block
+                  break
+                endif
+              endfor
               for child in link.links
                 assign child_title = child.title | downcase | strip
                 unless child_title contains 'view all'
@@ -49,7 +58,15 @@
                 {{- link.title | escape -}}
                 {%- if count > 0 -%}<span class="menu-badge">{{ count }}</span>{%- endif -%}
               </a>
-              {%- if link.links.size > 0 -%}
+              {%- if link.links.size > 0 and large != nil -%}
+                {% render 'cm-mega-menu',
+                  link: link,
+                  block: large,
+                  cta_text: section.settings.mega_text,
+                  cta_label: section.settings.mega_label,
+                  cta_url: section.settings.mega_link
+                %}
+              {%- elsif link.links.size > 0 -%}
                 <div class="sub-menu">
                   <div class="mega-inner">
                     <ul class="mega-list-columns">
@@ -241,6 +258,89 @@
       "id": "audit_footer_text",
       "default": "You'll receive a comprehensive report detailing actionable insights to enhance your site's performance, boost conversions, and drive growth. Fill out the form to get started on your free audit today!",
       "label": "Text beside the button"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "large_menu",
+      "name": "Large menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Menu item",
+          "info": "Name of the top-level menu item that opens this panel, for example Services.",
+          "default": "Services"
+        },
+        {
+          "type": "header",
+          "content": "Banner"
+        },
+        {
+          "type": "text",
+          "id": "banner_label",
+          "label": "Small label",
+          "default": "Flagship service"
+        },
+        {
+          "type": "text",
+          "id": "banner_title",
+          "label": "Title",
+          "default": "Auto Parts Solutions"
+        },
+        {
+          "type": "textarea",
+          "id": "banner_text",
+          "label": "Text",
+          "default": "Build or improve your auto parts store with vehicle fitment, parts search and supplier data sync."
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Link",
+          "info": "The page linked here is left out of the columns below."
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Image",
+          "info": "Shown on the right, about 990 x 414 px."
+        },
+        {
+          "type": "header",
+          "content": "Columns",
+          "info": "Links come from the menu. List their names here, one per line, to choose the column and order. Links you leave out are added to the second column."
+        },
+        {
+          "type": "text",
+          "id": "column_1_heading",
+          "label": "First column heading",
+          "default": "Development"
+        },
+        {
+          "type": "textarea",
+          "id": "column_1_links",
+          "label": "First column links"
+        },
+        {
+          "type": "text",
+          "id": "column_2_heading",
+          "label": "Second column heading",
+          "default": "Optimisation & strategy"
+        },
+        {
+          "type": "textarea",
+          "id": "column_2_links",
+          "label": "Second column links"
+        },
+        {
+          "type": "text",
+          "id": "view_all_label",
+          "label": "\"View all\" label",
+          "info": "Leave empty to use the name in the menu."
+        }
+      ]
     }
   ]
 }

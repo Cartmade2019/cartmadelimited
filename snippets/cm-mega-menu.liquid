@@ -1,0 +1,135 @@
+{% doc %}
+  Large dropdown panel: a banner for one service, two titled columns of links, a "view all" link and a call to action
+  (Figma: Services dropdown menu, option B). The links come from the Shopify menu; the block only sorts them into columns.
+
+  @param {object} link - Top-level menu link the panel belongs to.
+  @param {object} block - "Large menu" block with the banner and column settings.
+  @param {string} [cta_text] - Text beside the button.
+  @param {string} [cta_label] - Button label.
+  @param {string} [cta_url] - Button link.
+
+  @example
+  {% render 'cm-mega-menu', link: link, block: block, cta_text: 'Ready?', cta_label: 'Get in touch', cta_url: '/pages/contact-us' %}
+{% enddoc %}
+{%- liquid
+  assign b = block.settings
+  assign column_1 = b.column_1_links | newline_to_br | split: '<br />'
+  assign column_2 = b.column_2_links | newline_to_br | split: '<br />'
+  assign placed = '|'
+  assign view_all = nil
+-%}
+
+{%- capture items_1 -%}
+  {%- for line in column_1 -%}
+    {%- assign wanted = line | strip | downcase -%}
+    {%- for child in link.links -%}
+      {%- assign title = child.title | strip | downcase -%}
+      {%- if title == wanted and title != blank -%}
+        {%- assign placed = placed | append: title | append: '|' -%}
+        <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture items_2 -%}
+  {%- for line in column_2 -%}
+    {%- assign wanted = line | strip | downcase -%}
+    {%- for child in link.links -%}
+      {%- assign title = child.title | strip | downcase -%}
+      {%- if title == wanted and title != blank -%}
+        {%- assign placed = placed | append: title | append: '|' -%}
+        <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- comment -%} Menu items not named in either column, so a new one is never lost {%- endcomment -%}
+  {%- for child in link.links -%}
+    {%- liquid
+      assign title = child.title | strip | downcase
+      assign key = '|' | append: title | append: '|'
+      if title contains 'view all'
+        assign view_all = child
+        continue
+      endif
+      if placed contains key or child.url == b.banner_link
+        continue
+      endif
+    -%}
+    <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="sub-menu cmv2-mega" {{ block.shopify_attributes }}>
+  <svg class="cmv2-mega__caret" width="20" height="10" viewBox="0 0 20 10" fill="none" aria-hidden="true" focusable="false">
+    <path d="M10 0 20 10H0z" fill="#0b0c10"/><path d="M.5 9.5 10 .7l9.5 8.8" stroke="#fff" stroke-opacity=".16"/>
+  </svg>
+  <div class="cmv2-mega__inner">
+    {%- if b.banner_title != blank and b.banner_link != blank -%}
+      <a class="cmv2-mega__banner" href="{{ b.banner_link }}">
+        {%- if b.banner_image != blank -%}
+          {{
+            b.banner_image
+            | image_url: width: 990
+            | image_tag: loading: 'lazy', widths: '330, 660, 990', sizes: '330px', alt: '', class: 'cmv2-mega__photo'
+          }}
+        {%- endif -%}
+        <span class="cmv2-mega__copy">
+          {%- if b.banner_label != blank -%}
+            <span class="cmv2-mega__label">
+              {%- render 'cm-svg', name: 'cm-v2-icon-flag.svg', width: 16 -%}
+              {{- b.banner_label | escape -}}
+            </span>
+          {%- endif -%}
+          <span class="cmv2-mega__title">
+            {{- b.banner_title | escape -}}
+            {%- render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20 -%}
+          </span>
+          {%- if b.banner_text != blank -%}
+            <span class="cmv2-mega__text">{{ b.banner_text | escape }}</span>
+          {%- endif -%}
+        </span>
+      </a>
+    {%- endif -%}
+
+    <div class="cmv2-mega__body">
+      <div class="cmv2-mega__columns">
+        {%- if items_1 != blank -%}
+          <div class="cmv2-mega__column">
+            {%- if b.column_1_heading != blank -%}
+              <p class="cmv2-mega__heading">{{ b.column_1_heading | escape }}</p>
+            {%- endif -%}
+            <ul role="list">{{ items_1 }}</ul>
+          </div>
+        {%- endif -%}
+        {%- if items_2 != blank -%}
+          <div class="cmv2-mega__column">
+            {%- if b.column_2_heading != blank -%}
+              <p class="cmv2-mega__heading">{{ b.column_2_heading | escape }}</p>
+            {%- endif -%}
+            <ul role="list">{{ items_2 }}</ul>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if view_all != nil -%}
+        <a class="cmv2-mega__all" href="{{ view_all.url }}">
+          {{- b.view_all_label | default: view_all.title | escape -}}
+          {%- render 'cm-svg', name: 'cm-v2-icon-arrow-up-right.svg', width: 20 -%}
+        </a>
+      {%- endif -%}
+
+      <div class="cmv2-mega__cta">
+        <p>{{ cta_text | escape }}</p>
+        {%- if cta_label != blank -%}
+          <div class="common-button">
+            <a href="{{ cta_url | default: '/pages/contact-us' }}">
+              {{- cta_label | escape }}
+              {% render 'cm-svg', name: 'cm-icon-arrowUp.svg', width: 15 %}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

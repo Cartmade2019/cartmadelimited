@@ -1,6 +1,6 @@
 {%- comment -%}
   Office locations (Figma: Contact › 02 Offices). Section header, then one card per office: map pin, city, company,
-  address, registration numbers and phone / email links. Two columns from 1024px.
+  address, registration numbers, phone / email links and a photo. Two columns from 1024px.
 {%- endcomment -%}
 {{ 'cm-v2-service.css' | asset_url | stylesheet_tag }}
 {{ 'cm-v2-offices.css' | asset_url | stylesheet_tag }}
@@ -31,8 +31,14 @@
               if block.settings.company_reg != blank or block.settings.vat_reg != blank
                 assign has_reg = true
               endif
+              assign photo = block.settings.photo
+              assign photo_large = block.settings.photo_large
             -%}
-            <li class="cmv2-offices__card" {{ block.shopify_attributes }}>
+            <li
+              class="cmv2-offices__card{% if photo != blank %} cmv2-offices__card--photo{% endif %}"
+              style="--of-photo-y: {{ block.settings.photo_position }}%; --of-photo-y-phone: {{ block.settings.photo_position_phone }}%;"
+              {{ block.shopify_attributes }}
+            >
               {% render 'cm-svg', name: 'cm-v2-icon-map-pin.svg', width: 56, class: 'cmv2-offices__pin' %}
               <div class="cmv2-offices__title">
                 <h3 class="cmv2-offices__city">{{ block.settings.city | escape }}</h3>
@@ -81,6 +87,22 @@
                     </li>
                   {%- endif -%}
                 </ul>
+              {%- endif -%}
+              {%- if photo != blank -%}
+                <picture class="cmv2-offices__photo">
+                  {%- if photo_large != blank -%}
+                    <source
+                      media="(min-width: 1440px)"
+                      srcset="{{ photo_large | image_url: width: 304 }} 304w, {{ photo_large | image_url: width: 608 }} 608w"
+                      sizes="304px"
+                    >
+                  {%- endif -%}
+                  {{
+                    photo
+                    | image_url: width: 1000
+                    | image_tag: loading: 'lazy', widths: '300, 450, 600, 800, 1000', sizes: '(min-width: 1440px) 375px, (min-width: 768px) 280px, 140px'
+                  }}
+                </picture>
               {%- endif -%}
             </li>
           {%- endfor -%}
@@ -147,7 +169,7 @@
           "type": "textarea",
           "id": "address",
           "label": "Address",
-          "default": "5th Floor 167-169 Great Portland St, London W1W 5PF"
+          "default": "5th Floor, 167-169 Great Portland St, London W1W 5PF"
         },
         {
           "type": "text",
@@ -180,6 +202,38 @@
           "type": "text",
           "id": "email",
           "label": "Email"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "range",
+          "id": "photo_position",
+          "label": "Photo position",
+          "info": "Which part shows when the photo is cropped: 0 is the top, 100 is the bottom.",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "photo_position_phone",
+          "label": "Photo position on phones",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_large",
+          "label": "Photo on large screens",
+          "info": "Optional upright photo for laptops and desktops. Leave empty to use the photo above."
         }
       ]
     }

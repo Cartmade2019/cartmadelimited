@@ -139,7 +139,7 @@
 
 .cm-scope .cmv2-footer__menu-arrow {
   flex: none;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 27px;
   opacity: 0.8;
 }
@@ -188,7 +188,7 @@
 
 .cm-scope .cmv2-footer__legal-links a {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 10px;
   color: rgba(255, 255, 255, 0.5);
   text-decoration: none;
@@ -274,8 +274,12 @@
     align-items: flex-end;
   }
 
+  .cm-scope .cmv2-footer__menu-arrow {
+    font-size: 22px;
+  }
+
   .cm-scope .cmv2-footer__legal-links a {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .cm-scope .cmv2-footer__social {
@@ -364,6 +368,10 @@
     --footer-inset: 42px;
   }
 
+  .cm-scope .cmv2-footer__offices {
+    column-gap: 36px; /* keeps the London street on one line */
+  }
+
   .cm-scope .cmv2-footer__office-title {
     font-size: 24px;
   }
@@ -373,24 +381,34 @@
     line-height: 32px;
   }
 
+  .cm-scope .cmv2-footer__menu-arrow {
+    font-size: 24px;
+  }
+
   .cm-scope .cmv2-footer__social {
     gap: 30px;
   }
 }
 
+/* 1440 and up: the columns of the 1920 frame */
 @media (min-width: 1440px) {
   .cm-scope .cmv2-footer {
     --footer-y: 66px;
     --footer-gap: 35px;
-    --footer-cols: 315fr 598fr 399fr;
+    --footer-cols: 371fr 801fr 588fr;
+  }
+
+  .cm-scope .cmv2-footer__reg {
+    max-width: 290px;
   }
 
   .cm-scope .cmv2-footer__offices {
+    column-gap: 52px;
     padding-left: 0;
   }
 
   .cm-scope .cmv2-footer__nav {
-    padding-inline: 32px;
+    padding-left: calc(60 * var(--v2-u, 1px));
   }
 
   .cm-scope .cmv2-footer__menu a {
