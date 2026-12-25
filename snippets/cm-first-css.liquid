@@ -43,6 +43,9 @@
           assign files = 'cm-v2-legal.css'
       endcase
   endcase
+  if request.page_type == 'policy'
+    assign files = 'cm-v2-legal.css'
+  endif
   assign files = files | split: ','
 -%}
 {%- for file in files -%}

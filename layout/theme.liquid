@@ -308,7 +308,12 @@
       tabindex="-1"
       data-template="{{ template.name }}"
     >
-      {{ content_for_layout }}
+      {%- if request.page_type == 'policy' -%}
+        {% render 'cm-policy', content: content_for_layout %}
+        {% section 'cm-contact' %}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

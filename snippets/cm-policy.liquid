@@ -1,0 +1,113 @@
+{% doc %}
+  Shopify's own policy pages (/policies/privacy-policy, terms-of-service ...) in the design of the legal pages
+  (sections/cm-legal.liquid). Shopify has no template for them: it hands the layout ready-made HTML, which is split
+  here into the title, the "Last updated" line and one part per H2. The text comes from Settings > Policies.
+
+  @param {string} content - content_for_layout of the policy page.
+
+  @example
+  {% render 'cm-policy', content: content_for_layout %}
+{% enddoc %}
+{{ 'cm-v2-legal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cm-v2-toc.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign title = content | split: '</h1>' | first | split: '<h1' | last | split: '>' | last | strip
+  assign body = content | split: '</h1>' | last | split: 'shopify-policy__body">' | last
+
+  # Plain wrappers go, so that each part is balanced. Policies written with their own <div> blocks stay in one piece.
+  assign plain = body | remove: '<div class="rte">' | remove: '<div>' | remove: '</div>'
+  assign parts = plain | split: '<h2'
+  if plain contains '<div'
+    assign parts = ''
+  endif
+
+  assign intro = parts | first | default: ''
+  assign updated = ''
+  assign first_line = intro | split: '</p>' | first | strip_html | strip
+  assign first_words = first_line | downcase | slice: 0, 12
+  if first_words == 'last updated' and first_line.size < 60
+    assign updated = first_line
+    assign first_paragraph = intro | split: '</p>' | first | append: '</p>'
+    assign intro = intro | remove_first: first_paragraph
+  endif
+  assign intro_text = intro | strip_html | strip
+-%}
+<div class="cm-scope">
+  <div class="cm-page--legal-page">
+    <section class="cmv2-legal-hero cmv2-legal-hero--center">
+      <div class="cmv2-container cmv2-legal-hero__content">
+        <nav class="cmv2-legal-hero__crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li aria-current="page">Legal</li>
+          </ol>
+        </nav>
+        <h1 class="cmv2-legal-hero__title">{{ title }}</h1>
+        {%- if updated != blank -%}
+          <ul class="cmv2-legal-hero__pills" role="list">
+            <li class="cmv2-legal-hero__pill">{{ updated }}</li>
+          </ul>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <section class="cmv2-legal" aria-label="{{ title | strip_html | escape }}">
+      <div class="cmv2-container">
+        <div class="cmv2-legal__layout{% if parts.size < 2 %} cmv2-legal__layout--no-toc{% endif %}">
+          {%- if parts.size > 1 -%}
+            {%- capture links -%}
+              {%- for part in parts offset: 1 -%}
+                {%- assign tag_end = part | split: '>' | first | append: '>' -%}
+                {%- assign heading = part | split: '</h2>' | first | remove_first: tag_end | strip_html | strip -%}
+                {%- if forloop.first %}{% assign first_heading = heading %}{% endif -%}
+                <li>
+                  <a class="cmv2-legal__toc-link" href="#policy-{{ heading | handleize }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ heading }}</a>
+                </li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            <nav class="cmv2-legal__toc" aria-label="On this page" data-legal-toc>
+              <button type="button" class="cmv2-legal__toc-toggle" aria-expanded="false" aria-controls="PolicyToc">
+                <span class="cmv2-legal__toc-label">On this page</span>
+                <span class="cmv2-legal__toc-current" data-legal-current>{{ first_heading }}</span>
+                <svg class="cmv2-legal__toc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                  <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="cmv2-legal__toc-panel" id="PolicyToc">
+                <p class="cmv2-legal__toc-title">On this page</p>
+                <ol class="cmv2-legal__toc-links" role="list">
+                  {{ links }}
+                </ol>
+              </div>
+            </nav>
+          {%- endif -%}
+
+          <div class="cmv2-legal__article">
+            {%- if parts.size > 0 -%}
+              {%- if intro_text != blank -%}
+                <section class="cmv2-legal__part">
+                  <div class="cmv2-legal__rte">{{ intro }}</div>
+                </section>
+              {%- endif -%}
+              {%- for part in parts offset: 1 -%}
+                {%- liquid
+                  assign tag_end = part | split: '>' | first | append: '>'
+                  assign head = part | split: '</h2>' | first | append: '</h2>'
+                  assign heading = head | remove_first: tag_end | strip_html | strip
+                  assign anchor = heading | handleize | prepend: 'policy-'
+                -%}
+                <section class="cmv2-legal__part" id="{{ anchor }}" aria-labelledby="{{ anchor }}-title">
+                  <h2 class="cmv2-legal__h2" id="{{ anchor }}-title">{{ heading }}</h2>
+                  <div class="cmv2-legal__rte">{{ part | remove_first: head }}</div>
+                </section>
+              {%- endfor -%}
+            {%- else -%}
+              {%- comment -%} The last two closing tags belong to Shopify's own wrappers {%- endcomment -%}
+              <div class="cmv2-legal__rte">{{ body | remove_last: '</div>' | remove_last: '</div>' }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
